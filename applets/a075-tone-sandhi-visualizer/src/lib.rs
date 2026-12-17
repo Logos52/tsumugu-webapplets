@@ -54,8 +54,6 @@ pub enum Msg {
     Example(&'static str),
     Sentence,
     Play,
-    /// The same syllables without the changes.
-    PlayPlain,
     Sound(Sound),
 }
 
@@ -111,8 +109,9 @@ impl App {
         self.play(cx);
     }
     fn play(&mut self, cx: &mut Cx<Msg>) {
-        let clip = cx.env.clip(&self.toks());
-        self.speaker.play(cx, Play::one(clip), Msg::Sound);
+        if let Some(clip) = cx.env.clip(&self.toks()) {
+            self.speaker.play(cx, Play::one(clip), Msg::Sound);
+        }
     }
 }
 
@@ -169,13 +168,6 @@ impl Applet for App {
                 }
             }
             Msg::Play => self.play(cx),
-            Msg::PlayPlain => {
-                let syl = self.pieces.iter().flat_map(|p| &p.syl).map(|s| (s.base.clone(), s.tone)).collect();
-                let clip = Clip { text: self.s.text.clone(), syl, url: None };
-                // The device's voice changes the tones by itself, so only the computer voice
-                // can say the phrase without the changes.
-                self.speaker.play(cx, Play::one(clip).voice(Voice::Computer(0)), Msg::Sound);
-            }
             Msg::Sound(s) => {
                 self.speaker.hear(&s);
             }
@@ -291,7 +283,7 @@ impl App {
         })
     }
 
-    fn dock(&self, _vx: &Vx) -> Node<Msg> {
+    fn dock(&self, vx: &Vx) -> Node<Msg> {
         // Each rule once, with the characters it changed.
         let mut rules: Vec<(Rule, u8, String)> = Vec::new();
         for (c, rule, to) in self.changes() {
@@ -310,9 +302,8 @@ impl App {
         let say = if rules.is_empty() { say.kid(p("No tone changes in this phrase.")) } else { say };
         div()
             .class("dock info")
-            .kid(say.kid(self.speaker.voice()))
-            .kid(when(!rules.is_empty(), || btn("Play the dictionary tones").class("btn").id("plain").on_click(Msg::PlayPlain)))
-            .kid(btn("Play as spoken").class("go").id("speaker").hotkey(" ").on_click(Msg::Play))
+            .kid(say.kid(self.speaker.problem()))
+            .kid(when(vx.env.clip(&self.toks()).is_some(), || btn("Play").class("go").id("speaker").hotkey(" ").on_click(Msg::Play)))
     }
 }
 
