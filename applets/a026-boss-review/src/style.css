@@ -1,0 +1,64 @@
+/* The boss. Each part shows its piece of one character that is as large as the square. */
+.boss { --b: 150px; position: relative; width: var(--b); height: var(--b); flex: none; }
+.board { position: relative; width: 100%; height: 100%; border: 1.5px dashed var(--grid); }
+.part {
+  position: absolute; left: calc(var(--b) * var(--x)); top: calc(var(--b) * var(--y)); width: calc(var(--b) * var(--w)); height: calc(var(--b) * var(--h));
+  overflow: hidden; background: var(--paper);
+}
+.part::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--grid); }
+.whole {
+  position: absolute; left: calc(var(--b) * var(--x) * -1); top: calc(var(--b) * var(--y) * -1); display: grid; place-items: center;
+  width: var(--b); height: var(--b); font-size: calc(var(--b) * .86); line-height: 1; color: var(--seal);
+}
+.part.gone { opacity: 0; }
+.part.falls { opacity: 0; z-index: 2; animation: falls .6s cubic-bezier(.5, 0, .9, .6); }
+.boss.struck .board { animation: struck .24s ease-out; }
+@keyframes falls {
+  0% { opacity: 1; transform: none; }
+  25% { opacity: 1; transform: translateY(-8px) rotate(-5deg) scale(1.08); }
+  100% { opacity: 0; transform: translate(14px, 130px) rotate(24deg); }
+}
+@keyframes struck { 35% { transform: translateX(6px) rotate(1.5deg); } 70% { transform: translateX(-3px); } }
+
+.meet { display: grid; justify-items: center; gap: 10px; }
+.name { font-size: 18px; }
+.name .cs { font-size: 24px; }
+.tells > * + * { margin-top: 4px; }
+.tells .strong { font-weight: 700; }
+
+.head-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.head-row .boss { --b: 124px; }
+.who { display: grid; justify-items: start; gap: 3px; text-align: start; min-width: 118px; }
+.who small { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.ask:focus { outline: none; }
+.given { display: grid; align-content: center; justify-items: center; gap: 8px; min-height: 112px; }
+.look-up .cells { --cell: inherit; flex-wrap: nowrap; }
+.look-up[data-word] { cursor: pointer; }
+.phrase { display: inline-flex; gap: 8px; }
+.given .alone { font-size: 26px; font-weight: 700; }
+.given .row { gap: 6px 22px; min-height: 30px; }
+.answers { width: min(100%, 460px); }
+.reading { font-size: 21px; line-height: 1.4; }
+.syl { white-space: nowrap; }
+
+@container applet (min-width: 720px) {
+  .head-row .boss { --b: 150px; }
+}
+@container applet (max-width: 430px) {
+  .head-row .boss { --b: 112px; }
+  /* After the answer only the right and the chosen one stay, so that the reason fits below. */
+  .answers .opt.dim { display: none; }
+  .reading { font-size: 18px; }
+}
+@media (max-height: 640px) {
+  .boss { --b: 104px; }
+  .head-row .boss { --b: 80px; }
+  .start, .scene { gap: 10px; }
+  .meet { gap: 4px; }
+  .play { gap: 8px; }
+  .given { min-height: 84px; gap: 4px; }
+  .answers .opts { gap: 10px; }
+  .answers .opt { min-height: 50px; padding-block: 4px; }
+  .name .cs { font-size: 20px; }
+}

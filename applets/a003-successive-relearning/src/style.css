@@ -1,0 +1,58 @@
+.strip .count { min-width: 6.6em; }
+.marks > i.part { background: linear-gradient(to top, var(--seal) var(--part), var(--paper) var(--part)); }
+
+.pile { position: relative; isolation: isolate; width: min(100%, 440px); height: 226px; margin-bottom: 26px; }
+.sheet {
+  position: absolute; inset: 0; z-index: calc(9 - var(--at)); display: grid; place-items: center; padding: 10px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 10px; transform-origin: bottom;
+  transform: translateY(calc(var(--at) * 6px)) scaleX(calc(1 - var(--at) * .02));
+  transition: transform .26s cubic-bezier(.2, .8, .3, 1), opacity .26s;
+}
+/* A missed word is pulled out to the side and pushed back in below other sheets. */
+.sheet.tuck { animation: tuck .4s cubic-bezier(.4, 0, .4, 1); }
+@keyframes tuck {
+  0% { transform: none; z-index: 20; }
+  50% { transform: translate(58%, 12px) rotate(7deg); z-index: 20; }
+  51% { z-index: calc(9 - var(--at)); }
+}
+/* A finished word leaves upwards. */
+.sheet.out { z-index: 21; transform: translateY(-120px) scale(.5); opacity: 0; visibility: hidden; transition: transform .3s ease-in, opacity .3s ease-in, visibility 0s .3s; }
+.word { display: grid; justify-items: center; gap: 10px; }
+.word .cells { flex-wrap: nowrap; }
+.word .gloss { font-size: 20px; font-weight: 700; line-height: 1.25; text-align: center; }
+.word .row { gap: 8px 20px; min-height: 52px; }
+
+.scene.top { padding-top: 14px; }
+.scene > .field { max-width: 440px; text-align: start; }
+.scene > .field > .row > .quiet { margin-top: -2px; }
+.pair-dock > .say { flex-basis: 100%; text-align: center; }
+.pair-dock > .go { flex: 1 1 160px; max-width: 320px; }
+.typed-row { gap: 4px 10px; }
+.typed-row > .muted { min-width: 5.2em; }
+.typed-row .diff { font-size: 22px; }
+.end > .wide-set { width: min(100%, 420px); }
+
+/* The keys need the room, so the pile is lower while they are open. */
+.keys-open .word { grid-auto-flow: column; align-items: center; gap: 14px; }
+.keys-open.top { gap: 8px; padding-top: 0; }
+
+@container applet (max-width: 430px) {
+  .pile { height: 212px; }
+}
+@media (max-height: 640px) {
+  .pile { height: 150px; margin-bottom: 22px; }
+  .sheet { padding: 4px; }
+  .word { gap: 4px; }
+  .word .cells { zoom: .8; }
+  .word .row { min-height: 48px; }
+  .scene.top { gap: 8px; padding-top: 0; }
+  .play { gap: 8px; }
+  .pair-dock { min-height: 0; padding-block: 8px 12px; }
+  .start { gap: 12px; }
+  .mark-cell > .cells { --cell: 64px; }
+}
+@container applet (min-width: 0) {
+  .keys-open .pile { height: 104px; margin-bottom: 24px; }
+  .keys-open .sheet { padding: 6px 10px; }
+  .keys-open .word .note { max-width: 7em; }
+}

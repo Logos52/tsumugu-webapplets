@@ -1,0 +1,32 @@
+{
+ "applet": "spaced-recall-card",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2,1,0],"name":"Meaning Characters to meaning","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1,1],"name":"Sound Characters to sound","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,4],"name":"Start","state":"prompt","results":0,"completes":0},
+  {"act":"key","path":[1,0,2,2],"key":" ","state":"revealed","results":0,"completes":0},
+  {"act":"wait","ms":900.0,"state":"revealed","results":0,"completes":0},
+  {"act":"key","path":[1,0,2,1,2],"key":"1","state":"rated","results":1,"completes":0},
+  {"act":"wait","ms":700.0,"state":"prompt","results":1,"completes":0},
+  {"act":"key","path":[1,0,2,2],"key":" ","state":"revealed","results":1,"completes":0},
+  {"act":"wait","ms":900.0,"state":"revealed","results":1,"completes":0},
+  {"act":"key","path":[1,0,2,1,2],"key":"3","state":"rated","results":2,"completes":0},
+  {"act":"wait","ms":700.0,"state":"prompt","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Stop here","state":"done","results":2,"completes":1},
+  {"act":"click","path":[1,0,5],"name":"Change the cards","state":"idle","results":2,"completes":1},
+  {"act":"click","path":[1,0,2,1,1],"name":"Sound Characters to sound","state":"idle","results":2,"completes":1},
+  {"act":"click","path":[1,0,2,1,2],"name":"Form Meaning to characters","state":"idle","results":2,"completes":1},
+  {"act":"click","path":[1,0,4],"name":"Start","state":"prompt","results":2,"completes":1},
+  {"act":"key","path":[1,0,2,2],"key":" ","state":"revealed","results":2,"completes":1},
+  {"act":"wait","ms":900.0,"state":"revealed","results":2,"completes":1},
+  {"act":"key","path":[1,0,2,1,2],"key":"1","state":"rated","results":3,"completes":1},
+  {"act":"wait","ms":700.0,"state":"prompt","results":3,"completes":1},
+  {"act":"key","path":[1,0,2,2],"key":" ","state":"revealed","results":3,"completes":1},
+  {"act":"wait","ms":900.0,"state":"revealed","results":3,"completes":1},
+  {"act":"key","path":[1,0,2,1,2],"key":"3","state":"rated","results":4,"completes":1},
+  {"act":"wait","ms":700.0,"state":"prompt","results":4,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"Stop here","state":"done","results":4,"completes":2},
+  {"act":"click","path":[1,0,5],"name":"Change the cards","state":"idle","results":4,"completes":2}
+ ]
+}
