@@ -25,8 +25,10 @@ The folder is `a` + three digits + `-` + the slug from `catalog/applets.json`. T
 cargo test -p a008-listen-and-pick          run its tests
 cargo clippy -p a008-listen-and-pick --all-targets -- -D warnings
 cargo fmt --all
-cargo xtask build listen-and-pick --play    build it for the browser (--play skips the slow size optimiser)
-cargo xtask check listen-and-pick --play    replay play.json in Chrome with the mouse, a finger and the keyboard
+cargo xtask look listen-and-pick            build it, replay play.json in Chrome, and put a picture of every
+                                            state on one sheet: target/look/listen-and-pick/play-390.png
+cargo xtask look listen-and-pick --size=1100x760 --dark
+cargo xtask check listen-and-pick --play    the full browser check: mouse, finger, keyboard, offline, reload, speed
 ```
 
 ## The shape of an applet
@@ -96,6 +98,10 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 2. The end of a round sends `cx.complete(..)` once. `Run::next` does it.
 3. After an answer the learner sees what was right and why.
 
+4. `.word(w)` takes the word or character in characters. `.skill(..)`: `Recognise` picked it among several, `Recall` gave it from memory, `Produce` used it in a sentence, `Tone`, `Listen`, `Trace`, `Copy`, `Write` (from memory), `Component`, `Grammar`, `Read`, `Speak`, `Type`, `Plan`.
+5. `.with(..)` adds details. Use these names: `sentence` (its id), `pattern` (its id), `chosen`, `expected`, `replays`, `mode`.
+6. Dates of reviews go through `review::rate`, so a word that was reviewed in one applet is not asked again in the next.
+
 **Controls**
 1. Everything works with a mouse, with a finger and with the keyboard alone. A control is a `btn`, `button`, `field` or a part from the kit. A canvas needs an `.aria(..)` text, and everything that can be done on it must also be possible from the keyboard or with a control beside it.
 2. Enter presses the main button: give it `.hotkey("Enter")` and `.focus_here()`. Options use the number keys. The space bar plays the sound.
@@ -130,6 +136,17 @@ The look is a Taiwanese exercise book: white paper cells with green grid lines, 
 - Sizes that depend on the width of the applet use `@container applet (max-width: 430px)`, not `@media`.
 - One thing on the screen is the largest: the word, the picture, the square to write in. Everything else is quieter.
 - No boxes in boxes, no shadows as decoration, no colour washes, no labels in capitals, no dots or arrows as decoration between words.
+
+## What goes wrong easily
+
+- `cx.env` is shared. Write `let env = cx.env.clone();` before you use a word of it together with `cx`.
+- `save` must give the same value after a reload. Clear what belongs to the last item when the round ends.
+- A view that depends on time needs `animating` to be true, or it is not drawn again.
+- Random choices belong in `update`. A `view` is called many times.
+- Two elements with the same id break focus and effects. Ids inside a list carry the index.
+- A sentence inside a button must not open the dictionary card: use `zh::line(..).plain()` there.
+- A word of the learner's own list may be missing from a pack. Look it up and handle `None`; do not `unwrap`.
+- Text that the learner has to recall must not be in the page before the answer, not even for screen readers.
 
 ## Tests
 
