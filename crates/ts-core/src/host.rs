@@ -42,7 +42,7 @@ enum Due<N> {
 /// steps with real input and compares.
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct Step {
-    /// click, type, set, key, drag, draw, wait or device.
+    /// click, type, set, key, drag, draw, wait, other or device.
     pub act: &'static str,
     /// Child indexes from the top of the applet's screen to the element.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -70,6 +70,9 @@ pub struct Step {
     /// For a wait: milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ms: Option<f64>,
+    /// For `other`: the result that another applet logged.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub result: Option<Value>,
     pub state: &'static str,
     pub results: usize,
     pub completes: usize,
@@ -236,6 +239,7 @@ impl<A: Applet> TestHost<A> {
             detail: if s.detail.is_empty() { None } else { Some(s.detail) },
         };
         Store::new(self.kv.clone(), &self.engine.config().learner_id.clone(), applet).append(&r);
+        self.steps.push(Step { act: "other", name: applet.into(), result: serde_json::to_value(&r).ok(), ..Step::default() });
         let out = self.engine.store_changed(self.now);
         self.take(out);
     }
