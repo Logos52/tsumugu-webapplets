@@ -1,0 +1,33 @@
+.cloze { font-size: 30px; line-height: 1.7; }
+.cloze .line { font-size: inherit; }
+.cloze.long { font-size: 26px; }
+.blank { display: inline-flex; border-radius: 4px; padding: 3px; margin: 2px 3px; }
+.blank .cells { --cell: 50px; flex-wrap: nowrap; }
+.cloze.long .cells { --cell: 44px; }
+.blank .cell.open { background-color: color-mix(in srgb, var(--accent) 11%, var(--paper)); border-color: var(--accent); }
+.blank .cells.hit { background: none; }
+.blank .hit .cell { background-color: color-mix(in srgb, var(--ok) 16%, var(--paper)); border-color: var(--ok); }
+.cloze .g { display: inline-flex; align-items: center; vertical-align: middle; }
+.means { font-size: 18px; line-height: 1.35; max-width: 34ch; text-wrap: balance; }
+.said { font-size: 1.35em; line-height: 1.2; }
+.typing { max-width: 420px; gap: 6px; text-align: start; }
+.found { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; min-height: 50px; }
+.found .quiet { min-width: 48px; min-height: 48px; padding: 2px 10px; font-size: 26px; font-weight: 400; }
+.again { padding: 4px 0; }
+/* The sentence stays where it is when the result appears below it. */
+.scene.top { padding-top: clamp(0px, 5cqi, 40px); }
+.under { min-height: 52px; flex-wrap: nowrap; }
+.under > .speaker { flex: none; }
+@container applet (max-width: 430px) {
+  .scene.top { padding-top: 4px; gap: 10px; }
+  .dock > .say { flex-basis: 150px; }
+  .opts { gap: 14px 10px; }
+  .cloze { line-height: 1.55; }
+}
+@container applet (max-width: 359px) {
+  .opt { min-height: 56px; }
+  .cloze { font-size: 27px; }
+  .blank .cells { --cell: 44px; }
+  .cloze.long { font-size: 24px; }
+}
+@media (max-height: 640px) { .dock #next { scroll-margin-bottom: 48px; } }

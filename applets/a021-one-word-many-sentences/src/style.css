@@ -1,0 +1,29 @@
+.entry-word { width: 100%; max-width: 560px; display: flex; align-items: center; gap: 14px; }
+.entry-word > .speaker { flex: none; }
+/* The question takes the focus when a new sentence comes, which brings the sentence into view. */
+.entry-word .ask { text-align: start; outline: none; scroll-margin: 110px 0 260px; }
+.reading { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+/* The English stands here after the answer. One line is kept free for it. */
+.means { min-height: 24px; font-size: 18px; line-height: 1.3; max-width: 34ch; text-wrap: balance; }
+.w.mark { border-radius: 4px; }
+.senses { display: grid; gap: 12px; width: 100%; max-width: 560px; text-align: start; }
+.sense > .opt { width: 100%; min-height: 50px; padding: 8px 14px 10px 34px; justify-content: flex-start; text-align: start; }
+.sense > .opt .n { top: 50%; left: 12px; transform: translateY(-50%); font-size: 15px; }
+.placed { margin: 8px 0 2px; padding-left: 14px; border-left: 3px solid var(--grid); display: grid; gap: 4px; }
+.placed .line { font-size: 21px; line-height: 1.35; }
+.placed .muted { font-size: 14px; line-height: 1.3; }
+.whole { gap: 18px; }
+.whole .placed { gap: 8px; }
+.whole .placed .line { font-size: 24px; line-height: 1.6; }
+.whole .placed .muted { font-size: 16px; }
+.said { font-size: 1.2em; line-height: 1.1; }
+.again { padding: 6px 0; display: grid; gap: 2px; }
+.scene.top { padding-top: 6px; }
+@container applet (max-width: 430px) {
+  .scene.top { gap: 10px; padding-top: 0; }
+  .dock > .say { flex-basis: 170px; }
+  .reading .line { font-size: 28px; line-height: 1.55; }
+  .senses { gap: 10px; }
+}
+@media (hover: none) and (pointer: coarse) { .sense > .opt .n { display: block; } }
+@media (max-height: 640px) { .dock #next { scroll-margin-bottom: 48px; } }
