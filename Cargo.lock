@@ -3,7 +3,37 @@
 version = 4
 
 [[package]]
+name = "a004-pre-test-then-reveal"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a008-listen-and-pick"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a009-picture-word-card"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a010-keyword-mnemonic-builder"
 version = "0.1.0"
 dependencies = [
  "serde",

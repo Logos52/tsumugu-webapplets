@@ -1,0 +1,32 @@
+{
+ "applet": "pre-test-then-reveal",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,3],"name":"Start","state":"guessing","results":0,"completes":0},
+  {"act":"wait","ms":1200.0,"state":"guessing","results":0,"completes":0},
+  {"act":"key","path":[1],"key":"4","state":"guessing","results":1,"completes":0},
+  {"act":"wait","ms":1200.0,"state":"guessing","results":1,"completes":0},
+  {"act":"key","path":[1],"key":" ","state":"guessing","results":1,"completes":0},
+  {"act":"wait","ms":1500.0,"state":"guessing","results":1,"completes":0},
+  {"act":"click","path":[1,0,1,4,3],"name":"short (not long)","state":"guessing","results":2,"completes":0},
+  {"act":"wait","ms":1500.0,"state":"guessing","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,2],"name":"Skip this word","state":"guessing","results":3,"completes":0},
+  {"act":"wait","ms":1200.0,"state":"guessing","results":3,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Type a guess","state":"guessing","results":3,"completes":0},
+  {"act":"wait","ms":100.0,"state":"guessing","results":3,"completes":0},
+  {"act":"type","path":[1,0,1,4,1],"name":"Your guess in English","text":"a kind of animal","state":"guessing","results":3,"completes":0},
+  {"act":"wait","ms":100.0,"state":"guessing","results":3,"completes":0},
+  {"act":"click","path":[1,0,2,3],"name":"Keep this guess","state":"guessing","results":4,"completes":0},
+  {"act":"wait","ms":1500.0,"state":"guessing","results":4,"completes":0},
+  {"act":"type","path":[1,0,1,4,1],"name":"Your guess in English","text":"this year","state":"guessing","results":4,"completes":0},
+  {"act":"wait","ms":100.0,"state":"guessing","results":4,"completes":0},
+  {"act":"key","path":[1,0,1,4,1],"key":"Enter","state":"guessing","results":5,"completes":0},
+  {"act":"wait","ms":1500.0,"state":"guessing","results":5,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Pick from four","state":"guessing","results":5,"completes":0},
+  {"act":"wait","ms":100.0,"state":"guessing","results":5,"completes":0},
+  {"act":"click","path":[1,0,1,4,2],"name":"swimming pool","state":"guessing","results":6,"completes":0},
+  {"act":"wait","ms":300.0,"state":"guessing","results":6,"completes":0},
+  {"act":"key","path":[1,0,2,1],"key":"Enter","state":"answers-shown","results":6,"completes":0},
+  {"act":"key","path":[1,0,2,1],"key":"Enter","state":"done","results":6,"completes":1}
+ ]
+}

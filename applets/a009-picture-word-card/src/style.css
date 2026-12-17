@@ -1,0 +1,40 @@
+.turner { width: min(100%, 380px); perspective: 1100px; animation: deal .2s ease-out; }
+@keyframes deal { from { transform: translateX(40px); opacity: 0; } }
+.leaf { position: relative; transform-style: preserve-3d; transition: transform .36s cubic-bezier(.3, .7, .3, 1); }
+.leaf.turned { transform: rotateY(180deg); }
+/* The drawings have dark outlines, so the card stays light paper in the dark theme too. */
+.side {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 22px; border: 1.5px solid var(--grid);
+  border-radius: 12px; background: var(--paper); color: var(--fg); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.front { cursor: pointer; box-shadow: 0 6px 0 var(--edge); touch-action: manipulation; }
+.front:disabled { opacity: 1; }
+.front:hover:enabled { border-color: var(--accent); }
+.back {
+  position: absolute; inset: 0; align-content: center; gap: 10px; padding: 14px; transform: rotateY(180deg);
+  box-shadow: 0 6px 0 var(--edge);
+}
+/* A long word stays on one line: a cell and its zhuyin column are 1.46 cells wide. */
+.back > .cells { --cell: min(76px, calc(300px / var(--n) / 1.46)); justify-content: center; }
+.back > .big { font-weight: 700; font-size: 22px; }
+.pic { display: block; width: 100%; }
+.pic > svg { width: 100%; height: auto; }
+.back > .pic { width: 34%; }
+.thumb > .pic { width: 48px; flex: none; }
+:host([data-theme="dark"]) .front, :host([data-theme="dark"]) .back > .pic, :host([data-theme="dark"]) .thumb > .pic { background: color-mix(in srgb, var(--fg) 88%, var(--bg)); border-radius: 10px; }
+.dock > .half { flex: 1 1 120px; max-width: 220px; min-height: 52px; }
+.key-no { font-size: 13px; font-weight: 400; color: var(--muted); }
+@media (hover: none) and (pointer: coarse) { .key-no { display: none; } }
+@container applet (max-width: 430px) {
+  .scene + .dock > .say { flex-basis: 100%; text-align: center; }
+}
+@container applet (max-width: 350px) {
+  .scene { gap: 10px; }
+  .turner { width: 222px; }
+  .side { padding: 14px; }
+  .back { gap: 5px; padding: 8px; }
+  .back > .cells { --cell: min(50px, calc(200px / var(--n) / 1.46)); }
+  .back > .big { font-size: 19px; line-height: 1.2; }
+  .scene + .dock { gap: 8px; padding-top: 10px; }
+  .scene + .dock > .say { font-size: 15px; }
+}

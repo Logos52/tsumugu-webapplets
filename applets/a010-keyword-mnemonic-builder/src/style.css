@@ -1,0 +1,35 @@
+#head:focus-visible, #which:focus-visible { outline: none; }
+.play.two { grid-template-rows: 1fr auto; }
+.field > label { display: block; margin-bottom: 4px; font-weight: 700; text-align: start; }
+.words { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.words .opt .tag { color: var(--accent); }
+.head-word { flex-wrap: nowrap; gap: 16px; }
+.head-word > .cells { flex: none; max-width: 62%; }
+.head-word > .col { gap: 4px; min-width: 0; }
+.block > * + * { margin-top: 8px; }
+.made { padding-block: 6px; border-top: 1px solid var(--line); }
+.made .char { font-weight: 700; }
+.made .char > .zh { font-size: 26px; font-weight: 400; line-height: 1.2; }
+.made li { display: flex; gap: 10px; align-items: flex-start; margin-top: 6px; font-size: 15px; line-height: 1.35; }
+.made .part { flex: none; min-width: 34px; border: 1.5px solid var(--grid); background: var(--paper); text-align: center; font-size: 22px; line-height: 1.35; }
+.made li .zh:not(.part) { font-size: 1.15em; }
+.sounds { display: grid; gap: 10px; }
+.sound { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 10px; }
+.syl { font-size: 32px; }
+/* The saved card has the same parts as the dictionary card: a red edge and the aid below. */
+.aid {
+  display: grid; justify-items: center; gap: 10px; width: min(100% - 28px, 420px); padding: 20px 18px; background: var(--paper);
+  border: 1px solid var(--line); border-top: 4px solid var(--seal); border-radius: 4px 4px 12px 12px; overflow-wrap: anywhere;
+}
+.aid > .big { font-weight: 700; }
+.aid > .keyword, .aid > .story { width: 100%; padding: 2px 10px; border-left: 3px solid var(--accent); text-align: start; animation: put .3s cubic-bezier(.2, .9, .3, 1) both; }
+.aid > .story { animation-delay: .08s; }
+@keyframes put { from { transform: translateY(-16px); opacity: 0; } }
+.keyword { font-size: 20px; font-weight: 700; }
+.aids .keyword { font-size: 16px; }
+.aids .grow { overflow-wrap: anywhere; }
+.aids > h3 { margin-bottom: 4px; }
+@container applet (max-width: 350px) {
+  .head-word > .cells { --cell: 52px; }
+  .sound { grid-template-columns: 58px 1fr; }
+}

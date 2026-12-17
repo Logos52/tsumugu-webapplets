@@ -1,0 +1,18 @@
+{
+ "applet": "keyword-mnemonic-builder",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,3],"name":"Pick a word","state":"idle","results":0,"completes":0},
+  {"act":"wait","ms":200.0,"state":"idle","results":0,"completes":0},
+  {"act":"type","path":[1,0,0,1,1],"name":"Find a word","text":"休息","state":"idle","results":0,"completes":0},
+  {"act":"wait","ms":100.0,"state":"idle","results":0,"completes":0},
+  {"act":"key","path":[1,0,0,1,1],"key":"Enter","state":"editing","results":0,"completes":0},
+  {"act":"wait","ms":900.0,"state":"editing","results":0,"completes":0},
+  {"act":"type","path":[1,0,0,3,2,1],"name":"Picture or story","text":"A person rests beside a tree.","state":"editing","results":0,"completes":0},
+  {"act":"wait","ms":100.0,"state":"editing","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,3],"name":"Save","state":"saved","results":1,"completes":1},
+  {"act":"wait","ms":300.0,"state":"saved","results":1,"completes":1},
+  {"act":"click","path":[1,0,0,2,1,0,0],"name":"休息, to rest","state":"saved","results":1,"completes":1},
+  {"act":"wait","ms":300.0,"state":"saved","results":1,"completes":1}
+ ]
+}
