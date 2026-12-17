@@ -148,8 +148,8 @@ impl App {
         self.mine.on = false;
         match who {
             Who::Model => {
-                let Some(w) = self.word(&env) else { return };
-                self.model.play(cx, Play::one(env.clip_word(w)), |s| Msg::Sound(Who::Model, s));
+                let Some(clip) = self.word(&env).and_then(|w| env.clip_word(w)) else { return };
+                self.model.play(cx, Play::one(clip), |s| Msg::Sound(Who::Model, s));
             }
             Who::Mine => {
                 let Some(r) = self.own.clone() else { return };
@@ -238,7 +238,7 @@ impl Applet for App {
         no: 14,
         slug: "pitch-contour-mirror",
         title: "Pitch-contour mirror",
-        how: "Play the model, then press the red button and say the word. The line of your voice appears over the line of the model. Compare the two lines, and record the word again as often as you like.",
+        how: "The wide line shows the tones of the word. Press the red button and say the word. The line of your voice appears over the wide line. Compare the two lines, and record the word again as often as you like. A word that was recorded by a person can also be played.",
         packs: &[],
         states: &["idle", "ready", "asking-permission", "recording", "analysing", "overlay", "too-quiet", "done", "error"],
         note: "The line shows the pitch of your voice and nothing else. It cannot tell you whether a tone was right. Listen to both as well.",
@@ -291,7 +291,7 @@ impl Applet for App {
             }
             Msg::Play(who) => self.play(who, cx),
             Msg::Sound(who, s) => {
-                if matches!(s, Sound::Started(_)) {
+                if matches!(s, Sound::Started) {
                     let ms = match who {
                         Who::Model => 300.0 * self.word(&cx.env).map_or(1, |w| w.syl.len()) as f64,
                         Who::Mine => self.own.as_ref().map_or(0.0, |r| f64::from(r.seconds()) * 1000.0),
@@ -404,6 +404,7 @@ impl App {
         let key = |class: &'static str, label: &'static str, on: bool| {
             button().class("btn line-key").class_if(on, "on").kid(el("i").class(class)).kid(span().text(label))
         };
+        let recorded = vx.env.clip_word(w).is_some();
         let body = div()
             .class("scene mirror")
             .kid(
@@ -417,14 +418,14 @@ impl App {
             .kid(
                 div()
                     .class("trio")
-                    .kid(
+                    .kid(when(recorded, || {
                         key("model", "Model", self.model.on)
                             .id("model")
                             .aria("Play the model")
                             .hotkey(" ")
                             .disabled(busy)
-                            .on_click(Msg::Play(Who::Model)),
-                    )
+                            .on_click(Msg::Play(Who::Model))
+                    }))
                     .kid(self.record_button())
                     .kid(
                         key("mine", "Your voice", self.mine.on)
@@ -434,9 +435,9 @@ impl App {
                             .disabled(busy || self.own.is_none())
                             .on_click(Msg::Play(Who::Mine)),
                     )
-                    .kid(self.model.voice()),
+                    .kid(self.model.problem()),
             );
-        screen::scene(self.run.strip(), body, self.bar(&tones))
+        screen::scene(self.run.strip(), body, self.bar(&tones, recorded))
     }
 
     /// The record button. Enter presses it, except while Enter answers the question below.
@@ -448,11 +449,11 @@ impl App {
         n
     }
 
-    fn bar(&self, tones: &[u8]) -> Node<Msg> {
+    fn bar(&self, tones: &[u8], recorded: bool) -> Node<Msg> {
         let skip = |s: &'static str| btn(s).class("quiet").id("skip").hotkey("n").on_click(Msg::Skip);
         match (self.phase, &self.curve) {
             (Phase::Overlay, Some(c)) => verdict(Told::Info, chart::hint(c, &contour::word(tones)))
-                .text("Is your line like the model? Listen to both. Press the red button to record again.")
+                .text("Is your line like the wide line? Press the red button to record again.")
                 .button(
                     div()
                         .class("two")
@@ -473,13 +474,17 @@ impl App {
                 verdict(Told::Bad, head).text(what).button(skip("Skip this word")).view()
             }
             (Phase::Blocked, _) => verdict(Told::Bad, "The microphone cannot be used")
-                .text("You can still play each model and watch its line.")
+                .text("You can still look at the line of each word.")
                 .button(skip("Next word"))
                 .view(),
-            _ if self.run.marks.is_empty() => {
-                dock("The wide line is the model. Play it, then press the red button and say the word.", vec![skip("Skip this word")])
+            _ => {
+                let what = match (self.run.marks.is_empty(), recorded) {
+                    (true, _) => "The wide line shows the tones. Press the red button and say the word.",
+                    (false, true) => "Play the model, or press the red button and say the word.",
+                    (false, false) => "Press the red button and say the word.",
+                };
+                dock(what, vec![skip("Skip this word")])
             }
-            _ => dock("Play the model, then press the red button and say the word.", vec![skip("Skip this word")]),
         }
     }
 }

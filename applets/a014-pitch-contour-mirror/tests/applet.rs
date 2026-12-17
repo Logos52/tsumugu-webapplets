@@ -1,20 +1,33 @@
 use a014_pitch_contour_mirror::chart::{self, Chart, Moving};
 use a014_pitch_contour_mirror::voice::trim;
 use a014_pitch_contour_mirror::*;
+use ts_kit::audio::contour;
 use ts_kit::audio::pitch::{self, Contour};
-use ts_kit::audio::{contour, synth};
-use ts_kit::host::{TestHost, shared_checks};
+use ts_kit::host::{TestHost, recorded, shared_checks};
 use ts_kit::prelude::*;
 
 type Host = TestHost<App>;
 const RATE: f32 = 44_100.0;
 
-/// What a learner with this voice would record: a short silence, the syllables, a silence.
-fn say(env: &Env, w: &Word, tones: Option<&[u8]>, voice: &str) -> Vec<f32> {
-    let clip = env.clip_word(w);
-    let syl: Vec<(&str, u8)> = clip.syl.iter().enumerate().map(|(i, (s, t))| (s.as_str(), tones.map_or(*t, |v| v[i % v.len()]))).collect();
+/// What the microphone would hand over for this word: a short silence, a plain hum of this
+/// pitch that follows the tones, a silence. It is a test signal and is never played.
+fn hum(w: &Word, tones: Option<&[u8]>, hz: f32) -> Vec<f32> {
+    let tones: Vec<u8> = spoken(w).iter().enumerate().map(|(i, t)| tones.map_or(*t, |v| v[i % v.len()])).collect();
+    let model = contour::word(&tones);
+    let long = RATE * 0.32 * tones.len() as f32;
+    let mut turns = 0.0;
+    let sound = (0..long as usize).map(|i| {
+        let x = i as f32 / long;
+        let Some(s) = model.iter().find(|s| (s.start..=s.end).contains(&x)) else { return 0.0 };
+        let next = s.pts.iter().position(|p| p[0] >= x).unwrap_or(s.pts.len() - 1).max(1);
+        let ([x0, y0], [x1, y1]) = (s.pts[next - 1], s.pts[next]);
+        let level = y0 + (y1 - y0) * ((x - x0) / (x1 - x0)).clamp(0.0, 1.0);
+        turns += hz * ((level - 3.0) * 2.5 / 12.0).exp2() / RATE;
+        let edge = ((x - s.start).min(s.end - x) * long / RATE / 0.01).clamp(0.0, 1.0);
+        (1..=6).map(|k| (turns * k as f32 * std::f32::consts::TAU).sin() / k as f32).sum::<f32>() * 0.2 * edge
+    });
     let mut out = vec![0.0; (RATE * 0.3) as usize];
-    out.extend(synth::say(&syl, &synth::voice(voice).unwrap(), RATE));
+    out.extend(sound.collect::<Vec<f32>>());
     out.extend(vec![0.0; (RATE * 0.4) as usize]);
     out
 }
@@ -22,8 +35,8 @@ fn word(h: &Host) -> Word {
     let id = h.app().run.id().to_string();
     h.env().words.iter().find(|w| w.id == id).cloned().unwrap()
 }
-fn spoken(h: &Host, w: &Word) -> Vec<u8> {
-    h.env().clip_word(w).syl.iter().map(|s| s.1).collect()
+fn spoken(w: &Word) -> Vec<u8> {
+    ts_kit::lang::sandhi::apply(&[(w.w.clone(), w.syl.clone())]).iter().map(|s| s.spoken).collect()
 }
 /// Records the word on the screen and waits for the result.
 fn record(h: &mut Host, samples: Vec<f32>) {
@@ -32,7 +45,7 @@ fn record(h: &mut Host, samples: Vec<f32>) {
     h.wait(600.0);
 }
 fn record_well(h: &mut Host) {
-    let s = say(&h.env(), &word(h), None, "high");
+    let s = hum(&word(h), None, 180.0);
     record(h, s);
 }
 fn noise(peak: f32, seconds: f32) -> Vec<f32> {
@@ -62,13 +75,8 @@ fn play(h: &mut Host) {
     for n in 0..h.app().run.ids.len() {
         h.settle(3000.0);
         if n == 0 {
-            h.click("Play the model");
-            h.wait(400.0);
-            h.settle(3000.0);
             h.click("Skip this word");
         } else if n == 1 {
-            h.key(" ");
-            h.settle(3000.0);
             h.key("n");
         } else {
             h.click_id("skip");
@@ -104,10 +112,10 @@ fn shared() {
 fn both_lines_are_on_one_axis_within_two_seconds_of_stopping() {
     let mut h = Host::with(json!({ "options": { "rounds": 24 } }));
     h.click("Start");
-    let voices = ["deep", "middle", "high", "bright", "soft", "quick"];
+    let pitches = [100.0, 125.0, 160.0, 200.0, 240.0, 280.0];
     for n in 0..24 {
         h.settle(4000.0);
-        let s = say(&h.env(), &word(&h), None, voices[n % voices.len()]);
+        let s = hum(&word(&h), None, pitches[n % pitches.len()]);
         h.click_id("record");
         assert_eq!(h.state(), "recording");
         h.click("Stop recording");
@@ -141,7 +149,7 @@ fn a_neutral_tone_is_drawn_as_a_short_segment() {
     let env = h.env();
     let mut seen = 0;
     for w in env.words.iter().filter(|w| w.tones().contains(&5)) {
-        let tones = spoken(&h, w);
+        let tones = spoken(w);
         let n: Node<Msg> = Chart { word: &w.w, tones: &tones, heard: None, moving: Moving::Nothing }.view();
         let model = lines(&n.el().unwrap().canvas.as_ref().unwrap().ops, Ink::Faint);
         assert_eq!(model.len(), tones.len());
@@ -201,10 +209,10 @@ fn the_hint_compares_the_lines_and_judges_no_tone() {
     let env = h.env();
     let mut hints = std::collections::BTreeSet::new();
     for (n, w) in env.words.iter().enumerate().filter(|(_, w)| w.syl.len() <= 4).step_by(4) {
-        let model = contour::word(&spoken(&h, w));
+        let model = contour::word(&spoken(w));
         let other = [(n / 4 % 4) as u8 + 1, (n / 16 % 4) as u8 + 1];
         for tones in [None, Some(&other[..])] {
-            let s = say(&env, w, tones, if n % 8 == 0 { "middle" } else { "bright" });
+            let s = hum(w, tones, if n % 8 == 0 { 125.0 } else { 220.0 });
             let pitch::Heard::Voice(c) = pitch::hear(&s, RATE) else { continue };
             hints.insert(chart::hint(&c, &model));
         }
@@ -219,12 +227,26 @@ fn the_hint_compares_the_lines_and_judges_no_tone() {
 }
 
 #[test]
-fn both_lines_can_be_heard_and_the_word_recorded_again() {
+fn without_a_recording_there_is_no_model_to_play() {
     let mut h = Host::new();
     h.click("Start");
+    assert!(h.played.is_empty() && !h.has_id("model"));
     record_well(&mut h);
-    h.click("Play the model");
-    h.wait(100.0);
+    assert!(!h.has_id("model") && h.has_id("mine"));
+    let mut h = Host::with(recorded(60));
+    h.click("Start");
+    assert!(h.played.len() == 1 && h.has_id("model"));
+}
+
+#[test]
+fn both_lines_can_be_heard_and_the_word_recorded_again() {
+    let mut h = Host::with(recorded(60));
+    h.click("Start");
+    assert_eq!(h.state(), "ready");
+    h.settle(3000.0);
+    record_well(&mut h);
+    h.key(" ");
+    h.wait(10.0);
     let dots = |h: &Host| h.canvas("chart").ops.iter().filter(|o| matches!(o, Draw::Dot { .. })).count();
     assert!(dots(&h) > 0, "a dot follows the model");
     h.click("Play your voice");
@@ -252,7 +274,6 @@ fn a_blocked_microphone_leaves_the_models_to_look_at() {
     assert_eq!(h.state(), "error");
     assert_eq!(h.errors()[0].code, ErrorCode::PermissionDenied);
     assert!(h.shows("The microphone is blocked"));
-    h.click("Play the model");
     h.click("Next word");
     assert_eq!(h.state(), "ready");
     h.click_id("record");
@@ -299,7 +320,7 @@ fn a_changed_tone_is_explained() {
 fn silence_is_cut_from_what_is_played_back() {
     let h = Host::new();
     let w = h.env().words[0].clone();
-    let s = say(&h.env(), &w, None, "middle");
+    let s = hum(&w, None, 125.0);
     let r = Recording { rate: RATE, samples: Rc::new(s) };
     let t = trim(&r);
     assert!(t.seconds() < r.seconds() - 0.3);
