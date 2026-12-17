@@ -309,6 +309,19 @@ impl<A: Applet> Engine<A> {
                     return vec![Root::Shell(ShellMsg::Escape)];
                 }
                 let target = chain.last();
+                let bar_or_enter = (ev.key == "Enter" || ev.key == " ") && !ev.command && !ev.repeat;
+                if let (true, Some(e)) = (bar_or_enter, target) {
+                    // Space picks a tile up even when pressing it does something else.
+                    let tile = ev.key == " " && e.get("data-drag").is_some() && !e.is_disabled();
+                    // A place that is not a button itself takes the tile that is in the hand.
+                    let place = picked.is_some() && e.get("data-zone").is_some() && !e.is_pressable();
+                    match (tile, picked) {
+                        (true, None) => return vec![Root::Shell(ShellMsg::Pick(e.get("data-drag").unwrap_or_default().to_string()))],
+                        (true, Some(_)) => return click(&chain, picked, ev),
+                        _ if place => return click(&chain, picked, ev),
+                        _ => {}
+                    }
+                }
                 let typing = target.is_some_and(|e| e.is_text_field());
                 let enter = ev.key == "Enter" || ev.key == " ";
                 let pressable = target.is_some_and(|e| e.is_pressable() || e.get("role") == Some("button"));
@@ -371,6 +384,26 @@ fn key<M: Clone>(chain: &[&El<Root<M>>], ev: &Event) -> Option<Root<M>> {
 }
 
 fn click<M: Clone>(chain: &[&El<Root<M>>], picked: Option<&str>, ev: &Event) -> Vec<Root<M>> {
+    if let Some(p) = picked {
+        // A tile is in the hand, so the place that was pressed gets it, whatever else is there.
+        let mut on: Option<&str> = None;
+        for e in chain.iter().rev() {
+            if let Some(d) = e.get("data-drag") {
+                if d == p {
+                    return vec![Root::Shell(ShellMsg::Unpick)];
+                }
+                on = on.or(Some(d));
+            }
+            if e.get("data-zone").is_some() {
+                let all = drags(e);
+                let index = on.and_then(|d| all.iter().position(|x| *x == d)).unwrap_or(all.len());
+                let ev = Event { payload: p.to_string(), index, ..ev.clone() };
+                let mut out = vec![Root::Shell(ShellMsg::Unpick)];
+                out.extend(e.handler(On::Drop).and_then(|h| h.run(&ev)));
+                return out;
+            }
+        }
+    }
     let mut drag: Option<&str> = None;
     for (i, e) in chain.iter().enumerate().rev() {
         if e.is_disabled() {
@@ -379,19 +412,7 @@ fn click<M: Clone>(chain: &[&El<Root<M>>], picked: Option<&str>, ev: &Event) -> 
         if let Some(h) = e.handler(On::Click) {
             return h.run(ev).into_iter().collect();
         }
-        if let (None, Some(d)) = (drag, e.get("data-drag")) {
-            if picked == Some(d) {
-                return vec![Root::Shell(ShellMsg::Unpick)];
-            }
-            drag = Some(d);
-        }
-        if let (Some(p), Some(_)) = (picked, e.get("data-zone")) {
-            let index = count_drags(e);
-            let ev = Event { payload: p.to_string(), index, ..ev.clone() };
-            let mut out = vec![Root::Shell(ShellMsg::Unpick)];
-            out.extend(e.handler(On::Drop).and_then(|h| h.run(&ev)));
-            return out;
-        }
+        drag = drag.or(e.get("data-drag"));
         if let Some(w) = e.get("data-word") {
             let get = |n: &str| e.get(n).map(str::to_string);
             return vec![Root::Shell(ShellMsg::Card(WordTap {
@@ -414,8 +435,9 @@ fn click<M: Clone>(chain: &[&El<Root<M>>], picked: Option<&str>, ev: &Event) -> 
     }
 }
 
-fn count_drags<M>(e: &El<M>) -> usize {
-    e.kids.iter().filter_map(Node::el).map(|k| usize::from(k.get("data-drag").is_some()) + count_drags(k)).sum()
+/// Payloads of the tiles inside an element, in reading order.
+fn drags<M>(e: &El<M>) -> Vec<&str> {
+    e.kids.iter().filter_map(Node::el).flat_map(|k| k.get("data-drag").into_iter().chain(drags(k)).collect::<Vec<_>>()).collect()
 }
 
 /// Shows which draggable is picked up and where it can go.
@@ -431,6 +453,9 @@ fn mark_picked<M>(n: &mut Node<M>, picked: &str) {
     }
     if e.get("data-zone").is_some() {
         e.class.push_str(" can-drop");
+        if !e.is_pressable() && e.get("tabindex").is_none() {
+            e.attrs.push(("tabindex", "0".into()));
+        }
     }
     for k in &mut e.kids {
         mark_picked(k, picked);

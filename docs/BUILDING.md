@@ -1,0 +1,181 @@
+# Writing an applet
+
+An applet is one Rust crate in `applets/`. It compiles to one `.wasm` file. All of it is Rust: the only JavaScript is the loader that `wasm-bindgen` generates.
+
+Read these two first. They are short and use most of what is described here.
+
+- `applets/a008-listen-and-pick`: questions, options, sound.
+- `applets/a097-write-from-memory`: drawing, stroke data, a check of every stroke.
+
+## Files
+
+```
+applets/a008-listen-and-pick/
+  Cargo.toml        copy it from another applet and change the name and description
+  src/lib.rs        the applet; split it into modules when it grows past about 600 lines
+  tests/applet.rs   the tests
+  play.json         written by the tests, replayed by the browser check; commit it
+```
+
+The folder is `a` + three digits + `-` + the slug from `catalog/applets.json`. The workspace finds it by itself.
+
+## Commands
+
+```
+cargo test -p a008-listen-and-pick          run its tests
+cargo clippy -p a008-listen-and-pick --all-targets -- -D warnings
+cargo fmt --all
+cargo xtask look listen-and-pick            build it, replay play.json in Chrome, and put a picture of every
+                                            state on one sheet: target/look/listen-and-pick/play-390.png
+cargo xtask look listen-and-pick --size=1100x760 --dark
+cargo xtask check listen-and-pick --play    the full browser check: mouse, finger, keyboard, offline, reload, speed
+```
+
+## The shape of an applet
+
+```rust
+impl Applet for App {
+    type Msg = Msg;
+    const META: Meta = Meta { no, slug, title, how, packs, states, note };
+    const CSS: &'static str = "";                       // styles for this applet only
+    fn init(cx, saved) -> Result<Self, Fault>           // read packs; restore `saved`
+    fn update(&mut self, msg, cx)                       // the only place where state changes
+    fn view(&self, vx) -> Node<Msg>                     // describes the screen; changes nothing
+    fn state(&self) -> &'static str                     // one of META.states
+    fn save(&self) -> Value                             // what to keep for the next visit
+    fn animating(&self) -> bool                         // true while `tick` should run each frame
+    fn tick(&mut self, cx)
+    fn store_changed(&mut self, cx)                     // another applet changed the learner's records
+    fn card(&mut self, e: &CardEvent, cx)               // something happened on the dictionary card
+}
+ts_kit::applet!(App);
+```
+
+- `META.slug` and `META.title` are the ones in `catalog/applets.json`; a test compares them. `META.how` is one to three sentences that say what to do. `META.packs` lists the data packs it needs; `lexicon` and `vocab` are always there. `META.states` must hold `idle` and `error`, and `done` when a round can end.
+- `cx` (`ts-core/src/app.rs`, `Cx`) is what an applet can ask for: results, sound, recording, camera, timers, focus, files, effects. It also has `now`, `rng`, `store`, `env`, `online` and `still` (the learner asked for less motion).
+- `vx` (`Vx`) is what a view can read: `env`, `store`, `now`, `ruby`, `width`, `picked`, `still`, `online`, `notes`.
+- `env` (`Env`) holds the learner's words (`env.words`), the dictionary (`env.lex`), the packs (`env.pack::<SentencePack>("sentences")`) and the settings from the host page (`env.option("rounds", 10)`).
+- Time is `cx.now`, random choices are `cx.rng`. Do not use other sources, or tests cannot repeat a run.
+
+The module comments in `crates/ts-core/src/node.rs`, `app.rs`, `zh.rs`, `draw.rs`, `store.rs` and in every file of `crates/ts-kit/src` say what there is. The types of the data packs are in `crates/ts-packs/src/lib.rs`.
+
+## Parts to use
+
+Use these before writing your own. They are tested with mouse, finger and keyboard.
+
+| Part | What it does |
+|---|---|
+| `Run` | a round of items: progress line, marks, streak, time, `applet:complete` |
+| `start(..)`, `end(..)` | first and last screen |
+| `screen::scene(strip, body, dock)` | layout of a round |
+| `dock(..)`, `check(..)`, `verdict(..)` | the bar at the bottom: a note, a check button, the result with its reason |
+| `choice(..)` | a setting with two to four values |
+| `options(..)` | pick one of several; number keys work |
+| `Tiles` | put tiles in order, from a bank or as a list |
+| `Bins` | sort tiles into groups |
+| `Gaps` | fill gaps from a shared bank |
+| `Columns` | join two columns with lines |
+| `Typed` | a text field with a zhuyin keyboard |
+| `diff::..` | check a typed answer and show what was wrong |
+| `Speaker`, `Recorder`, `Ears` | play, record, recognise speech |
+| `Glyphs`, `Pad`, `Player`, `Quiz` | stroke data, drawing, showing the strokes, checking them |
+| `pick::..` | words for a round (words that went badly come first), wrong answers that are easy to mix up |
+| `review::..` | dates of the next review, shared by all applets |
+| `order::misplaced` | time, place and manner before the verb |
+| `zh::line`, `zh::cells`, `zh::pair`, `zh::word` | Chinese with zhuyin, pinyin or neither; words of a line open the dictionary card |
+| `zh::mixed(text)` | English text with Chinese in it |
+| `ts_kit::title(slug)`, `ts_kit::time::day_label(..)` | the title of another applet, a day such as "17 Dec" |
+
+Attributes the runtime understands, for parts of your own:
+
+| Attribute | Effect |
+|---|---|
+| `.key(..)` on children and `data-flip` on their parent | children slide to their new place when the order changes |
+| `data-fly` on a common parent | a keyed child that moves to another list inside it flies there |
+| `.drag(payload)`, `.zone(id, f)`, `data-ordered` on a zone | dragging with mouse, finger and keyboard; `data-ordered` shows where the tile will land |
+| `.hotkey(key)` | this key presses the control from anywhere in the applet |
+| `.focus_here()` | takes the focus when the focused control disappears |
+| `data-roving` | one stop for the Tab key; the arrow keys move between the controls inside |
+| `data-layer` | while it is on the screen, only hotkeys inside it work |
+| class `noprint` | left out when the page is printed |
+
+## Rules for every applet
+
+**Text**
+1. The interface is English. Chinese stands with its English meaning beside it. The one exception is a task that asks for the meaning: then the meaning comes with the result.
+2. Use the words of the specification and say things plainly. Labels say what happens: "Check", "Next", "Play the word". No jokes, no praise beyond "Right", no exclamation marks, no capitals for whole words, no emoji.
+3. Chinese characters are Traditional, as written in Taiwan. Chinese comes from the data packs. Do not write new Chinese sentences in code.
+4. A lesson is named only with `Vx::citation(lesson)`.
+5. Say what the learner sees or does, not how the program works.
+
+**Results**
+1. Every scored action sends exactly one `cx.result(..)`. Give it the item, right or wrong, the kind of mistake, the time, `.word(..)` and `.skill(..)`. `Skill` says what the action showed; other applets read it (the mastery ladder, the error notebook, the maps).
+2. The end of a round sends `cx.complete(..)` once. `Run::next` does it.
+3. After an answer the learner sees what was right and why.
+
+4. `.word(w)` takes the word the action was about, in characters. When a character is written by hand, it takes that one character, and `.with("in", word)` the word around it. `.skill(..)`: `Recognise` picked it among several, `Recall` gave it from memory, `Produce` used it in a sentence, `Tone`, `Listen`, `Trace`, `Copy`, `Write` (from memory), `Component`, `Grammar`, `Read`, `Speak`, `Type`, `Plan`.
+5. `.with(..)` adds details. Use these names: `sentence` (its id), `pattern` (its id), `chosen`, `expected`, `replays`, `mode`.
+6. Dates of reviews go through `review::rate`, so a word that was reviewed in one applet is not asked again in the next.
+
+**Controls**
+1. Everything works with a mouse, with a finger and with the keyboard alone. A control is a `btn`, `button`, `field` or a part from the kit. A canvas needs an `.aria(..)` text, and everything that can be done on it must also be possible from the keyboard or with a control beside it.
+2. Enter presses the main button: give it `.hotkey("Enter")` and `.focus_here()`. Options use the number keys. The space bar plays the sound.
+3. Controls are at least 44 px high and wide. The layout works at 320 px width without scrolling sideways, and at 1100 px.
+4. Colour never carries a result alone. Add a word or a mark.
+5. Anything that moves by itself stops when `still` is true, except stroke playback.
+
+**State**
+1. `save` keeps everything that is needed to go on after a reload: the round, the item on the screen with its options, what was typed. `init` restores it. Check saved data against the packs, because they may have changed.
+2. Do not keep timers or sounds. After a reload the learner presses play again.
+3. When something is missing, say what and what to do. Return `Err(Fault::pack(..))` from `init` when the applet cannot work without it.
+
+**Network**
+1. After the first load an applet works offline. Files come only from `packs/`.
+2. `cx.post` goes only to an address from the host page's settings. Without one, the feature shows that it is not available.
+
+## How it should feel
+
+The learner should want to play another round. That comes from fast, physical answers to every touch, from seeing the goal, and from one thing that only this applet does.
+
+- Every press answers in the next frame: something moves, or a sound plays. `Run::judge` already gives a right and a wrong answer their sound and movement. Use `cx.sfx`, `cx.fx` and `cx.buzz` for moments of your own.
+- Find the movement that belongs to this exercise and build it well: the tiles that join to a word, the reels that stop one after another, the curve that is drawn while the sound plays. One such movement is enough. Keep it under 400 ms when the learner has to wait for it.
+- A round is short: 5 to 12 items, about two minutes. The line at the top shows how far it is.
+- Harder items come after easier ones. Words that went badly come back.
+- The last screen shows the mark, what went well, and what to look at again. Enter starts the next round.
+
+## How it should look
+
+The look is a Taiwanese exercise book: white paper cells with green grid lines, characters in regular script, the red seal of a teacher for results. The blue-green accent is for things to press.
+
+- Use the classes of `crates/ts-core/src/style.css` before adding your own. Add `const CSS` for what only this applet has. Use the variables (`--fg`, `--muted`, `--paper`, `--bg`, `--line`, `--grid`, `--accent`, `--ok`, `--bad`, `--warn`, `--seal`, `--hush`, `--role-…`), never fixed colours, so that light, dark and host themes work.
+- Sizes that depend on the width of the applet use `@container applet (max-width: 430px)`, not `@media`.
+- One thing on the screen is the largest: the word, the picture, the square to write in. Everything else is quieter.
+- No boxes in boxes, no shadows as decoration, no colour washes, no labels in capitals, no dots or arrows as decoration between words.
+
+## What goes wrong easily
+
+- `cx.env` is shared. Write `let env = cx.env.clone();` before you use a word of it together with `cx`.
+- `save` must give the same value after a reload. Clear what belongs to the last item when the round ends.
+- A view that depends on time needs `animating` to be true, or it is not drawn again.
+- Random choices belong in `update`. A `view` is called many times.
+- Two elements with the same id break focus and effects. Ids inside a list carry the index.
+- A sentence inside a button must not open the dictionary card: use `zh::line(..).plain()` there.
+- A word of the learner's own list may be missing from a pack. Look it up and handle `None`; do not `unwrap`.
+- Text that the learner has to recall must not be in the page before the answer, not even for screen readers.
+
+## Tests
+
+`tests/applet.rs` drives the real applet without a browser (`crates/ts-core/src/host.rs`):
+
+```rust
+#[test]
+fn shared() {
+    shared_checks::<App>(play);      // the rules above that a program can check
+}
+```
+
+`play` is a function that plays a whole round as a learner would. Let it use every control at least once, answer some items wrong, and end on the last screen. The browser check repeats it with a real mouse, a finger and the keyboard. If the applet has several modes, add `h.keep("play-typing")` at the end of a test of its own for each further mode.
+
+Then write one test for each acceptance criterion of the specification, named after what it says. Test what the learner sees (`h.text()`, `h.controls()`, `h.state()`, `h.last()`), and go through all items of a pack when the criterion speaks about every item.
+
+Then look at it: build it, open it at 390 px and at 1100 px in light and dark, and read every screen as a learner who sees it for the first time.

@@ -1,6 +1,6 @@
 [package]
-name = "a000-smoke"
-description = "Smoke test"
+name = "a097-write-from-memory"
+description = "See the meaning and the sound, and write the character without a model"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,7 +11,7 @@ publish.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-ts-core.workspace = true
+ts-kit.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

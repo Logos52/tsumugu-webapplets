@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "citation": "Aligned with A Course in Contemporary Chinese, Book {book}, Lesson {lesson}. Not affiliated with or endorsed by NTNU Mandarin Training Center or Linking Publishing.",
+ "notice": "Lessons are named by book and number only. This file does not say what a lesson teaches. A lesson appears on the map when the learner's own word list names it.",
+ "skills": [
+  {
+   "id": "recognise",
+   "label": "Know a word when you see it",
+   "kind": "words"
+  },
+  {
+   "id": "recall",
+   "label": "Say what a word means from memory",
+   "kind": "words"
+  },
+  {
+   "id": "produce",
+   "label": "Use a word in a sentence of your own",
+   "kind": "words"
+  },
+  {
+   "id": "listen",
+   "label": "Know a word when you hear it",
+   "kind": "listening"
+  },
+  {
+   "id": "tone",
+   "label": "Hear and name the tones",
+   "kind": "tones"
+  },
+  {
+   "id": "speak",
+   "label": "Say it so that it is understood",
+   "kind": "speaking"
+  },
+  {
+   "id": "type",
+   "label": "Type it in zhuyin or pinyin",
+   "kind": "typing"
+  },
+  {
+   "id": "read",
+   "label": "Follow a text",
+   "kind": "reading"
+  },
+  {
+   "id": "grammar",
+   "label": "Use a sentence pattern",
+   "kind": "grammar"
+  },
+  {
+   "id": "component",
+   "label": "Know the parts of a character",
+   "kind": "characters"
+  },
+  {
+   "id": "trace",
+   "label": "Trace a character",
+   "kind": "writing"
+  },
+  {
+   "id": "copy",
+   "label": "Copy a character from a model",
+   "kind": "writing"
+  },
+  {
+   "id": "write",
+   "label": "Write a character from memory",
+   "kind": "writing"
+  }
+ ]
+}
