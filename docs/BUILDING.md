@@ -84,6 +84,19 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | `order::misplaced` | time, place and manner before the verb |
 | `zh::line`, `zh::cells`, `zh::pair`, `zh::word` | Chinese with zhuyin, pinyin or neither; words of a line open the dictionary card |
 
+Attributes the runtime understands, for parts of your own:
+
+| Attribute | Effect |
+|---|---|
+| `.key(..)` on children and `data-flip` on their parent | children slide to their new place when the order changes |
+| `data-fly` on a common parent | a keyed child that moves to another list inside it flies there |
+| `.drag(payload)`, `.zone(id, f)`, `data-ordered` on a zone | dragging with mouse, finger and keyboard; `data-ordered` shows where the tile will land |
+| `.hotkey(key)` | this key presses the control from anywhere in the applet |
+| `.focus_here()` | takes the focus when the focused control disappears |
+| `data-roving` | one stop for the Tab key; the arrow keys move between the controls inside |
+| `data-layer` | while it is on the screen, only hotkeys inside it work |
+| class `noprint` | left out when the page is printed |
+
 ## Rules for every applet
 
 **Text**
