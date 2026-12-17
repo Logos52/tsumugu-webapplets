@@ -112,7 +112,7 @@ pub fn view(vx: &Vx, pieces: &[Piece], part: f32) -> Node<Msg> {
     let all: Vec<Spoken> = pieces.iter().flat_map(|p| p.tones.clone()).collect();
     let longest = pieces.iter().map(|p| p.tok.w.chars().count()).max().unwrap_or(1).max(1) as f32;
     let room = (vx.width.min(720.0) - 40.0) / longest / if vx.ruby == Ruby::Zhuyin { 1.46 } else { 1.0 };
-    let most = match all.len() {
+    let most: f32 = match all.len() {
         0..=3 => 96.0,
         4..=6 => 72.0,
         _ => 52.0,
