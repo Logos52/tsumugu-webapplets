@@ -113,7 +113,8 @@ fn replay(b: &mut Browser, url: &str, plan: &Value, out: &Path, all: bool) -> Re
             println!("  {what}: needs a device, so the replay ends here");
             break;
         }
-        if let Err(e) = act(b, s) {
+        let done = act(b, s).and_then(|()| b.eval("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))").map(|_| ()));
+        if let Err(e) = done {
             faults.push(format!("{what}: {e}"));
             break;
         }
@@ -224,6 +225,15 @@ fn act(b: &mut Browser, s: &Value) -> Result<(), String> {
             }
             b.mouse("mouseReleased", z.0, z.1)
         }
+        // Another applet on the same device logs a result.
+        "other" => b
+            .eval(&format!(
+                "(()=>{{const r={},k='tsumugu:'+r.learnerId+':shared-log-';const all=Object.keys(localStorage).filter(x=>x.startsWith(k)).sort();\
+                 const at=all.pop()||k+'0001',old=localStorage.getItem(at);localStorage.setItem(at,(old?old+'\\n':'')+JSON.stringify(r));\
+                 dispatchEvent(new StorageEvent('storage',{{key:at}}))}})()",
+                s["result"]
+            ))
+            .map(|_| ()),
         "wait" => {
             sleep(Duration::from_millis(s["ms"].as_f64().unwrap_or(0.0).min(6000.0) as u64));
             Ok(())
