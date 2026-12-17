@@ -1,6 +1,6 @@
 //! `cargo xtask site`: the pages around the applets. It writes the gallery and the page with the
 //! reasons and sources into `dist/`, and the table of applets into `README.md`. Everything comes
-//! from `catalog/`. The pages hold no scripts.
+//! from `catalog/`. The pages hold no scripts. With `--complete` a missing applet is an error.
 
 use crate::build;
 use serde::Deserialize;
@@ -21,10 +21,9 @@ pub struct Entry {
     pub group: String,
     /// What the learner does, in one or two sentences.
     pub about: String,
-    /// The character on the start screen, its reading and its meaning.
+    /// The character on the start screen and its reading.
     pub mark: String,
     pub mark_zy: String,
-    pub mark_en: String,
     /// "study" or "practice".
     pub evidence: String,
     pub why: String,
@@ -65,7 +64,7 @@ fn read<T: serde::de::DeserializeOwned>(p: &Path) -> Result<T, String> {
     serde_json::from_str(&text).map_err(|e| format!("{}: {e}", p.display()))
 }
 
-pub fn site(root: &Path) -> Result<(), String> {
+pub fn site(root: &Path, args: &[String]) -> Result<(), String> {
     let all = catalog(root)?;
     let refs = sources(root)?;
     let out = build::dist(root);
@@ -80,7 +79,15 @@ pub fn site(root: &Path) -> Result<(), String> {
     put(".nojekyll", String::new())?;
     readme(root, &all)?;
     println!("{} applets in {}", all.len() - missing.len(), out.join("index.html").display());
-    if missing.is_empty() { Ok(()) } else { Err(format!("not built: {}", missing.join(", "))) }
+    if missing.is_empty() {
+        return Ok(());
+    }
+    let note = format!("not built: {}", missing.join(", "));
+    if args.iter().any(|a| a == "--complete") {
+        return Err(note);
+    }
+    println!("{note}");
+    Ok(())
 }
 
 fn esc(s: &str) -> String {
@@ -126,17 +133,19 @@ fn gallery(all: &[Entry], missing: &[&str]) -> String {
         for (group, entries) in runs(entries, |e| &e.group) {
             let _ = write!(body, r#"<div class="group"><h3>{}</h3><ul>"#, esc(group));
             for e in entries {
-                let label = e.label.as_ref().map_or(String::new(), |l| format!(r#" <em>{}</em>"#, esc(l)));
+                let built = !missing.contains(&e.slug.as_str());
+                let label = if built { e.label.as_deref() } else { Some("Not ready yet") };
+                let label = label.map_or(String::new(), |l| format!(r#" <em>{}</em>"#, esc(l)));
                 let text = format!(
                     r#"{}<span class="text"><strong>{}</strong><span>{}{label}</span></span>"#,
                     cell(&e.mark, &e.mark_zy),
                     esc(&e.title),
                     esc(&e.about)
                 );
-                if missing.contains(&e.slug.as_str()) {
-                    let _ = write!(body, r#"<li><span class="item">{text}</span></li>"#);
-                } else {
+                if built {
                     let _ = write!(body, r#"<li><a class="item" href="./{}/">{text}</a></li>"#, e.slug);
+                } else {
+                    let _ = write!(body, r#"<li><span class="item">{text}</span></li>"#);
                 }
             }
             body.push_str("</ul></div>");

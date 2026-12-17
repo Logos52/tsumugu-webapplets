@@ -4,7 +4,6 @@
 //! smaller by wasm-opt. `--play` skips the slow steps, for working on an applet.
 
 use crate::site::{Entry, catalog};
-use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -228,14 +227,4 @@ fn page(c: &Crate, catalog: &[Entry], v: &str) -> Result<String, String> {
 </html>
 "#
     ))
-}
-
-/// Sizes of all built applets, by slug.
-pub fn sizes(out: &Path, list: &[Crate]) -> Result<BTreeMap<String, (usize, usize)>, String> {
-    let mut all = BTreeMap::new();
-    for c in list {
-        let read = |f: String| fs::read(out.join(&c.slug).join(&f)).map_err(|e| format!("{f}: {e}. Build the applet first."));
-        all.insert(c.slug.clone(), (gzip(&read(format!("{}_bg.wasm", c.slug))?)?, gzip(&read(format!("{}.js", c.slug))?)?));
-    }
-    Ok(all)
 }
