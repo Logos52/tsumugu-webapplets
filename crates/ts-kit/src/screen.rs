@@ -21,12 +21,13 @@ pub struct Start<M> {
     label: Str,
     scene: Node<M>,
     more: Vec<Node<M>>,
+    closed: Option<Str>,
 }
 
 /// The first screen: what the learner will do in one or two sentences, and a button. The
 /// press also lets the browser play sound.
 pub fn start<M>(lead: impl Into<Str>, go: M) -> Start<M> {
-    Start { lead: lead.into(), go, label: "Start".into(), scene: empty(), more: vec![] }
+    Start { lead: lead.into(), go, label: "Start".into(), scene: empty(), more: vec![], closed: None }
 }
 
 impl<M> Start<M> {
@@ -49,13 +50,16 @@ impl<M> Start<M> {
         self.label = s.into();
         self
     }
+    /// Says why the exercise cannot begin, in place of the button.
+    pub fn closed(mut self, why: impl Into<Str>) -> Self {
+        self.closed = Some(why.into());
+        self
+    }
     pub fn view(self) -> Node<M> {
-        div()
-            .class("start")
-            .kid(self.scene)
-            .kid(p(self.lead).class("lead"))
-            .kids(self.more)
-            .kid(btn(self.label).class("go").id("go").hotkey("Enter").focus_here().on_click(self.go))
+        div().class("start").kid(self.scene).kid(p(self.lead).class("lead")).kids(self.more).kid(match self.closed {
+            Some(why) => p(why).class("closed"),
+            None => btn(self.label).class("go").id("go").hotkey("Enter").focus_here().on_click(self.go),
+        })
     }
 }
 

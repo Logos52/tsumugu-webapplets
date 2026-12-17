@@ -1278,12 +1278,6 @@ impl Checker<'_> {
         self.open("tones.json");
         self.unique("speaker", pack.speakers.iter().map(|s| s.id.as_str()));
         self.unique("id", pack.clips.iter().map(|c| c.id.as_str()));
-        for s in &pack.speakers {
-            self.at(&s.id);
-            if !["recorded", "computer"].contains(&s.kind.as_str()) {
-                self.error(format!("the kind \"{}\" is neither recorded nor computer", s.kind));
-            }
-        }
         for c in &pack.clips {
             self.at(&c.id);
             if !pack.speakers.iter().any(|s| s.id == c.speaker) {
@@ -1840,8 +1834,8 @@ mod tests {
             "sounds": {"version": 1, "pairs": pairs, "minimal": [
                 {"id": "i1", "contrast": "tone", "a": entry("買", "ㄇㄞˇ"), "b": entry("賣", "ㄇㄞˋ")},
                 {"id": "i2", "contrast": "zh / z", "a": entry("找", "ㄓㄠˇ"), "b": entry("早", "ㄗㄠˇ")}]},
-            "tones": {"version": 1, "speakers": [{"id": "low", "label": "x", "kind": "computer"}],
-                      "clips": [{"id": "ma1", "speaker": "low", "syl": ["ma"], "tones": [1]}]},
+            "tones": {"version": 1, "speakers": [{"id": "low", "label": "x"}],
+                      "clips": [{"id": "ma1", "speaker": "low", "syl": ["ma"], "tones": [1], "url": "ma1.mp3"}]},
             "components": {"version": 1,
                 "parts": [{"c": "水", "en": "x", "zy": "ㄕㄨㄟˇ", "py": "shuǐ", "forms": ["氵"], "note": "x"},
                           {"c": "尔", "en": "x", "note": "x"}],

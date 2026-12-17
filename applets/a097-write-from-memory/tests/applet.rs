@@ -170,3 +170,16 @@ fn a_stroke_with_the_keyboard() {
     h.key("Enter");
     assert_eq!(next(&h), 1, "{}", h.said());
 }
+
+#[test]
+fn the_play_button_needs_a_recording() {
+    let has = |h: &TestHost<App>| h.controls().iter().any(|c| c == "Play the word");
+    let mut h = TestHost::<App>::new();
+    h.click("Start");
+    assert!(!has(&h));
+    assert!(h.played.is_empty());
+    let mut h = TestHost::<App>::with(ts_kit::host::recorded(24));
+    h.click("Start");
+    assert!(has(&h));
+    assert_eq!(h.played.len(), 1);
+}
