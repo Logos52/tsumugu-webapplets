@@ -952,35 +952,6 @@ pub struct TonePairWord {
     pub spoken: Vec<u8>,
 }
 
-/// Recordings by several speakers, for listening drills. The repository has none.
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
-pub struct AudioPack {
-    pub version: u32,
-    pub speakers: Vec<Speaker>,
-    pub clips: Vec<Clip>,
-}
-
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
-pub struct Speaker {
-    pub id: String,
-    pub label: String,
-}
-
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
-pub struct Clip {
-    pub id: String,
-    pub speaker: String,
-    /// The word or syllable in characters, or empty for a bare syllable.
-    #[serde(default)]
-    pub w: String,
-    /// Syllables without tone, for example `["ma"]`.
-    pub syl: Vec<String>,
-    /// Spoken tones, 1 to 4, or 5 for neutral.
-    pub tones: Vec<u8>,
-    /// Address of the recording.
-    pub url: String,
-}
-
 // ---------------------------------------------------------------- components
 
 /// `components.json`

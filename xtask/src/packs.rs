@@ -73,7 +73,6 @@ struct Packs {
     pictures: Option<PicturePack>,
     objects: Option<ObjectPack>,
     lessons: Option<LessonPack>,
-    tones: Option<AudioPack>,
     /// Characters of `packs/strokes/`.
     stroke_files: StrokePack,
     /// `packs/strokes/index.json`: one string with every character that has stroke data.
@@ -277,8 +276,7 @@ fn load(files: &BTreeMap<String, String>, report: &mut Report) -> Packs {
         radicals,
         pictures,
         objects,
-        lessons,
-        tones
+        lessons
     );
     for (name, text) in files {
         let file = format!("{name}.json");
@@ -374,7 +372,6 @@ fn check(p: &Packs, report: &mut Report) {
     c.collocations();
     c.scenes();
     c.sounds();
-    c.tones();
     c.components();
     c.strokes();
     c.stroke_index();
@@ -1273,28 +1270,6 @@ impl Checker<'_> {
         }
     }
 
-    fn tones(&mut self) {
-        let Some(pack) = &self.p.tones else { return };
-        self.open("tones.json");
-        self.unique("speaker", pack.speakers.iter().map(|s| s.id.as_str()));
-        self.unique("id", pack.clips.iter().map(|c| c.id.as_str()));
-        for c in &pack.clips {
-            self.at(&c.id);
-            if !pack.speakers.iter().any(|s| s.id == c.speaker) {
-                self.error(format!("the speaker \"{}\" is not in speakers", c.speaker));
-            }
-            if c.syl.is_empty() || c.syl.len() != c.tones.len() {
-                let (n, m) = (c.syl.len(), c.tones.len());
-                self.error(format!("there are {n} syllables and {m} tones"));
-            }
-            for (s, t) in c.syl.iter().zip(&c.tones) {
-                if Syl::new(s, *t).is_none_or(|y| y.base != *s) {
-                    self.error(format!("{s} with tone {t} is not a Mandarin syllable"));
-                }
-            }
-        }
-    }
-
     fn components(&mut self) {
         let Some(pack) = &self.p.components else {
             return;
@@ -1614,7 +1589,6 @@ fn stats(p: &Packs) -> Vec<(&'static str, String)> {
     count!(collocations: verbs);
     count!(scenes: scenes);
     count!(sounds: minimal, pairs);
-    count!(tones: speakers, clips);
     count!(components: parts, chars, series, families, lookalikes, words);
     if let Some(s) = &p.strokes {
         let more = p.stroke_files.len();
@@ -1834,8 +1808,6 @@ mod tests {
             "sounds": {"version": 1, "pairs": pairs, "minimal": [
                 {"id": "i1", "contrast": "tone", "a": entry("買", "ㄇㄞˇ"), "b": entry("賣", "ㄇㄞˋ")},
                 {"id": "i2", "contrast": "zh / z", "a": entry("找", "ㄓㄠˇ"), "b": entry("早", "ㄗㄠˇ")}]},
-            "tones": {"version": 1, "speakers": [{"id": "low", "label": "x"}],
-                      "clips": [{"id": "ma1", "speaker": "low", "syl": ["ma"], "tones": [1], "url": "ma1.mp3"}]},
             "components": {"version": 1,
                 "parts": [{"c": "水", "en": "x", "zy": "ㄕㄨㄟˇ", "py": "shuǐ", "forms": ["氵"], "note": "x"},
                           {"c": "尔", "en": "x", "note": "x"}],
@@ -2002,9 +1974,6 @@ mod tests {
             ("sounds", "/pairs/12/spoken", json!([3, 3]), "[水果] spoken is [3, 3], but the tone rules give [2, 3]"),
             ("sounds", "/pairs/0/citation", json!([1, 2]), "citation is [1, 2], but the reading has [1, 1]"),
             ("sounds", "/pairs", json!([at("sounds", "/pairs/0")]), "no word for the tones 1+2"),
-            ("tones", "/clips/0/speaker", json!("high"), "the speaker \"high\" is not in speakers"),
-            ("tones", "/clips/0/tones", json!([1, 2]), "there are 1 syllables and 2 tones"),
-            ("tones", "/clips/0/tones", json!([6]), "ma with tone 6 is not a Mandarin syllable"),
             // Characters.
             ("components", "/chars/0/radical", json!("氵"), "\"氵\" is not one of the 214"),
             ("components", "/chars/1/parts", json!([{"c": "清", "role": "form", "note": "x"}]), "parts of each other: 清 → 青 → 清"),
