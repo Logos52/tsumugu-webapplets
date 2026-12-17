@@ -615,12 +615,14 @@ impl<A: Applet> TestHost<A> {
     pub fn key_code(&mut self, key: &str, code: &str) {
         let p = self.focus.clone().and_then(|id| self.by_id(&id)).or_else(|| self.by_id("ts-stage")).unwrap_or_default();
         let tree = self.view();
-        let pressable = chain(&tree, &p).last().is_some_and(|e| e.is_pressable() || e.get("role") == Some("button"));
+        let target = chain(&tree, &p);
+        let pressable = target.last().is_some_and(|e| e.is_pressable() || e.get("role") == Some("button"));
+        let tile = target.last().is_some_and(|e| e.get("data-drag").is_some());
         let ev = Event { key: key.into(), code: code.into(), ..Event::default() };
         self.steps.push(Step { act: "key", path: Some(p.clone()), key: key.into(), code: code.into(), ..Step::default() });
         self.fire(&p, On::Key, ev);
-        if pressable && (key == "Enter" || key == " ") {
-            // A browser presses a focused button on these keys.
+        if pressable && (key == "Enter" || key == " " && !tile) {
+            // A browser presses a focused button on these keys. Space on a tile picks it up.
             self.press(&p);
         }
         self.did();
@@ -650,6 +652,28 @@ impl<A: Applet> TestHost<A> {
         });
         self.fire(&p, On::Drop, Event { payload: payload.into(), index, ..Event::default() });
         self.did();
+    }
+    /// Moves a tile with the keyboard alone: Space on it, then Enter on the tile that should
+    /// follow it, or on the zone itself to put it at the end.
+    pub fn carry(&mut self, payload: &str, zone: &str, index: usize) {
+        let id_of = |h: &Self, path: &Path| {
+            let t = h.view();
+            chain(&t, path).last().and_then(|e| e.get("id")).map(str::to_string).expect("tiles and zones need an id")
+        };
+        let find = |h: &Self, name: &str, v: &str| {
+            let t = h.view();
+            all(&t).into_iter().find(|(_, e)| e.get(name) == Some(v)).map(|(p, _)| p).unwrap_or_else(|| panic!("no {name} {v:?}"))
+        };
+        let tile = find(self, "data-drag", payload);
+        self.focus = Some(id_of(self, &tile));
+        self.key(" ");
+        let place = find(self, "data-zone", zone);
+        let t = self.view();
+        let inside: Vec<Path> =
+            all(&t).into_iter().filter(|(p, e)| p.starts_with(&place) && *p != place && e.get("data-drag").is_some()).map(|(p, _)| p).collect();
+        let to = inside.get(index).cloned().unwrap_or(place);
+        self.focus = Some(id_of(self, &to));
+        self.key("Enter");
     }
     /// Payloads of everything that can be dragged.
     pub fn drags(&self) -> Vec<String> {
