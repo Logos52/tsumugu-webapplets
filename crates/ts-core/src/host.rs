@@ -42,7 +42,7 @@ enum Due<N> {
 /// steps with real input and compares.
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct Step {
-    /// click, type, set, key, drag, draw, wait or device.
+    /// click, type, set, key, drag, draw, wait, other or device.
     pub act: &'static str,
     /// Child indexes from the top of the applet's screen to the element.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -70,6 +70,9 @@ pub struct Step {
     /// For a wait: milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ms: Option<f64>,
+    /// For `other`: the result that another applet logged.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub result: Option<Value>,
     pub state: &'static str,
     pub results: usize,
     pub completes: usize,
@@ -236,6 +239,7 @@ impl<A: Applet> TestHost<A> {
             detail: if s.detail.is_empty() { None } else { Some(s.detail) },
         };
         Store::new(self.kv.clone(), &self.engine.config().learner_id.clone(), applet).append(&r);
+        self.steps.push(Step { act: "other", name: applet.into(), result: serde_json::to_value(&r).ok(), ..Step::default() });
         let out = self.engine.store_changed(self.now);
         self.take(out);
     }
@@ -265,7 +269,7 @@ impl<A: Applet> TestHost<A> {
             Effect::Result(r) => self.results.push(r),
             Effect::Complete(v) => self.completes.push(v),
             Effect::Report(f) | Effect::Fail(f) => self.errors.push(f),
-            Effect::Focus(id) => self.focus = Some(id),
+            Effect::Focus(id) => self.go_to(Some(id)),
             Effect::After { id, ms, msg } => self.at(ms, Due::Msg(id, msg)),
             Effect::Cancel(id) => self.due.retain(|(_, _, d)| !matches!(d, Due::Msg(i, _) if *i == id)),
             Effect::Play { what, on } => {
@@ -558,6 +562,22 @@ impl<A: Applet> TestHost<A> {
             self.send(m);
         }
         self.engine.save();
+        self.keep_focus();
+    }
+    /// When the focused control is gone or switched off, the focus goes to the element that
+    /// asks for it with `data-focus`, else to the applet itself. The browser runtime does the same.
+    fn keep_focus(&mut self) {
+        let Some(id) = self.focus.clone() else { return };
+        let t = self.view();
+        let list = all(&t);
+        if list.iter().any(|(_, e)| e.get("id") == Some(&id) && !e.is_disabled()) {
+            return;
+        }
+        let asks = |p: &Path| chain(&t, p).iter().any(|e| e.get("data-layer").is_some());
+        let mut next = list.iter().filter(|(_, e)| e.get("data-focus").is_some());
+        let first = next.clone().find(|(p, _)| asks(p)).or_else(|| next.next());
+        let id = first.and_then(|(_, e)| e.get("id")).unwrap_or("ts-stage").to_string();
+        self.go_to(Some(id));
     }
 
     /// Presses the control with this name: its `aria-label`, or else its text.
@@ -580,7 +600,9 @@ impl<A: Applet> TestHost<A> {
         let room = (self.engine.width, 900.0);
         let rect = Rect { x: 40.0, y: 120.0, w: 60.0, h: 40.0 };
         let tree = self.view();
-        self.focus = chain(&tree, p).last().and_then(|e| e.get("id")).map(str::to_string).or(self.focus.take());
+        if let Some(id) = chain(&tree, p).last().and_then(|e| e.get("id")) {
+            self.go_to(Some(id.to_string()));
+        }
         self.fire(p, On::Click, Event { rect, room, ..Event::default() });
     }
     /// Taps a word in running text, which opens its dictionary card.
@@ -594,7 +616,7 @@ impl<A: Applet> TestHost<A> {
     pub fn type_into(&mut self, label: &str, value: &str) {
         let p = self.control(label);
         let t = self.view();
-        self.focus = chain(&t, &p).last().and_then(|e| e.get("id")).map(str::to_string);
+        self.go_to(chain(&t, &p).last().and_then(|e| e.get("id")).map(str::to_string));
         self.steps.push(Step { act: "type", path: Some(p.clone()), name: label.into(), text: Some(value.into()), ..Step::default() });
         self.fire(&p, On::Input, Event { value: value.into(), ..Event::default() });
         self.did();
@@ -630,7 +652,19 @@ impl<A: Applet> TestHost<A> {
     /// Moves the focus to the element with this id.
     pub fn focus(&mut self, id: &str) {
         assert!(self.has_id(id), "no element with id {id:?}");
-        self.focus = Some(id.into());
+        self.go_to(Some(id.into()));
+    }
+    /// Moves the focus and tells both elements, as a browser does.
+    fn go_to(&mut self, id: Option<String>) {
+        if self.focus == id {
+            return;
+        }
+        let old = std::mem::replace(&mut self.focus, id.clone());
+        for (id, kind) in [(old, On::Blur), (id, On::Focus)] {
+            if let Some(p) = id.and_then(|id| self.by_id(&id)) {
+                self.fire(&p, kind, Event::default());
+            }
+        }
     }
     pub fn focused(&self) -> Option<&str> {
         self.focus.as_deref()
@@ -665,14 +699,19 @@ impl<A: Applet> TestHost<A> {
             all(&t).into_iter().find(|(_, e)| e.get(name) == Some(v)).map(|(p, _)| p).unwrap_or_else(|| panic!("no {name} {v:?}"))
         };
         let tile = find(self, "data-drag", payload);
-        self.focus = Some(id_of(self, &tile));
+        let id = id_of(self, &tile);
+        self.go_to(Some(id));
         self.key(" ");
         let place = find(self, "data-zone", zone);
         let t = self.view();
-        let inside: Vec<Path> =
-            all(&t).into_iter().filter(|(p, e)| p.starts_with(&place) && *p != place && e.get("data-drag").is_some()).map(|(p, _)| p).collect();
+        let inside: Vec<Path> = all(&t)
+            .into_iter()
+            .filter(|(p, e)| p.starts_with(&place) && *p != place && e.get("data-drag").is_some())
+            .map(|(p, _)| p)
+            .collect();
         let to = inside.get(index).cloned().unwrap_or(place);
-        self.focus = Some(id_of(self, &to));
+        let id = id_of(self, &to);
+        self.go_to(Some(id));
         self.key("Enter");
     }
     /// Payloads of everything that can be dragged.
@@ -714,6 +753,9 @@ impl<A: Applet> TestHost<A> {
         let path = self.by_id(id).unwrap_or_else(|| panic!("no element with id {id:?}. State {}", self.state()));
         let at = vec![Sample { x: p[0], y: p[1], t: self.now, pressure }];
         self.fire(&path, on, Event { pointer: 1, kind, at, ..Event::default() });
+        if on == On::Down && self.attr(id, "tabindex").is_some() {
+            self.go_to(Some(id.into()));
+        }
     }
 
     // ------------------------------------------------------------ what the device does

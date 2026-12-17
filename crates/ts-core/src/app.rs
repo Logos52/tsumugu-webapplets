@@ -761,7 +761,7 @@ impl<M: 'static> Cx<M> {
     pub fn buzz(&mut self, ms: u32) {
         self.out.push(Effect::Buzz(ms));
     }
-    /// Opens the print dialog. Only elements inside `.sheet` are printed.
+    /// Opens the print dialog. Elements with the class `noprint` are left out.
     pub fn print(&mut self) {
         self.out.push(Effect::Print);
     }
