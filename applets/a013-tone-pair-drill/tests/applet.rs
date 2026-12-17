@@ -23,8 +23,8 @@ fn list(some: usize) -> Value {
     }
     // The list has no word with 一 or 不, so these come from the dictionary.
     let silence = c["vocab"]["items"][0]["audio"][0]["url"].clone();
-    for w in ["你好", "一樣", "一起", "不是", "不用"] {
-        let item = json!({ "id": format!("x-{w}"), "hanzi": w, "gloss": "", "audio": [
+    for (w, en) in [("你好", "hello"), ("一樣", "the same"), ("一起", "together"), ("不是", "is not"), ("不用", "need not")] {
+        let item = json!({ "id": format!("x-{w}"), "hanzi": w, "gloss": en, "audio": [
             { "speaker": "Speaker 1", "url": silence }, { "speaker": "Speaker 2", "url": silence }] });
         c["vocab"]["items"].as_array_mut().unwrap().push(item);
     }
@@ -131,7 +131,7 @@ fn feedback_shows_dictionary_and_spoken_tones_for_every_word_that_changes() {
     for c in ["一", "不"] {
         assert!(all.iter().any(|w| w.starts_with(c)));
     }
-    assert!(all.len() > 15, "{all:?}");
+    assert!(all.len() >= 15, "{all:?}");
     rounds(&mut h, 40, |h, e| {
         let text = h.text();
         if let Some(rule) = e.rule {

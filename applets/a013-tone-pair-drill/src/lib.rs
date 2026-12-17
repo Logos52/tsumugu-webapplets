@@ -175,7 +175,12 @@ impl Applet for App {
                 let s = start("You hear a word of two syllables. Find its two tones in the grid.", Msg::Start);
                 let s = s.mark(vx, "雙", "ㄕㄨㄤ", "two");
                 let none = self.words.all.is_empty();
-                if none { s.closed("No word of two syllables in this list has a recording of a person yet, so there is nothing to listen to.") } else { s }.view()
+                if none {
+                    s.closed("No word of two syllables in this list has a recording of a person yet, so there is nothing to listen to.")
+                } else {
+                    s
+                }
+                .view()
             }
             Stage::Done => self.result(vx),
             Stage::Ask => self.question(),
