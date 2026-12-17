@@ -18,11 +18,8 @@
 /* The ring of a playing speaker needs room below the squares. */
 .scene > .cells { margin-bottom: 8px; }
 .heard { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 14px; }
-.said { display: grid; justify-items: start; text-align: start; }
-.said.word { grid-template-columns: auto auto; align-items: center; gap: 12px; }
-.said > .en { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font-size: 17px; line-height: 1.25; }
-.sound { font: 400 32px/1.3 var(--font-ui), var(--font-zh); }
-.list .sound { font-size: 24px; }
+.said { display: grid; grid-template-columns: auto auto; align-items: center; gap: 12px; text-align: start; }
+.said > .en { font-size: 17px; line-height: 1.25; }
 
 .tone-bars { margin-top: 10px; }
 .tone-bars > div { min-height: 40px; }

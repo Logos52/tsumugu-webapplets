@@ -1,7 +1,6 @@
-use a012_tone_id_drill::trials::{Trial, VOICES};
+use a012_tone_id_drill::trials::{SPEAKERS, Trial};
 use a012_tone_id_drill::*;
-use ts_kit::audio::synth;
-use ts_kit::host::{TestHost, shared_checks};
+use ts_kit::host::{TestHost, recorded, shared_checks_with};
 use ts_kit::prelude::*;
 
 type Host = TestHost<App>;
@@ -34,8 +33,6 @@ fn play(h: &mut Host) {
         if n % 4 == 2 {
             answer(h, false);
             h.settle(3000.0);
-            h.key("b");
-            h.settle(4000.0);
             h.click("Play the sound");
             h.settle(3000.0);
             h.click_id("next");
@@ -54,31 +51,34 @@ fn play(h: &mut Host) {
 
 #[test]
 fn shared() {
-    shared_checks::<App>(play);
+    shared_checks_with::<App>(recordings(4), play);
 }
 
-/// A sound pack of a host page: every speaker says two syllables with every tone.
+/// Some words of the list, each recorded by this many people.
 fn recordings(speakers: usize) -> Value {
-    let mut clips = vec![];
-    for s in 0..speakers {
-        for syl in ["ma", "tang"] {
-            for t in 1..=4 {
-                clips.push(json!({ "id": format!("{s}-{syl}{t}"), "speaker": format!("p{s}"), "syl": [syl], "tones": [t],
-                    "url": format!("/voices/p{s}/{syl}{t}.mp3") }));
-            }
-        }
-        clips.push(json!({ "id": format!("{s}-zhuozi"), "speaker": format!("p{s}"), "w": "桌子", "syl": ["zhuo", "zi"], "tones": [1, 5],
-            "url": format!("/voices/p{s}/zhuozi.mp3") }));
+    const WORDS: &str = "書 湯 開 喝 茶 糖 十 學 水 買 紙 手 飯 賣 四 去 桌子 名字 爸爸 椅子 老師 今年 鉛筆 學校 電影 牛肉 考試 冰箱";
+    let words: Vec<&str> = WORDS.split(' ').collect();
+    let mut c = recorded(usize::MAX);
+    let items = c["vocab"]["items"].as_array_mut().unwrap();
+    items.retain(|w| words.contains(&w["hanzi"].as_str().unwrap()));
+    assert_eq!(items.len(), words.len());
+    for w in items {
+        let silence = w["audio"][0]["url"].as_str().unwrap().to_string();
+        let one = |s| json!({ "speaker": format!("Speaker {s}"), "url": format!("{silence}#{s}-{}", w["hanzi"].as_str().unwrap()) });
+        w["audio"] = (1..=speakers).map(one).collect();
     }
-    let who: Vec<Value> =
-        (0..speakers).map(|s| json!({ "id": format!("p{s}"), "label": format!("Speaker {}", s + 1), "kind": "recorded" })).collect();
-    json!({ "packs": { "tones": { "version": 1, "speakers": who, "clips": clips } } })
+    c
+}
+fn seeded(seed: u32) -> Host {
+    let mut c = recordings(4);
+    c["seed"] = json!(seed);
+    Host::with(c)
 }
 
 #[test]
 fn consecutive_trials_change_speaker() {
-    let mut hosts: Vec<Host> = (1..=6).map(|seed| Host::with(json!({ "seed": seed }))).collect();
-    hosts.push(Host::with(recordings(VOICES)));
+    let mut hosts: Vec<Host> = (1..=6).map(seeded).collect();
+    hosts.push(Host::with(recordings(SPEAKERS)));
     for h in &mut hosts {
         let mut before = String::new();
         for _ in 0..3 {
@@ -88,15 +88,9 @@ fn consecutive_trials_change_speaker() {
                 let t = h.app().trial().clone();
                 assert_ne!(t.speaker, before, "two trials in a row with the same speaker");
                 before = t.speaker.clone();
-                // What is played is this speaker's voice.
+                // What is played is this speaker's recording.
                 let p = h.played.last().unwrap();
-                match &t.url {
-                    Some(u) => assert!(p.clips[0].url.as_ref() == Some(u) && u.contains(&t.speaker)),
-                    None => {
-                        let Voice::Computer(n) = p.voice else { panic!("{:?}", p.voice) };
-                        assert_eq!(synth::voices()[usize::from(n)].id, t.speaker);
-                    }
-                }
+                assert!(p.clips[0].url == t.url && t.url.contains(&format!("#{}-{}", &t.speaker[8..], t.w)));
                 answer(h, true);
                 h.key("Enter");
             }
@@ -106,25 +100,31 @@ fn consecutive_trials_change_speaker() {
 
 #[test]
 fn fewer_than_three_speakers_shows_not_enough_voices() {
-    for n in 0..VOICES {
+    for n in 1..SPEAKERS {
         let h = Host::with(recordings(n));
         assert_eq!(h.state(), "error");
         assert!(h.text().contains("There are not enough voices"), "{}", h.text());
-        assert!(h.text().contains("at least 3 different speakers") && h.text().contains(&format!("has {n}.")), "{}", h.text());
+        assert!(h.text().contains("at least 3 different people") && h.text().contains(&format!("has {n}.")), "{}", h.text());
         assert_eq!(h.errors().len(), 1);
         assert!(h.played.is_empty());
     }
-    assert_eq!(Host::with(recordings(VOICES)).state(), "idle");
-    // Speakers that are named but have nothing to play do not count.
-    let mut c = recordings(2);
-    let names = c["packs"]["tones"]["speakers"].as_array_mut().unwrap();
-    names.push(json!({ "id": "p9", "label": "Speaker 9", "kind": "recorded" }));
-    assert_eq!(Host::with(c).state(), "error");
+    assert_eq!(Host::with(recordings(SPEAKERS)).state(), "idle");
+}
+
+#[test]
+fn without_recordings_there_is_nothing_to_start() {
+    for mut h in [Host::new(), Host::with(recordings(0))] {
+        assert_eq!(h.state(), "idle");
+        assert!(h.shows("No word of this list has a recording of a person yet"));
+        assert!(!h.has_id("go"));
+        h.key("Enter");
+        assert!(h.state() == "idle" && h.played.is_empty() && h.errors().is_empty());
+    }
 }
 
 #[test]
 fn done_shows_accuracy_per_tone() {
-    let mut h = Host::new();
+    let mut h = Host::with(recordings(4));
     h.click("Start");
     let mut want = [(0, 0); 5];
     for n in 0..12 {
@@ -147,22 +147,21 @@ fn done_shows_accuracy_per_tone() {
 }
 
 #[test]
-fn computer_voices_are_labelled() {
-    let mut h = Host::new();
+fn the_speaker_is_named() {
+    let mut h = Host::with(recordings(4));
     h.click("Start");
     for _ in 0..12 {
-        let who = h.app().voices.speaker(&h.app().trial().speaker).unwrap().label.clone();
-        assert!(who.starts_with("Computer voice"));
-        assert!(h.text().contains(&who));
+        let who = format!("Recording: {}", h.app().trial().speaker);
+        assert!(h.shows(&who));
         answer(&mut h, true);
-        assert!(h.text().contains(&who));
+        assert!(h.shows(&who));
         h.key("Enter");
     }
 }
 
 #[test]
 fn the_result_draws_the_tone_on_five_lines() {
-    let mut h = Host::new();
+    let mut h = Host::with(recordings(4));
     h.click("Start");
     assert!(!h.has_id("chart"));
     answer(&mut h, false);
@@ -183,32 +182,29 @@ fn the_result_draws_the_tone_on_five_lines() {
     h.wait(100.0);
     assert!(len(&h) < 21);
     // Without movement it is there at once.
-    let mut h = Host::new();
+    let mut h = Host::with(recordings(4));
     h.engine.still = true;
     h.click("Start");
     answer(&mut h, true);
     assert_eq!(len(&h), 21);
 }
 
-/// Goes through everything the packs can play.
 #[test]
-fn every_sound_can_be_played_and_has_one_right_button() {
-    let h = Host::new();
+fn every_recording_has_one_right_button() {
+    let h = Host::with(recordings(4));
     let pool = &h.app().voices.pool;
-    assert!(pool.len() > 800, "{}", pool.len());
+    assert_eq!(pool.len(), 28 * 4);
     for t in pool {
         assert!((1..=5).contains(&t.tone()));
-        assert_eq!(t.syls().len(), t.syl.len(), "{}", t.id);
-        assert!(t.is_word() || t.tone() < 5, "a neutral syllable is never alone: {}", t.id);
-        assert!(t.syl.iter().all(|s| synth::known(s)));
-        assert!(t.w.is_empty() || !h.env().gloss(&Tok::new(&t.w)).is_empty(), "{} has no meaning", t.w);
+        assert_eq!(t.syls().len(), t.syl.len(), "{}", t.w);
+        assert!(t.is_word() || t.tone() < 5, "a neutral syllable is never alone: {}", t.w);
     }
 }
 
 #[test]
 fn a_word_does_not_give_the_neutral_tone_away() {
     for seed in 1..=20 {
-        let mut h = Host::with(json!({ "seed": seed }));
+        let mut h = seeded(seed);
         h.click("Start");
         let words: Vec<&Trial> = h.app().trials.iter().filter(|t| t.is_word()).collect();
         assert_eq!(words.len(), 4);
@@ -219,50 +215,49 @@ fn a_word_does_not_give_the_neutral_tone_away() {
 
 #[test]
 fn the_word_is_not_shown_before_the_answer() {
-    let mut h = Host::new();
+    let mut h = Host::with(recordings(4));
     h.click("Start");
     for _ in 0..12 {
         let t = h.app().trial().clone();
         let read = t.syls().last().unwrap().zhuyin();
-        assert!(t.w.is_empty() || !h.all_text().contains(&t.w));
+        assert!(!h.all_text().contains(&t.w));
         assert!(!h.all_text().contains(&read));
         answer(&mut h, true);
-        if t.w.is_empty() {
-            assert!(h.text().contains(&read));
-        } else {
-            assert!(h.text().contains(&t.w) && h.text().contains(&h.env().gloss(&Tok::new(&t.w))));
-        }
+        assert!(h.text().contains(&t.w) && h.text().contains(&t.en));
         h.key("Enter");
     }
 }
 
+/// The other tone is played only when the same speaker has recorded such a word, as with 買
+/// and 賣 in this list.
 #[test]
-fn both_tones_are_played_by_the_same_voice() {
-    let mut h = Host::new();
-    h.click("Start");
-    answer(&mut h, false);
-    let (voice, t, chosen) = (h.played[0].voice, h.app().trial().clone(), h.app().chosen.unwrap());
-    h.click("Hear both tones");
-    let p = h.played.last().unwrap();
-    assert_eq!(p.voice, voice);
-    assert_eq!(p.clips.iter().map(|c| c.syl.last().unwrap().1).collect::<Vec<_>>(), [t.tone(), chosen]);
-    // Recordings: the other tone is played only when this speaker recorded it.
-    let mut h = Host::with(recordings(VOICES));
-    h.click("Start");
-    for _ in 0..12 {
-        let t = h.app().trial().clone();
-        answer(&mut h, false);
-        let chosen = h.app().chosen.unwrap();
-        assert_eq!(h.controls().contains(&"Hear both tones".to_string()), !t.is_word() && chosen < 5);
-        h.settle(2000.0);
-        assert!(h.text().contains("Recording: Speaker"));
-        h.key("Enter");
+fn both_tones_are_played_by_the_same_speaker() {
+    let mut pairs = 0;
+    for seed in 1..=12 {
+        let mut h = seeded(seed);
+        h.click("Start");
+        for _ in 0..12 {
+            let t = h.app().trial().clone();
+            let other = h.app().voices.pool.iter().find(|p| p.speaker == t.speaker && p.syl == t.syl && p.tones != t.tones && !p.is_word());
+            let other = other.cloned();
+            let chosen = other.as_ref().map_or(t.tone() % 5 + 1, Trial::tone);
+            h.click_id(&format!("opt-{}", chosen - 1));
+            assert_eq!(h.has_id("both"), other.is_some(), "{}", t.w);
+            if let Some(o) = other {
+                h.click("Hear both tones");
+                let urls: Vec<&str> = h.played.last().unwrap().clips.iter().map(|c| c.url.as_str()).collect();
+                assert_eq!(urls, [t.url.as_str(), o.url.as_str()]);
+                pairs += 1;
+            }
+            h.click_id("next");
+        }
     }
+    assert!(pairs > 3, "only {pairs} pairs came up");
 }
 
 #[test]
 fn weak_tones_come_more_often() {
-    let mut h = Host::new();
+    let mut h = Host::with(recordings(4));
     h.click("Start");
     for _ in 0..12 {
         let right = h.app().trial().tone() != 3;
@@ -277,7 +272,7 @@ fn weak_tones_come_more_often() {
 
 #[test]
 fn results_name_the_tones() {
-    let mut h = Host::new();
+    let mut h = Host::with(recordings(4));
     h.click("Start");
     h.key(" ");
     answer(&mut h, false);
@@ -285,13 +280,13 @@ fn results_name_the_tones() {
     let d = r.detail.as_ref().unwrap();
     assert_eq!((r.correct, r.error_type), (Some(false), Some(ErrorType::Tone)));
     assert_eq!((d["expected"].as_u64(), d["replays"].as_u64()), (Some(t.tone().into()), Some(1)));
-    assert_eq!(d["voice"], t.speaker);
+    assert_eq!(d["speaker"], t.speaker);
     assert_eq!(r.skill(), Some(Skill::Tone));
 }
 
 #[test]
 fn a_reload_keeps_the_question() {
-    let mut h = Host::new();
+    let mut h = Host::with(recordings(4));
     h.click("Start");
     answer(&mut h, true);
     h.key("Enter");
@@ -300,9 +295,9 @@ fn a_reload_keeps_the_question() {
     assert_eq!((h.app().trials.clone(), h.app().run.at(), h.state()), (before, 1, "choosing"));
     h.click("Play the sound");
     assert_eq!(h.state(), "playing");
-    // With another sound pack the saved round does not fit any more.
+    // With another list the saved round does not fit any more.
     let file = h.export();
-    let mut other = Host::with(recordings(VOICES));
+    let mut other = Host::new();
     other.import(&file);
     assert_eq!(other.state(), "idle");
 }

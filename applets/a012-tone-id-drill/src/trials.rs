@@ -1,35 +1,29 @@
-//! The voices and the syllables of a round.
+//! The recordings and the questions of a round.
 
 use std::collections::BTreeSet;
-use ts_kit::audio::synth;
-use ts_kit::packs::{self, AudioPack, SoundPack};
+use ts_kit::lang::sandhi;
 use ts_kit::prelude::*;
 
-/// With fewer voices a learner gets used to the voice instead of the tone.
-pub const VOICES: usize = 3;
-/// Syllables said alone in a round, two for each full tone.
+/// With fewer speakers a learner gets used to the voice instead of the tone.
+pub const SPEAKERS: usize = 3;
+/// Words of one syllable in a round, two for each full tone.
 const ALONE: [u8; 8] = [1, 2, 3, 4, 1, 2, 3, 4];
 
-/// One thing to listen to. The question is always about the last syllable.
+/// One recording to listen to. The question is always about the last syllable.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Trial {
-    /// The syllables with their tones, such as "ma3" or "zhuo1zi5".
+    /// Id of the word in the list.
     pub id: String,
-    /// The word in characters, or empty for a syllable alone.
     pub w: String,
+    pub en: String,
     pub syl: Vec<String>,
+    /// The tones as spoken.
     pub tones: Vec<u8>,
-    /// Id of the speaker in the pack.
     pub speaker: String,
-    /// The recording. Without one, the speaker is a computer voice.
-    pub url: Option<String>,
+    pub url: String,
 }
 
 impl Trial {
-    fn new(w: &str, syl: Vec<String>, tones: Vec<u8>, speaker: &str, url: Option<String>) -> Trial {
-        let id = syl.iter().zip(&tones).map(|(s, t)| format!("{s}{t}")).collect();
-        Trial { id, w: w.into(), syl, tones, speaker: speaker.into(), url }
-    }
     /// The right answer: 1 to 4, or 5 for neutral.
     pub fn tone(&self) -> u8 {
         self.tones.last().copied().unwrap_or(5)
@@ -40,7 +34,7 @@ impl Trial {
     pub fn syls(&self) -> Vec<Syl> {
         self.syl.iter().zip(&self.tones).filter_map(|(s, t)| Syl::new(s, *t)).collect()
     }
-    /// The same sound with another tone on the last syllable.
+    /// The tones with another one on the last syllable.
     pub fn tones_with(&self, last: u8) -> Vec<u8> {
         let mut t = self.tones.clone();
         if let Some(x) = t.last_mut() {
@@ -50,59 +44,38 @@ impl Trial {
     }
 }
 
-pub fn computer_voice(speaker: &str) -> Option<u8> {
-    synth::voices().iter().position(|v| v.id == speaker).map(|i| i as u8)
-}
-
-/// Everything the packs can play.
+/// Every recording of a word with one or two syllables.
 pub struct Voices {
-    pub speakers: Vec<packs::Speaker>,
     pub pool: Vec<Trial>,
 }
 
 impl Voices {
     pub fn new(env: &Env) -> Result<Voices, Fault> {
-        let pack: AudioPack = env.pack("tones")?;
-        let sounds: SoundPack = env.pack("sounds")?;
-        let named = |id: &str| pack.speakers.iter().any(|s| s.id == id);
-        let mut pool: Vec<Trial> = pack
-            .clips
-            .iter()
-            .filter(|c| named(&c.speaker) && !c.syl.is_empty() && c.syl.len() == c.tones.len())
-            .filter(|c| c.tones.iter().all(|t| (1..=5).contains(t)))
-            .filter(|c| c.url.is_some() || computer_voice(&c.speaker).is_some() && c.syl.iter().all(|s| synth::known(s)))
-            .map(|c| Trial::new(&c.w, c.syl.clone(), c.tones.clone(), &c.speaker, c.url.clone()))
-            .collect();
-        let heard: BTreeSet<&str> = pool.iter().map(|t| t.speaker.as_str()).collect();
-        let speakers: Vec<packs::Speaker> = pack.speakers.iter().filter(|s| heard.contains(s.id.as_str())).cloned().collect();
-        if heard.len() < VOICES {
-            return Err(Fault::new(
-                ErrorCode::MissingPack,
-                format!(
-                    "There are not enough voices. This drill needs at least {VOICES} different speakers, and its sound pack \"tones\" has {}.",
-                    heard.len()
-                ),
-            ));
+        let mut pool = Vec::new();
+        for w in env.words.iter().filter(|w| (1..=2).contains(&w.syl.len())) {
+            let tones: Vec<u8> = sandhi::apply(&[(w.w.clone(), w.syl.clone())]).iter().map(|s| s.spoken).collect();
+            pool.extend(w.audio.iter().map(|a| Trial {
+                id: w.id.clone(),
+                w: w.w.clone(),
+                en: w.en.clone(),
+                syl: w.syl.iter().map(|s| s.base.clone()).collect(),
+                tones: tones.clone(),
+                speaker: a.speaker.clone(),
+                url: a.url.clone(),
+            }));
         }
-        // Words with a full second tone. Without them, every word would end in a neutral tone
-        // and nobody would have to listen.
-        for s in speakers.iter().filter(|s| computer_voice(&s.id).is_some()) {
-            for p in sounds.pairs.iter().filter(|p| p.citation == p.spoken && p.spoken.last().is_some_and(|t| *t < 5)) {
-                let Some(syl) = ts_kit::lang::syllable::parse_zhuyin(&p.zy) else { continue };
-                let syl: Vec<String> = syl.into_iter().map(|s| s.base).collect();
-                if syl.iter().all(|s| synth::known(s)) {
-                    pool.push(Trial::new(&p.w, syl, p.spoken.clone(), &s.id, None));
-                }
-            }
+        let n = pool.iter().map(|t| t.speaker.as_str()).collect::<BTreeSet<_>>().len();
+        // Without any recording the first screen says so.
+        if (1..SPEAKERS).contains(&n) {
+            let what = format!(
+                "There are not enough voices. This drill needs recordings by at least {SPEAKERS} different people, and this word list has {n}."
+            );
+            return Err(Fault::new(ErrorCode::MissingPack, what));
         }
-        Ok(Voices { speakers, pool })
+        Ok(Voices { pool })
     }
 
-    pub fn speaker(&self, id: &str) -> Option<&packs::Speaker> {
-        self.speakers.iter().find(|s| s.id == id)
-    }
-
-    /// Trials for one round: first syllables alone, then words of two syllables. `weak` holds
+    /// Trials for one round: first words of one syllable, then words of two. `weak` holds
     /// the tones from worst to best known; the first two come once more. No two neighbours
     /// have the same speaker, and `before` is the one who spoke last.
     pub fn round(&self, rng: &mut Rng, weak: &[u8], before: &str) -> Vec<Trial> {

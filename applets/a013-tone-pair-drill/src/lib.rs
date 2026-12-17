@@ -8,7 +8,7 @@ pub mod words;
 use draw::{Pen, Stroke};
 use ts_kit::lang::sandhi::Rule;
 use ts_kit::prelude::*;
-use words::{Entry, Pair, Trial, Words, computer_voice, label};
+use words::{Entry, Pair, Trial, Words, label};
 
 #[derive(Default, Serialize, Deserialize)]
 #[serde(default)]
@@ -44,7 +44,6 @@ pub enum Msg {
     First(u8),
     Move(Pair),
     Pick(Pair),
-    Both,
     /// Play a word from the last screen.
     Replay(usize),
     Next,
@@ -57,28 +56,10 @@ impl App {
     pub fn entry(&self) -> &Entry {
         self.words.get(&self.trial().w).expect("init and round take only known words")
     }
-    /// How to play a trial, with its own tones or with others.
-    fn sound(&self, t: &Trial, tones: Option<Pair>) -> Option<Play> {
-        let e = self.words.get(&t.w)?;
-        let syl = e.syl.iter().map(|s| s.base.clone()).zip(tones.unwrap_or(e.spoken)).collect();
-        let play = Play::one(Clip { text: e.w.clone(), syl, url: t.url.clone() });
-        Some(match computer_voice(&t.speaker) {
-            Some(n) if t.url.is_none() => play.voice(Voice::Computer(n)),
-            _ => play,
-        })
-    }
-    /// The word, then the same syllables with the tones that were chosen. Only a computer
-    /// voice can say a word with other tones.
-    fn both(&self) -> Option<Play> {
-        let t = self.trial();
-        let chosen = self.chosen.filter(|c| *c != self.entry().spoken)?;
-        computer_voice(&t.speaker).filter(|_| t.url.is_none())?;
-        let (a, b) = (self.sound(t, None)?, self.sound(t, Some(chosen))?);
-        Some(Play { voice: a.voice, ..Play::many([a.clips, b.clips].concat()) })
-    }
     fn say(&mut self, cx: &mut Cx<Msg>, i: usize, rate: f32) {
-        let Some(play) = self.trials.get(i).and_then(|t| self.sound(t, None)) else { return };
-        self.speaker.play(cx, play.rate(rate), Msg::Sound);
+        let Some(t) = self.trials.get(i) else { return };
+        let clip = Clip { text: t.w.clone(), url: t.url.clone() };
+        self.speaker.play(cx, Play::one(clip).rate(rate), Msg::Sound);
     }
     fn ask(&mut self, cx: &mut Cx<Msg>) {
         (self.first, self.chosen) = (None, None);
@@ -100,15 +81,15 @@ impl Applet for App {
         slug: "tone-pair-drill",
         title: "Tone-pair drill",
         how: "Listen to the word and press the two tones you hear: 3-4 means tone 3 and then tone 4, and 5 is the neutral tone. Some tones change when a word is spoken, so answer what you hear and not what the dictionary says. With the keyboard, press the number of the first tone and then the number of the second.",
-        packs: &["sounds", "tones"],
+        packs: &[],
         states: &["idle", "playing", "choosing", "feedback", "done", "error"],
-        note: "The computer voices are made on your device. They show the tones clearly, but they do not sound like a person.",
+        note: "",
     };
     const CSS: &'static str = include_str!("style.css");
 
     fn init(cx: &mut Cx<Msg>, saved: Option<Value>) -> Result<Self, Fault> {
         let mut app = App {
-            words: Words::new(&cx.env)?,
+            words: Words::new(&cx.env),
             run: Run::default(),
             trials: vec![],
             first: None,
@@ -133,6 +114,9 @@ impl Applet for App {
             Msg::Start => {
                 let past = pick::record(&cx.store, cx.env.meta.slug);
                 self.trials = self.words.round(&mut cx.rng, &past);
+                if self.trials.is_empty() {
+                    return;
+                }
                 let ids = self.trials.iter().filter_map(|t| self.words.get(&t.w)).map(|e| e.id.clone()).collect();
                 self.run = Run::start(ids, cx.now);
                 self.ask(cx);
@@ -143,8 +127,8 @@ impl Applet for App {
             Msg::Sound(s) => {
                 self.speaker.hear(&s);
                 // After the answer, the curve is drawn while the voice speaks.
-                if let (Sound::At(i), Stage::Told, false) = (&s, self.run.stage, cx.still) {
-                    self.pen.draw(if *i == 0 { Stroke::Spoken } else { Stroke::Yours }, cx.now, 800.0);
+                if let (Sound::At(_), Stage::Told, false) = (&s, self.run.stage, cx.still) {
+                    self.pen.draw(Stroke::Spoken, cx.now, 800.0);
                 }
             }
             Msg::First(t) => {
@@ -177,11 +161,6 @@ impl Applet for App {
                     self.pen.draw(how, cx.now, ms);
                 }
             }
-            Msg::Both => {
-                if let Some(play) = self.both() {
-                    self.speaker.play(cx, play, Msg::Sound);
-                }
-            }
             Msg::Next => {
                 if !self.run.next(cx, json!({})) {
                     self.ask(cx);
@@ -192,9 +171,12 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
-            Stage::Idle => start("You hear a word of two syllables. Find its two tones in the grid.", Msg::Start)
-                .mark(vx, "雙", "ㄕㄨㄤ", "two")
-                .view(),
+            Stage::Idle => {
+                let s = start("You hear a word of two syllables. Find its two tones in the grid.", Msg::Start);
+                let s = s.mark(vx, "雙", "ㄕㄨㄤ", "two");
+                let none = self.words.all.is_empty();
+                if none { s.closed("No word of two syllables in this list has a recording of a person yet, so there is nothing to listen to.") } else { s }.view()
+            }
             Stage::Done => self.result(vx),
             Stage::Ask => self.question(),
             Stage::Told => self.answer(vx),
@@ -230,21 +212,12 @@ impl Applet for App {
 }
 
 impl App {
-    /// Who is speaking. A computer voice is always called one.
+    /// Who is speaking.
     fn who(&self) -> Node<Msg> {
-        let t = self.trial();
-        if self.speaker.failed || t.speaker.is_empty() {
-            return self.speaker.voice();
+        if self.speaker.failed {
+            return self.speaker.problem();
         }
-        let label = self.words.voices.iter().find(|v| v.id == t.speaker).map_or("", |v| v.label.as_str());
-        p(match (t.url.is_some(), self.speaker.source) {
-            (true, None | Some(Source::Recording)) => format!("Recording: {}", t.speaker),
-            (true, Some(Source::System)) => "The recording could not be played. This is your device's voice.".into(),
-            (true, Some(Source::Computer)) => "The recording could not be played. This is a computer voice.".into(),
-            (false, _) if label.to_lowercase().contains("computer") => label.to_string(),
-            (false, _) => format!("Computer voice: {label}"),
-        })
-        .class("voice")
+        p(format!("Recording: {}", self.trial().speaker)).class("voice")
     }
 
     /// All pairs: the first tone chooses the row, the second the column.
@@ -365,9 +338,6 @@ impl App {
             Some(rule) => v.kid(tones_table(e)).kid(why(rule, e)),
             None => v.text(format!("The tones are {}, as in the dictionary.", label(e.spoken))),
         };
-        if self.both().is_some() {
-            v = v.button(btn("Hear both").class("btn").id("both").key("both").hotkey("b").on_click(Msg::Both));
-        }
         scene(self.run.strip(), body, v.next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next).view())
     }
 

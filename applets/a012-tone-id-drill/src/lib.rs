@@ -1,13 +1,11 @@
-//! Tone ID drill: hear a syllable and say which tone it has. The voice changes with every
+//! Tone ID drill: hear a syllable and say which tone it has. The speaker changes with every
 //! syllable. The answer draws the tone on five lines, from low to high, as it sounds.
 
 mod draw;
 pub mod trials;
 
 use draw::{Pen, RIGHT, YOURS};
-use trials::{Trial, Voices, computer_voice, weakest};
-use ts_kit::lang::syllable::parse_zhuyin;
-use ts_kit::packs::LexEntry;
+use trials::{Trial, Voices, weakest};
 use ts_kit::prelude::*;
 
 /// What each tone does, for the result and for screen readers.
@@ -26,6 +24,10 @@ pub fn name(tone: u8) -> String {
 /// The name inside a sentence.
 fn named(tone: u8) -> String {
     if tone < 5 { format!("tone {tone}") } else { "the neutral tone".into() }
+}
+
+fn clip(t: &Trial) -> Clip {
+    Clip { text: t.w.clone(), url: t.url.clone() }
 }
 
 fn does(tone: u8) -> &'static str {
@@ -48,8 +50,6 @@ pub struct App {
     pub trials: Vec<Trial>,
     pub chosen: Option<u8>,
     pub speaker: Speaker,
-    /// A common word of one character with the sound that was played.
-    example: Option<LexEntry>,
     pen: Pen,
 }
 
@@ -71,49 +71,23 @@ impl App {
     pub fn trial(&self) -> &Trial {
         &self.trials[self.run.at()]
     }
-    /// How to play a trial, with the tones it has or with others.
-    fn sound(&self, t: &Trial, tones: &[u8]) -> Option<Play> {
-        let voice = computer_voice(&t.speaker);
-        let url = if t.url.is_none() || tones == t.tones {
-            t.url.clone()
-        } else {
-            // The same speaker may have recorded the same syllable with the other tone.
-            self.voices.pool.iter().find(|p| p.speaker == t.speaker && p.syl == t.syl && p.tones == tones)?.url.clone()
-        };
-        let clip = Clip { text: t.w.clone(), syl: t.syl.iter().cloned().zip(tones.iter().copied()).collect(), url };
-        let recorded = clip.url.is_some();
-        let play = Play::one(clip);
-        Some(match voice {
-            Some(n) if !recorded => play.voice(Voice::Computer(n)),
-            _ => play,
-        })
-    }
-    /// The sound of the right answer, then the sound of the answer that was chosen.
+    /// The recording of the right answer, then the same speaker with the tone that was chosen,
+    /// when the list has such a word.
     fn both(&self) -> Option<Play> {
         let t = self.trial();
-        let chosen = self.chosen.filter(|c| *c != t.tone())?;
-        let (a, b) = (self.sound(t, &t.tones)?, self.sound(t, &t.tones_with(chosen))?);
-        Some(Play { voice: a.voice, ..Play::many([a.clips, b.clips].concat()) })
+        let tones = t.tones_with(self.chosen.filter(|c| *c != t.tone())?);
+        let other = self.voices.pool.iter().find(|p| p.speaker == t.speaker && p.syl == t.syl && p.tones == tones)?;
+        Some(Play::many(vec![clip(t), clip(other)]))
     }
     fn say(&mut self, cx: &mut Cx<Msg>, i: usize, rate: f32) {
-        let Some(play) = self.trials.get(i).and_then(|t| self.sound(t, &t.tones)) else { return };
-        self.speaker.play(cx, play.rate(rate), Msg::Sound);
+        let Some(t) = self.trials.get(i) else { return };
+        self.speaker.play(cx, Play::one(clip(t)).rate(rate), Msg::Sound);
     }
     fn ask(&mut self, cx: &mut Cx<Msg>) {
         self.chosen = None;
         self.pen = Pen::default();
         self.speaker = Speaker::default();
         self.say(cx, self.run.at(), 1.0);
-    }
-    fn find_example(&mut self, env: &Env) {
-        self.example = None;
-        if self.run.stage == Stage::Told && self.trial().w.is_empty() {
-            let syl = self.trial().syls();
-            let fits = |e: &&LexEntry| e.w.chars().count() == 1 && parse_zhuyin(&e.zy).is_some_and(|s| s == syl);
-            // A word the learner has on the list is a better example than another one.
-            let known = |e: &&LexEntry| fits(e) && env.word(&e.w).is_some();
-            self.example = env.lex.iter().find(known).or_else(|| env.lex.iter().find(fits)).cloned();
-        }
     }
     /// Right answers and all answers for each tone of this round.
     pub fn by_tone(&self) -> [(usize, usize); 5] {
@@ -134,23 +108,15 @@ impl Applet for App {
         slug: "tone-id-drill",
         title: "Tone ID drill",
         how: "Listen and press the tone you hear. The pictures on the buttons show how the voice moves: up is high, down is low. In words of two syllables, listen to the second one.",
-        packs: &["tones", "sounds"],
+        packs: &[],
         states: &["idle", "playing", "choosing", "feedback", "done", "error"],
-        note: "The computer voices are made on your device. They show the tones clearly, but they do not sound like a person.",
+        note: "",
     };
     const CSS: &'static str = include_str!("style.css");
 
     fn init(cx: &mut Cx<Msg>, saved: Option<Value>) -> Result<Self, Fault> {
         let voices = Voices::new(&cx.env)?;
-        let mut app = App {
-            voices,
-            run: Run::default(),
-            trials: vec![],
-            chosen: None,
-            speaker: Speaker::default(),
-            example: None,
-            pen: Pen::default(),
-        };
+        let mut app = App { voices, run: Run::default(), trials: vec![], chosen: None, speaker: Speaker::default(), pen: Pen::default() };
         if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok())
             && s.trials.len() == s.run.ids.len()
             && s.trials.iter().all(|t| app.voices.pool.contains(t))
@@ -158,7 +124,6 @@ impl Applet for App {
             (app.run, app.trials, app.chosen) = (s.run, s.trials, s.chosen);
             app.speaker.plays = s.replays;
             app.run.resume(cx.now);
-            app.find_example(&cx.env);
         }
         Ok(app)
     }
@@ -167,6 +132,9 @@ impl Applet for App {
         match msg {
             Msg::Start => {
                 let weak = weakest(&cx.store, cx.env.meta.slug, &mut cx.rng);
+                if self.voices.pool.is_empty() {
+                    return;
+                }
                 let before = self.trials.last().map(|t| t.speaker.clone()).unwrap_or_default();
                 self.trials = self.voices.round(&mut cx.rng, &weak, &before);
                 self.run = Run::start(self.trials.iter().map(|t| t.id.clone()).collect(), cx.now);
@@ -192,18 +160,14 @@ impl Applet for App {
                 let right = chosen == t.tone();
                 self.chosen = Some(chosen);
                 let ms = self.run.judge(cx, if right { Mark::Right } else { Mark::Wrong }, &format!("opt-{i}"));
-                let mut r = Scored::new(&t.id).right(right).ms(ms).skill(Skill::Tone);
-                if !t.w.is_empty() {
-                    r = r.word(&t.w);
-                }
+                let mut r = Scored::new(&t.id).right(right).ms(ms).word(&t.w).skill(Skill::Tone);
                 if !right {
                     r = r.error(ErrorType::Tone);
                 }
                 r = r.with("expected", t.tone()).with("chosen", chosen);
-                cx.result(r.with("voice", t.speaker.as_str()).with("replays", self.speaker.replays()));
+                cx.result(r.with("speaker", t.speaker.as_str()).with("replays", self.speaker.replays()));
                 cx.hush();
                 self.speaker.on = false;
-                self.find_example(&cx.env);
                 if !cx.still {
                     self.pen.draw(RIGHT, cx.now, 380.0);
                 }
@@ -228,9 +192,13 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
-            Stage::Idle => start("You hear a syllable. Press the tone it has. The voice changes every time.", Msg::Start)
-                .mark(vx, "調", "ㄉㄧㄠˋ", "tone")
-                .view(),
+            Stage::Idle => {
+                let s = start("You hear a word. Press the tone it has. The speaker changes every time.", Msg::Start);
+                let s = s.mark(vx, "調", "ㄉㄧㄠˋ", "tone");
+                let none = self.voices.pool.is_empty();
+                if none { s.closed("No word of this list has a recording of a person yet, so there is nothing to listen to.") } else { s }
+                    .view()
+            }
             Stage::Done => self.result(vx),
             Stage::Ask => self.question(),
             Stage::Told => self.answer(vx),
@@ -260,21 +228,12 @@ impl Applet for App {
 }
 
 impl App {
-    /// Who is speaking. A computer voice is always called one.
+    /// Who is speaking.
     fn who(&self) -> Node<Msg> {
         if self.speaker.failed {
-            return self.speaker.voice();
+            return self.speaker.problem();
         }
-        let t = self.trial();
-        let label = self.voices.speaker(&t.speaker).map_or("", |s| s.label.as_str());
-        p(match (t.url.is_some(), self.speaker.source) {
-            (true, None | Some(Source::Recording)) => format!("Recording: {label}"),
-            (true, Some(Source::System)) => "The recording could not be played. This is your device's voice.".into(),
-            (true, Some(Source::Computer)) => "The recording could not be played. This is a computer voice.".into(),
-            (false, _) if label.to_lowercase().contains("computer") => label.to_string(),
-            (false, _) => format!("Computer voice: {label}"),
-        })
-        .class("voice")
+        p(format!("Recording: {}", self.trial().speaker)).class("voice")
     }
 
     fn buttons(&self, told: bool) -> Node<Msg> {
@@ -315,24 +274,11 @@ impl App {
         scene(self.run.strip(), body, dock("Play it as often as you like.", vec![slow]))
     }
 
-    /// What was said: the word in practice cells, or a syllable with a common word for it.
+    /// What was said, in practice cells and with its meaning.
     fn said(&self, vx: &Vx) -> Node<Msg> {
         let t = self.trial();
-        let syl = t.syls();
-        let ruby = vx.ruby.always();
-        if !t.w.is_empty() {
-            let en = vx.env.gloss(&Tok::new(&t.w));
-            return span().class("said word").kid(zh::cells(&t.w, &syl, ruby).class("small")).kid(span().class("en").text(en));
-        }
-        let read = draw::reading(&syl, ruby);
-        span().class("said").kid(span().class("sound").text(read)).kid(match &self.example {
-            Some(e) => {
-                // The reading stands above, so it is not repeated beside the character.
-                let word = zh::line(&[Tok::new(&e.w)]).ruby(Ruby::None).view(vx);
-                span().class("en").text("as in ").kid(word).kid(span().text(e.en.clone()))
-            }
-            None => empty(),
-        })
+        let cells = zh::cells(&t.w, &t.syls(), vx.ruby.always()).class("small");
+        span().class("said").kid(cells).kid(span().class("en").text(t.en.clone()))
     }
 
     fn answer(&self, vx: &Vx) -> Node<Msg> {
@@ -382,15 +328,10 @@ impl App {
             self.trials.iter().zip(&self.run.marks).enumerate().filter(|(_, (t, m))| **m != Mark::Right && seen.insert(t.id.clone()));
         let rows = missed.map(|(i, (t, _))| {
             let read = t.syls().iter().map(Syl::pinyin).collect::<Vec<_>>().join(" ");
-            let what = if t.w.is_empty() {
-                span().class("sound").text(draw::reading(&t.syls(), vx.ruby.always()))
-            } else {
-                screen::word_row(vx, &t.w, &vx.env.gloss(&Tok::new(&t.w)))
-            };
             span()
                 .class("row grow")
                 .kid(self.speaker.small(&format!("Play {read}"), Msg::Replay(i)))
-                .kid(span().class("grow").kid(what))
+                .kid(span().class("grow").kid(screen::word_row(vx, &t.w, &t.en)))
                 .kid(span().text(name(t.tone())))
         });
         end(&self.run, Msg::Start)

@@ -60,11 +60,6 @@ pub fn shape<M>(tones: &[u8]) -> Node<M> {
     svg(48.0, 36.0).class("shape").hidden_from_readers().kid(sv("path").attr("d", d))
 }
 
-/// The syllables in writing, for example "ㄇㄚˇ" or "mǎ".
-pub fn reading(syl: &[Syl], ruby: Ruby) -> String {
-    syl.iter().map(|s| if ruby == Ruby::Pinyin { s.pinyin() } else { s.zhuyin() }).collect::<Vec<_>>().join(" ")
-}
-
 /// The sound on five lines. `yours` is a wrong answer, drawn with dashes. It differs from the
 /// sound only in the last syllable.
 pub fn chart<M>(tones: &[u8], yours: Option<&[u8]>, pen: &Pen) -> Node<M> {

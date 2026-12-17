@@ -1,12 +1,35 @@
 use a013_tone_pair_drill::words::{Entry, Pair, ROUND, label};
 use a013_tone_pair_drill::*;
-use ts_kit::audio::synth;
-use ts_kit::host::{TestHost, shared_checks};
+use ts_kit::host::{TestHost, recorded, shared_checks_with};
 use ts_kit::lang::sandhi::Rule;
-use ts_kit::packs::SoundPack;
 use ts_kit::prelude::*;
 
 type Host = TestHost<App>;
+
+/// The words of the list that fit, each recorded by two people. With `some`, every so many.
+fn list(some: usize) -> Value {
+    let mut c = recorded(usize::MAX);
+    let items = c["vocab"]["items"].as_array_mut().unwrap();
+    items.retain(|w| w["hanzi"].as_str().unwrap().chars().count() == 2);
+    let mut n = 0;
+    items.retain(|w| {
+        n += 1;
+        n % some == 0 || w["hanzi"] == "水果"
+    });
+    for w in items {
+        let silence = w["audio"][0]["url"].as_str().unwrap().to_string();
+        let one = |s| json!({ "speaker": format!("Speaker {s}"), "url": format!("{silence}#{s}-{}", w["hanzi"].as_str().unwrap()) });
+        w["audio"] = (1..=2).map(one).collect();
+    }
+    // The list has no word with 一 or 不, so these come from the dictionary.
+    let silence = c["vocab"]["items"][0]["audio"][0]["url"].clone();
+    for w in ["你好", "一樣", "一起", "不是", "不用"] {
+        let item = json!({ "id": format!("x-{w}"), "hanzi": w, "gloss": "", "audio": [
+            { "speaker": "Speaker 1", "url": silence }, { "speaker": "Speaker 2", "url": silence }] });
+        c["vocab"]["items"].as_array_mut().unwrap().push(item);
+    }
+    c
+}
 
 fn pick(h: &mut Host, p: Pair) {
     h.click_id(&format!("pair-{}", label(p)));
@@ -56,8 +79,6 @@ fn play(h: &mut Host) {
         } else if n % 3 == 2 {
             pick(h, wrong(&e));
             h.settle(3000.0);
-            h.key("b");
-            h.settle(5000.0);
             h.click("Play the word");
             h.settle(3000.0);
             h.click_id("next");
@@ -80,12 +101,12 @@ fn play(h: &mut Host) {
 
 #[test]
 fn shared() {
-    shared_checks::<App>(play);
+    shared_checks_with::<App>(list(5), play);
 }
 
 #[test]
 fn the_grid_covers_every_tone_pair_with_a_neutral_second_syllable() {
-    let mut h = Host::new();
+    let mut h = Host::with(list(1));
     h.click("Start");
     let cells: Vec<String> = h.controls().into_iter().filter(|c| c.len() == 3 && c.contains('-')).collect();
     let all: Vec<String> = (1..=4).flat_map(|a| (1..=5).map(move |b| label([a, b]))).collect();
@@ -104,7 +125,7 @@ fn the_grid_covers_every_tone_pair_with_a_neutral_second_syllable() {
 /// Goes through every word of the packs that changes a tone.
 #[test]
 fn feedback_shows_dictionary_and_spoken_tones_for_every_word_that_changes() {
-    let mut h = Host::new();
+    let mut h = Host::with(list(1));
     let mut left: BTreeSet<String> = h.app().words.all.iter().filter(|e| e.citation != e.spoken).map(|e| e.w.clone()).collect();
     let all = left.clone();
     for c in ["一", "不"] {
@@ -133,7 +154,7 @@ fn feedback_shows_dictionary_and_spoken_tones_for_every_word_that_changes() {
 #[test]
 fn ni_hao_counts_as_spoken_2_3() {
     for (answer, right) in [([2, 3], true), ([3, 3], false)] {
-        let mut h = Host::new();
+        let mut h = Host::with(list(1));
         h.click("Start");
         // 你好 is in the first round of every learner.
         while h.app().entry().w != "你好" {
@@ -141,7 +162,6 @@ fn ni_hao_counts_as_spoken_2_3() {
             pick(&mut h, p);
             h.key("Enter");
         }
-        assert_eq!(h.played.last().unwrap().clips[0].syl, [("ni".to_string(), 2), ("hao".to_string(), 3)], "the voice says 2-3");
         pick(&mut h, answer);
         assert_eq!(h.last().correct, Some(right));
         let d = h.last().detail.as_ref().unwrap();
@@ -152,23 +172,12 @@ fn ni_hao_counts_as_spoken_2_3() {
     }
 }
 
-/// The tones worked out by the rules are the ones written in the pack, for every word.
-#[test]
-fn spoken_tones_agree_with_the_pack() {
-    let h = Host::new();
-    let pack: SoundPack = h.env().pack("sounds").unwrap();
-    for p in &pack.pairs {
-        let e = h.app().words.get(&p.w).unwrap_or_else(|| panic!("{} is left out", p.w));
-        assert_eq!((e.citation.to_vec(), e.spoken.to_vec()), (p.citation.clone(), p.spoken.clone()), "{}", p.w);
-    }
-    let list = h.env().words.iter().filter(|w| h.app().words.get(&w.w).is_some()).count();
-    assert!(list > 150, "only {list} words of the list are used");
-}
-
 #[test]
 fn a_round_has_ten_words_and_both_kinds_of_change() {
     for seed in 1..=10 {
-        let mut h = Host::with(json!({ "seed": seed }));
+        let mut c = list(1);
+        c["seed"] = json!(seed);
+        let mut h = Host::with(c);
         h.click("Start");
         let of: Vec<Entry> = h.app().trials.iter().map(|t| h.app().words.get(&t.w).unwrap().clone()).collect();
         assert_eq!(of.len(), ROUND);
@@ -185,7 +194,7 @@ fn a_round_has_ten_words_and_both_kinds_of_change() {
 
 #[test]
 fn two_number_keys_answer() {
-    let mut h = Host::new();
+    let mut h = Host::with(list(1));
     h.click("Start");
     let e = h.app().entry().clone();
     let other = e.spoken[0] % 4 + 1;
@@ -210,7 +219,7 @@ fn two_number_keys_answer() {
 
 #[test]
 fn the_dictionary_tone_bends_into_the_spoken_tone() {
-    let mut h = Host::new();
+    let mut h = Host::with(list(1));
     h.click("Start");
     while h.app().entry().rule.is_none() {
         let p = h.app().entry().spoken;
@@ -232,7 +241,7 @@ fn the_dictionary_tone_bends_into_the_spoken_tone() {
 
 #[test]
 fn the_word_is_not_shown_before_the_answer() {
-    let mut h = Host::new();
+    let mut h = Host::with(list(1));
     h.click("Start");
     for _ in 0..ROUND {
         let e = h.app().entry().clone();
@@ -240,10 +249,6 @@ fn the_word_is_not_shown_before_the_answer() {
         pick(&mut h, wrong(&e));
         assert!(h.text().contains(&e.w) && h.text().contains(&e.en));
         assert!(h.text().contains(&format!("Not this one. You chose {}.", label(wrong(&e)))));
-        h.click("Hear both");
-        let p = h.played.last().unwrap();
-        let tones: Vec<Vec<u8>> = p.clips.iter().map(|c| c.syl.iter().map(|s| s.1).collect()).collect();
-        assert_eq!(tones, [e.spoken.to_vec(), wrong(&e).to_vec()]);
         h.key("Enter");
         if h.state() == "feedback" {
             h.click_id("next");
@@ -253,37 +258,35 @@ fn the_word_is_not_shown_before_the_answer() {
 }
 
 #[test]
-fn computer_voices_are_labelled_and_recordings_are_used() {
-    let mut h = Host::new();
+fn only_recordings_are_played_and_the_speaker_is_named() {
+    let mut h = Host::with(list(1));
     h.click("Start");
-    let t = h.app().trial().clone();
-    let Voice::Computer(n) = h.played[0].voice else { panic!("a computer voice was expected") };
-    assert_eq!(synth::voices()[usize::from(n)].id, t.speaker);
-    assert!(h.text().contains("Computer voice"));
-    // Recordings of a host page: for a word of the sound pack, and for a word of the list.
-    let mut h = Host::with(json!({
-        "packs": { "tones": { "version": 1, "speakers": [{ "id": "p", "label": "Speaker 1", "kind": "recorded" }],
-            "clips": [{ "id": "x", "speaker": "p", "w": "你好", "syl": ["ni", "hao"], "tones": [2, 3], "url": "/v/nihao.mp3" }] } },
-        "vocab": { "version": 1, "source": "student", "items": [{ "id": "a", "hanzi": "老師", "gloss": "teacher",
-            "audio": [{ "speaker": "Speaker 2", "url": "/v/laoshi.mp3" }] }] }
-    }));
-    let found = |h: &Host, w: &str| h.app().words.get(w).unwrap().recorded.clone();
-    assert_eq!(found(&h, "你好"), [("Speaker 1".to_string(), "/v/nihao.mp3".to_string())]);
-    assert_eq!(found(&h, "老師"), [("Speaker 2".to_string(), "/v/laoshi.mp3".to_string())]);
-    h.click("Start");
-    while h.app().entry().w != "你好" {
+    for _ in 0..ROUND {
+        let t = h.app().trial().clone();
+        assert_eq!(h.played.last().unwrap().clips[0].url, t.url);
+        assert!(h.shows(&format!("Recording: {}", t.speaker)));
         let p = h.app().entry().spoken;
         pick(&mut h, p);
         h.key("Enter");
     }
-    assert_eq!(h.played.last().unwrap().clips[0].url.as_deref(), Some("/v/nihao.mp3"));
-    h.settle(2000.0);
-    assert!(h.text().contains("Recording: Speaker 1"));
+    // Words without a recording are never asked.
+    let mut h = Host::with(recorded(12));
+    h.click("Start");
+    assert!(h.app().words.all.iter().all(|e| !e.audio.is_empty()) && h.app().words.all.len() <= 12);
+}
+
+#[test]
+fn without_recordings_there_is_nothing_to_start() {
+    let mut h = Host::new();
+    assert!(h.shows("has a recording of a person yet"));
+    assert!(!h.has_id("go"));
+    h.key("Enter");
+    assert!(h.state() == "idle" && h.played.is_empty() && h.errors().is_empty());
 }
 
 #[test]
 fn a_reload_keeps_the_question() {
-    let mut h = Host::new();
+    let mut h = Host::with(list(1));
     h.click("Start");
     let p = h.app().entry().spoken;
     pick(&mut h, p);
@@ -299,7 +302,7 @@ fn a_reload_keeps_the_question() {
 
 #[test]
 fn weak_pairs_come_back_and_leave_room_for_new_ones() {
-    let mut h = Host::new();
+    let mut h = Host::with(list(1));
     h.click("Start");
     let mut missed = BTreeSet::new();
     for _ in 0..ROUND {
