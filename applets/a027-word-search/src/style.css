@@ -1,0 +1,33 @@
+.clue { font-size: 26px; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.mix .rail, .mix .bank { justify-content: center; }
+.mix .rail { min-height: 104px; align-items: center; align-content: center; }
+.mix .tile { min-width: 72px; min-height: 76px; font-size: 44px; line-height: 1.2; }
+.mix .tile.used { min-width: 72px; }
+.mix .bank { min-height: 92px; }
+.light { max-width: 40ch; font-size: 15px; color: var(--muted); text-wrap: balance; }
+
+/* The square. The canvas on top shows the lines and takes the finger; the buttons under it are
+   for the keyboard and for screen readers. */
+.square { position: relative; width: min(100%, 400px, max(264px, 48vh)); container-type: inline-size; }
+.square > .cellsq { display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--grid); background: var(--paper); }
+.sq {
+  display: grid; place-items: center; aspect-ratio: 1; min-width: 0; padding: 0; border: 1px solid color-mix(in srgb, var(--grid) 55%, var(--paper)); background: none;
+  font-family: var(--font-zh); font-size: 10.5cqi; line-height: 1; cursor: pointer;
+}
+.sq.from { background: color-mix(in srgb, var(--accent) 24%, var(--paper)); }
+.sq.hint { background: color-mix(in srgb, var(--warn) 26%, var(--paper)); box-shadow: inset 0 0 0 3px var(--warn); }
+.sq:focus-visible { outline-offset: -3px; z-index: 1; }
+.square > canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.clues { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; width: min(100%, 520px); text-align: start; }
+.clues > li { display: flex; align-items: center; gap: 8px; min-height: 46px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.2; }
+.clues .marks { display: inline-flex; flex: none; }
+.clues .marks > i { flex: none; width: 15px; }
+.clues .marks > i.hint { background: color-mix(in srgb, var(--warn) 26%, var(--paper)); box-shadow: inset 0 0 0 2px var(--warn); }
+.clues .line { font-size: 19px; line-height: 1.4; }
+.clues .w.tap { min-height: 44px; }
+.clues .en { min-width: 0; }
+.find .scene { gap: 10px; }
+.find .dock { min-height: 108px; }
+/* The word that was found in one line, so that the meanings above stay in sight. */
+.find .dock.ok .say { display: flex; align-items: center; gap: 4px 14px; }
+@container applet (max-width: 350px) { .clues { gap: 0 10px; } .clues > li { font-size: 14px; gap: 6px; } .clues .line { font-size: 17px; } .clues .marks > i { width: 13px; } }

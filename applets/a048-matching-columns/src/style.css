@@ -1,0 +1,33 @@
+.wires path { stroke: var(--accent); transform-origin: 0 50%; animation: draw .2s cubic-bezier(.3, .7, .3, 1); }
+.wires path.okc { stroke: var(--ok); }
+/* The learner's wrong line is dotted, so it can be told from the right line without colour. */
+.wires path.badc { stroke: var(--bad); stroke-dasharray: 1 8; }
+.wires path.fix { animation-duration: .45s; }
+@keyframes draw { from { transform: scaleX(0); } }
+.columns .opt { min-height: 76px; width: 100%; padding: 8px 10px 10px; flex-direction: column; gap: 0; font-size: 17px; line-height: 1.25; text-wrap: balance; }
+.columns .opt .cs { font-size: 30px; line-height: 1.35; }
+.columns .opt .zy-text { font-family: var(--font-zh); font-size: 21px; line-height: 1.3; }
+.columns .opt small { line-height: 1.2; }
+.qa .opt { min-height: 88px; }
+.qa .opt .line { font-size: 22px; line-height: 1.5; }
+.qa .opt .line .cs { font-size: 1em; line-height: inherit; }
+/* A joined item has a short stub where the line leaves it. */
+.columns .side .opt.joined { border-color: var(--accent); }
+.columns .side .opt.joined.right { border-color: var(--ok); }
+.columns .side .opt.joined.wrong { border-color: var(--bad); }
+.dock { min-height: 92px; }
+@container applet (max-width: 430px) {
+  .columns .opt { font-size: 16px; }
+  .columns .opt .cs { font-size: 27px; }
+  .qa .opt { padding-inline: 5px; }
+  .qa .opt .line { font-size: 20px; }
+}
+@container applet (max-width: 350px) {
+  .columns .opt { font-size: 15px; padding-inline: 6px; }
+  .columns .opt .zy-text { font-size: 18px; }
+  .qa .opt { padding-inline: 2px; }
+  .qa .opt .n { display: none; }
+  .qa .opt .line { font-size: 18px; }
+  .qa .columns { grid-template-columns: 1fr 28px 1fr; }
+}
+@media (max-height: 640px) { .columns .opt { min-height: 60px; } }
