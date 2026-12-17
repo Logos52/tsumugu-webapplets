@@ -3,7 +3,6 @@
 //!
 //! - [`pitch`] finds the pitch of a recording.
 //! - [`contour`] holds model tone shapes and compares a learner's pitch with them.
-//! - [`synth`] makes Mandarin syllables with a computer voice.
 //! - [`sfx`] makes short game sounds.
 //! - [`wav`] writes and reads 16-bit WAV bytes.
 //!
@@ -13,5 +12,4 @@ pub mod contour;
 mod dsp;
 pub mod pitch;
 pub mod sfx;
-pub mod synth;
 pub mod wav;

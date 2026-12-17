@@ -1,5 +1,5 @@
 use a008_listen_and_pick::*;
-use ts_kit::host::{TestHost, shared_checks};
+use ts_kit::host::{TestHost, recorded, shared_checks_with};
 use ts_kit::prelude::*;
 
 type Host = TestHost<App>;
@@ -28,12 +28,12 @@ fn play(h: &mut Host) {
 
 #[test]
 fn shared() {
-    shared_checks::<App>(play);
+    shared_checks_with::<App>(recorded(24), play);
 }
 
 #[test]
 fn four_options_with_one_right() {
-    let mut h = Host::new();
+    let mut h = Host::with(recorded(24));
     h.click("Start");
     for _ in 0..h.app().run.ids.len() {
         let i = h.app().item.clone();
@@ -73,7 +73,7 @@ fn wrong_options_share_the_tone_or_the_initial() {
 
 #[test]
 fn every_replay_is_counted() {
-    let mut h = Host::new();
+    let mut h = Host::with(recorded(24));
     h.click("Start");
     assert_eq!(h.state(), "playing");
     h.settle(3000.0);
@@ -93,7 +93,7 @@ fn every_replay_is_counted() {
 #[test]
 fn a_short_list_still_gives_four_options() {
     let mut h = Host::with(json!({ "vocab": { "version": 1, "source": "student", "items": [
-        { "id": "a", "hanzi": "買", "zhuyin": "ㄇㄞˇ", "gloss": "to buy" }
+        { "id": "a", "hanzi": "買", "zhuyin": "ㄇㄞˇ", "gloss": "to buy", "audio": [{ "speaker": "x", "url": "x.mp3" }] }
     ]}}));
     h.click("Start");
     assert_eq!(h.app().item.options.len(), 4);
@@ -101,7 +101,7 @@ fn a_short_list_still_gives_four_options() {
 
 #[test]
 fn meanings_instead_of_characters() {
-    let mut h = Host::new();
+    let mut h = Host::with(recorded(24));
     h.click("Meanings");
     h.click("Start");
     let i = h.app().item.clone();
@@ -113,7 +113,7 @@ fn meanings_instead_of_characters() {
 
 #[test]
 fn a_reload_keeps_the_question() {
-    let mut h = Host::new();
+    let mut h = Host::with(recorded(24));
     h.click("Start");
     h.click_id("opt-1");
     h.key("Enter");
@@ -123,4 +123,36 @@ fn a_reload_keeps_the_question() {
     assert_eq!(h.state(), "choosing");
     h.click("Play the word");
     assert_eq!(h.state(), "playing");
+}
+
+#[test]
+fn without_recordings_it_says_so_and_does_not_start() {
+    let mut h = Host::new();
+    assert_eq!(h.state(), "idle");
+    assert!(h.text().contains("No word of this list has a recording of a person yet"));
+    assert!(!h.controls().iter().any(|c| c == "Start"), "{:?}", h.controls());
+    h.key("Enter");
+    assert_eq!(h.state(), "idle");
+    assert!(h.played.is_empty());
+}
+
+#[test]
+fn only_words_with_a_recording_are_asked() {
+    let mut config = recorded(12);
+    for w in config["vocab"]["items"].as_array_mut().unwrap().iter_mut().skip(3) {
+        w["audio"] = json!([]);
+    }
+    let mut h = Host::with(config);
+    h.click("Start");
+    let env = h.env();
+    assert!(h.app().run.ids.len() <= 3);
+    for _ in 0..h.app().run.ids.len() {
+        let w = env.words.iter().find(|w| w.id == h.app().run.id()).unwrap();
+        assert!(!w.audio.is_empty(), "{}", w.w);
+        let wrong = (h.app().item.answer + 1) % 4;
+        let both = env.word(&h.app().item.options[wrong].w).is_some_and(|w| !w.audio.is_empty());
+        h.click_id(&format!("opt-{wrong}"));
+        assert_eq!(h.controls().iter().any(|c| c == "Hear both words"), both);
+        h.key("Enter");
+    }
 }

@@ -952,8 +952,7 @@ pub struct TonePairWord {
     pub spoken: Vec<u8>,
 }
 
-/// A set of clips by several speakers, for listening drills. A clip with a `url` is a
-/// recording. A clip without one is made on the device by the speaker's computer voice.
+/// Recordings by several speakers, for listening drills. The repository has none.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct AudioPack {
     pub version: u32,
@@ -965,8 +964,6 @@ pub struct AudioPack {
 pub struct Speaker {
     pub id: String,
     pub label: String,
-    /// "recorded" or "computer".
-    pub kind: String,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -980,8 +977,8 @@ pub struct Clip {
     pub syl: Vec<String>,
     /// Spoken tones, 1 to 4, or 5 for neutral.
     pub tones: Vec<u8>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub url: Option<String>,
+    /// Address of the recording.
+    pub url: String,
 }
 
 // ---------------------------------------------------------------- components

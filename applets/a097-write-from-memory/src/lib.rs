@@ -1,4 +1,4 @@
-//! Write from memory: the meaning and the sound are given, and the learner writes the
+//! Write from memory: the meaning and the reading are given, and the learner writes the
 //! character without a model. Every stroke is checked as it is written.
 
 use ts_kit::pad::{Did, Fetched, Written};
@@ -44,9 +44,9 @@ impl App {
         &self.items[self.run.at()]
     }
     fn say(&mut self, cx: &mut Cx<Msg>) {
-        let env = cx.env.clone();
-        if let Some(w) = env.word(&self.item().word) {
-            self.speaker.play(cx, Play::one(env.clip_word(w)), Msg::Sound);
+        let clip = cx.env.word(&self.item().word).and_then(|w| cx.env.clip_word(w));
+        if let Some(clip) = clip {
+            self.speaker.play(cx, Play::one(clip), Msg::Sound);
         }
     }
     fn quiz(&self, g: Rc<Glyph>) -> Quiz {
@@ -78,7 +78,7 @@ impl Applet for App {
         no: 97,
         slug: "write-from-memory",
         title: "Write from memory",
-        how: "Read the meaning and the sound, then write the missing character in the square, stroke by stroke. After two wrong tries you see the next stroke.",
+        how: "Read the meaning and the reading, then write the missing character in the square, stroke by stroke. After two wrong tries you see the next stroke.",
         packs: &["strokes", "strokes/index"],
         states: &["idle", "writing", "mistake", "hint", "complete", "done", "error"],
         note: "",
@@ -162,7 +162,7 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
-            Stage::Idle => start("You get the meaning and the sound of a word. Write the missing character from memory.", Msg::Start)
+            Stage::Idle => start("You get the meaning and the reading of a word. Write the missing character from memory.", Msg::Start)
                 .mark(vx, "默", "ㄇㄛˋ", "from memory")
                 .view(),
             Stage::Done => {
@@ -209,7 +209,7 @@ impl App {
             .class("prompt")
             .kid(zh::cells_gap(&w.w, &w.syl, vx.ruby.always(), gap).class("small"))
             .kid(span().class("en").text(w.en.clone()))
-            .kid(self.speaker.small("Play the word", Msg::Play).hotkey("p"));
+            .kid(when(!w.audio.is_empty(), || self.speaker.small("Play the word", Msg::Play).hotkey("p")));
         let pad = match &self.quiz {
             Some(q) => q.view(vx, !told, format!("Write the missing character of {}", w.en), &Under::default(), Msg::Pad),
             None => p("Loading the strokes.").class("muted"),

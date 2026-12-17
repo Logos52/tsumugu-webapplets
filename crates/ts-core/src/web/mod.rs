@@ -435,7 +435,7 @@ impl<A: Applet> Rt<A> {
                     js::win().clear_timeout_with_handle(t);
                 }
             }
-            Effect::Play { what, on } => self.speaker.play(what, online, self.sender(on)),
+            Effect::Play { what, on } => self.speaker.play(what, self.sender(on)),
             Effect::PlayBack { what, on } => self.speaker.play_back(what, self.sender(on)),
             Effect::Hush => self.speaker.hush(),
             Effect::OpenMic { on } => self.recorder.prepare(self.sender(on)),

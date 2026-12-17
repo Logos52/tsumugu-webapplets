@@ -4,26 +4,27 @@
 
 **[Open the applets](https://logos52.github.io/tsumugu-webapplets/)**
 
-Status: 2 of the 114 applets are finished, Listen and pick and Write from memory. The others are being built. The command `cargo xtask check` is not in the repository yet.
+Status: 1 of the 114 applets can be used, Write from memory. Listen and pick is built, but it needs recordings of a person and there are none yet. The others are not finished. The command `cargo xtask check` is not in the repository yet.
 
 - Traditional characters, with zhuyin, pinyin or neither.
 - Stroke order as it is taught in Taiwan.
+- No computer voices. A word is heard only when there is a recording of a person.
 - Free, without an account. Progress stays in the browser, and you can save it as a file.
 - Works with a mouse, a finger or the keyboard, in light and dark.
 
 ## Put an applet on your own page
 
 ```html
-<script type="module" src="https://logos52.github.io/tsumugu-webapplets/listen-and-pick/listen-and-pick.js"></script>
+<script type="module" src="https://logos52.github.io/tsumugu-webapplets/write-from-memory/write-from-memory.js"></script>
 
-<tsumugu-applet-listen-and-pick>
+<tsumugu-applet-write-from-memory>
   <script type="application/json">
     { "ruby": "zhuyin", "learnerId": "mei" }
   </script>
-</tsumugu-applet-listen-and-pick>
+</tsumugu-applet-write-from-memory>
 ```
 
-Each applet is a custom element with its own styles. A frame works too: `<iframe src="…/listen-and-pick/">`.
+Each applet is a custom element with its own styles. A frame works too: `<iframe src="…/write-from-memory/">`.
 
 Settings are JSON. All of them are optional.
 
@@ -40,6 +41,8 @@ Settings are JSON. All of them are optional.
 { "version": 1, "source": "student", "items": [
   { "id": "1", "hanzi": "圖書館", "zhuyin": "ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ", "pinyin": "tú shū guǎn", "gloss": "library" } ] }
 ```
+
+A word of your list can have recordings: `"audio": [{ "speaker": "Mei", "url": "https://example.com/library.mp3" }]`.
 
 The element sends these events. In a frame the same data goes to the parent page with `postMessage`.
 
@@ -87,7 +90,7 @@ The same list as data: [catalog/applets.json](catalog/applets.json). [Why these 
 | 5 | [Confidence-rated recall](https://logos52.github.io/tsumugu-webapplets/confidence-rated-recall/) | Answer, say how sure you are, and see over time how well the two agree. |
 | 6 | [Mastery ladder](https://logos52.github.io/tsumugu-webapplets/mastery-ladder/) | See how far each of your words has come, from seen to used in a sentence. |
 | 7 | [Four-way match board](https://logos52.github.io/tsumugu-webapplets/four-way-match-board/) | Match characters, readings, sounds and meanings on one board. |
-| 8 | [Listen and pick](https://logos52.github.io/tsumugu-webapplets/listen-and-pick/) | Hear a word and pick it from four that are easy to mix up. |
+| 8 | [Listen and pick](https://logos52.github.io/tsumugu-webapplets/listen-and-pick/) | Hear a word and pick it from four that are easy to mix up. Needs recordings. |
 | 9 | [Picture-word card](https://logos52.github.io/tsumugu-webapplets/picture-word-card/) | Learn words for things you can see with a drawing and the sound. |
 | 10 | [Keyword mnemonic builder](https://logos52.github.io/tsumugu-webapplets/keyword-mnemonic-builder/) | Write a sound-alike word and a picture idea that help you remember a word. |
 | 11 | [Snap an object](https://logos52.github.io/tsumugu-webapplets/snap-an-object/) | Take a photo of a thing and get its Chinese name, measure word and sound. |
@@ -191,7 +194,7 @@ The same list as data: [catalog/applets.json](catalog/applets.json). [Why these 
 | 94 | [The eight strokes of 永](https://logos52.github.io/tsumugu-webapplets/eight-strokes-of-yong/) | Practise the eight basic brush strokes found in 永. |
 | 95 | [Script comparison](https://logos52.github.io/tsumugu-webapplets/script-comparison/) | See a character in regular, running, cursive, clerical and seal script. |
 | 96 | [Brush-stroke replay](https://logos52.github.io/tsumugu-webapplets/brush-replay/) | Watch how the brush presses and lifts, then imitate it. |
-| 97 | [Write from memory](https://logos52.github.io/tsumugu-webapplets/write-from-memory/) | See the meaning and the sound, and write the character without a model. |
+| 97 | [Write from memory](https://logos52.github.io/tsumugu-webapplets/write-from-memory/) | See the meaning and the reading, and write the character without a model. |
 | 98 | [Listen and write](https://logos52.github.io/tsumugu-webapplets/listen-and-write/) | Hear a word and write its characters by hand. |
 | 99 | [Delayed recall writing](https://logos52.github.io/tsumugu-webapplets/delayed-recall-writing/) | Write a character again later today and on later days. |
 | 100 | [Write the missing character](https://logos52.github.io/tsumugu-webapplets/missing-character/) | Write the character that is missing from a word or sentence. |

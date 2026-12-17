@@ -3,13 +3,12 @@
 use ts_audio::contour::Segment;
 use ts_core::prelude::*;
 
-/// A play button that knows whether it is playing, which voice spoke and how often it was
-/// pressed. The applet keeps it, plays with [`Speaker::play`], and passes every [`Sound`]
-/// message to [`Speaker::hear`].
+/// A play button that knows whether it is playing and how often it was pressed. The applet
+/// keeps it, plays with [`Speaker::play`], and passes every [`Sound`] message to
+/// [`Speaker::hear`]. Show it only when `Env::clip_word` gives a recording.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Speaker {
     pub on: bool,
-    pub source: Option<Source>,
     /// Times played for the item on the screen.
     pub plays: u32,
     /// The clip that is playing, when several are played in a row.
@@ -20,7 +19,7 @@ pub struct Speaker {
 impl Speaker {
     /// Start of a new item.
     pub fn reset(&mut self) {
-        *self = Speaker { source: self.source, ..Speaker::default() };
+        *self = Speaker::default();
     }
     pub fn play<M: 'static>(&mut self, cx: &mut Cx<M>, what: Play, wrap: impl Fn(Sound) -> M + 'static) {
         self.plays += 1;
@@ -36,7 +35,7 @@ impl Speaker {
     /// Returns true when the sound has just ended.
     pub fn hear(&mut self, s: &Sound) -> bool {
         match s {
-            Sound::Started(v) => self.source = Some(*v),
+            Sound::Started => {}
             Sound::At(i) => self.clip = *i,
             Sound::Ended => {
                 self.on = false;
@@ -66,16 +65,9 @@ impl Speaker {
     fn round<M>(&self, name: &str, m: M) -> Node<M> {
         button().class("speaker").class_if(self.on, "on").aria(name.to_string()).kid(icon("sound")).on_click(m)
     }
-    /// Says which voice spoke, so nobody takes a computer voice for a person.
-    pub fn voice<M>(&self) -> Node<M> {
-        p(match (self.failed, self.source) {
-            (true, _) => "The sound could not be played. Press the button to try again.",
-            (_, Some(Source::Recording)) => "Recording of a person",
-            (_, Some(Source::System)) => "Your device's voice",
-            (_, Some(Source::Computer)) => "Computer voice",
-            (_, None) => "",
-        })
-        .class("voice")
+    /// What to say when the recording could not be played.
+    pub fn problem<M>(&self) -> Node<M> {
+        when(self.failed, || p("The sound could not be played. Press the button to try again.").class("voice"))
     }
 }
 

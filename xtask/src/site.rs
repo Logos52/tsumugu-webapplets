@@ -152,18 +152,25 @@ fn gallery(all: &[Entry], missing: &[&str]) -> String {
         }
         body.push_str("</div></section>\n");
     }
-    let first =
-        |slug: &str| all.iter().find(|e| e.slug == slug).map_or(String::new(), |e| format!(r#"<a href="./{slug}/">{}</a>"#, e.title));
+    // Only applets that can be used at once.
+    let first: Vec<String> = ["guided-tracing", "sentence-unjumble", "four-way-match-board", "write-from-memory"]
+        .iter()
+        .filter_map(|slug| all.iter().find(|e| e.slug == *slug && e.label.is_none() && !missing.contains(slug)))
+        .take(3)
+        .map(|e| format!(r#"<a href="./{}/">{}</a>"#, e.slug, esc(&e.title)))
+        .collect();
+    let first = match first.split_last() {
+        Some((last, [])) => format!("<p>New here? Try {last}.</p>"),
+        Some((last, rest)) => format!("<p>New here? Try {} or {last}.</p>", rest.join(", ")),
+        None => String::new(),
+    };
     let head = format!(
         r#"<header class="top">{}<div><h1>Tsumugu web applets</h1>
 <p>{} short exercises for learning Chinese as it is used in Taiwan. They run in your browser, they are free, and they need no account.</p>
-<p>New here? Try {}, {} and {}.</p></div></header>
+{first}</div></header>
 <fieldset class="pick"><legend>Show</legend>{pick}</fieldset>"#,
         cell("練", "ㄌㄧㄢˋ"),
-        all.len(),
-        first("listen-and-pick"),
-        first("guided-tracing"),
-        first("sentence-unjumble")
+        all.len()
     );
     let foot = format!(
         r#"<footer><p>Every applet is a small program written in Rust. It keeps your progress in this browser and sends it nowhere.</p>

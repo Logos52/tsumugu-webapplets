@@ -178,11 +178,9 @@ impl Shell {
                 did.effects.push(focus("ts-card"));
             }
             ShellMsg::CardSay => {
-                if let (Open::Card(t), Some(env)) = (&self.open, env) {
-                    let clip = match env.word(&t.w) {
-                        Some(w) if t.zy.is_none() => env.clip_word(w),
-                        _ => env.clip(&[tok_of(t)]),
-                    };
+                if let (Open::Card(t), Some(env)) = (&self.open, env)
+                    && let Some(clip) = env.clip(&[tok_of(t)])
+                {
                     did.effects.push(Effect::Play { what: Play::one(clip), on: std::rc::Rc::new(|_| None) });
                 }
             }
@@ -341,7 +339,9 @@ impl Shell {
                         ((wide - 124.0) / (t.w.chars().count() as f32 * if show == Ruby::Zhuyin { 1.46 } else { 1.0 })).clamp(30.0, 54.0)
                     )),
                     div().class("tools").kids([
-                        button().class("tool").aria(format!("Hear {}", t.w)).hotkey("h").kid(icon("sound")).on_click(ShellMsg::CardSay),
+                        when(mine.is_some_and(|w| !w.audio.is_empty()), || {
+                            button().class("tool").aria(format!("Hear {}", t.w)).hotkey("h").kid(icon("sound")).on_click(ShellMsg::CardSay)
+                        }),
                         button().class("tool").aria("Close").kid(icon("close")).on_click(ShellMsg::Close),
                     ]),
                 ]),

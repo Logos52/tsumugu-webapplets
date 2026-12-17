@@ -28,7 +28,7 @@ web-sys = { workspace = true, features = [
   "MediaRecorder", "MediaRecorderOptions", "MediaStream", "MediaStreamAudioSourceNode", "MediaStreamConstraints",
   "MediaStreamTrack", "MessageEvent", "MouseEvent", "Navigator", "Node", "NodeList", "Path2d", "Performance", "PointerEvent",
   "Headers", "RequestInit", "Response", "ScrollIntoViewOptions", "ScrollLogicalPosition", "ShadowRoot", "ShadowRootInit", "ShadowRootMode",
-  "SpeechSynthesis", "SpeechSynthesisEvent", "SpeechSynthesisUtterance", "SpeechSynthesisVoice", "Storage", "StorageEvent",
-  "Text", "TouchEvent", "Url", "VisibilityState", "Window", "CanvasWindingRule", "BlobEvent", "SpeechSynthesisErrorEvent",
+  "Storage", "StorageEvent",
+  "Text", "TouchEvent", "Url", "VisibilityState", "Window", "CanvasWindingRule", "BlobEvent",
   "RecordingState", "ResizeObserver", "DomTokenList", "HtmlScriptElement",
 ] }

@@ -274,13 +274,7 @@ impl<A: Applet> TestHost<A> {
             Effect::Cancel(id) => self.due.retain(|(_, _, d)| !matches!(d, Due::Msg(i, _) if *i == id)),
             Effect::Play { what, on } => {
                 self.hush();
-                self.at(
-                    0.0,
-                    Due::Sound(
-                        Sound::Started(if what.clips.iter().all(|c| c.url.is_some()) { Source::Recording } else { Source::Computer }),
-                        on.clone(),
-                    ),
-                );
+                self.at(0.0, Due::Sound(Sound::Started, on.clone()));
                 let mut t = 0.0;
                 for (i, c) in what.clips.iter().enumerate() {
                     self.at(t, Due::Sound(Sound::At(i), on.clone()));
@@ -291,7 +285,7 @@ impl<A: Applet> TestHost<A> {
             }
             Effect::PlayBack { what, on } => {
                 self.hush();
-                self.at(0.0, Due::Sound(Sound::Started(Source::Recording), on.clone()));
+                self.at(0.0, Due::Sound(Sound::Started, on.clone()));
                 self.at(f64::from(what.seconds()) * 1000.0, Due::Sound(Sound::Ended, on));
                 self.played_back += 1;
             }
@@ -883,6 +877,24 @@ impl<A: Applet> TestHost<A> {
 /// keys, typing, drags and strokes. Its steps are written to `play.json` for the browser check.
 #[track_caller]
 pub fn shared_checks<A: Applet>(play: impl Fn(&mut TestHost<A>)) {
+    shared_checks_with(json!({}), play);
+}
+
+/// A configuration with the first `n` words of `packs/vocab.json`, each with a recording: a
+/// twentieth of a second of silence. For the tests of exercises with sound.
+pub fn recorded(n: usize) -> Value {
+    let url = format!("data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA{}", "gICA".repeat(133));
+    let mut list: Value = serde_json::from_str(&read_pack("vocab.json").expect("packs/vocab.json")).expect("vocab.json is JSON");
+    let items = list["items"].as_array_mut().expect("the list has items");
+    items.truncate(n);
+    for w in items {
+        w["audio"] = json!([{ "speaker": "test", "url": url }]);
+    }
+    json!({ "vocab": list })
+}
+
+/// Like [`shared_checks`], with a configuration for the session that is played.
+pub fn shared_checks_with<A: Applet>(config: Value, play: impl Fn(&mut TestHost<A>)) {
     let m = A::META;
     assert!((1..=114).contains(&m.no));
     assert!(!m.slug.is_empty() && m.slug.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-'), "slug {:?}", m.slug);
@@ -919,7 +931,7 @@ pub fn shared_checks<A: Applet>(play: impl Fn(&mut TestHost<A>)) {
     let h = TestHost::<A>::with(json!({"locale": "xx"}));
     assert_eq!(h.errors()[0].code, ErrorCode::BadConfig);
     // A whole session. The state then goes through a reload and through the exported file.
-    let mut h = TestHost::<A>::new();
+    let mut h = TestHost::<A>::with(config);
     play(&mut h);
     assert!(h.errors().is_empty(), "applet:error during play: {:?}", h.errors());
     if m.states.contains(&"done") {
@@ -948,9 +960,9 @@ fn read_pack(path: &str) -> Option<String> {
     std::fs::read_to_string(root().join("packs").join(path)).ok()
 }
 
-/// About how long the computer voice speaks.
+/// About how long a recording takes.
 pub fn clip_ms(c: &Clip, rate: f32) -> f64 {
-    280.0 * c.syl.len().max(1) as f64 / f64::from(rate.max(0.1))
+    280.0 * c.text.chars().count().max(1) as f64 / f64::from(rate.max(0.1))
 }
 
 /// Every element with the path that leads to it, in reading order.
@@ -1039,5 +1051,32 @@ impl<A: Applet> Drop for TestHost<A> {
         {
             panic!("the applet asked for {:?}", self.network);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The owner of this project wants no computer voices: neither made by the applets nor
+    /// spoken by the device.
+    #[test]
+    fn nothing_uses_the_speech_of_the_device() {
+        fn look(dir: &std::path::Path, found: &mut Vec<String>) {
+            for f in std::fs::read_dir(dir).expect("a folder of the repository").flatten() {
+                let p = f.path();
+                if p.is_dir() && f.file_name() != "target" {
+                    look(&p, found);
+                } else if p.extension().is_some_and(|e| e == "rs" || e == "toml") {
+                    let t = std::fs::read_to_string(&p).unwrap_or_default().to_lowercase().replace(['_', '-'], "");
+                    if t.contains(&["speech", "synthesis"].concat()) {
+                        found.push(p.display().to_string());
+                    }
+                }
+            }
+        }
+        let mut found = vec![];
+        ["applets", "crates"].iter().for_each(|d| look(&root().join(d), &mut found));
+        assert!(found.is_empty(), "{found:?}");
     }
 }
