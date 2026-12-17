@@ -77,7 +77,7 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | `Columns` | join two columns with lines |
 | `Typed` | a text field with a zhuyin keyboard |
 | `diff::..` | check a typed answer and show what was wrong |
-| `Speaker`, `Recorder`, `Ears` | play, record, recognise speech |
+| `Speaker`, `Recorder`, `Ears` | play a recording, record the learner, recognise speech |
 | `Glyphs`, `Pad`, `Player`, `Quiz` | stroke data, drawing, showing the strokes, checking them |
 | `pick::..` | words for a round (words that went badly come first), wrong answers that are easy to mix up |
 | `review::..` | dates of the next review, shared by all applets |
@@ -119,10 +119,15 @@ Attributes the runtime understands, for parts of your own:
 
 **Controls**
 1. Everything works with a mouse, with a finger and with the keyboard alone. A control is a `btn`, `button`, `field` or a part from the kit. A canvas needs an `.aria(..)` text, and everything that can be done on it must also be possible from the keyboard or with a control beside it.
-2. Enter presses the main button: give it `.hotkey("Enter")` and `.focus_here()`. Options use the number keys. The space bar plays the sound.
+2. Enter presses the main button: give it `.hotkey("Enter")` and `.focus_here()`. Options use the number keys. The space bar plays the recording, when there is one.
 3. Controls are at least 44 px high and wide. The layout works at 320 px width without scrolling sideways, and at 1100 px.
 4. Colour never carries a result alone. Add a word or a mark.
 5. Anything that moves by itself stops when `still` is true, except stroke playback.
+
+**Sound**
+1. No computer voices: never make speech in the program, and never use the speech of the device or the browser. A test fails when a source file names that interface.
+2. `env.clip_word(w)` gives the recording of a word, or nothing. Show a play button only when there is one. An exercise must make sense without it.
+3. An exercise that cannot do without sound says so on its first screen, with `start(..).closed(..)` in place of the button. Its tests use `host::recorded(n)` and `shared_checks_with(..)`.
 
 **State**
 1. `save` keeps everything that is needed to go on after a reload: the round, the item on the screen with its options, what was typed. `init` restores it. Check saved data against the packs, because they may have changed.

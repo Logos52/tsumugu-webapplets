@@ -22,7 +22,7 @@ Each one uses only the ones above it.
 | `ts-lang` | zhuyin and pinyin, tone changes, the dictionary, comparing answers, the zhuyin keyboard | no |
 | `ts-sched` | dates of reviews (FSRS-6), rounds, levels, choice of the next item | no |
 | `ts-ink` | matching a drawn stroke with its model, brush outlines, grids, printable pages | no |
-| `ts-audio` | pitch of a recording, tone shapes, computer voices, game sounds | no |
+| `ts-audio` | pitch of a recording, tone shapes, game sounds | no |
 | `ts-core` | the runtime: what an applet is, the screen as data, the frame around every applet | only in `web/` |
 | `ts-kit` | parts that many applets use: tiles, options, a writing square, a round with its score | no |
 
@@ -55,7 +55,7 @@ The comparison with macroquad, Bevy, Leptos and Dioxus is not finished. Its numb
 
 ## Sound
 
-A word is played from a recording when the word list has one. Otherwise the device's Mandarin voice for Taiwan reads it, when there is one. Otherwise a small synthesizer in `ts-audio` makes the syllables. The screen says which of the three is speaking. The synthesizer is also used where the voice has to change on purpose, as in listening for tones.
+There are no computer voices: none made by this project, and not the speech of the device either. A word is heard only when the word list has a recording of a person. Without one there is no play button, and an exercise that needs sound says that it has no recordings. The game sounds are short tones made in `ts-audio`.
 
 ## What is kept, and where
 

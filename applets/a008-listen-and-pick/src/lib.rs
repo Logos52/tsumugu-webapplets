@@ -35,6 +35,10 @@ impl Choice {
     }
 }
 
+fn recorded(w: &Word) -> bool {
+    !w.audio.is_empty()
+}
+
 #[derive(Serialize, Deserialize)]
 struct Saved {
     show: Show,
@@ -65,15 +69,11 @@ pub enum Msg {
 }
 
 impl App {
-    fn clip(&self, env: &Env, c: &Choice) -> Clip {
-        match env.word(&c.w) {
-            Some(w) => env.clip_word(w),
-            None => env.clip(&[Tok::new(&c.w)]),
-        }
+    fn clip(&self, env: &Env, option: usize) -> Option<Clip> {
+        env.clip_word(env.word(&self.item.options.get(option)?.w)?)
     }
     fn say(&mut self, cx: &mut Cx<Msg>, rate: f32) {
-        let Some(c) = self.item.options.get(self.item.answer) else { return };
-        let clip = self.clip(&cx.env, c);
+        let Some(clip) = self.clip(&cx.env, self.item.answer) else { return };
         self.comparing = false;
         self.speaker.play(cx, Play::one(clip).rate(rate), Msg::Sound);
     }
@@ -109,9 +109,6 @@ impl Applet for App {
     };
 
     fn init(cx: &mut Cx<Msg>, saved: Option<Value>) -> Result<Self, Fault> {
-        if cx.env.words.is_empty() {
-            return Err(Fault::pack("vocab", "it has no words with a reading"));
-        }
         let mut app = App {
             show: cx.env.option("show", Show::default()),
             run: Run::default(),
@@ -131,7 +128,10 @@ impl Applet for App {
         match msg {
             Msg::Show(s) => self.show = s,
             Msg::Start => {
-                let words = pick::words(cx, ROUND, |_| true);
+                let words = pick::words(cx, ROUND, recorded);
+                if words.is_empty() {
+                    return;
+                }
                 self.run = Run::start(words.into_iter().map(|w| w.id).collect(), cx.now);
                 self.ask(cx);
             }
@@ -158,11 +158,11 @@ impl Applet for App {
                 self.speaker.on = false;
             }
             Msg::Compare => {
-                let Some(i) = self.item.chosen else { return };
-                let of = &self.item.options;
-                let clips = vec![self.clip(&cx.env, &of[self.item.answer]), self.clip(&cx.env, &of[i])];
-                self.speaker.play(cx, Play::many(clips), Msg::Sound);
-                self.comparing = true;
+                let both = [Some(self.item.answer), self.item.chosen].map(|i| self.clip(&cx.env, i?));
+                if let [Some(a), Some(b)] = both {
+                    self.speaker.play(cx, Play::many(vec![a, b]), Msg::Sound);
+                    self.comparing = true;
+                }
             }
             Msg::Next => {
                 if !self.run.next(cx, json!({ "show": self.show })) {
@@ -174,16 +174,22 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
-            Stage::Idle => start("You hear a word. Find it among four words that sound alike.", Msg::Start)
-                .mark(vx, "聽", "ㄊㄧㄥ", "listen")
-                .kid(choice(
-                    "The options show",
-                    vec![
-                        ("Characters".into(), self.show == Show::Characters, Msg::Show(Show::Characters)),
-                        ("Meanings".into(), self.show == Show::Meanings, Msg::Show(Show::Meanings)),
-                    ],
-                ))
-                .view(),
+            Stage::Idle => {
+                let first =
+                    start("You hear a word. Find it among four words that sound alike.", Msg::Start).mark(vx, "聽", "ㄊㄧㄥ", "listen");
+                if !vx.env.words.iter().any(recorded) {
+                    return first.closed("No word of this list has a recording of a person yet, so there is nothing to listen to.").view();
+                }
+                first
+                    .kid(choice(
+                        "The options show",
+                        vec![
+                            ("Characters".into(), self.show == Show::Characters, Msg::Show(Show::Characters)),
+                            ("Meanings".into(), self.show == Show::Meanings, Msg::Show(Show::Meanings)),
+                        ],
+                    ))
+                    .view()
+            }
             Stage::Done => {
                 let rows = self.run.missed().into_iter().filter_map(|id| vx.env.words.iter().find(|w| w.id == id));
                 end(&self.run, Msg::Start).review("Listen to these again", rows.map(|w| screen::word_row(vx, &w.w, &w.en)).collect()).view()
@@ -229,7 +235,7 @@ impl App {
             .class("scene")
             .kid(h2("Which word did you hear?").class("ask"))
             .kid(self.speaker.button("Play the word", Msg::Play))
-            .kid(self.speaker.voice())
+            .kid(self.speaker.problem())
             .kid(list.view());
         screen::scene(self.run.strip(), body, if told { self.verdict(vx) } else { self.help() })
     }
@@ -249,7 +255,10 @@ impl App {
                 ErrorType::Tone => "The syllables are the same. The tones are different.",
                 _ => "Listen for the part that sounds different.",
             };
-            v = v.text(what).button(btn("Hear both words").class("btn").id("both").hotkey("b").on_click(Msg::Compare));
+            v = v.text(what);
+            if self.clip(vx.env, chosen).is_some() {
+                v = v.button(btn("Hear both words").class("btn").id("both").hotkey("b").on_click(Msg::Compare));
+            }
         }
         v.next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next).view()
     }
