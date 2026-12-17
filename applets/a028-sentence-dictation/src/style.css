@@ -1,0 +1,38 @@
+.sd-play { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.sd-about { text-align: start; min-width: 9em; }
+.with-keys .speaker { width: 60px; height: 60px; }
+.with-keys .speaker .icon { width: 30px; height: 30px; }
+
+#answer::placeholder { font-family: var(--font-ui); font-size: 18px; }
+/* A short sentence fills the line. A long one goes on in the next line. */
+.sd-cells { --cell: clamp(46px, (min(100cqw, 640px) - 34px) / var(--n), 84px); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 0; }
+.sd-col { display: grid; justify-items: center; align-content: start; min-width: var(--cell); margin-right: -1px; }
+.sd-col > .cell { overflow: visible; }
+.sd-col.bad > .cell { background: color-mix(in srgb, var(--bad) 10%, var(--paper)); }
+.sd-col.extra > .cell { border-style: dashed; background: none; }
+.sd-col.extra > .cell::before { display: none; }
+/* The marks come one after another, as a teacher goes over the line. */
+.sd-mark {
+  position: absolute; right: -2px; bottom: -4px; z-index: 1; width: 24px; height: 24px; stroke-width: 3.4; color: var(--seal);
+  animation: sd-mark .18s cubic-bezier(.2, .9, .3, 1) backwards; animation-delay: calc(var(--i) * 45ms);
+}
+.sd-col.bad .sd-mark { color: var(--bad); }
+@keyframes sd-mark { from { transform: scale(2.4); opacity: 0; } }
+.sd-got { margin-top: 5px; font-size: 28px; line-height: 1.2; color: var(--bad); }
+.sd-got > .zh { text-decoration: line-through 1.5px; }
+.sd-got .long { font-size: 17px; line-height: 2; }
+.sd-kind { font-size: 13px; line-height: 1.2; color: var(--bad); }
+.sd-count { display: grid; grid-template-columns: repeat(3, minmax(0, 7.5em)); gap: 8px; }
+.sd-count > div { justify-content: flex-end; }
+.sd-count .some dd { color: var(--bad); }
+.sd-why { display: grid; gap: 4px; max-width: 46ch; }
+.sd-why .zh { font-size: 1.2em; }
+.sd-row { flex: 1; min-width: 0; padding-block: 4px; }
+
+@container applet (max-width: 430px) {
+  .sd-got { font-size: 24px; }
+  .sd-got .long { font-size: 14px; }
+}
+/* The font has no mark for the first tone, so it is drawn. */
+.ts #key-first > span:first-child { position: relative; color: transparent; }
+.ts #key-first > span:first-child::after { content: ""; position: absolute; left: 50%; top: 50%; width: 13px; height: 2.5px; margin: -1px 0 0 -6.5px; background: var(--seal); }

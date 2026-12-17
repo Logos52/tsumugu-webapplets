@@ -1,0 +1,29 @@
+.tv-ask { display: grid; gap: 10px; }
+.tv-field { display: flex; gap: 10px; align-items: stretch; }
+.tv-field > input { flex: 1; min-width: 0; }
+.tv-examples { display: flex; flex-wrap: wrap; gap: 8px; }
+.tv-example { flex: 1 1 92px; flex-direction: column; gap: 0; min-height: 52px; padding: 4px 8px; }
+.tv-example > .zh { font-size: 21px; font-weight: 400; line-height: 1.25; }
+.tv-example > small { font-size: 13px; font-weight: 400; line-height: 1.2; }
+
+.tv-scene { gap: 12px; }
+.tv-figure { --box: var(--cell); display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 14px 12px; }
+.tv-figure.zy { --box: calc(var(--cell) * 1.46 - 1px); }
+.tv-word { display: grid; justify-items: center; align-content: start; }
+.tv-word > small { max-width: max(var(--box), 100%); margin-top: 5px; line-height: 1.25; contain: inline-size; width: 100%; min-width: 60px; text-wrap: balance; }
+.tv-tones { display: flex; min-height: 10px; }
+.tv-tone { display: grid; width: var(--box); margin-right: -1px; }
+.tv-num { justify-self: center; align-self: end; height: 1.5em; font-size: 18px; line-height: 1.5; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tv-num.small { font-size: 14px; line-height: 1.9; height: 1.93em; }
+.tv-num.changed { font-size: clamp(18px, calc(var(--cell) * .3), 28px); height: auto; line-height: 1.2; font-weight: 700; color: var(--seal); }
+.tv-shape { width: 100%; height: calc(var(--cell) * .86); overflow: visible; background: var(--paper); border: 1px solid var(--line); border-bottom: 0; }
+.tv-shape .staff line { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tv-shape path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-width: 5; }
+.tv-shape .same { stroke: var(--accent); }
+.tv-shape .new { stroke: var(--seal); stroke-width: 6.5; }
+.tv-shape .old { stroke: var(--faint); stroke-width: 2.5; stroke-dasharray: 5 6; }
+.tv-tap { flex-wrap: nowrap; cursor: pointer; }
+.tv-tap:hover .cell { background-color: var(--hush); }
+.tv-punct { align-self: center; font-size: 28px; }
+.tv-rule { display: flex; align-items: baseline; gap: 8px; }
+.tv-who { color: var(--seal); font-size: 22px; line-height: 1.2; }
