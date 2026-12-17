@@ -1,0 +1,50 @@
+.strip > .bar-time { flex: 1; height: 12px; border-radius: 6px; }
+.strip > .left { min-width: 3em; font-size: 20px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.strip > .late { color: var(--bad); }
+/* Each question comes in from the right, like the next card of a pile. */
+.card-in { display: grid; align-content: center; justify-items: center; min-height: 132px; width: 100%; animation: next .16s cubic-bezier(.2, .9, .3, 1); }
+@keyframes next { from { transform: translateX(48px); opacity: 0; } }
+/* As large as the word fits on one line: a cell and its narrow column are 1.46 cells wide. */
+.card-in .cells { --cell: min(104px, (100cqi - 40px) / (var(--n) * 1.48)); }
+.means { max-width: 22ch; font-size: 30px; font-weight: 700; line-height: 1.2; text-wrap: balance; }
+.tone-word { display: grid; justify-items: center; gap: 6px; font-size: 18px; }
+.opt { min-height: 84px; }
+.opt .also { font-size: 20px; line-height: 1.3; }
+.opt small { line-height: 1.2; }
+.reading { font-family: var(--font-ui), var(--font-zh); font-size: 25px; line-height: 1.35; }
+.syl { display: inline-block; white-space: nowrap; }
+.syl + .syl { margin-left: .2em; }
+.mark-of-tone { display: inline-block; font-size: 1.5em; line-height: .6; font-weight: 700; }
+.count-down { animation: land-cell .25s cubic-bezier(.2, .9, .3, 1); font-size: 20px; }
+.count-down > .cells.large { --cell: 150px; }
+@keyframes land-cell { from { transform: scale(1.35); opacity: 0; } }
+.sum { display: flex; align-items: baseline; justify-content: center; gap: 0 10px; width: 100%; }
+.sum .part { display: inline-flex; flex-direction: column; align-items: center; min-width: 5em; }
+.sum .n { font-size: 24px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.sum .name { font-size: 14px; color: var(--muted); }
+.sum .op { font-size: 20px; color: var(--muted); }
+.sum #score { font-size: 34px; line-height: 1; color: var(--accent); }
+.tally { display: flex; flex-wrap: wrap; justify-content: center; min-height: 22px; }
+.tally > i { flex: 0 0 22px; animation: stamp-mark .22s cubic-bezier(.2, .8, .3, 1); }
+@keyframes stamp-mark { from { transform: scale(2.2) rotate(-12deg); opacity: 0; } }
+.ended { gap: 26px; }
+.ended > .score { font-size: 32px; }
+.ended .sum #score { font-size: 64px; }
+.ended .sum .n { font-size: 34px; }
+.ended .sum { align-items: flex-end; }
+.ended .sum .op { padding-bottom: 22px; }
+.end > .set { width: min(100%, 420px); }
+@container applet (max-width: 430px) {
+  .opt { min-height: 78px; }
+  .means { font-size: 27px; }
+  .sum { gap: 0 2px; }
+}
+@media (max-height: 640px) {
+  .play { gap: 8px; }
+  .scene { gap: 10px; }
+  .card-in { min-height: 92px; }
+  .card-in .cells { --cell: min(72px, (100cqi - 40px) / (var(--n) * 1.48)); }
+  .opt { min-height: 66px; }
+  .opts { gap: 12px 10px; }
+  .dock { padding-block: 8px; min-height: 0; }
+}

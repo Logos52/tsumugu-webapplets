@@ -1,0 +1,33 @@
+{
+ "applet": "speed-round",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2,1,1],"name":"Off: tones too","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1,0],"name":"On: no tone questions","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,3],"name":"Start","state":"countdown","results":0,"completes":0},
+  {"act":"wait","ms":3050.0,"state":"running","results":0,"completes":0},
+  {"act":"key","path":[1],"key":"2","state":"running","results":1,"completes":0},
+  {"act":"wait","ms":5000.0,"state":"running","results":1,"completes":0},
+  {"act":"click","path":[1,0,1,2,3],"name":"to rain","state":"running","results":2,"completes":0},
+  {"act":"wait","ms":5000.0,"state":"running","results":2,"completes":0},
+  {"act":"key","path":[1],"key":"1","state":"running","results":3,"completes":0},
+  {"act":"wait","ms":5000.0,"state":"running","results":3,"completes":0},
+  {"act":"click","path":[1,0,1,2,0],"name":"apple","state":"running","results":4,"completes":0},
+  {"act":"wait","ms":5000.0,"state":"running","results":4,"completes":0},
+  {"act":"key","path":[1],"key":"2","state":"running","results":5,"completes":0},
+  {"act":"wait","ms":5000.0,"state":"running","results":5,"completes":0},
+  {"act":"click","path":[1,0,1,2,0],"name":"to sell","state":"running","results":6,"completes":0},
+  {"act":"wait","ms":5000.0,"state":"running","results":6,"completes":0},
+  {"act":"key","path":[1],"key":"2","state":"running","results":7,"completes":0},
+  {"act":"wait","ms":5000.0,"state":"running","results":7,"completes":0},
+  {"act":"click","path":[1,0,1,2,3],"name":"游泳","state":"running","results":8,"completes":0},
+  {"act":"wait","ms":5000.0,"state":"running","results":8,"completes":0},
+  {"act":"key","path":[1],"key":"2","state":"running","results":9,"completes":0},
+  {"act":"wait","ms":5000.0,"state":"running","results":9,"completes":0},
+  {"act":"click","path":[1,0,1,2,0],"name":"好","state":"running","results":10,"completes":0},
+  {"act":"wait","ms":5000.0,"state":"running","results":10,"completes":0},
+  {"act":"key","path":[1],"key":"3","state":"running","results":11,"completes":0},
+  {"act":"wait","ms":10000.0,"state":"time-up","results":11,"completes":1},
+  {"act":"key","path":[1,0,2,1],"key":"Enter","state":"results","results":11,"completes":1}
+ ]
+}

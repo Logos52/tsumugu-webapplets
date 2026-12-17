@@ -1,0 +1,21 @@
+{
+ "applet": "speed-round",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2,1,1],"name":"Off: tones too","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,3],"name":"Start","state":"countdown","results":0,"completes":0},
+  {"act":"wait","ms":3050.0,"state":"running","results":0,"completes":0},
+  {"act":"key","path":[1],"key":"1","state":"running","results":1,"completes":0},
+  {"act":"wait","ms":4000.0,"state":"running","results":1,"completes":0},
+  {"act":"key","path":[1],"key":"3","state":"running","results":2,"completes":0},
+  {"act":"wait","ms":4000.0,"state":"running","results":2,"completes":0},
+  {"act":"key","path":[1],"key":"3","state":"running","results":3,"completes":0},
+  {"act":"wait","ms":4000.0,"state":"running","results":3,"completes":0},
+  {"act":"key","path":[1],"key":"3","state":"running","results":4,"completes":0},
+  {"act":"wait","ms":4000.0,"state":"running","results":4,"completes":0},
+  {"act":"key","path":[1],"key":"4","state":"running","results":5,"completes":0},
+  {"act":"wait","ms":4000.0,"state":"running","results":5,"completes":0},
+  {"act":"key","path":[1],"key":"2","state":"running","results":6,"completes":0},
+  {"act":"wait","ms":4000.0,"state":"running","results":6,"completes":0}
+ ]
+}
