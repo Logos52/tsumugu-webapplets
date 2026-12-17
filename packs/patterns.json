@@ -1,0 +1,3073 @@
+{
+  "version": 1,
+  "patterns": [
+    {
+      "id": "hen-adj",
+      "name": "很 before an adjective",
+      "frame": "Subject + 很 + Adjective",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "很", "role": "adverb", "fixed": true},
+        {"label": "Adjective", "role": "adjective", "fixed": false}
+      ],
+      "en": "Describes a person or thing with an adjective.",
+      "rule": "A Chinese adjective can be the main word of the sentence, so do not put 是 before it. In a plain statement, put 很 or another degree word before the adjective; this 很 often does not mean \"very\". Without a degree word, the sentence sounds like a comparison.",
+      "wrong_rules": [
+        "是 goes between the subject and the adjective, like English \"is\".",
+        "很 always adds strong emphasis, so it is left out of ordinary statements.",
+        "The adjective comes first, and the subject follows it."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "個", "r": "measure"},
+            {"w": "房間", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "安靜", "r": "adjective"},
+            "。"
+          ],
+          "en": "This room is quiet.",
+          "slot": [0, 0, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "今天", "r": "time"},
+            {"w": "很", "r": "adverb"},
+            {"w": "累", "r": "adjective"},
+            "。"
+          ],
+          "en": "I am tired today.",
+          "slot": [0, null, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "夜市", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "東西", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "便宜", "r": "adjective"},
+            "。"
+          ],
+          "en": "Things at the night market are cheap.",
+          "slot": [0, 0, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "新", "r": "adjective"},
+            {"w": "外套", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "漂亮", "r": "adjective"},
+            "。"
+          ],
+          "en": "Your new jacket is pretty.",
+          "slot": [0, 0, 0, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "那", "r": "subject"},
+            {"w": "位", "r": "measure"},
+            {"w": "店員", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "認真", "r": "adjective"},
+            "。"
+          ],
+          "en": "That shop clerk takes the job seriously.",
+          "slot": [0, 0, 0, 1, 2, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "de-of"
+      ]
+    },
+    {
+      "id": "measure",
+      "name": "Measure words",
+      "frame": "Number or 這 / 那 + Measure word + Noun",
+      "slots": [
+        {"label": "Number, 這 or 那", "role": "number", "fixed": false},
+        {"label": "Measure word", "role": "measure", "fixed": false},
+        {"label": "Noun", "role": "object", "fixed": false}
+      ],
+      "en": "Counts or points to things.",
+      "rule": "A measure word stands between a number and a noun, and also after 這, 那, 幾 and 每, but 天 and 年 take none, as in 三天 and 每年. The noun decides which measure word is used; 個 is the general one. Before a measure word, \"two\" is 兩, not 二.",
+      "wrong_rules": [
+        "A number can stand directly before any noun, as in 三書.",
+        "The measure word goes after the noun.",
+        "個 is equally correct with every noun, so no other measure word is needed."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "桌子", "r": "place"},
+            {"w": "上", "r": "place", "en": "on"},
+            {"w": "有", "r": "verb"},
+            {"w": "兩", "r": "number"},
+            {"w": "枝", "r": "measure"},
+            {"w": "鉛筆", "r": "object"},
+            "。"
+          ],
+          "en": "There are two pencils on the table.",
+          "slot": [null, null, null, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "件", "r": "measure"},
+            {"w": "衣服", "r": "subject"},
+            {"w": "太", "r": "adverb"},
+            {"w": "大", "r": "adjective"},
+            {"w": "了", "r": "particle", "en": "(goes with 太)"},
+            "。"
+          ],
+          "en": "This piece of clothing is too big.",
+          "slot": [0, 1, 2, null, null, null, null]
+        },
+        {
+          "t": [
+            {"w": "他", "r": "subject"},
+            {"w": "家", "r": "subject"},
+            {"w": "有", "r": "verb"},
+            {"w": "一", "r": "number"},
+            {"w": "隻", "r": "measure"},
+            {"w": "貓", "r": "object"},
+            {"w": "和", "r": "connector"},
+            {"w": "兩", "r": "number"},
+            {"w": "隻", "r": "measure"},
+            {"w": "狗", "r": "object"},
+            "。"
+          ],
+          "en": "His family has a cat and two dogs.",
+          "slot": [null, null, null, 0, 1, 2, null, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "請", "r": "verb", "en": "please"},
+            {"w": "給", "r": "verb", "en": "to give"},
+            {"w": "我", "r": "object"},
+            {"w": "一", "r": "number"},
+            {"w": "杯", "r": "measure"},
+            {"w": "豆漿", "r": "object"},
+            "。"
+          ],
+          "en": "Please give me a cup of soy milk.",
+          "slot": [null, null, null, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "要", "r": "auxiliary", "en": "want to"},
+            {"w": "買", "r": "verb"},
+            {"w": "幾", "r": "question"},
+            {"w": "張", "r": "measure"},
+            {"w": "票", "r": "object"},
+            "？"
+          ],
+          "en": "How many tickets do you want to buy?",
+          "slot": [null, null, null, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "那", "r": "subject"},
+            {"w": "輛", "r": "measure"},
+            {"w": "腳踏車", "r": "subject"},
+            {"w": "是", "r": "verb"},
+            {"w": "誰", "r": "question"},
+            {"w": "的", "r": "particle", "en": "belonging to"},
+            "？"
+          ],
+          "en": "Whose bicycle is that?",
+          "slot": [0, 1, 2, null, null, null, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "de-of"
+      ]
+    },
+    {
+      "id": "de-of",
+      "name": "的 before a noun",
+      "frame": "Description + 的 + Noun",
+      "slots": [
+        {"label": "Description", "role": "adjective", "fixed": false},
+        {"label": "的", "role": "particle", "fixed": true},
+        {"label": "Noun", "role": "object", "fixed": false}
+      ],
+      "en": "Joins an owner or a description to a noun.",
+      "rule": "The owner or description comes first, then 的, then the noun. This order stays the same when the description is long. After a pronoun, 的 is often left out before family members and one's own groups, as in 我媽媽 and 我們學校.",
+      "wrong_rules": [
+        "A long description goes after the noun, as in English \"the cake that Mom made\".",
+        "的 comes before the description, and the noun comes first.",
+        "的 is needed only after an owner, never after an adjective or an action."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "是", "r": "verb"},
+            {"w": "我", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "書包", "r": "object"},
+            "。"
+          ],
+          "en": "This is my school bag.",
+          "slot": [null, null, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "想", "r": "auxiliary"},
+            {"w": "買", "r": "verb"},
+            {"w": "藍色", "r": "adjective"},
+            {"w": "的", "r": "particle"},
+            {"w": "外套", "r": "object"},
+            "。"
+          ],
+          "en": "I would like to buy a blue jacket.",
+          "slot": [null, null, null, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "是", "r": "verb"},
+            {"w": "媽媽", "r": "subject"},
+            {"w": "做", "r": "verb"},
+            {"w": "的", "r": "particle"},
+            {"w": "蛋糕", "r": "object"},
+            "。"
+          ],
+          "en": "This is the cake that Mom made.",
+          "slot": [null, null, 0, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "昨天", "r": "time"},
+            {"w": "買", "r": "verb"},
+            {"w": "的", "r": "particle"},
+            {"w": "水果", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "甜", "r": "adjective"},
+            "。"
+          ],
+          "en": "The fruit bought yesterday is sweet.",
+          "slot": [0, 0, 1, 2, null, null, null]
+        },
+        {
+          "t": [
+            {"w": "圖書館", "r": "subject"},
+            {"w": "是", "r": "verb"},
+            {"w": "一", "r": "number"},
+            {"w": "個", "r": "measure"},
+            {"w": "很", "r": "adverb"},
+            {"w": "安靜", "r": "adjective"},
+            {"w": "的", "r": "particle"},
+            {"w": "地方", "r": "object"},
+            "。"
+          ],
+          "en": "The library is a quiet place.",
+          "slot": [null, null, null, null, 0, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "坐", "r": "verb", "en": "to sit"},
+            {"w": "在", "r": "marker", "en": "at"},
+            {"w": "你", "r": "place"},
+            {"w": "旁邊", "r": "place"},
+            {"w": "的", "r": "particle"},
+            {"w": "人", "r": "subject"},
+            {"w": "是", "r": "verb"},
+            {"w": "誰", "r": "question"},
+            "？"
+          ],
+          "en": "Who is the person sitting next to you?",
+          "slot": [0, 0, 0, 0, 1, 2, null, null, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "hen-adj",
+        "measure",
+        "de-manner",
+        "de-degree"
+      ]
+    },
+    {
+      "id": "de-manner",
+      "name": "地 before a verb",
+      "frame": "Subject + Manner + 地 + Verb",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Manner", "role": "manner", "fixed": false},
+        {"label": "地", "role": "particle", "fixed": true},
+        {"label": "Verb", "role": "verb", "fixed": false}
+      ],
+      "en": "Says in what way someone does an action.",
+      "rule": "地 comes after the describing word and before the verb. It says how the person acts; to comment on how well the action is done, use 得 after the verb. After words such as 慢慢, 地 can be left out, and in Taiwan many people write 的 in its place.",
+      "wrong_rules": [
+        "地 comes after the verb and says how well the action was done.",
+        "地 joins a description to a noun.",
+        "地 comes right after the subject, before the describing word."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "妹妹", "r": "subject"},
+            {"w": "高高興興", "r": "manner"},
+            {"w": "地", "r": "particle"},
+            {"w": "去", "r": "verb"},
+            {"w": "上學", "r": "verb"},
+            "。"
+          ],
+          "en": "My younger sister goes off to school happily.",
+          "slot": [0, 1, 2, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "大家", "r": "subject"},
+            {"w": "安靜", "r": "manner", "en": "quietly"},
+            {"w": "地", "r": "particle"},
+            {"w": "排隊", "r": "verb"},
+            "。"
+          ],
+          "en": "Everyone stands in line quietly.",
+          "slot": [0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "爺爺", "r": "subject"},
+            {"w": "慢慢", "r": "manner"},
+            {"w": "地", "r": "particle"},
+            {"w": "站", "r": "verb", "en": "to stand"},
+            {"w": "起來", "r": "complement", "en": "up"},
+            "。"
+          ],
+          "en": "Grandfather slowly stands up.",
+          "slot": [0, 1, 2, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "他", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "快", "r": "manner", "en": "quickly"},
+            {"w": "地", "r": "particle"},
+            {"w": "吃", "r": "verb"},
+            {"w": "完", "r": "complement"},
+            {"w": "早餐", "r": "object"},
+            "，",
+            {"w": "就", "r": "adverb"},
+            {"w": "去", "r": "verb"},
+            {"w": "上班", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "He quickly finished breakfast and then went to work.",
+          "slot": [0, 1, 1, 2, 3, 3, null, null, null, null, null, null, null]
+        },
+        {
+          "t": [
+            {"w": "她", "r": "subject"},
+            {"w": "緊張", "r": "manner", "en": "nervously"},
+            {"w": "地", "r": "particle"},
+            {"w": "問", "r": "verb"},
+            "：",
+            "「",
+            {"w": "我", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "手機", "r": "subject"},
+            {"w": "在", "r": "verb", "en": "be at"},
+            {"w": "哪裡", "r": "question"},
+            "？",
+            "」"
+          ],
+          "en": "She asked nervously, \"Where is my phone?\"",
+          "slot": [0, 1, 2, 3, null, null, null, null, null, null, null, null, null]
+        }
+      ],
+      "needs": [
+        "hen-adj"
+      ],
+      "contrast": [
+        "de-of",
+        "de-degree"
+      ]
+    },
+    {
+      "id": "de-degree",
+      "name": "得 after a verb",
+      "frame": "Subject + Verb + 得 + Comment",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "得", "role": "particle", "fixed": true},
+        {"label": "Comment", "role": "complement", "fixed": false}
+      ],
+      "en": "Comments on how an action is done or how it turned out.",
+      "rule": "得 goes right after the verb, and the comment follows it. If the verb has an object, say the object first or repeat the verb, as in 他中文說得很好 or 他說中文說得很好. 不 goes in the comment, not before the verb.",
+      "wrong_rules": [
+        "The comment and 得 both go before the verb.",
+        "不 goes before the verb, as in 不跑得快.",
+        "An object goes between the verb and 得, as in 說中文得很好."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "今天", "r": "time"},
+            {"w": "來", "r": "verb"},
+            {"w": "得", "r": "particle"},
+            {"w": "真", "r": "adverb"},
+            {"w": "早", "r": "adjective"},
+            "。"
+          ],
+          "en": "You are here really early today.",
+          "slot": [0, null, 1, 2, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "弟弟", "r": "subject"},
+            {"w": "跑", "r": "verb"},
+            {"w": "得", "r": "particle"},
+            {"w": "比", "r": "marker"},
+            {"w": "我", "r": "object"},
+            {"w": "快", "r": "adjective"},
+            "。"
+          ],
+          "en": "My younger brother runs faster than I do.",
+          "slot": [0, 1, 2, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "他", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "字", "r": "subject", "en": "handwriting"},
+            {"w": "寫", "r": "verb"},
+            {"w": "得", "r": "particle"},
+            {"w": "很", "r": "adverb"},
+            {"w": "漂亮", "r": "adjective"},
+            "。"
+          ],
+          "en": "His handwriting is beautiful.",
+          "slot": [0, 0, 0, 1, 2, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "昨天", "r": "time"},
+            {"w": "睡", "r": "verb"},
+            {"w": "得", "r": "particle"},
+            {"w": "不", "r": "adverb"},
+            {"w": "好", "r": "adjective", "en": "well"},
+            "。"
+          ],
+          "en": "I did not sleep well yesterday.",
+          "slot": [0, null, 1, 2, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "姐姐", "r": "subject"},
+            {"w": "唱歌", "r": "verb"},
+            {"w": "唱", "r": "verb"},
+            {"w": "得", "r": "particle"},
+            {"w": "很", "r": "adverb"},
+            {"w": "好聽", "r": "adjective"},
+            "。"
+          ],
+          "en": "My older sister sings beautifully.",
+          "slot": [0, null, 1, 2, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "老師", "r": "subject"},
+            {"w": "說", "r": "verb"},
+            {"w": "得", "r": "particle"},
+            {"w": "太", "r": "adverb"},
+            {"w": "快", "r": "adjective"},
+            "，",
+            {"w": "我", "r": "subject"},
+            {"w": "聽", "r": "verb"},
+            {"w": "不", "r": "adverb", "en": "cannot"},
+            {"w": "懂", "r": "complement"},
+            "。"
+          ],
+          "en": "The teacher speaks too fast, and I cannot understand.",
+          "slot": [0, 1, 2, 3, 3, null, null, null, null, null, null]
+        }
+      ],
+      "needs": [
+        "hen-adj"
+      ],
+      "contrast": [
+        "de-of",
+        "de-manner",
+        "potential"
+      ]
+    },
+    {
+      "id": "time-place",
+      "name": "Time and place before the verb",
+      "frame": "Subject + Time + 在 + Place + Verb + Object",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Time", "role": "time", "fixed": false},
+        {"label": "Place with 在", "role": "place", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "Object", "role": "object", "fixed": false}
+      ],
+      "en": "Says when and where someone does something.",
+      "rule": "Time comes before place, and both come before the verb, not at the end as in English. The time word may also come first, before the subject. A length of time, such as 三個小時, is different: it goes after the verb.",
+      "wrong_rules": [
+        "Time and place go at the end of the sentence, after the object.",
+        "Place comes before time, because the smaller fact comes first.",
+        "The time word must always be the first word of the sentence."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "每天", "r": "time"},
+            {"w": "早上", "r": "time"},
+            {"w": "在", "r": "marker", "en": "in"},
+            {"w": "公園", "r": "place"},
+            {"w": "跑步", "r": "verb"},
+            "。"
+          ],
+          "en": "I run in the park every morning.",
+          "slot": [0, 1, 1, 2, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "姐姐", "r": "subject"},
+            {"w": "星期六", "r": "time"},
+            {"w": "在", "r": "marker", "en": "at"},
+            {"w": "書店", "r": "place"},
+            {"w": "工作", "r": "verb", "en": "to work"},
+            "。"
+          ],
+          "en": "My older sister works at a bookstore on Saturdays.",
+          "slot": [0, 1, 2, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "我們", "r": "subject"},
+            {"w": "中午", "r": "time"},
+            {"w": "在", "r": "marker", "en": "at"},
+            {"w": "學校", "r": "place"},
+            {"w": "附近", "r": "place"},
+            {"w": "吃飯", "r": "verb"},
+            "。"
+          ],
+          "en": "We eat near the school at noon.",
+          "slot": [0, 1, 2, 2, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "爸爸", "r": "subject"},
+            {"w": "晚上", "r": "time"},
+            {"w": "在", "r": "marker", "en": "in"},
+            {"w": "客廳", "r": "place"},
+            {"w": "看", "r": "verb", "en": "to watch"},
+            {"w": "電視", "r": "object"},
+            "。"
+          ],
+          "en": "Dad watches television in the living room in the evening.",
+          "slot": [0, 1, 2, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "明天", "r": "time"},
+            {"w": "下午", "r": "time"},
+            {"w": "我", "r": "subject"},
+            {"w": "在", "r": "marker", "en": "at"},
+            {"w": "圖書館", "r": "place"},
+            {"w": "門口", "r": "place"},
+            {"w": "等", "r": "verb"},
+            {"w": "你", "r": "object"},
+            "。"
+          ],
+          "en": "Tomorrow afternoon I will wait for you at the entrance of the library.",
+          "slot": [1, 1, 0, 2, 2, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "週末", "r": "time"},
+            {"w": "常常", "r": "adverb"},
+            {"w": "在", "r": "marker", "en": "at"},
+            {"w": "哪裡", "r": "question"},
+            {"w": "運動", "r": "verb", "en": "to exercise"},
+            "？"
+          ],
+          "en": "Where do you often exercise on weekends?",
+          "slot": [0, 1, null, 2, 2, 3, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "zai-you"
+      ]
+    },
+    {
+      "id": "zai-you",
+      "name": "在 and 有 for location",
+      "frame": "Thing + 在 + Place, or Place + 有 + Thing",
+      "slots": [
+        {"label": "Thing", "role": "subject", "fixed": false},
+        {"label": "在 or 有", "role": "verb", "fixed": false},
+        {"label": "Place", "role": "place", "fixed": false}
+      ],
+      "en": "Says where a thing is, or what there is in a place.",
+      "rule": "Use 在 to say where a known person or thing is; the thing comes first. Use 有 to say that a place has something in it; the place comes first, and the thing is usually new to the listener. Do not use 是 in place of 在.",
+      "wrong_rules": [
+        "是 is the normal word for saying where a thing is, as in 書是桌子上.",
+        "在 and 有 can replace each other with no change in word order.",
+        "有 is only for things that a person owns, never for places."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "鑰匙", "r": "subject"},
+            {"w": "在", "r": "verb", "en": "be at, be in"},
+            {"w": "書包", "r": "place"},
+            {"w": "裡", "r": "place"},
+            "。"
+          ],
+          "en": "The keys are in the school bag.",
+          "slot": [0, 1, 2, 2, null]
+        },
+        {
+          "t": [
+            {"w": "學校", "r": "place"},
+            {"w": "對面", "r": "place"},
+            {"w": "有", "r": "verb", "en": "there is"},
+            {"w": "一", "r": "number"},
+            {"w": "家", "r": "measure", "en": "for shops and businesses"},
+            {"w": "早餐店", "r": "object"},
+            "。"
+          ],
+          "en": "There is a breakfast shop across from the school.",
+          "slot": [2, 2, 1, 0, 0, 0, null]
+        },
+        {
+          "t": [
+            {"w": "廁所", "r": "subject"},
+            {"w": "在", "r": "verb", "en": "be at, be in"},
+            {"w": "二", "r": "number"},
+            {"w": "樓", "r": "place", "en": "floor"},
+            "。"
+          ],
+          "en": "The restroom is on the second floor.",
+          "slot": [0, 1, 2, 2, null]
+        },
+        {
+          "t": [
+            {"w": "冰箱", "r": "place"},
+            {"w": "裡", "r": "place"},
+            {"w": "有", "r": "verb", "en": "there is"},
+            {"w": "牛奶", "r": "object"},
+            {"w": "和", "r": "connector"},
+            {"w": "水果", "r": "object"},
+            "。"
+          ],
+          "en": "There is milk and fruit in the refrigerator.",
+          "slot": [2, 2, 1, 0, 0, 0, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "狗", "r": "subject"},
+            {"w": "在", "r": "verb", "en": "be at, be in"},
+            {"w": "沙發", "r": "place"},
+            {"w": "上", "r": "place", "en": "on"},
+            "。"
+          ],
+          "en": "My dog is on the sofa.",
+          "slot": [0, 0, 0, 1, 2, 2, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "place"},
+            {"w": "附近", "r": "place"},
+            {"w": "有", "r": "verb", "en": "there is"},
+            {"w": "捷運站", "r": "object"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Is there a metro station near here?",
+          "slot": [2, 2, 1, 0, null, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "time-place",
+        "zai-progress"
+      ]
+    },
+    {
+      "id": "ma",
+      "name": "Questions with 嗎",
+      "frame": "Statement + 嗎",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Rest of the statement", "fixed": false},
+        {"label": "嗎", "role": "particle", "fixed": true}
+      ],
+      "en": "Turns a statement into a yes-no question.",
+      "rule": "Add 嗎 to the end of a statement; the word order does not change. Do not add it to a question that already asks with 什麼, 誰 or 哪裡, or to a verb-不-verb question.",
+      "wrong_rules": [
+        "The verb moves to the front of the sentence, as in English questions.",
+        "嗎 is added to every question, including those that ask with 誰 or 什麼.",
+        "嗎 goes right after the verb, before the object."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "餓", "r": "adjective"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Are you hungry?",
+          "slot": [0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "她", "r": "subject"},
+            {"w": "是", "r": "verb"},
+            {"w": "你", "r": "object"},
+            {"w": "妹妹", "r": "object"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Is she your younger sister?",
+          "slot": [0, 1, 1, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "你們", "r": "subject"},
+            {"w": "明天", "r": "time"},
+            {"w": "要", "r": "auxiliary", "en": "need to"},
+            {"w": "上課", "r": "verb"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Do you have class tomorrow?",
+          "slot": [0, 1, 1, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "班", "r": "measure"},
+            {"w": "公車", "r": "subject"},
+            {"w": "到", "r": "verb", "en": "to go as far as"},
+            {"w": "火車站", "r": "place"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Does this bus go to the train station?",
+          "slot": [0, 0, 0, 1, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "可以", "r": "auxiliary", "en": "may"},
+            {"w": "坐", "r": "verb", "en": "to sit"},
+            {"w": "這裡", "r": "place"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "May I sit here?",
+          "slot": [0, 1, 1, 1, 2, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "a-not-a"
+      ]
+    },
+    {
+      "id": "a-not-a",
+      "name": "Verb-不-verb questions",
+      "frame": "Subject + Verb or adjective + 不 + same word + Rest",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Verb or adjective", "role": "verb", "fixed": false},
+        {"label": "不", "role": "adverb", "fixed": true},
+        {"label": "Same word again", "role": "verb", "fixed": false},
+        {"label": "Rest of the question", "fixed": false}
+      ],
+      "en": "Asks a yes-no question by giving both choices.",
+      "rule": "Say the verb or adjective, then 不, then the same word again. With 有, the form is 有沒有. Do not add 嗎 at the end, and do not put 很 before the adjective.",
+      "wrong_rules": [
+        "嗎 must be added at the end to complete the question.",
+        "不 goes before both verbs.",
+        "It asks the listener to choose between two different things, like 還是."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "明天", "r": "time"},
+            {"w": "來", "r": "verb"},
+            {"w": "不", "r": "adverb"},
+            {"w": "來", "r": "verb"},
+            {"w": "上課", "r": "verb"},
+            "？"
+          ],
+          "en": "Are you coming to class tomorrow?",
+          "slot": [0, null, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "碗", "r": "measure", "en": "bowl of"},
+            {"w": "湯", "r": "subject"},
+            {"w": "熱", "r": "adjective"},
+            {"w": "不", "r": "adverb"},
+            {"w": "熱", "r": "adjective"},
+            "？"
+          ],
+          "en": "Is this bowl of soup hot?",
+          "slot": [0, 0, 0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "會", "r": "auxiliary", "en": "know how to"},
+            {"w": "不", "r": "adverb"},
+            {"w": "會", "r": "auxiliary", "en": "know how to"},
+            {"w": "開車", "r": "verb"},
+            "？"
+          ],
+          "en": "Can you drive?",
+          "slot": [0, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "她", "r": "subject"},
+            {"w": "是", "r": "verb"},
+            {"w": "不", "r": "adverb"},
+            {"w": "是", "r": "verb"},
+            {"w": "你", "r": "object"},
+            {"w": "的", "r": "particle"},
+            {"w": "老師", "r": "object"},
+            "？"
+          ],
+          "en": "Is she your teacher?",
+          "slot": [0, 1, 2, 3, 4, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "那", "r": "subject"},
+            {"w": "個", "r": "measure"},
+            {"w": "地方", "r": "subject"},
+            {"w": "遠", "r": "adjective"},
+            {"w": "不", "r": "adverb"},
+            {"w": "遠", "r": "adjective"},
+            "？"
+          ],
+          "en": "Is that place far away?",
+          "slot": [0, 0, 0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "要", "r": "auxiliary", "en": "want"},
+            {"w": "不", "r": "adverb"},
+            {"w": "要", "r": "auxiliary", "en": "want"},
+            {"w": "喝", "r": "verb"},
+            {"w": "果汁", "r": "object"},
+            "？"
+          ],
+          "en": "Do you want to drink some juice?",
+          "slot": [0, 1, 2, 3, 4, 4, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "ma"
+      ]
+    },
+    {
+      "id": "hui-neng-keyi",
+      "name": "會, 能 and 可以",
+      "frame": "Subject + 會 / 能 / 可以 + Verb",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "會, 能 or 可以", "role": "auxiliary", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "Object", "role": "object", "fixed": false}
+      ],
+      "en": "Says what someone knows how to do, is able to do or is allowed to do.",
+      "rule": "會 is for a learned skill or for what will probably happen, 能 is for what is possible in the situation, and 可以 is for permission. All three go before the verb. 能 and 可以 overlap in many sentences, but to say that someone has learned a skill such as swimming, use 會.",
+      "wrong_rules": [
+        "會 is the word for asking permission.",
+        "The three words always mean the same, because English can use \"can\" for all of them.",
+        "The helping verb goes at the end of the sentence, after the object."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "妹妹", "r": "subject"},
+            {"w": "會", "r": "auxiliary", "en": "know how to"},
+            {"w": "游泳", "r": "verb"},
+            "。"
+          ],
+          "en": "My younger sister can swim.",
+          "slot": [0, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "這裡", "r": "place"},
+            {"w": "可以", "r": "auxiliary", "en": "be allowed to"},
+            {"w": "拍照", "r": "verb"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Is it all right to take photos here?",
+          "slot": [0, 1, 2, null, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "感冒", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "，",
+            {"w": "今天", "r": "time"},
+            {"w": "不", "r": "adverb"},
+            {"w": "能", "r": "auxiliary"},
+            {"w": "去", "r": "verb"},
+            {"w": "上課", "r": "verb"},
+            "。"
+          ],
+          "en": "I have a cold and cannot go to class today.",
+          "slot": [0, null, null, null, null, null, 1, 2, 2, null]
+        },
+        {
+          "t": [
+            {"w": "教室", "r": "place"},
+            {"w": "裡面", "r": "place"},
+            {"w": "不", "r": "adverb"},
+            {"w": "可以", "r": "auxiliary", "en": "be allowed to"},
+            {"w": "吃", "r": "verb"},
+            {"w": "東西", "r": "object"},
+            "。"
+          ],
+          "en": "Eating is not allowed in the classroom.",
+          "slot": [0, 0, null, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "明天", "r": "time"},
+            {"w": "能", "r": "auxiliary"},
+            {"w": "來", "r": "verb"},
+            {"w": "幫忙", "r": "verb"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Can you come and help tomorrow?",
+          "slot": [0, null, 1, 2, 2, null, null]
+        },
+        {
+          "t": [
+            {"w": "明天", "r": "time"},
+            {"w": "會", "r": "auxiliary", "en": "will"},
+            {"w": "下雨", "r": "verb"},
+            "。"
+          ],
+          "en": "It will rain tomorrow.",
+          "slot": [null, 1, 2, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "potential"
+      ]
+    },
+    {
+      "id": "le-done",
+      "name": "了 after the verb",
+      "frame": "Subject + Verb + 了 + Object with an amount",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "了", "role": "particle", "fixed": true},
+        {"label": "Object with an amount", "role": "object", "fixed": false}
+      ],
+      "en": "Says that an action is completed, often with how much or how many.",
+      "rule": "了 right after the verb shows that the action is completed, and the object usually has a number or another detail. It is not a past tense: do not use it for habits or for states such as 是 and 喜歡. To say that an action did not happen, use 沒 and leave 了 out.",
+      "wrong_rules": [
+        "了 is the past tense and goes into every sentence about the past.",
+        "沒 and 了 are used together to say that an action did not happen.",
+        "了 goes before the verb to show that the action is completed."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "買", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            {"w": "兩", "r": "number"},
+            {"w": "張", "r": "measure"},
+            {"w": "票", "r": "object"},
+            "。"
+          ],
+          "en": "I bought two tickets.",
+          "slot": [0, 1, 2, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "姐姐", "r": "subject"},
+            {"w": "昨天", "r": "time"},
+            {"w": "寫", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            {"w": "三", "r": "number"},
+            {"w": "封", "r": "measure"},
+            {"w": "信", "r": "object"},
+            "。"
+          ],
+          "en": "My older sister wrote three letters yesterday.",
+          "slot": [0, null, 1, 2, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "我們", "r": "subject"},
+            {"w": "在", "r": "marker", "en": "at"},
+            {"w": "夜市", "r": "place"},
+            {"w": "吃", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            {"w": "很", "r": "adverb"},
+            {"w": "多", "r": "adjective"},
+            {"w": "東西", "r": "object"},
+            "。"
+          ],
+          "en": "We ate a lot of things at the night market.",
+          "slot": [0, null, null, 1, 2, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "他", "r": "subject"},
+            {"w": "早上", "r": "time"},
+            {"w": "只", "r": "adverb"},
+            {"w": "喝", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            {"w": "一", "r": "number"},
+            {"w": "杯", "r": "measure"},
+            {"w": "豆漿", "r": "object"},
+            "。"
+          ],
+          "en": "He only drank a cup of soy milk in the morning.",
+          "slot": [0, null, null, 1, 2, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "老師", "r": "subject"},
+            {"w": "問", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            {"w": "我", "r": "object"},
+            {"w": "一", "r": "number"},
+            {"w": "個", "r": "measure"},
+            {"w": "問題", "r": "object", "en": "question"},
+            "。"
+          ],
+          "en": "The teacher asked me a question.",
+          "slot": [0, 1, 2, 3, 3, 3, 3, null]
+        }
+      ],
+      "needs": [
+        "measure"
+      ],
+      "contrast": [
+        "le-change",
+        "guo",
+        "shi-de",
+        "result"
+      ]
+    },
+    {
+      "id": "le-change",
+      "name": "了 for a new situation",
+      "frame": "Subject + New situation + 了",
+      "slots": [
+        {"label": "Subject or topic", "role": "subject", "fixed": false},
+        {"label": "New situation", "fixed": false},
+        {"label": "了", "role": "particle", "fixed": true}
+      ],
+      "en": "Says that something is different now from before.",
+      "rule": "了 at the end of the sentence says that the situation has changed. It can follow an adjective, an age or a time, or a sentence with 不 or 沒有. Do not add it when you only describe how something is and no change is meant.",
+      "wrong_rules": [
+        "了 at the end of a sentence makes it more polite.",
+        "It says that something happened a long time ago and has no link to now.",
+        "It can follow only a verb, never an adjective or a number."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "外面", "r": "place"},
+            {"w": "下雨", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "It has started to rain outside.",
+          "slot": [0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "弟弟", "r": "subject"},
+            {"w": "今年", "r": "time"},
+            {"w": "七", "r": "number"},
+            {"w": "歲", "r": "measure"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "My younger brother has turned seven this year.",
+          "slot": [0, null, 1, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "不", "r": "adverb"},
+            {"w": "想", "r": "auxiliary", "en": "want to"},
+            {"w": "去", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "I do not want to go anymore.",
+          "slot": [0, 1, 1, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "天氣", "r": "subject"},
+            {"w": "冷", "r": "adjective"},
+            {"w": "了", "r": "particle"},
+            "，",
+            {"w": "記得", "r": "verb"},
+            {"w": "穿", "r": "verb"},
+            {"w": "外套", "r": "object"},
+            "。"
+          ],
+          "en": "The weather has turned cold, so remember to wear a jacket.",
+          "slot": [0, 1, 2, null, null, null, null, null]
+        },
+        {
+          "t": [
+            {"w": "冰箱", "r": "place"},
+            {"w": "裡", "r": "place"},
+            {"w": "沒有", "r": "verb", "en": "there is no"},
+            {"w": "牛奶", "r": "object"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "There is no more milk in the refrigerator.",
+          "slot": [0, 0, 1, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "妹妹", "r": "subject"},
+            {"w": "會", "r": "auxiliary", "en": "know how to"},
+            {"w": "騎", "r": "verb"},
+            {"w": "腳踏車", "r": "object"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "My younger sister can ride a bicycle now.",
+          "slot": [0, 1, 1, 1, 2, null]
+        }
+      ],
+      "needs": [
+        "hen-adj"
+      ],
+      "contrast": [
+        "le-done",
+        "yao-le"
+      ]
+    },
+    {
+      "id": "yao-le",
+      "name": "要…了 for something about to happen",
+      "frame": "Subject + 要 + Event + 了",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "要", "role": "auxiliary", "fixed": true},
+        {"label": "Event", "role": "verb", "fixed": false},
+        {"label": "了", "role": "particle", "fixed": true}
+      ],
+      "en": "Says that something will happen soon.",
+      "rule": "要…了 says that an event is close. 快 before 要 makes it sound even closer. When a time such as 明天 or 三點 is stated, use 要…了 or 就要…了, not 快要…了.",
+      "wrong_rules": [
+        "It says that something has just finished.",
+        "It is only for what a person wants, so the subject must be a person.",
+        "快要…了 is the form to use when a time such as 三點 is stated."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "電影", "r": "subject"},
+            {"w": "要", "r": "auxiliary", "en": "be about to"},
+            {"w": "開始", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "The movie is about to start.",
+          "slot": [0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "快", "r": "adverb", "en": "soon"},
+            {"w": "要", "r": "auxiliary", "en": "be about to"},
+            {"w": "下雨", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "，",
+            {"w": "記得", "r": "verb"},
+            {"w": "帶", "r": "verb"},
+            {"w": "雨傘", "r": "object"},
+            "。"
+          ],
+          "en": "It is going to rain soon, so remember to bring an umbrella.",
+          "slot": [null, 1, 2, 3, null, null, null, null, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "要", "r": "auxiliary", "en": "be about to"},
+            {"w": "遲到", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "I am going to be late.",
+          "slot": [0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "那", "r": "subject"},
+            {"w": "家", "r": "measure", "en": "for shops and businesses"},
+            {"w": "店", "r": "subject"},
+            {"w": "快", "r": "adverb", "en": "soon"},
+            {"w": "要", "r": "auxiliary", "en": "be about to"},
+            {"w": "關門", "r": "verb", "en": "to close for the day"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "That shop is about to close.",
+          "slot": [0, 0, 0, null, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "姐姐", "r": "subject"},
+            {"w": "下個", "r": "time"},
+            {"w": "月", "r": "time"},
+            {"w": "就", "r": "adverb", "en": "soon"},
+            {"w": "要", "r": "auxiliary", "en": "be about to"},
+            {"w": "上", "r": "verb", "en": "to attend"},
+            {"w": "大學", "r": "object"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "My older sister will start university next month.",
+          "slot": [0, null, null, null, 1, 2, 2, 3, null]
+        }
+      ],
+      "needs": [
+        "hui-neng-keyi"
+      ],
+      "contrast": [
+        "le-change"
+      ]
+    },
+    {
+      "id": "guo",
+      "name": "過 for experience",
+      "frame": "Subject + Verb + 過 + Object",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "過", "role": "particle", "fixed": true},
+        {"label": "Object", "role": "object", "fixed": false}
+      ],
+      "en": "Says that someone has done something at least once before.",
+      "rule": "過 after the verb is for an experience at some time before now. The negative is 沒 or 沒有 + verb + 過. To tell what happened on one particular occasion, use 了 or 是…的 instead.",
+      "wrong_rules": [
+        "過 shows that an action is going on now.",
+        "過 says that an action will be finished soon.",
+        "In the negative, 沒 goes before the verb and 過 is left out."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "去", "r": "verb"},
+            {"w": "過", "r": "particle"},
+            {"w": "那", "r": "object"},
+            {"w": "家", "r": "measure", "en": "for shops and businesses"},
+            {"w": "書店", "r": "object"},
+            "。"
+          ],
+          "en": "I have been to that bookstore.",
+          "slot": [0, 1, 2, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "騎", "r": "verb"},
+            {"w": "過", "r": "particle"},
+            {"w": "機車", "r": "object"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Have you ever ridden a scooter?",
+          "slot": [0, 1, 2, 3, null, null]
+        },
+        {
+          "t": [
+            {"w": "爺爺", "r": "subject"},
+            {"w": "沒", "r": "adverb", "en": "have not"},
+            {"w": "坐", "r": "verb", "en": "to ride"},
+            {"w": "過", "r": "particle"},
+            {"w": "飛機", "r": "object"},
+            "。"
+          ],
+          "en": "Grandfather has never been on an airplane.",
+          "slot": [0, null, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "我們", "r": "subject"},
+            {"w": "看", "r": "verb", "en": "to watch"},
+            {"w": "過", "r": "particle"},
+            {"w": "這", "r": "object"},
+            {"w": "部", "r": "measure"},
+            {"w": "電影", "r": "object"},
+            "。"
+          ],
+          "en": "We have seen this movie.",
+          "slot": [0, 1, 2, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "以前", "r": "time", "en": "in the past"},
+            {"w": "學", "r": "verb"},
+            {"w": "過", "r": "particle"},
+            {"w": "一點", "r": "measure"},
+            {"w": "中文", "r": "object"},
+            "。"
+          ],
+          "en": "I have studied a little Chinese before.",
+          "slot": [0, null, 1, 2, 3, 3, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "le-done"
+      ]
+    },
+    {
+      "id": "shi-de",
+      "name": "是…的 for a detail of a past event",
+      "frame": "Subject + 是 + Detail + Verb + 的",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "是", "role": "verb", "fixed": true},
+        {"label": "Time, place, way or person", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "的", "role": "particle", "fixed": true}
+      ],
+      "en": "Asks or tells when, where, how, by whom or with whom something happened.",
+      "rule": "Use it when both people already know that the event happened and the new information is one detail. 是 goes before that detail and is often left out in speech, but not in the negative 不是…的; 的 stays. Do not add 了 after the verb.",
+      "wrong_rules": [
+        "It says that something will happen soon.",
+        "了 is added after the verb, because the event is in the past.",
+        "是 goes right before the verb, after the detail."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "是", "r": "verb", "en": "(goes with 的)"},
+            {"w": "怎麼", "r": "question"},
+            {"w": "來", "r": "verb"},
+            {"w": "的", "r": "particle", "en": "(goes with 是)"},
+            "？"
+          ],
+          "en": "How did you get here?",
+          "slot": [0, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "是", "r": "verb", "en": "(goes with 的)"},
+            {"w": "搭", "r": "verb"},
+            {"w": "捷運", "r": "object"},
+            {"w": "來", "r": "verb"},
+            {"w": "的", "r": "particle", "en": "(goes with 是)"},
+            "。"
+          ],
+          "en": "I came by metro.",
+          "slot": [0, 1, 2, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "他們", "r": "subject"},
+            {"w": "是", "r": "verb", "en": "(goes with 的)"},
+            {"w": "昨天", "r": "time"},
+            {"w": "晚上", "r": "time"},
+            {"w": "到", "r": "verb", "en": "to arrive"},
+            {"w": "的", "r": "particle", "en": "(goes with 是)"},
+            "。"
+          ],
+          "en": "It was last night that they arrived.",
+          "slot": [0, 1, 2, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "個", "r": "measure"},
+            {"w": "蛋糕", "r": "subject"},
+            {"w": "是", "r": "verb", "en": "(goes with 的)"},
+            {"w": "在", "r": "marker", "en": "at"},
+            {"w": "哪裡", "r": "question"},
+            {"w": "買", "r": "verb"},
+            {"w": "的", "r": "particle", "en": "(goes with 是)"},
+            "？"
+          ],
+          "en": "Where was this cake bought?",
+          "slot": [0, 0, 0, 1, 2, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "張", "r": "measure"},
+            {"w": "照片", "r": "subject"},
+            {"w": "是", "r": "verb", "en": "(goes with 的)"},
+            {"w": "我", "r": "subject"},
+            {"w": "姐姐", "r": "subject"},
+            {"w": "拍", "r": "verb"},
+            {"w": "的", "r": "particle", "en": "(goes with 是)"},
+            "。"
+          ],
+          "en": "It was my older sister who took this photo.",
+          "slot": [0, 0, 0, 1, 2, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "是", "r": "verb", "en": "(goes with 的)"},
+            {"w": "跟", "r": "marker", "en": "with"},
+            {"w": "家人", "r": "object"},
+            {"w": "一起", "r": "adverb"},
+            {"w": "去", "r": "verb"},
+            {"w": "的", "r": "particle", "en": "(goes with 是)"},
+            "。"
+          ],
+          "en": "I went with my family.",
+          "slot": [0, 1, 2, 2, 2, 3, 4, null]
+        }
+      ],
+      "needs": [
+        "time-place"
+      ],
+      "contrast": [
+        "le-done"
+      ]
+    },
+    {
+      "id": "zai-progress",
+      "name": "在 for an action in progress",
+      "frame": "Subject + 在 + Verb + Object",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "在", "role": "adverb", "fixed": true},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "Object", "role": "object", "fixed": false}
+      ],
+      "en": "Says that an action is going on at that moment.",
+      "rule": "在 goes before the verb, and 正在 points to the exact moment. The moment can be now or another time that is stated. Do not use it with verbs such as 知道, 喜歡 and 是, and do not add 了 after the verb.",
+      "wrong_rules": [
+        "在 goes after the verb to show that the action continues.",
+        "在 before a verb is only for the present, never for a moment in the past.",
+        "在 goes before every verb in the present, including 知道 and 喜歡."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "爸爸", "r": "subject"},
+            {"w": "在", "r": "adverb", "en": "be doing"},
+            {"w": "煮", "r": "verb", "en": "to cook"},
+            {"w": "晚餐", "r": "object"},
+            "。"
+          ],
+          "en": "Dad is cooking dinner.",
+          "slot": [0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "在", "r": "adverb", "en": "be doing"},
+            {"w": "看", "r": "verb", "en": "to look at, to watch"},
+            {"w": "什麼", "r": "question"},
+            "？"
+          ],
+          "en": "What are you looking at?",
+          "slot": [0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "昨天", "r": "time"},
+            {"w": "晚上", "r": "time"},
+            {"w": "八", "r": "number"},
+            {"w": "點", "r": "measure", "en": "o'clock"},
+            "，",
+            {"w": "我", "r": "subject"},
+            {"w": "在", "r": "adverb", "en": "be doing"},
+            {"w": "寫", "r": "verb"},
+            {"w": "功課", "r": "object"},
+            "。"
+          ],
+          "en": "At eight last night, I was doing homework.",
+          "slot": [null, null, null, null, null, 0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "妹妹", "r": "subject"},
+            {"w": "在", "r": "adverb", "en": "be doing"},
+            {"w": "睡覺", "r": "verb"},
+            "，",
+            {"w": "請", "r": "verb", "en": "please"},
+            {"w": "小聲", "r": "adjective"},
+            {"w": "一點", "r": "complement"},
+            "。"
+          ],
+          "en": "My younger sister is sleeping, so please be quieter.",
+          "slot": [0, 1, 2, null, null, null, null, null]
+        },
+        {
+          "t": [
+            {"w": "老闆", "r": "subject"},
+            {"w": "還", "r": "adverb", "en": "still"},
+            {"w": "在", "r": "adverb", "en": "be doing"},
+            {"w": "開會", "r": "verb"},
+            "，",
+            {"w": "請", "r": "verb", "en": "please"},
+            {"w": "等", "r": "verb"},
+            {"w": "一下", "r": "complement"},
+            "。"
+          ],
+          "en": "The boss is still in a meeting. Please wait a moment.",
+          "slot": [0, null, 1, 2, null, null, null, null, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "zhe",
+        "zai-you"
+      ]
+    },
+    {
+      "id": "zhe",
+      "name": "著 for a continuing state",
+      "frame": "Subject + Verb + 著 + Object",
+      "slots": [
+        {"label": "Subject or place", "role": "subject", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "著", "role": "particle", "fixed": true},
+        {"label": "Object", "role": "object", "fixed": false}
+      ],
+      "en": "Describes a state that continues, such as a posture or something worn.",
+      "rule": "著 after a verb says that a state continues, such as a door being open or a hat being worn. Verb + 著 can also come before a second verb to say how that action is done. For an action in progress, the usual word is 在 before the verb.",
+      "wrong_rules": [
+        "著 says that an action is completed.",
+        "著 goes before the verb, in the same position as 在.",
+        "著 is the usual way to say that someone is in the middle of an action such as cooking dinner."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "奶奶", "r": "subject"},
+            {"w": "戴", "r": "verb"},
+            {"w": "著", "r": "particle"},
+            {"w": "一", "r": "number"},
+            {"w": "副", "r": "measure"},
+            {"w": "黑色", "r": "adjective"},
+            {"w": "的", "r": "particle"},
+            {"w": "眼鏡", "r": "object"},
+            "。"
+          ],
+          "en": "Grandmother is wearing a pair of black glasses.",
+          "slot": [0, 1, 2, 3, 3, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "他", "r": "subject"},
+            {"w": "站", "r": "verb", "en": "to stand"},
+            {"w": "著", "r": "particle"},
+            {"w": "吃", "r": "verb"},
+            {"w": "早餐", "r": "object"},
+            "。"
+          ],
+          "en": "He eats breakfast standing up.",
+          "slot": [0, 1, 2, null, null, null]
+        },
+        {
+          "t": [
+            {"w": "桌子", "r": "place"},
+            {"w": "上", "r": "place", "en": "on"},
+            {"w": "放", "r": "verb"},
+            {"w": "著", "r": "particle"},
+            {"w": "兩", "r": "number"},
+            {"w": "個", "r": "measure"},
+            {"w": "杯子", "r": "object"},
+            "。"
+          ],
+          "en": "There are two cups sitting on the table.",
+          "slot": [0, 0, 1, 2, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "燈", "r": "subject"},
+            {"w": "還", "r": "adverb", "en": "still"},
+            {"w": "開", "r": "verb", "en": "be on"},
+            {"w": "著", "r": "particle"},
+            "，",
+            {"w": "你", "r": "subject"},
+            {"w": "忘記", "r": "verb"},
+            {"w": "關", "r": "verb", "en": "to turn off"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "The light is still on. You forgot to turn it off.",
+          "slot": [0, null, 1, 2, null, null, null, null, null, null]
+        },
+        {
+          "t": [
+            {"w": "妹妹", "r": "subject"},
+            {"w": "拿", "r": "verb", "en": "to hold"},
+            {"w": "著", "r": "particle"},
+            {"w": "雨傘", "r": "object"},
+            {"w": "在", "r": "marker", "en": "at"},
+            {"w": "門口", "r": "place"},
+            {"w": "等", "r": "verb"},
+            {"w": "我", "r": "object"},
+            "。"
+          ],
+          "en": "My younger sister is waiting for me at the door, holding an umbrella.",
+          "slot": [0, 1, 2, 3, null, null, null, null, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "zai-progress"
+      ]
+    },
+    {
+      "id": "result",
+      "name": "Verb + result word",
+      "frame": "Subject + Verb + Result + Object",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "Result", "role": "complement", "fixed": false},
+        {"label": "Object", "role": "object", "fixed": false}
+      ],
+      "en": "Says what an action led to.",
+      "rule": "A word right after the verb gives the result, for example 完 for finished, 到 for reached or obtained, and 錯 for done wrongly. 了 goes after the result word, not between it and the verb. If the result did not happen, use 沒 before the verb.",
+      "wrong_rules": [
+        "The result word goes before the verb.",
+        "了 goes between the verb and the result word.",
+        "找 and 找到 mean the same, because the verb alone already says that the action succeeded."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "寫", "r": "verb"},
+            {"w": "完", "r": "complement"},
+            {"w": "功課", "r": "object"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "I have finished my homework.",
+          "slot": [0, 1, 2, 3, null, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "沒", "r": "adverb", "en": "did not"},
+            {"w": "找", "r": "verb"},
+            {"w": "到", "r": "complement", "en": "(gets the result)"},
+            {"w": "鑰匙", "r": "object"},
+            "。"
+          ],
+          "en": "I did not find the keys.",
+          "slot": [0, null, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "對不起", "r": "verb"},
+            "，",
+            {"w": "我", "r": "subject"},
+            {"w": "打", "r": "verb", "en": "to call"},
+            {"w": "錯", "r": "complement", "en": "wrongly"},
+            {"w": "電話", "r": "object"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "Sorry, I dialed the wrong number.",
+          "slot": [null, null, 0, 1, 2, 3, null, null]
+        },
+        {
+          "t": [
+            {"w": "我們", "r": "subject"},
+            {"w": "買", "r": "verb"},
+            {"w": "到", "r": "complement", "en": "(gets the result)"},
+            {"w": "電影", "r": "object"},
+            {"w": "票", "r": "object"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "We managed to get movie tickets.",
+          "slot": [0, 1, 2, 3, 3, null, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "聽", "r": "verb"},
+            {"w": "懂", "r": "complement"},
+            {"w": "老師", "r": "object"},
+            {"w": "說", "r": "verb"},
+            {"w": "的", "r": "particle"},
+            {"w": "話", "r": "object"},
+            {"w": "了", "r": "particle"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Did you understand what the teacher said?",
+          "slot": [0, 1, 2, 3, 3, 3, 3, null, null, null]
+        },
+        {
+          "t": [
+            {"w": "衣服", "r": "subject"},
+            {"w": "洗", "r": "verb"},
+            {"w": "乾淨", "r": "complement"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "The clothes have been washed clean.",
+          "slot": [0, 1, 2, null, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "le-done"
+      ]
+    },
+    {
+      "id": "direction",
+      "name": "Verb + direction + 來 or 去",
+      "frame": "Subject + Verb + Direction + Place + 來 or 去",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "Direction", "role": "complement", "fixed": false},
+        {"label": "Place", "role": "place", "fixed": false},
+        {"label": "來 or 去", "role": "complement", "fixed": false}
+      ],
+      "en": "Says which way a movement goes and whether it comes toward the speaker.",
+      "rule": "The verb names the movement, the next word gives its direction, and 來 or 去 shows whether it goes toward the speaker or away. If a place is named, it goes before 來 or 去, as in 走進教室來, not 走進來教室. The place can be left out.",
+      "wrong_rules": [
+        "The place goes at the end, after 來 or 去.",
+        "來 and 去 can be exchanged, because both only show that something moves.",
+        "The direction word goes before the verb that names the movement."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "貓", "r": "subject"},
+            {"w": "從", "r": "marker"},
+            {"w": "窗戶", "r": "place"},
+            {"w": "跑", "r": "verb"},
+            {"w": "出", "r": "complement", "en": "out"},
+            {"w": "去", "r": "complement", "en": "away from here"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "The cat ran out through the window.",
+          "slot": [0, null, null, 1, 2, 4, null, null]
+        },
+        {
+          "t": [
+            {"w": "老師", "r": "subject"},
+            {"w": "走", "r": "verb", "en": "to walk"},
+            {"w": "進", "r": "complement", "en": "into"},
+            {"w": "教室", "r": "place"},
+            {"w": "來", "r": "complement", "en": "toward here"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "The teacher has walked into the classroom.",
+          "slot": [0, 1, 2, 3, 4, null, null]
+        },
+        {
+          "t": [
+            {"w": "請", "r": "verb", "en": "please"},
+            {"w": "把", "r": "marker"},
+            {"w": "椅子", "r": "object"},
+            {"w": "搬", "r": "verb"},
+            {"w": "進", "r": "complement", "en": "in"},
+            {"w": "來", "r": "complement", "en": "toward here"},
+            "。"
+          ],
+          "en": "Please bring the chairs in.",
+          "slot": [null, null, null, 1, 2, 4, null]
+        },
+        {
+          "t": [
+            {"w": "電梯", "r": "subject"},
+            {"w": "壞", "r": "adjective", "en": "broken"},
+            {"w": "了", "r": "particle"},
+            "，",
+            {"w": "我們", "r": "subject"},
+            {"w": "走", "r": "verb", "en": "to walk"},
+            {"w": "上", "r": "complement", "en": "up"},
+            {"w": "去", "r": "complement", "en": "away from here"},
+            {"w": "吧", "r": "particle"},
+            "。"
+          ],
+          "en": "The elevator is broken. Let us walk up.",
+          "slot": [null, null, null, null, 0, 1, 2, 4, null, null]
+        },
+        {
+          "t": [
+            {"w": "弟弟", "r": "subject"},
+            {"w": "跑", "r": "verb"},
+            {"w": "下", "r": "complement", "en": "down"},
+            {"w": "樓", "r": "place", "en": "floor, stairs"},
+            {"w": "去", "r": "complement", "en": "away from here"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "My younger brother has run downstairs.",
+          "slot": [0, 1, 2, 3, 4, null, null]
+        }
+      ],
+      "needs": [
+        "result"
+      ],
+      "contrast": [
+        "potential"
+      ]
+    },
+    {
+      "id": "potential",
+      "name": "Verb + 得 or 不 + result",
+      "frame": "Subject + Verb + 得 or 不 + Result + Object",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "得 or 不", "role": "particle", "fixed": false},
+        {"label": "Result", "role": "complement", "fixed": false},
+        {"label": "Object", "role": "object", "fixed": false}
+      ],
+      "en": "Says whether a result can be reached.",
+      "rule": "得 between the verb and the result says that the result can be reached, and 不 says that it cannot. Do not put 不 or 不能 before the verb for this meaning: say 聽不懂, not 不能聽懂. For permission, use 可以.",
+      "wrong_rules": [
+        "不 goes before the verb, as in 不聽懂, to say that the result cannot be reached.",
+        "得 in the middle says that the result has already happened.",
+        "It is the pattern for asking for and giving permission."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "說", "r": "verb"},
+            {"w": "什麼", "r": "question"},
+            "？",
+            {"w": "我", "r": "subject"},
+            {"w": "聽", "r": "verb"},
+            {"w": "不", "r": "adverb", "en": "cannot"},
+            {"w": "到", "r": "complement", "en": "(gets the result)"},
+            "。"
+          ],
+          "en": "What are you saying? I cannot hear you.",
+          "slot": [null, null, null, null, 0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "看", "r": "verb", "en": "to read"},
+            {"w": "得", "r": "particle", "en": "can"},
+            {"w": "懂", "r": "complement"},
+            {"w": "這", "r": "object"},
+            {"w": "封", "r": "measure"},
+            {"w": "信", "r": "object"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Can you understand this letter?",
+          "slot": [0, 1, 2, 3, 4, 4, 4, null, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "碗", "r": "measure", "en": "bowl of"},
+            {"w": "麵", "r": "subject"},
+            {"w": "太", "r": "adverb"},
+            {"w": "多", "r": "adjective"},
+            {"w": "了", "r": "particle", "en": "(goes with 太)"},
+            "，",
+            {"w": "我", "r": "subject"},
+            {"w": "吃", "r": "verb"},
+            {"w": "不", "r": "adverb", "en": "cannot"},
+            {"w": "完", "r": "complement"},
+            "。"
+          ],
+          "en": "There are too many noodles in this bowl. I cannot finish them.",
+          "slot": [null, null, null, null, null, null, null, 0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "門", "r": "subject"},
+            {"w": "太", "r": "adverb"},
+            {"w": "小", "r": "adjective"},
+            "，",
+            {"w": "桌子", "r": "subject"},
+            {"w": "搬", "r": "verb"},
+            {"w": "不", "r": "adverb", "en": "cannot"},
+            {"w": "進去", "r": "complement", "en": "in"},
+            "。"
+          ],
+          "en": "The door is too small. The table cannot be moved in.",
+          "slot": [null, null, null, null, 0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "從", "r": "marker"},
+            {"w": "我", "r": "place"},
+            {"w": "的", "r": "particle"},
+            {"w": "房間", "r": "place"},
+            {"w": "看", "r": "verb"},
+            {"w": "得", "r": "particle", "en": "can"},
+            {"w": "到", "r": "complement", "en": "(gets the result)"},
+            {"w": "山", "r": "object"},
+            "。"
+          ],
+          "en": "You can see the mountains from my room.",
+          "slot": [null, null, null, null, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "找", "r": "verb"},
+            {"w": "不", "r": "adverb", "en": "cannot"},
+            {"w": "到", "r": "complement", "en": "(gets the result)"},
+            {"w": "我", "r": "object"},
+            {"w": "的", "r": "particle"},
+            {"w": "眼鏡", "r": "object"},
+            "。"
+          ],
+          "en": "I cannot find my glasses.",
+          "slot": [0, 1, 2, 3, 4, 4, 4, null]
+        }
+      ],
+      "needs": [
+        "result"
+      ],
+      "contrast": [
+        "direction",
+        "de-degree",
+        "hui-neng-keyi"
+      ]
+    },
+    {
+      "id": "ba",
+      "name": "把 sentences",
+      "frame": "Subject + 把 + Object + Verb + Ending",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "把", "role": "marker", "fixed": true},
+        {"label": "Object", "role": "object", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "Ending", "role": "complement", "fixed": false}
+      ],
+      "en": "Says what someone does to a particular thing and what happens to it.",
+      "rule": "把 puts a known object before the verb when the action moves or changes it. The verb cannot stand alone: it needs an ending such as a result, a place or 了. Do not use 把 with verbs that do nothing to the object, such as 喜歡, 知道 and 看到.",
+      "wrong_rules": [
+        "把 can be used with any verb, including 喜歡 and 知道.",
+        "把 comes before the person who does the action.",
+        "The verb after 把 stands alone, with nothing after it."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "把", "r": "marker"},
+            {"w": "鑰匙", "r": "object"},
+            {"w": "放", "r": "verb"},
+            {"w": "在", "r": "marker", "en": "on, at"},
+            {"w": "桌子", "r": "place"},
+            {"w": "上", "r": "place", "en": "on"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "I put the keys on the table.",
+          "slot": [0, 1, 2, 3, 4, 4, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "妹妹", "r": "subject"},
+            {"w": "把", "r": "marker"},
+            {"w": "牛奶", "r": "object"},
+            {"w": "喝", "r": "verb"},
+            {"w": "完", "r": "complement"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "My younger sister drank up the milk.",
+          "slot": [0, 1, 2, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "請", "r": "verb", "en": "please"},
+            {"w": "你", "r": "subject"},
+            {"w": "把", "r": "marker"},
+            {"w": "窗戶", "r": "object"},
+            {"w": "關", "r": "verb", "en": "to close"},
+            {"w": "起來", "r": "complement", "en": "shut"},
+            "。"
+          ],
+          "en": "Please close the window.",
+          "slot": [null, 0, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "弟弟", "r": "subject"},
+            {"w": "把", "r": "marker"},
+            {"w": "杯子", "r": "object"},
+            {"w": "打", "r": "verb", "en": "to hit, to knock"},
+            {"w": "破", "r": "complement"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "My younger brother broke the cup.",
+          "slot": [0, 1, 2, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "老闆", "r": "subject"},
+            {"w": "把", "r": "marker"},
+            {"w": "桌子", "r": "object"},
+            {"w": "搬", "r": "verb"},
+            {"w": "到", "r": "marker", "en": "to"},
+            {"w": "外面", "r": "place"},
+            {"w": "去", "r": "complement", "en": "away from here"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "The shop owner moved the table outside.",
+          "slot": [0, 1, 2, 3, 4, 4, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "把", "r": "marker"},
+            {"w": "功課", "r": "object"},
+            {"w": "寫", "r": "verb"},
+            {"w": "完", "r": "complement"},
+            {"w": "了", "r": "particle"},
+            {"w": "嗎", "r": "particle"},
+            "？"
+          ],
+          "en": "Have you finished your homework?",
+          "slot": [0, 1, 2, 3, 4, 4, null, null]
+        }
+      ],
+      "needs": [
+        "result",
+        "le-done"
+      ],
+      "contrast": [
+        "bei"
+      ]
+    },
+    {
+      "id": "bei",
+      "name": "被 sentences",
+      "frame": "Receiver + 被 + Doer + Verb + Ending",
+      "slots": [
+        {"label": "Receiver", "role": "subject", "fixed": false},
+        {"label": "被", "role": "marker", "fixed": true},
+        {"label": "Doer", "role": "object", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false},
+        {"label": "Ending", "role": "complement", "fixed": false}
+      ],
+      "en": "Says what happened to someone or something because of someone else.",
+      "rule": "The person or thing affected comes first, 被 introduces the doer, and the verb needs an ending such as 了 or a result. The doer can be left out when it is unknown or not important. Do not use 被 for every English passive: it is most common for unwanted events, and 飯煮好了 needs no 被.",
+      "wrong_rules": [
+        "The doer comes first, and 被 introduces the thing that is affected.",
+        "The doer must always be named after 被.",
+        "Every English sentence with \"was\" or \"were\" needs 被 in Chinese."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "雨傘", "r": "subject"},
+            {"w": "被", "r": "marker"},
+            {"w": "同學", "r": "object"},
+            {"w": "拿", "r": "verb", "en": "to take"},
+            {"w": "走", "r": "complement", "en": "away"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "My umbrella was taken by a classmate.",
+          "slot": [0, 0, 0, 1, 2, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "蛋糕", "r": "subject"},
+            {"w": "被", "r": "marker"},
+            {"w": "弟弟", "r": "object"},
+            {"w": "吃", "r": "verb"},
+            {"w": "完", "r": "complement"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "The cake was all eaten by my younger brother.",
+          "slot": [0, 1, 2, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "那", "r": "subject"},
+            {"w": "本", "r": "measure"},
+            {"w": "書", "r": "subject"},
+            {"w": "被", "r": "marker"},
+            {"w": "別人", "r": "object"},
+            {"w": "借", "r": "verb", "en": "to borrow"},
+            {"w": "走", "r": "complement", "en": "away"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "That book has been borrowed by someone else.",
+          "slot": [0, 0, 0, 1, 2, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "鞋子", "r": "subject"},
+            {"w": "被", "r": "marker"},
+            {"w": "狗", "r": "object"},
+            {"w": "咬", "r": "verb"},
+            {"w": "壞", "r": "complement", "en": "(damaged by it)"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "My shoes were chewed up by the dog.",
+          "slot": [0, 0, 0, 1, 2, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "那", "r": "subject"},
+            {"w": "張", "r": "measure", "en": "for chairs and tables"},
+            {"w": "椅子", "r": "subject"},
+            {"w": "被", "r": "marker"},
+            {"w": "客人", "r": "object"},
+            {"w": "坐", "r": "verb", "en": "to sit"},
+            {"w": "壞", "r": "complement", "en": "(damaged by it)"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "That chair was broken by a customer sitting on it.",
+          "slot": [0, 0, 0, 1, 2, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "朋友", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "腳踏車", "r": "subject"},
+            {"w": "被", "r": "marker", "en": "(shows the passive)"},
+            {"w": "偷", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "My friend's bicycle was stolen.",
+          "slot": [0, 0, 0, 0, 1, 3, 4, null]
+        }
+      ],
+      "needs": [
+        "result",
+        "le-done"
+      ],
+      "contrast": [
+        "ba"
+      ]
+    },
+    {
+      "id": "bi",
+      "name": "比 comparisons",
+      "frame": "A + 比 + B + Adjective + Difference",
+      "slots": [
+        {"label": "A", "role": "subject", "fixed": false},
+        {"label": "比", "role": "marker", "fixed": true},
+        {"label": "B", "role": "object", "fixed": false},
+        {"label": "Adjective", "role": "adjective", "fixed": false},
+        {"label": "Difference", "role": "complement", "fixed": false}
+      ],
+      "en": "Says that one thing has more of a quality than another.",
+      "rule": "The thing with more of the quality comes first, then 比, then the other thing, then the adjective. A difference such as 一點 or 兩歲 can follow the adjective. Do not put 很 or 非常 before the adjective.",
+      "wrong_rules": [
+        "很 goes before the adjective to make the comparison stronger.",
+        "The adjective comes right after 比, before the second thing.",
+        "比 is also used when the two things are equal."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "捷運", "r": "subject"},
+            {"w": "比", "r": "marker"},
+            {"w": "公車", "r": "object"},
+            {"w": "快", "r": "adjective"},
+            "。"
+          ],
+          "en": "The metro is faster than the bus.",
+          "slot": [0, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "今天", "r": "time"},
+            {"w": "比", "r": "marker"},
+            {"w": "昨天", "r": "time"},
+            {"w": "冷", "r": "adjective"},
+            {"w": "一點", "r": "complement"},
+            "。"
+          ],
+          "en": "Today is a little colder than yesterday.",
+          "slot": [0, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "哥哥", "r": "subject"},
+            {"w": "比", "r": "marker"},
+            {"w": "我", "r": "object"},
+            {"w": "高", "r": "adjective"},
+            {"w": "五", "r": "number"},
+            {"w": "公分", "r": "measure"},
+            "。"
+          ],
+          "en": "My older brother is five centimeters taller than I am.",
+          "slot": [0, 1, 2, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "家", "r": "measure", "en": "for shops and businesses"},
+            {"w": "店", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "咖啡", "r": "subject"},
+            {"w": "比", "r": "marker"},
+            {"w": "那", "r": "object"},
+            {"w": "家", "r": "measure", "en": "for shops and businesses"},
+            {"w": "的", "r": "particle"},
+            {"w": "便宜", "r": "adjective"},
+            "。"
+          ],
+          "en": "The coffee at this shop is cheaper than at that one.",
+          "slot": [0, 0, 0, 0, 0, 1, 2, 2, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "條", "r": "measure", "en": "for roads"},
+            {"w": "路", "r": "subject"},
+            {"w": "比", "r": "marker"},
+            {"w": "那", "r": "object"},
+            {"w": "條", "r": "measure", "en": "for roads"},
+            {"w": "近", "r": "adjective"},
+            {"w": "多", "r": "complement", "en": "much"},
+            {"w": "了", "r": "particle", "en": "(goes with 多)"},
+            "。"
+          ],
+          "en": "This road is much shorter than that one.",
+          "slot": [0, 0, 0, 1, 2, 2, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "搭", "r": "verb"},
+            {"w": "捷運", "r": "object"},
+            {"w": "比", "r": "marker"},
+            {"w": "開車", "r": "verb"},
+            {"w": "方便", "r": "adjective"},
+            "。"
+          ],
+          "en": "Taking the metro is more convenient than driving.",
+          "slot": [0, 0, 1, 2, 3, null]
+        }
+      ],
+      "needs": [
+        "hen-adj"
+      ],
+      "contrast": [
+        "gen-yiyang",
+        "meiyou-name"
+      ]
+    },
+    {
+      "id": "gen-yiyang",
+      "name": "跟…一樣",
+      "frame": "A + 跟 + B + 一樣 + Adjective",
+      "slots": [
+        {"label": "A", "role": "subject", "fixed": false},
+        {"label": "跟", "role": "marker", "fixed": true},
+        {"label": "B", "role": "object", "fixed": false},
+        {"label": "一樣", "role": "adjective", "fixed": true},
+        {"label": "Adjective", "role": "adjective", "fixed": false}
+      ],
+      "en": "Says that two things are the same, or equal in one quality.",
+      "rule": "Use 跟…一樣 when two things are the same, and add an adjective after 一樣 to say in what way. For things that differ, say 跟…不一樣. Do not put 很 before the adjective.",
+      "wrong_rules": [
+        "The adjective goes before 一樣.",
+        "The first thing has a little more of the quality than the second.",
+        "一樣 cannot end the sentence; an adjective must always follow it."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "手機", "r": "subject"},
+            {"w": "跟", "r": "marker"},
+            {"w": "你", "r": "object"},
+            {"w": "的", "r": "particle"},
+            {"w": "一樣", "r": "adjective"},
+            "。"
+          ],
+          "en": "My phone is the same as yours.",
+          "slot": [0, 0, 0, 1, 2, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "弟弟", "r": "subject"},
+            {"w": "跟", "r": "marker"},
+            {"w": "爸爸", "r": "object"},
+            {"w": "一樣", "r": "adjective"},
+            {"w": "高", "r": "adjective"},
+            "。"
+          ],
+          "en": "My younger brother is as tall as Dad.",
+          "slot": [0, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "雙", "r": "measure"},
+            {"w": "鞋子", "r": "subject"},
+            {"w": "跟", "r": "marker"},
+            {"w": "那", "r": "object"},
+            {"w": "雙", "r": "measure"},
+            {"w": "一樣", "r": "adjective"},
+            {"w": "舒服", "r": "adjective"},
+            "。"
+          ],
+          "en": "This pair of shoes is as comfortable as that pair.",
+          "slot": [0, 0, 0, 1, 2, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "哥哥", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "工作", "r": "subject"},
+            {"w": "跟", "r": "marker"},
+            {"w": "我", "r": "object"},
+            {"w": "的", "r": "particle"},
+            {"w": "不", "r": "adverb"},
+            {"w": "一樣", "r": "adjective"},
+            "。"
+          ],
+          "en": "My older brother's job is different from mine.",
+          "slot": [0, 0, 0, 1, 2, 2, null, 3, null]
+        },
+        {
+          "t": [
+            {"w": "今天", "r": "time"},
+            {"w": "跟", "r": "marker"},
+            {"w": "昨天", "r": "time"},
+            {"w": "一樣", "r": "adjective"},
+            {"w": "熱", "r": "adjective"},
+            "。"
+          ],
+          "en": "Today is as hot as yesterday.",
+          "slot": [0, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "走路", "r": "verb"},
+            {"w": "去", "r": "verb"},
+            {"w": "跟", "r": "marker"},
+            {"w": "搭", "r": "verb"},
+            {"w": "公車", "r": "object"},
+            {"w": "去", "r": "verb"},
+            {"w": "一樣", "r": "adjective"},
+            {"w": "快", "r": "adjective"},
+            "。"
+          ],
+          "en": "Walking there is as fast as taking the bus.",
+          "slot": [0, 0, 1, 2, 2, 2, 3, 4, null]
+        }
+      ],
+      "needs": [
+        "hen-adj"
+      ],
+      "contrast": [
+        "bi",
+        "meiyou-name",
+        "yuelaiyue"
+      ]
+    },
+    {
+      "id": "meiyou-name",
+      "name": "沒有…那麼",
+      "frame": "A + 沒有 + B + 那麼 + Adjective",
+      "slots": [
+        {"label": "A", "role": "subject", "fixed": false},
+        {"label": "沒有", "role": "marker", "fixed": true},
+        {"label": "B", "role": "object", "fixed": false},
+        {"label": "那麼", "role": "adverb", "fixed": true},
+        {"label": "Adjective", "role": "adjective", "fixed": false}
+      ],
+      "en": "Says that one thing has less of a quality than another.",
+      "rule": "A does not reach the level of B in this quality. 那麼 can be left out, and 這麼 is used when B is close to the speaker. Do not put 很 before the adjective.",
+      "wrong_rules": [
+        "The first thing has more of the quality than the second.",
+        "不 replaces 沒有 when the sentence is about the present.",
+        "The adjective goes right after 沒有, before the second thing."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "今天", "r": "time"},
+            {"w": "沒有", "r": "marker", "en": "not as"},
+            {"w": "昨天", "r": "time"},
+            {"w": "那麼", "r": "adverb"},
+            {"w": "熱", "r": "adjective"},
+            "。"
+          ],
+          "en": "Today is not as hot as yesterday.",
+          "slot": [0, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "公車", "r": "subject"},
+            {"w": "沒有", "r": "marker", "en": "not as"},
+            {"w": "捷運", "r": "object"},
+            {"w": "那麼", "r": "adverb"},
+            {"w": "快", "r": "adjective"},
+            "。"
+          ],
+          "en": "The bus is not as fast as the metro.",
+          "slot": [0, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "中文", "r": "subject"},
+            {"w": "沒有", "r": "marker", "en": "not as"},
+            {"w": "你", "r": "object"},
+            {"w": "的", "r": "particle"},
+            {"w": "那麼", "r": "adverb"},
+            {"w": "好", "r": "adjective"},
+            "。"
+          ],
+          "en": "My Chinese is not as good as yours.",
+          "slot": [0, 0, 0, 1, 2, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "次", "r": "measure", "en": "time, occasion"},
+            {"w": "考試", "r": "subject"},
+            {"w": "沒有", "r": "marker", "en": "not as"},
+            {"w": "上次", "r": "time"},
+            {"w": "那麼", "r": "adverb"},
+            {"w": "難", "r": "adjective"},
+            "。"
+          ],
+          "en": "This test is not as hard as the last one.",
+          "slot": [0, 0, 0, 1, 2, 3, 4, null]
+        },
+        {
+          "t": [
+            {"w": "妹妹", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "房間", "r": "subject"},
+            {"w": "沒有", "r": "marker", "en": "not as"},
+            {"w": "姐姐", "r": "object"},
+            {"w": "的", "r": "particle"},
+            {"w": "那麼", "r": "adverb"},
+            {"w": "乾淨", "r": "adjective"},
+            "。"
+          ],
+          "en": "My younger sister's room is not as clean as my older sister's.",
+          "slot": [0, 0, 0, 1, 2, 2, 3, 4, null]
+        }
+      ],
+      "needs": [
+        "hen-adj"
+      ],
+      "contrast": [
+        "bi",
+        "gen-yiyang"
+      ]
+    },
+    {
+      "id": "yuelaiyue",
+      "name": "越來越",
+      "frame": "Subject + 越來越 + Adjective or feeling",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "越來越", "role": "adverb", "fixed": true},
+        {"label": "Adjective or feeling", "role": "adjective", "fixed": false}
+      ],
+      "en": "Says that a quality or feeling keeps increasing over time.",
+      "rule": "越來越 goes before an adjective or a verb of feeling such as 喜歡, and 了 often ends the sentence. Do not add 很 or 非常 after it. To compare two different things, use 比.",
+      "wrong_rules": [
+        "It compares two people or things at one moment.",
+        "很 goes between 越來越 and the adjective.",
+        "It says that an action is repeated many times."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "雨", "r": "subject"},
+            {"w": "越來越", "r": "adverb"},
+            {"w": "大", "r": "adjective", "en": "heavy"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "The rain is getting heavier and heavier.",
+          "slot": [0, 1, 2, null, null]
+        },
+        {
+          "t": [
+            {"w": "你", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "中文", "r": "subject"},
+            {"w": "越來越", "r": "adverb"},
+            {"w": "好", "r": "adjective"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "Your Chinese is getting better and better.",
+          "slot": [0, 0, 0, 1, 2, null, null]
+        },
+        {
+          "t": [
+            {"w": "考試", "r": "subject"},
+            {"w": "快", "r": "adverb", "en": "soon"},
+            {"w": "到", "r": "verb", "en": "to arrive"},
+            {"w": "了", "r": "particle"},
+            "，",
+            {"w": "我", "r": "subject"},
+            {"w": "越來越", "r": "adverb"},
+            {"w": "緊張", "r": "adjective"},
+            "。"
+          ],
+          "en": "The test is coming soon, and I am getting more and more nervous.",
+          "slot": [null, null, null, null, null, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "台灣", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "夏天", "r": "subject"},
+            {"w": "越來越", "r": "adverb"},
+            {"w": "熱", "r": "adjective"},
+            "。"
+          ],
+          "en": "Summers in Taiwan are getting hotter and hotter.",
+          "slot": [0, 0, 0, 1, 2, null]
+        },
+        {
+          "t": [
+            {"w": "妹妹", "r": "subject"},
+            {"w": "越來越", "r": "adverb"},
+            {"w": "喜歡", "r": "verb"},
+            {"w": "游泳", "r": "verb"},
+            "。"
+          ],
+          "en": "My younger sister likes swimming more and more.",
+          "slot": [0, 1, 2, null, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "subject"},
+            {"w": "家", "r": "measure", "en": "for shops and businesses"},
+            {"w": "早餐店", "r": "subject"},
+            {"w": "越來越", "r": "adverb"},
+            {"w": "有名", "r": "adjective"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "This breakfast shop is getting more and more famous.",
+          "slot": [0, 0, 0, 1, 2, null, null]
+        }
+      ],
+      "needs": [
+        "hen-adj",
+        "le-change"
+      ],
+      "contrast": [
+        "gen-yiyang"
+      ]
+    },
+    {
+      "id": "yinwei-suoyi",
+      "name": "因為…所以",
+      "frame": "因為 + Reason, + 所以 + Result",
+      "slots": [
+        {"label": "因為", "role": "connector", "fixed": true},
+        {"label": "Reason", "fixed": false},
+        {"label": "所以", "role": "connector", "fixed": true},
+        {"label": "Result", "fixed": false}
+      ],
+      "en": "Gives a reason and then its result.",
+      "rule": "因為 opens the reason, and 所以 opens the result. Unlike in English, both words can be used in one sentence, and either one can be left out when the link is clear. Do not use 所以 to open the reason.",
+      "wrong_rules": [
+        "Using both words in one sentence is a mistake, as it is in English.",
+        "所以 opens the reason, and 因為 opens the result.",
+        "It joins a fact to something that does not fit what you would expect."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "因為", "r": "connector"},
+            {"w": "下雨", "r": "verb"},
+            "，",
+            {"w": "所以", "r": "connector"},
+            {"w": "我們", "r": "subject"},
+            {"w": "沒", "r": "adverb", "en": "did not"},
+            {"w": "去", "r": "verb"},
+            {"w": "爬山", "r": "verb"},
+            "。"
+          ],
+          "en": "Because it was raining, we did not go hiking.",
+          "slot": [0, 1, null, 2, 3, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "因為", "r": "connector"},
+            {"w": "捷運", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "方便", "r": "adjective"},
+            "，",
+            {"w": "所以", "r": "connector"},
+            {"w": "我", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "少", "r": "adverb", "en": "seldom"},
+            {"w": "開車", "r": "verb"},
+            "。"
+          ],
+          "en": "Because the metro is convenient, I seldom drive.",
+          "slot": [0, 1, 1, 1, null, 2, 3, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "因為", "r": "connector"},
+            {"w": "他", "r": "subject"},
+            {"w": "感冒", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "，",
+            {"w": "所以", "r": "connector"},
+            {"w": "今天", "r": "time"},
+            {"w": "在", "r": "marker", "en": "at"},
+            {"w": "家", "r": "place"},
+            {"w": "休息", "r": "verb"},
+            "。"
+          ],
+          "en": "Because he has a cold, he is resting at home today.",
+          "slot": [0, 1, 1, 1, null, 2, 3, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "因為", "r": "connector"},
+            {"w": "明天", "r": "time"},
+            {"w": "要", "r": "auxiliary", "en": "need to"},
+            {"w": "考試", "r": "verb", "en": "to take a test"},
+            "，",
+            {"w": "所以", "r": "connector"},
+            {"w": "我", "r": "subject"},
+            {"w": "現在", "r": "time"},
+            {"w": "不", "r": "adverb"},
+            {"w": "能", "r": "auxiliary"},
+            {"w": "出去", "r": "verb"},
+            {"w": "玩", "r": "verb"},
+            "。"
+          ],
+          "en": "Because I have a test tomorrow, I cannot go out to play now.",
+          "slot": [0, 1, 1, 1, null, 2, 3, 3, 3, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "因為", "r": "connector"},
+            {"w": "這", "r": "subject"},
+            {"w": "家", "r": "measure", "en": "for shops and businesses"},
+            {"w": "店", "r": "subject"},
+            {"w": "的", "r": "particle"},
+            {"w": "東西", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "便宜", "r": "adjective"},
+            "，",
+            {"w": "所以", "r": "connector"},
+            {"w": "客人", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "多", "r": "adjective"},
+            "。"
+          ],
+          "en": "Because things at this shop are cheap, it has many customers.",
+          "slot": [0, 1, 1, 1, 1, 1, 1, 1, null, 2, 3, 3, 3, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "suiran-danshi"
+      ]
+    },
+    {
+      "id": "suiran-danshi",
+      "name": "雖然…但是",
+      "frame": "雖然 + Fact, + 但是 + Unexpected part",
+      "slots": [
+        {"label": "雖然", "role": "connector", "fixed": true},
+        {"label": "Fact", "fixed": false},
+        {"label": "但是", "role": "connector", "fixed": true},
+        {"label": "Unexpected part", "fixed": false}
+      ],
+      "en": "Joins a fact to something you would not expect from it.",
+      "rule": "雖然 opens the fact, and 但是 opens the part that does not fit what you would expect. Unlike English \"although\", Chinese normally keeps 但是 or 可是 in the second part. Do not use this pattern for a cause and its result.",
+      "wrong_rules": [
+        "但是 must be left out when 雖然 is used, as in English.",
+        "雖然 opens a cause, and 但是 opens its result.",
+        "雖然 is for something that may or may not happen, like English \"if\"."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "雖然", "r": "connector"},
+            {"w": "這", "r": "subject"},
+            {"w": "雙", "r": "measure"},
+            {"w": "鞋子", "r": "subject"},
+            {"w": "有一點", "r": "adverb"},
+            {"w": "貴", "r": "adjective"},
+            "，",
+            {"w": "但是", "r": "connector"},
+            {"w": "很", "r": "adverb"},
+            {"w": "舒服", "r": "adjective"},
+            "。"
+          ],
+          "en": "Although these shoes are a little expensive, they are comfortable.",
+          "slot": [0, 1, 1, 1, 1, 1, null, 2, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "雖然", "r": "connector"},
+            {"w": "外面", "r": "place"},
+            {"w": "很", "r": "adverb"},
+            {"w": "冷", "r": "adjective"},
+            "，",
+            {"w": "但是", "r": "connector"},
+            {"w": "他", "r": "subject"},
+            {"w": "還是", "r": "adverb", "en": "still"},
+            {"w": "去", "r": "verb"},
+            {"w": "跑步", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "Although it was cold outside, he still went running.",
+          "slot": [0, 1, 1, 1, null, 2, 3, 3, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "雖然", "r": "connector"},
+            {"w": "我", "r": "subject"},
+            {"w": "家", "r": "subject"},
+            {"w": "離", "r": "marker"},
+            {"w": "學校", "r": "place"},
+            {"w": "很", "r": "adverb"},
+            {"w": "近", "r": "adjective"},
+            "，",
+            {"w": "但是", "r": "connector"},
+            {"w": "我", "r": "subject"},
+            {"w": "常常", "r": "adverb"},
+            {"w": "遲到", "r": "verb"},
+            "。"
+          ],
+          "en": "Although my home is close to school, I am often late.",
+          "slot": [0, 1, 1, 1, 1, 1, 1, null, 2, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "雖然", "r": "connector"},
+            {"w": "她", "r": "subject"},
+            {"w": "很", "r": "adverb"},
+            {"w": "忙", "r": "adjective"},
+            "，",
+            {"w": "但是", "r": "connector"},
+            {"w": "每天", "r": "time"},
+            {"w": "都", "r": "adverb", "en": "every time"},
+            {"w": "運動", "r": "verb", "en": "to exercise"},
+            "。"
+          ],
+          "en": "Although she is busy, she exercises every day.",
+          "slot": [0, 1, 1, 1, null, 2, 3, 3, 3, null]
+        },
+        {
+          "t": [
+            {"w": "雖然", "r": "connector"},
+            {"w": "我", "r": "subject"},
+            {"w": "學", "r": "verb"},
+            {"w": "過", "r": "particle"},
+            {"w": "中文", "r": "object"},
+            "，",
+            {"w": "但是", "r": "connector"},
+            {"w": "看", "r": "verb", "en": "to read"},
+            {"w": "不", "r": "adverb", "en": "cannot"},
+            {"w": "懂", "r": "complement"},
+            {"w": "這", "r": "object"},
+            {"w": "份", "r": "measure", "en": "for documents and lists"},
+            {"w": "菜單", "r": "object"},
+            "。"
+          ],
+          "en": "Although I have studied Chinese, I cannot understand this menu.",
+          "slot": [0, 1, 1, 1, 1, null, 2, 3, 3, 3, 3, 3, 3, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "yinwei-suoyi"
+      ]
+    },
+    {
+      "id": "yi-jiu",
+      "name": "一…就",
+      "frame": "Subject + 一 + First action + 就 + Second action",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "一", "role": "adverb", "fixed": true},
+        {"label": "First action", "role": "verb", "fixed": false},
+        {"label": "就", "role": "adverb", "fixed": true},
+        {"label": "Second action", "role": "verb", "fixed": false}
+      ],
+      "en": "Says that one thing happens right after another.",
+      "rule": "The second action comes right after the first, or it happens every time the first one happens. 一 and 就 each go before a verb or adjective. If the second part has its own subject, that subject goes before 就, not after it.",
+      "wrong_rules": [
+        "一 says that the action happens only one time.",
+        "If the second part has its own subject, that subject goes after 就.",
+        "The second action happens a long time after the first."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "一", "r": "adverb", "en": "as soon as"},
+            {"w": "到", "r": "verb", "en": "to arrive"},
+            {"w": "家", "r": "place"},
+            {"w": "就", "r": "adverb"},
+            {"w": "開", "r": "verb", "en": "to turn on"},
+            {"w": "冷氣", "r": "object"},
+            "。"
+          ],
+          "en": "I turn on the air conditioner as soon as I get home.",
+          "slot": [0, 1, 2, 2, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "弟弟", "r": "subject"},
+            {"w": "一", "r": "adverb", "en": "as soon as"},
+            {"w": "下課", "r": "verb"},
+            {"w": "就", "r": "adverb"},
+            {"w": "去", "r": "verb"},
+            {"w": "打", "r": "verb", "en": "to play"},
+            {"w": "籃球", "r": "object"},
+            "。"
+          ],
+          "en": "My younger brother goes to play basketball as soon as class ends.",
+          "slot": [0, 1, 2, 3, 4, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "她", "r": "subject"},
+            {"w": "一", "r": "adverb", "en": "as soon as"},
+            {"w": "緊張", "r": "adjective"},
+            {"w": "就", "r": "adverb"},
+            {"w": "想", "r": "auxiliary", "en": "would like to"},
+            {"w": "喝", "r": "verb"},
+            {"w": "水", "r": "object"},
+            "。"
+          ],
+          "en": "Whenever she gets nervous, she wants to drink water.",
+          "slot": [0, 1, 2, 3, 4, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "老師", "r": "subject"},
+            {"w": "一", "r": "adverb", "en": "as soon as"},
+            {"w": "進來", "r": "verb"},
+            "，",
+            {"w": "學生", "r": "subject"},
+            {"w": "就", "r": "adverb"},
+            {"w": "安靜", "r": "adjective", "en": "become quiet"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "As soon as the teacher came in, the students became quiet.",
+          "slot": [0, 1, 2, null, 0, 3, 4, 4, null]
+        },
+        {
+          "t": [
+            {"w": "這", "r": "object"},
+            {"w": "首", "r": "measure"},
+            {"w": "歌", "r": "object"},
+            {"w": "我", "r": "subject"},
+            {"w": "一", "r": "adverb", "en": "as soon as"},
+            {"w": "聽", "r": "verb"},
+            {"w": "就", "r": "adverb"},
+            {"w": "喜歡", "r": "verb"},
+            "。"
+          ],
+          "en": "I liked this song as soon as I heard it.",
+          "slot": [null, null, null, 0, 1, 2, 3, 4, null]
+        }
+      ],
+      "needs": [],
+      "contrast": [
+        "jiu-cai"
+      ]
+    },
+    {
+      "id": "jiu-cai",
+      "name": "就 and 才 after a time",
+      "frame": "Subject + Time + 就 or 才 + Verb",
+      "slots": [
+        {"label": "Subject", "role": "subject", "fixed": false},
+        {"label": "Time", "role": "time", "fixed": false},
+        {"label": "就 or 才", "role": "adverb", "fixed": false},
+        {"label": "Verb", "role": "verb", "fixed": false}
+      ],
+      "en": "Shows whether the speaker finds something early or late.",
+      "rule": "After a time, 就 says that the speaker finds it early or quick, and 才 says that the speaker finds it late or slow. Both go before the verb. For a past event, a sentence with 就 usually ends in 了, but a sentence with 才 does not.",
+      "wrong_rules": [
+        "就 is for the past, and 才 is for the future.",
+        "才 says that something happened earlier than expected.",
+        "才 needs 了 at the end of the sentence when the event is in the past."
+      ],
+      "examples": [
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "今天", "r": "time"},
+            {"w": "五", "r": "number"},
+            {"w": "點", "r": "measure", "en": "o'clock"},
+            {"w": "就", "r": "adverb", "en": "as early as"},
+            {"w": "起床", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "I got up as early as five today.",
+          "slot": [0, 1, 1, 1, 2, 3, null, null]
+        },
+        {
+          "t": [
+            {"w": "弟弟", "r": "subject"},
+            {"w": "昨天", "r": "time"},
+            {"w": "十一", "r": "number"},
+            {"w": "點", "r": "measure", "en": "o'clock"},
+            {"w": "才", "r": "adverb", "en": "not until"},
+            {"w": "睡覺", "r": "verb"},
+            "。"
+          ],
+          "en": "My younger brother did not go to sleep until eleven yesterday.",
+          "slot": [0, 1, 1, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "電影", "r": "subject"},
+            {"w": "七", "r": "number"},
+            {"w": "點", "r": "measure", "en": "o'clock"},
+            {"w": "開始", "r": "verb"},
+            "，",
+            {"w": "他", "r": "subject"},
+            {"w": "八", "r": "number"},
+            {"w": "點", "r": "measure", "en": "o'clock"},
+            {"w": "才", "r": "adverb", "en": "not until"},
+            {"w": "到", "r": "verb", "en": "to arrive"},
+            "。"
+          ],
+          "en": "The movie started at seven, and he did not arrive until eight.",
+          "slot": [null, null, null, null, null, 0, 1, 1, 2, 3, null]
+        },
+        {
+          "t": [
+            {"w": "從", "r": "marker"},
+            {"w": "這裡", "r": "place"},
+            {"w": "走路", "r": "verb"},
+            "，",
+            {"w": "五", "r": "number"},
+            {"w": "分鐘", "r": "measure"},
+            {"w": "就", "r": "adverb", "en": "in only"},
+            {"w": "到", "r": "verb", "en": "to arrive"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "It takes only five minutes to walk there from here.",
+          "slot": [null, null, null, null, 1, 1, 2, 3, null, null]
+        },
+        {
+          "t": [
+            {"w": "姐姐", "r": "subject"},
+            {"w": "昨天", "r": "time"},
+            {"w": "下午", "r": "time"},
+            {"w": "四", "r": "number"},
+            {"w": "點", "r": "measure", "en": "o'clock"},
+            {"w": "就", "r": "adverb", "en": "as early as"},
+            {"w": "下班", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            "。"
+          ],
+          "en": "My older sister finished work as early as four yesterday afternoon.",
+          "slot": [0, 1, 1, 1, 1, 2, 3, null, null]
+        },
+        {
+          "t": [
+            {"w": "我", "r": "subject"},
+            {"w": "等", "r": "verb"},
+            {"w": "了", "r": "particle"},
+            {"w": "半", "r": "number"},
+            {"w": "個", "r": "measure"},
+            {"w": "小時", "r": "time"},
+            "，",
+            {"w": "公車", "r": "subject"},
+            {"w": "才", "r": "adverb", "en": "not until"},
+            {"w": "來", "r": "verb"},
+            "。"
+          ],
+          "en": "I waited half an hour before the bus came.",
+          "slot": [null, null, null, 1, 1, 1, null, 0, 2, 3, null]
+        }
+      ],
+      "needs": [
+        "time-place"
+      ],
+      "contrast": [
+        "yi-jiu"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6748 @@
+{
+  "version": 1,
+  "sentences": [
+    {
+      "id": "s001",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "今天", "r": "time" },
+        { "w": "很", "r": "adverb" },
+        { "w": "忙", "r": "adjective" },
+        "。"
+      ],
+      "en": "I am busy today.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3]
+      ],
+      "blank": [3],
+      "extra": ["是", "了", "多"],
+      "keys": [
+        ["今天"],
+        ["忙"]
+      ],
+      "alt_en": ["Today I am busy."],
+      "tags": ["work", "hen-adj", "dictation"]
+    },
+    {
+      "id": "s002",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "明天", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "家", "r": "place" },
+        { "w": "休息", "r": "verb" },
+        "。"
+      ],
+      "en": "I am resting at home tomorrow.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4]
+      ],
+      "blank": [3, 4],
+      "extra": ["從", "的", "回家"],
+      "keys": [
+        ["明天"],
+        ["在"],
+        ["家"],
+        ["休息"]
+      ],
+      "alt_en": ["Tomorrow I will rest at home."],
+      "tags": ["home", "time-place", "dictation"]
+    },
+    {
+      "id": "s003",
+      "t": [
+        { "w": "弟弟", "r": "subject" },
+        { "w": "現在", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "房間", "r": "place" },
+        { "w": "睡覺", "r": "verb" },
+        "。"
+      ],
+      "en": "My younger brother is sleeping in his room now.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4]
+      ],
+      "blank": [3, 4],
+      "extra": ["的", "起床", "往"],
+      "keys": [
+        ["弟弟"],
+        ["現在"],
+        ["房間"],
+        ["睡覺", "睡"]
+      ],
+      "tags": ["home", "time-place", "dictation"]
+    },
+    {
+      "id": "s004",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "學校", "r": "place" },
+        { "w": "吃", "r": "verb" },
+        { "w": "午餐", "r": "object" },
+        "。"
+      ],
+      "en": "I eat lunch at school every day.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5]
+      ],
+      "blank": [1, 4],
+      "extra": ["的", "喝", "去"],
+      "keys": [
+        ["每天"],
+        ["學校"],
+        ["吃"],
+        ["午餐", "午飯"]
+      ],
+      "alt_en": ["Every day I eat lunch at school."],
+      "tags": ["school", "food", "time-place", "dictation", "tone-change"]
+    },
+    {
+      "id": "s005",
+      "t": [
+        { "w": "媽媽", "r": "subject" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "市場", "r": "place" },
+        { "w": "買", "r": "verb" },
+        { "w": "菜", "r": "object" },
+        "。"
+      ],
+      "en": "Mom buys vegetables at the market in the morning.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5]
+      ],
+      "blank": [3, 4],
+      "extra": ["賣", "的", "醫院"],
+      "keys": [
+        ["早上", "上午"],
+        ["市場"],
+        ["買"],
+        ["菜"]
+      ],
+      "alt_en": ["In the morning, Mom buys vegetables at the market."],
+      "tags": ["shopping", "food", "time-place", "dictation", "tone-change"]
+    },
+    {
+      "id": "s006",
+      "t": [
+        { "w": "他們", "r": "subject" },
+        { "w": "星期六", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "公園", "r": "place" },
+        { "w": "打", "r": "verb" },
+        { "w": "籃球", "r": "object" },
+        "。"
+      ],
+      "en": "They play basketball in the park on Saturday.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5]
+      ],
+      "blank": [3, 4],
+      "extra": ["開", "的", "湯"],
+      "keys": [
+        ["星期六", "禮拜六"],
+        ["公園"],
+        ["打"],
+        ["籃球"]
+      ],
+      "alt_en": ["On Saturday they play basketball in the park."],
+      "tags": ["free-time", "time-place"]
+    },
+    {
+      "id": "s007",
+      "t": [
+        { "w": "姐姐", "r": "subject" },
+        { "w": "晚上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "客廳", "r": "place" },
+        { "w": "看", "r": "verb" },
+        { "w": "電視", "r": "object" },
+        "。"
+      ],
+      "en": "My older sister watches TV in the living room in the evening.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5]
+      ],
+      "blank": [1, 4],
+      "extra": ["聽", "的", "音樂"],
+      "keys": [
+        ["姐姐"],
+        ["晚上"],
+        ["客廳"],
+        ["看"]
+      ],
+      "alt_en": ["In the evening my older sister watches TV in the living room."],
+      "tags": ["home", "time-place"]
+    },
+    {
+      "id": "s008",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "下午", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "圖書館", "r": "place" },
+        { "w": "寫", "r": "verb" },
+        { "w": "功課", "r": "object" },
+        "。"
+      ],
+      "en": "We do homework at the library in the afternoon.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5]
+      ],
+      "blank": [3, 4],
+      "extra": ["說", "的", "浴室"],
+      "keys": [
+        ["下午"],
+        ["圖書館"],
+        ["寫", "做"],
+        ["功課", "作業"]
+      ],
+      "tags": ["school", "time-place"]
+    },
+    {
+      "id": "s009",
+      "t": [
+        { "w": "爸爸", "r": "subject" },
+        { "w": "昨天", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "公司", "r": "place" },
+        { "w": "開會", "r": "verb" },
+        "。"
+      ],
+      "en": "Dad had a meeting at the office yesterday.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4]
+      ],
+      "blank": [3, 4],
+      "extra": ["到", "的", "下課"],
+      "keys": [
+        ["爸爸"],
+        ["昨天"],
+        ["公司", "辦公室"],
+        ["開會"]
+      ],
+      "alt_en": ["Yesterday Dad had a meeting at his company."],
+      "tags": ["work", "time-place", "dictation"]
+    },
+    {
+      "id": "s010",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "早餐店", "r": "place" },
+        { "w": "喝", "r": "verb" },
+        { "w": "豆漿", "r": "object" },
+        "。"
+      ],
+      "en": "In the morning I drink soy milk at the breakfast shop.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5]
+      ],
+      "blank": [4, 5],
+      "extra": ["吃", "的", "麵包"],
+      "keys": [
+        ["早上", "上午"],
+        ["早餐店"],
+        ["喝"],
+        ["豆漿"]
+      ],
+      "tags": ["food", "time-place"]
+    },
+    {
+      "id": "s011",
+      "t": [
+        { "w": "哥哥", "r": "subject" },
+        { "w": "下午", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "便利商店", "r": "place" },
+        { "w": "上班", "r": "verb", "en": "to work (a job)" },
+        "。"
+      ],
+      "en": "My older brother works at a convenience store in the afternoon.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4]
+      ],
+      "blank": [2, 4],
+      "extra": ["再", "的", "上課"],
+      "keys": [
+        ["哥哥"],
+        ["下午"],
+        ["便利商店", "超商"],
+        ["上班", "工作"]
+      ],
+      "tags": ["work", "homophone-zai", "time-place"]
+    },
+    {
+      "id": "s012",
+      "t": [
+        { "w": "奶奶", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "公園", "r": "place" },
+        { "w": "運動", "r": "verb" },
+        "。"
+      ],
+      "en": "Grandma exercises in the park every day.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4]
+      ],
+      "blank": [4],
+      "extra": ["的", "跟", "從"],
+      "keys": [
+        ["奶奶", "外婆"],
+        ["每天"],
+        ["公園"],
+        ["運動"]
+      ],
+      "alt_en": ["Every day Grandma exercises in the park."],
+      "tags": ["health", "time-place", "dictation"]
+    },
+    {
+      "id": "s013",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "今天", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "家", "r": "place" },
+        { "w": "一起", "r": "manner" },
+        { "w": "看", "r": "verb" },
+        { "w": "電影", "r": "object" },
+        "。"
+      ],
+      "en": "We are watching a movie together at home today.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6],
+        [0, 1, 4, 2, 3, 5, 6],
+        [1, 0, 4, 2, 3, 5, 6]
+      ],
+      "blank": [4],
+      "extra": ["一樣", "的", "影片"],
+      "keys": [
+        ["今天"],
+        ["家"],
+        ["一起"],
+        ["電影"]
+      ],
+      "alt_en": ["Today we are watching a movie together at home."],
+      "tags": ["free-time", "time-place"]
+    },
+    {
+      "id": "s014",
+      "t": [
+        { "w": "學生", "r": "subject" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "教室", "r": "place" },
+        { "w": "認真", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "寫", "r": "verb" },
+        { "w": "字", "r": "object" },
+        "。"
+      ],
+      "en": "The students write characters carefully in the classroom in the morning.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7],
+        [0, 1, 4, 5, 2, 3, 6, 7],
+        [1, 0, 4, 5, 2, 3, 6, 7]
+      ],
+      "blank": [3, 5],
+      "extra": ["的", "得", "完"],
+      "keys": [
+        ["學生"],
+        ["教室"],
+        ["認真"],
+        ["寫"]
+      ],
+      "alt_en": ["In the morning the students write characters seriously in the classroom."],
+      "tags": ["school", "de-manner", "homophone-de", "time-place"]
+    },
+    {
+      "id": "s015",
+      "t": [
+        { "w": "孩子", "r": "subject" },
+        { "w": "下午", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "公園", "r": "place" },
+        { "w": "高興", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "玩", "r": "verb" },
+        { "w": "球", "r": "object" },
+        "。"
+      ],
+      "en": "The children play ball happily in the park in the afternoon.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7],
+        [0, 1, 4, 5, 2, 3, 6, 7],
+        [1, 0, 4, 5, 2, 3, 6, 7]
+      ],
+      "blank": [4, 5],
+      "extra": ["的", "得", "難過"],
+      "keys": [
+        ["孩子", "小孩"],
+        ["下午"],
+        ["公園"],
+        ["高興", "開心", "快樂"]
+      ],
+      "tags": ["free-time", "de-manner", "homophone-de", "time-place"]
+    },
+    {
+      "id": "s016",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "晚上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "房間", "r": "place" },
+        { "w": "安靜", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "寫", "r": "verb" },
+        { "w": "功課", "r": "object" },
+        "。"
+      ],
+      "en": "In the evening I do my homework quietly in my room.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7],
+        [0, 1, 4, 5, 2, 3, 6, 7],
+        [1, 0, 4, 5, 2, 3, 6, 7]
+      ],
+      "blank": [4, 7],
+      "extra": ["的", "得", "危險"],
+      "keys": [
+        ["晚上"],
+        ["房間"],
+        ["安靜"],
+        ["功課", "作業"]
+      ],
+      "tags": ["school", "home", "de-manner", "homophone-de", "time-place"]
+    },
+    {
+      "id": "s017",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "中午", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "餐廳", "r": "place" },
+        { "w": "一起", "r": "manner" },
+        { "w": "吃", "r": "verb" },
+        { "w": "水餃", "r": "object" },
+        "。"
+      ],
+      "en": "At noon we eat dumplings together at a restaurant.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6],
+        [0, 1, 4, 2, 3, 5, 6],
+        [1, 0, 4, 2, 3, 5, 6]
+      ],
+      "blank": [1, 6],
+      "extra": ["的", "飲料", "上個"],
+      "keys": [
+        ["中午"],
+        ["餐廳"],
+        ["一起"],
+        ["水餃", "餃子"]
+      ],
+      "tags": ["food", "time-place"]
+    },
+    {
+      "id": "s018",
+      "t": [
+        { "w": "奶奶", "r": "subject" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "客廳", "r": "place" },
+        { "w": "慢慢", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "喝", "r": "verb" },
+        { "w": "茶", "r": "object" },
+        "。"
+      ],
+      "en": "In the morning Grandma drinks tea slowly in the living room.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7],
+        [0, 1, 4, 5, 2, 3, 6, 7],
+        [1, 0, 4, 5, 2, 3, 6, 7]
+      ],
+      "blank": [4, 5],
+      "extra": ["的", "得", "馬上"],
+      "keys": [
+        ["奶奶", "外婆"],
+        ["客廳"],
+        ["慢慢"],
+        ["茶"]
+      ],
+      "tags": ["home", "food", "de-manner", "homophone-de", "time-place"]
+    },
+    {
+      "id": "s019",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "明天", "r": "time" },
+        { "w": "有空", "r": "verb" },
+        { "w": "嗎", "r": "particle" },
+        "？"
+      ],
+      "en": "Are you free tomorrow?",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3]
+      ],
+      "blank": [2, 3],
+      "extra": ["的", "呢", "什麼"],
+      "keys": [
+        ["明天"],
+        ["有空", "有時間"]
+      ],
+      "alt_en": ["Do you have time tomorrow?"],
+      "tags": ["people", "ma", "dictation"]
+    },
+    {
+      "id": "s020",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "手機", "r": "subject" },
+        { "w": "在", "r": "verb" },
+        { "w": "桌子", "r": "place" },
+        { "w": "上", "r": "place" },
+        "。"
+      ],
+      "en": "My phone is on the table.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["有", "得", "了"],
+      "keys": [
+        ["我的"],
+        ["手機"],
+        ["桌子", "桌"],
+        ["上"]
+      ],
+      "alt_en": ["My cell phone is on the desk."],
+      "tags": ["home", "homophone-de", "de-of", "dictation"]
+    },
+    {
+      "id": "s021",
+      "t": [
+        { "w": "她", "r": "subject" },
+        { "w": "是", "r": "verb" },
+        { "w": "我", "r": "object" },
+        { "w": "的", "r": "particle" },
+        { "w": "中文", "r": "object" },
+        { "w": "老師", "r": "object" },
+        "。"
+      ],
+      "en": "She is my Chinese teacher.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["有", "得", "了"],
+      "keys": [
+        ["是"],
+        ["中文", "華語"],
+        ["老師"]
+      ],
+      "tags": ["school", "people", "homophone-de", "de-of"]
+    },
+    {
+      "id": "s022",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "想", "r": "auxiliary" },
+        { "w": "喝", "r": "verb" },
+        { "w": "一", "r": "number" },
+        { "w": "杯", "r": "measure" },
+        { "w": "水", "r": "object" },
+        "。"
+      ],
+      "en": "I would like to drink a glass of water.",
+      "level": 1,
+      "blank": [1, 4],
+      "extra": ["張", "的", "覺得"],
+      "keys": [
+        ["想", "想要", "要"],
+        ["喝"],
+        ["杯"],
+        ["水"]
+      ],
+      "alt_en": ["I want to drink a glass of water."],
+      "tags": ["food", "measure", "dictation", "tone-change"]
+    },
+    {
+      "id": "s023",
+      "t": [
+        { "w": "請", "r": "verb" },
+        { "w": "把", "r": "marker" },
+        { "w": "門", "r": "object" },
+        { "w": "關", "r": "verb" },
+        { "w": "上", "r": "complement", "en": "shut" },
+        "。"
+      ],
+      "en": "Please close the door.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["被", "的", "開"],
+      "keys": [
+        ["請"],
+        ["門"],
+        ["關"]
+      ],
+      "alt_en": ["Please shut the door."],
+      "tags": ["home", "ba", "result", "dictation", "tone-change"]
+    },
+    {
+      "id": "s024",
+      "t": [
+        { "w": "今天", "r": "time" },
+        { "w": "比", "r": "marker" },
+        { "w": "昨天", "r": "time" },
+        { "w": "冷", "r": "adjective" },
+        "。"
+      ],
+      "en": "Today is colder than yesterday.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["很", "的", "跟"],
+      "keys": [
+        ["今天"],
+        ["比"],
+        ["昨天"],
+        ["冷"]
+      ],
+      "alt_en": ["It is colder today than yesterday."],
+      "tags": ["weather", "bi", "dictation"]
+    },
+    {
+      "id": "s025",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "會", "r": "auxiliary" },
+        { "w": "說", "r": "verb" },
+        { "w": "一點", "r": "measure" },
+        { "w": "中文", "r": "object" },
+        "。"
+      ],
+      "en": "I can speak a little Chinese.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["有一點", "的", "知道"],
+      "keys": [
+        ["會"],
+        ["說", "講"],
+        ["一點"],
+        ["中文", "華語"]
+      ],
+      "alt_en": ["I know how to speak a little Chinese."],
+      "tags": ["school", "hui-neng-keyi", "dictation", "tone-change"]
+    },
+    {
+      "id": "s026",
+      "t": [
+        { "w": "這裡", "r": "place" },
+        { "w": "可以", "r": "auxiliary" },
+        { "w": "拍照", "r": "verb" },
+        { "w": "嗎", "r": "particle" },
+        "？"
+      ],
+      "en": "Is it all right to take photos here?",
+      "level": 1,
+      "orders": [
+        [0, 2, 1, 3]
+      ],
+      "blank": [1, 2],
+      "extra": ["會", "的", "照片"],
+      "keys": [
+        ["這裡", "這邊"],
+        ["可以", "能"],
+        ["拍照", "照相"]
+      ],
+      "alt_en": ["Can I take photos here?"],
+      "tags": ["city", "hui-neng-keyi", "ma", "dictation", "tone-change"]
+    },
+    {
+      "id": "s027",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "去", "r": "verb" },
+        { "w": "過", "r": "particle" },
+        { "w": "台灣", "r": "place" },
+        "。"
+      ],
+      "en": "I have been to Taiwan.",
+      "level": 1,
+      "orders": [
+        [3, 0, 1, 2]
+      ],
+      "blank": [2],
+      "extra": ["著", "的", "在"],
+      "keys": [
+        ["去過", "到過", "來過"],
+        ["台灣"]
+      ],
+      "alt_en": ["I have visited Taiwan before."],
+      "tags": ["travel", "guo", "dictation"]
+    },
+    {
+      "id": "s028",
+      "t": [
+        { "w": "外面", "r": "place" },
+        { "w": "開始", "r": "verb" },
+        { "w": "下雨", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "It has started to rain outside.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["著", "的", "裡面"],
+      "keys": [
+        ["外面"],
+        ["開始"],
+        ["下雨"],
+        ["了"]
+      ],
+      "tags": ["weather", "le-change", "dictation"]
+    },
+    {
+      "id": "s029",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "不", "r": "adverb" },
+        { "w": "是", "r": "verb" },
+        { "w": "學生", "r": "object" },
+        "。"
+      ],
+      "en": "He is not a student.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["沒", "的", "有"],
+      "keys": [
+        ["不是"],
+        ["學生"]
+      ],
+      "tags": ["people", "tone-change"]
+    },
+    {
+      "id": "s030",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "要", "r": "verb" },
+        { "w": "幾", "r": "question" },
+        { "w": "杯", "r": "measure" },
+        { "w": "咖啡", "r": "object" },
+        "？"
+      ],
+      "en": "How many cups of coffee do you want?",
+      "level": 1,
+      "orders": [
+        [4, 0, 1, 2, 3],
+        [0, 4, 1, 2, 3]
+      ],
+      "blank": [2, 3],
+      "extra": ["怎麼", "的", "本"],
+      "keys": [
+        ["要", "想要"],
+        ["幾杯", "多少杯"],
+        ["咖啡"]
+      ],
+      "alt_en": ["How many coffees would you like?"],
+      "tags": ["food", "measure", "dictation"]
+    },
+    {
+      "id": "s031",
+      "t": [
+        { "w": "這", "r": "subject" },
+        { "w": "件", "r": "measure" },
+        { "w": "衣服", "r": "subject" },
+        { "w": "多少", "r": "question" },
+        { "w": "錢", "r": "object" },
+        "？"
+      ],
+      "en": "How much is this piece of clothing?",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["個", "的", "什麼"],
+      "keys": [
+        ["這件"],
+        ["衣服"],
+        ["多少錢"]
+      ],
+      "alt_en": ["How much does this piece of clothing cost?"],
+      "tags": ["shopping", "measure", "dictation"]
+    },
+    {
+      "id": "s032",
+      "t": [
+        { "w": "便利商店", "r": "subject" },
+        { "w": "在", "r": "verb" },
+        { "w": "車站", "r": "place" },
+        { "w": "旁邊", "r": "place" },
+        "。"
+      ],
+      "en": "The convenience store is next to the station.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["有", "了", "再"],
+      "keys": [
+        ["便利商店", "超商"],
+        ["在"],
+        ["車站"],
+        ["旁邊"]
+      ],
+      "tags": ["city", "homophone-zai", "dictation"]
+    },
+    {
+      "id": "s033",
+      "t": [
+        { "w": "桌子", "r": "place" },
+        { "w": "上", "r": "place" },
+        { "w": "有", "r": "verb" },
+        { "w": "三", "r": "number" },
+        { "w": "本", "r": "measure" },
+        { "w": "書", "r": "object" },
+        "。"
+      ],
+      "en": "There are three books on the table.",
+      "level": 1,
+      "blank": [1, 2],
+      "extra": ["是", "了", "張"],
+      "keys": [
+        ["桌子", "桌"],
+        ["上"],
+        ["有"],
+        ["三本"]
+      ],
+      "tags": ["home", "measure", "dictation"]
+    },
+    {
+      "id": "s034",
+      "t": [
+        { "w": "教室", "r": "place" },
+        { "w": "裡", "r": "place" },
+        { "w": "沒有", "r": "verb" },
+        { "w": "人", "r": "object" },
+        "。"
+      ],
+      "en": "There is no one in the classroom.",
+      "level": 1,
+      "blank": [1, 2],
+      "extra": ["不", "的", "位"],
+      "keys": [
+        ["教室"],
+        ["裡"],
+        ["沒有", "沒"],
+        ["人"]
+      ],
+      "alt_en": ["There is nobody in the classroom."],
+      "tags": ["school", "dictation"]
+    },
+    {
+      "id": "s035",
+      "t": [
+        { "w": "妹妹", "r": "subject" },
+        { "w": "唱歌", "r": "verb" },
+        { "w": "唱", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "很", "r": "adverb" },
+        { "w": "好", "r": "complement" },
+        "。"
+      ],
+      "en": "My younger sister sings well.",
+      "level": 1,
+      "blank": [3, 5],
+      "extra": ["的", "地", "多"],
+      "keys": [
+        ["妹妹"],
+        ["唱"],
+        ["得"],
+        ["好"]
+      ],
+      "tags": ["free-time", "de-degree", "homophone-de", "dictation", "tone-change"]
+    },
+    {
+      "id": "s036",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "走", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "太", "r": "adverb" },
+        { "w": "慢", "r": "complement" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "He walks too slowly.",
+      "level": 1,
+      "blank": [2, 4],
+      "extra": ["的", "地", "少"],
+      "keys": [
+        ["走"],
+        ["得"],
+        ["太"],
+        ["慢"]
+      ],
+      "tags": ["people", "de-degree", "homophone-de"]
+    },
+    {
+      "id": "s037",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "走路", "r": "manner" },
+        { "w": "去", "r": "verb" },
+        { "w": "學校", "r": "place" },
+        "。"
+      ],
+      "en": "I walk to school.",
+      "level": 1,
+      "blank": [1, 2],
+      "extra": ["的", "在", "坐"],
+      "keys": [
+        ["走路", "走"],
+        ["去", "到"],
+        ["學校"]
+      ],
+      "alt_en": ["I go to school on foot."],
+      "tags": ["transport", "dictation", "tone-change"]
+    },
+    {
+      "id": "s038",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "坐", "r": "manner" },
+        { "w": "捷運", "r": "manner" },
+        { "w": "去", "r": "verb" },
+        { "w": "夜市", "r": "place" },
+        "。"
+      ],
+      "en": "We take the metro to the night market.",
+      "level": 1,
+      "blank": [1, 2],
+      "extra": ["騎", "了", "冷氣"],
+      "keys": [
+        ["坐", "搭"],
+        ["捷運"],
+        ["夜市"]
+      ],
+      "alt_en": ["We go to the night market by metro."],
+      "tags": ["transport", "city", "dictation"]
+    },
+    {
+      "id": "s039",
+      "t": [
+        { "w": "老師", "r": "subject" },
+        { "w": "說", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "很", "r": "adverb" },
+        { "w": "清楚", "r": "complement" },
+        "。"
+      ],
+      "en": "The teacher speaks clearly.",
+      "level": 1,
+      "blank": [2, 4],
+      "extra": ["的", "地", "乾淨"],
+      "keys": [
+        ["老師"],
+        ["說", "講"],
+        ["得"],
+        ["清楚"]
+      ],
+      "alt_en": ["The teacher explained it clearly."],
+      "tags": ["school", "de-degree", "homophone-de", "dictation"]
+    },
+    {
+      "id": "s040",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "為什麼", "r": "question" },
+        { "w": "不", "r": "adverb" },
+        { "w": "高興", "r": "adjective" },
+        "？"
+      ],
+      "en": "Why are you unhappy?",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3]
+      ],
+      "blank": [1, 3],
+      "extra": ["什麼", "的", "沒"],
+      "keys": [
+        ["為什麼", "怎麼"],
+        ["不"],
+        ["高興", "開心", "快樂"]
+      ],
+      "alt_en": ["Why are you not happy?"],
+      "tags": ["people", "dictation"]
+    },
+    {
+      "id": "s041",
+      "t": [
+        { "w": "請問", "r": "verb" },
+        "，",
+        { "w": "廁所", "r": "subject" },
+        { "w": "在", "r": "verb" },
+        { "w": "哪裡", "r": "question" },
+        "？"
+      ],
+      "en": "Excuse me, where is the restroom?",
+      "level": 1,
+      "blank": [2, 4],
+      "extra": ["哪", "的", "有"],
+      "keys": [
+        ["請問"],
+        ["廁所", "洗手間"],
+        ["哪裡", "哪兒"]
+      ],
+      "alt_en": ["Excuse me, where is the toilet?"],
+      "tags": ["city", "dictation", "tone-change"]
+    },
+    {
+      "id": "s042",
+      "t": [
+        { "w": "這裡", "r": "place" },
+        { "w": "不", "r": "adverb" },
+        { "w": "可以", "r": "auxiliary" },
+        { "w": "停車", "r": "verb" },
+        "。"
+      ],
+      "en": "You may not park here.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["沒", "的", "開車"],
+      "keys": [
+        ["這裡", "這邊"],
+        ["不可以", "不能"],
+        ["停車"]
+      ],
+      "alt_en": ["Parking is not allowed here."],
+      "tags": ["transport", "city", "hui-neng-keyi", "dictation", "tone-change"]
+    },
+    {
+      "id": "s043",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "剛才", "r": "time" },
+        { "w": "看到", "r": "verb" },
+        { "w": "你", "r": "object" },
+        { "w": "的", "r": "particle" },
+        { "w": "姐姐", "r": "object" },
+        "。"
+      ],
+      "en": "I saw your older sister a moment ago.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4, 5]
+      ],
+      "blank": [2, 4],
+      "extra": ["什麼", "得", "地"],
+      "keys": [
+        ["剛才", "剛剛"],
+        ["看到", "看見"],
+        ["姐姐"]
+      ],
+      "alt_en": ["Just now I saw your older sister."],
+      "tags": ["people", "homophone-de", "de-of", "dictation"]
+    },
+    {
+      "id": "s044",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "昨天", "r": "time" },
+        { "w": "沒", "r": "adverb" },
+        { "w": "來", "r": "verb" },
+        { "w": "上課", "r": "verb" },
+        "。"
+      ],
+      "en": "He did not come to class yesterday.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4]
+      ],
+      "blank": [2, 3],
+      "extra": ["不", "的", "從"],
+      "keys": [
+        ["昨天"],
+        ["沒", "沒有"],
+        ["來"],
+        ["上課"]
+      ],
+      "alt_en": ["Yesterday he did not come to class."],
+      "tags": ["school"]
+    },
+    {
+      "id": "s045",
+      "t": [
+        { "w": "她", "r": "subject" },
+        { "w": "比", "r": "marker" },
+        { "w": "我", "r": "object" },
+        { "w": "高", "r": "adjective" },
+        { "w": "一點", "r": "complement" },
+        "。"
+      ],
+      "en": "She is a little taller than me.",
+      "level": 1,
+      "blank": [1, 4],
+      "extra": ["有一點", "的", "很"],
+      "keys": [
+        ["比"],
+        ["我"],
+        ["高"],
+        ["一點"]
+      ],
+      "alt_en": ["She is slightly taller than I am."],
+      "tags": ["people", "bi", "tone-change"]
+    },
+    {
+      "id": "s046",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "房間", "r": "subject" },
+        { "w": "真", "r": "adverb" },
+        { "w": "乾淨", "r": "adjective" },
+        "。"
+      ],
+      "en": "Your room is really clean.",
+      "level": 1,
+      "blank": [1, 4],
+      "extra": ["得", "地", "了"],
+      "keys": [
+        ["房間"],
+        ["真", "好", "很", "非常"],
+        ["乾淨"]
+      ],
+      "tags": ["home", "homophone-de", "de-of", "dictation"]
+    },
+    {
+      "id": "s047",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "忘記", "r": "verb" },
+        { "w": "帶", "r": "verb" },
+        { "w": "雨傘", "r": "object" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "I forgot to bring an umbrella.",
+      "level": 1,
+      "orders": [
+        [0, 3, 1, 2, 4],
+        [3, 0, 1, 2, 4]
+      ],
+      "blank": [2, 3],
+      "extra": ["戴", "被", "記得"],
+      "keys": [
+        ["忘記", "忘了"],
+        ["帶"],
+        ["雨傘", "傘"]
+      ],
+      "alt_en": ["I forgot to bring my umbrella."],
+      "tags": ["weather", "dictation", "tone-change"]
+    },
+    {
+      "id": "s048",
+      "t": [
+        { "w": "弟弟", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "鞋子", "r": "subject" },
+        { "w": "太", "r": "adverb" },
+        { "w": "小", "r": "adjective" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "My younger brother's shoes are too small.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["得", "地", "比"],
+      "keys": [
+        ["弟弟"],
+        ["鞋子", "鞋"],
+        ["太"],
+        ["小"]
+      ],
+      "tags": ["shopping", "homophone-de", "de-of", "dictation"]
+    },
+    {
+      "id": "s049",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "早上", "r": "time" },
+        { "w": "七", "r": "number" },
+        { "w": "點", "r": "time" },
+        { "w": "起床", "r": "verb" },
+        "。"
+      ],
+      "en": "I get up at seven in the morning.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4],
+        [1, 2, 3, 0, 4]
+      ],
+      "blank": [3, 4],
+      "extra": ["分鐘", "的", "回來"],
+      "keys": [
+        ["早上"],
+        ["七點"],
+        ["起床", "起來"]
+      ],
+      "alt_en": ["I wake up and get out of bed at seven in the morning."],
+      "tags": ["home", "dictation", "tone-change"]
+    },
+    {
+      "id": "s050",
+      "t": [
+        { "w": "車站", "r": "subject" },
+        { "w": "離", "r": "marker" },
+        { "w": "我", "r": "place" },
+        { "w": "家", "r": "place" },
+        { "w": "很", "r": "adverb" },
+        { "w": "近", "r": "adjective" },
+        "。"
+      ],
+      "en": "The station is close to my home.",
+      "level": 1,
+      "orders": [
+        [2, 3, 1, 0, 4, 5]
+      ],
+      "blank": [1, 5],
+      "extra": ["從", "了", "短"],
+      "keys": [
+        ["車站"],
+        ["離"],
+        ["家"],
+        ["近"]
+      ],
+      "alt_en": ["The station is near my home."],
+      "tags": ["city", "hen-adj", "dictation"]
+    },
+    {
+      "id": "s051",
+      "t": [
+        { "w": "這", "r": "subject" },
+        { "w": "碗", "r": "measure" },
+        { "w": "麵", "r": "subject" },
+        { "w": "很", "r": "adverb" },
+        { "w": "好吃", "r": "adjective" },
+        "。"
+      ],
+      "en": "This bowl of noodles is delicious.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["枝", "了", "是"],
+      "keys": [
+        ["這碗"],
+        ["麵"],
+        ["好吃"]
+      ],
+      "alt_en": ["This bowl of noodles tastes good."],
+      "tags": ["food", "measure", "hen-adj", "dictation", "tone-change"]
+    },
+    {
+      "id": "s052",
+      "t": [
+        { "w": "老師", "r": "subject" },
+        { "w": "在", "r": "adverb" },
+        { "w": "教", "r": "verb" },
+        { "w": "我們", "r": "object" },
+        { "w": "寫", "r": "verb" },
+        { "w": "字", "r": "object" },
+        "。"
+      ],
+      "en": "The teacher is teaching us to write characters.",
+      "level": 1,
+      "blank": [1, 2],
+      "extra": ["再", "的", "說"],
+      "keys": [
+        ["老師"],
+        ["在", "正在"],
+        ["教"],
+        ["寫"]
+      ],
+      "tags": ["school", "zai-progress", "homophone-zai", "dictation"]
+    },
+    {
+      "id": "s053",
+      "t": [
+        { "w": "貓", "r": "subject" },
+        { "w": "坐", "r": "verb" },
+        { "w": "在", "r": "marker" },
+        { "w": "沙發", "r": "place" },
+        { "w": "上", "r": "place" },
+        "。"
+      ],
+      "en": "The cat is sitting on the sofa.",
+      "level": 1,
+      "blank": [1, 2],
+      "extra": ["再", "的", "從"],
+      "keys": [
+        ["貓"],
+        ["坐"],
+        ["沙發"],
+        ["上"]
+      ],
+      "alt_en": ["The cat sits on the couch."],
+      "tags": ["home", "homophone-zai", "dictation"]
+    },
+    {
+      "id": "s054",
+      "t": [
+        { "w": "門口", "r": "place" },
+        { "w": "站", "r": "verb" },
+        { "w": "著", "r": "particle" },
+        { "w": "一", "r": "number" },
+        { "w": "位", "r": "measure" },
+        { "w": "客人", "r": "object" },
+        "。"
+      ],
+      "en": "A customer is standing at the entrance.",
+      "level": 1,
+      "blank": [2, 4],
+      "extra": ["把", "的", "本"],
+      "keys": [
+        ["門口"],
+        ["站"],
+        ["客人"]
+      ],
+      "alt_en": ["There is a customer standing at the entrance."],
+      "tags": ["shopping", "zhe", "measure", "dictation", "tone-change"]
+    },
+    {
+      "id": "s055",
+      "t": [
+        { "w": "請", "r": "verb" },
+        { "w": "你", "r": "subject" },
+        { "w": "再", "r": "adverb" },
+        { "w": "說", "r": "verb" },
+        { "w": "一", "r": "number" },
+        { "w": "次", "r": "measure" },
+        "。"
+      ],
+      "en": "Please say it again.",
+      "level": 1,
+      "blank": [2, 5],
+      "extra": ["在", "的", "又"],
+      "keys": [
+        ["請"],
+        ["再"],
+        ["說", "講"],
+        ["次", "遍"]
+      ],
+      "alt_en": ["Please say it one more time."],
+      "tags": ["people", "zai-you", "homophone-zai", "dictation", "tone-change"]
+    },
+    {
+      "id": "s056",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "又", "r": "adverb" },
+        { "w": "遲到", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "He is late again.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["再", "的", "過"],
+      "keys": [
+        ["又"],
+        ["遲到"]
+      ],
+      "alt_en": ["He was late again."],
+      "tags": ["school", "zai-you", "le-done"]
+    },
+    {
+      "id": "s057",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "明天", "r": "time" },
+        { "w": "再", "r": "adverb" },
+        { "w": "來", "r": "verb" },
+        { "w": "吧", "r": "particle" },
+        "。"
+      ],
+      "en": "Let's come back tomorrow.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4]
+      ],
+      "blank": [2, 3],
+      "extra": ["在", "的", "又"],
+      "keys": [
+        ["明天"],
+        ["再"],
+        ["來"]
+      ],
+      "alt_en": ["Let us come again tomorrow."],
+      "tags": ["people", "zai-you", "homophone-zai", "dictation"]
+    },
+    {
+      "id": "s058",
+      "t": [
+        { "w": "冰箱", "r": "place" },
+        { "w": "裡", "r": "place" },
+        { "w": "的", "r": "particle" },
+        { "w": "牛奶", "r": "subject" },
+        { "w": "喝", "r": "verb" },
+        { "w": "完", "r": "complement" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "The milk in the refrigerator is finished.",
+      "level": 1,
+      "blank": [2, 5],
+      "extra": ["得", "見", "地"],
+      "keys": [
+        ["冰箱"],
+        ["牛奶"],
+        ["喝完"],
+        ["了"]
+      ],
+      "alt_en": ["The milk in the refrigerator has been drunk up."],
+      "tags": ["food", "home", "result", "le-done", "homophone-de", "de-of", "dictation"]
+    },
+    {
+      "id": "s059",
+      "t": [
+        { "w": "火車", "r": "subject" },
+        { "w": "快", "r": "adverb" },
+        { "w": "要", "r": "auxiliary" },
+        { "w": "到", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "The train is about to arrive.",
+      "level": 1,
+      "blank": [2, 3],
+      "extra": ["能", "的", "去"],
+      "keys": [
+        ["火車"],
+        ["快", "要"],
+        ["到"],
+        ["了"]
+      ],
+      "alt_en": ["The train will arrive soon."],
+      "tags": ["transport", "yao-le", "dictation"]
+    },
+    {
+      "id": "s060",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "聽", "r": "verb" },
+        { "w": "不", "r": "adverb", "en": "cannot" },
+        { "w": "懂", "r": "complement" },
+        { "w": "這", "r": "object" },
+        { "w": "句", "r": "measure" },
+        { "w": "話", "r": "object" },
+        "。"
+      ],
+      "en": "I cannot understand this sentence.",
+      "level": 1,
+      "orders": [
+        [4, 5, 6, 0, 1, 2, 3],
+        [0, 4, 5, 6, 1, 2, 3]
+      ],
+      "blank": [2, 3],
+      "extra": ["沒", "的", "看到"],
+      "keys": [
+        ["聽不懂"],
+        ["句", "句話"]
+      ],
+      "alt_en": ["I do not understand this sentence when I hear it."],
+      "tags": ["school", "potential", "measure", "dictation"]
+    },
+    {
+      "id": "s061",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "吃", "r": "verb" },
+        { "w": "早餐", "r": "object" },
+        { "w": "了", "r": "particle" },
+        { "w": "嗎", "r": "particle" },
+        "？"
+      ],
+      "en": "Have you eaten breakfast?",
+      "level": 1,
+      "orders": [
+        [0, 2, 1, 3, 4],
+        [2, 0, 1, 3, 4],
+        [0, 1, 3, 2, 4]
+      ],
+      "blank": [1, 3],
+      "extra": ["喝", "的", "著"],
+      "keys": [
+        ["吃"],
+        ["早餐", "早飯"]
+      ],
+      "alt_en": ["Did you eat breakfast?"],
+      "tags": ["food", "le-done", "ma", "dictation"]
+    },
+    {
+      "id": "s062",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "寫", "r": "verb" },
+        { "w": "完", "r": "complement" },
+        { "w": "功課", "r": "object" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "I have finished my homework.",
+      "level": 1,
+      "orders": [
+        [0, 3, 1, 2, 4],
+        [3, 0, 1, 2, 4],
+        [0, 1, 2, 4, 3]
+      ],
+      "blank": [2, 3],
+      "extra": ["懂", "見", "問題"],
+      "keys": [
+        ["寫完", "做完", "寫好", "做好"],
+        ["功課", "作業"],
+        ["了"]
+      ],
+      "alt_en": ["I finished writing my homework."],
+      "tags": ["school", "result", "le-done", "dictation", "tone-change"]
+    },
+    {
+      "id": "s063",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "把", "r": "marker" },
+        { "w": "手", "r": "object" },
+        { "w": "洗", "r": "verb" },
+        { "w": "乾淨", "r": "complement" },
+        { "w": "了", "r": "particle" },
+        { "w": "嗎", "r": "particle" },
+        "？"
+      ],
+      "en": "Have you washed your hands clean?",
+      "level": 1,
+      "blank": [1, 4],
+      "extra": ["被", "完", "漂亮"],
+      "keys": [
+        ["手"],
+        ["洗"],
+        ["乾淨"],
+        ["了"]
+      ],
+      "tags": ["home", "ba", "result", "le-done", "ma", "dictation", "tone-change"]
+    },
+    {
+      "id": "s064",
+      "t": [
+        { "w": "蛋糕", "r": "subject" },
+        { "w": "被", "r": "marker" },
+        { "w": "弟弟", "r": "object" },
+        { "w": "吃", "r": "verb" },
+        { "w": "完", "r": "complement" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "The cake was eaten up by my younger brother.",
+      "level": 1,
+      "blank": [1, 4],
+      "extra": ["把", "的", "見"],
+      "keys": [
+        ["蛋糕"],
+        ["被"],
+        ["弟弟"],
+        ["吃"]
+      ],
+      "alt_en": ["My younger brother ate up the cake."],
+      "tags": ["food", "bei", "result", "le-done", "dictation"]
+    },
+    {
+      "id": "s065",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "跟", "r": "marker" },
+        { "w": "姐姐", "r": "object" },
+        { "w": "一樣", "r": "adjective" },
+        { "w": "高", "r": "adjective" },
+        "。"
+      ],
+      "en": "I am as tall as my older sister.",
+      "level": 1,
+      "orders": [
+        [2, 1, 0, 3, 4]
+      ],
+      "blank": [1, 3],
+      "extra": ["比", "的", "沒有"],
+      "keys": [
+        ["跟", "和"],
+        ["姐姐"],
+        ["一樣"],
+        ["高"]
+      ],
+      "alt_en": ["My older sister and I are the same height."],
+      "tags": ["people", "gen-yiyang", "dictation", "tone-change"]
+    },
+    {
+      "id": "s066",
+      "t": [
+        { "w": "哪", "r": "question" },
+        { "w": "個", "r": "measure" },
+        { "w": "杯子", "r": "subject" },
+        { "w": "是", "r": "verb" },
+        { "w": "你", "r": "object" },
+        { "w": "的", "r": "particle" },
+        "？"
+      ],
+      "en": "Which cup is yours?",
+      "level": 1,
+      "orders": [
+        [4, 5, 2, 3, 0, 1],
+        [4, 5, 3, 0, 1, 2],
+        [0, 1, 3, 4, 5, 2]
+      ],
+      "blank": [0, 5],
+      "extra": ["哪裡", "得", "了"],
+      "keys": [
+        ["哪個", "哪一個"],
+        ["杯子"],
+        ["你的"]
+      ],
+      "tags": ["home", "homophone-de", "de-of", "measure", "dictation"]
+    },
+    {
+      "id": "s067",
+      "t": [
+        { "w": "今天", "r": "time" },
+        { "w": "是", "r": "verb" },
+        { "w": "幾", "r": "question" },
+        { "w": "月", "r": "measure" },
+        { "w": "幾", "r": "question" },
+        { "w": "號", "r": "measure" },
+        "？"
+      ],
+      "en": "What is the date today?",
+      "level": 1,
+      "blank": [2, 5],
+      "extra": ["多少", "的", "星期"],
+      "keys": [
+        ["今天"],
+        ["幾月"],
+        ["幾號"]
+      ],
+      "alt_en": ["What day of the month is it today?"],
+      "tags": ["time", "dictation"]
+    },
+    {
+      "id": "s068",
+      "t": [
+        { "w": "天氣", "r": "subject" },
+        { "w": "越來越", "r": "adverb" },
+        { "w": "熱", "r": "adjective" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "The weather is getting hotter and hotter.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["最", "的", "常常"],
+      "keys": [
+        ["天氣"],
+        ["越來越"],
+        ["熱"]
+      ],
+      "alt_en": ["It is getting hotter and hotter."],
+      "tags": ["weather", "yuelaiyue", "le-change", "dictation"]
+    },
+    {
+      "id": "s069",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "沒有", "r": "marker", "en": "not as" },
+        { "w": "你", "r": "object" },
+        { "w": "那麼", "r": "adverb" },
+        { "w": "忙", "r": "adjective" },
+        "。"
+      ],
+      "en": "I am not as busy as you.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["不", "的", "一樣"],
+      "keys": [
+        ["沒有", "沒"],
+        ["你"],
+        ["忙"]
+      ],
+      "alt_en": ["I am not as busy as you are."],
+      "tags": ["work", "meiyou-name", "dictation", "tone-change"]
+    },
+    {
+      "id": "s070",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "要", "r": "verb" },
+        { "w": "茶", "r": "object" },
+        { "w": "還是", "r": "connector" },
+        { "w": "咖啡", "r": "object" },
+        "？"
+      ],
+      "en": "Do you want tea or coffee?",
+      "level": 1,
+      "orders": [
+        [0, 1, 4, 3, 2]
+      ],
+      "blank": [3],
+      "extra": ["可是", "的", "嗎"],
+      "keys": [
+        ["要", "想要"],
+        ["茶"],
+        ["還是"],
+        ["咖啡"]
+      ],
+      "alt_en": ["Would you like tea or coffee?"],
+      "tags": ["food", "dictation"]
+    },
+    {
+      "id": "s071",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "想", "r": "auxiliary" },
+        { "w": "不", "r": "adverb" },
+        { "w": "想", "r": "auxiliary" },
+        { "w": "去", "r": "verb" },
+        { "w": "海邊", "r": "place" },
+        "？"
+      ],
+      "en": "Do you want to go to the seaside?",
+      "level": 1,
+      "orders": [
+        [5, 0, 1, 2, 3, 4]
+      ],
+      "blank": [2, 5],
+      "extra": ["嗎", "的", "沒"],
+      "keys": [
+        ["想不想", "想", "要不要", "要"],
+        ["去"],
+        ["海邊"]
+      ],
+      "alt_en": ["Would you like to go to the beach?"],
+      "tags": ["travel", "a-not-a", "dictation", "tone-change"]
+    },
+    {
+      "id": "s072",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "已經", "r": "adverb" },
+        { "w": "回家", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "He has already gone home.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["常常", "的", "著"],
+      "keys": [
+        ["已經"],
+        ["回家", "回去"],
+        ["了"]
+      ],
+      "tags": ["home", "le-done"]
+    },
+    {
+      "id": "s073",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "跑", "r": "verb" },
+        { "w": "出去", "r": "complement" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "He ran out.",
+      "level": 1,
+      "blank": [2, 3],
+      "extra": ["著", "的", "起來"],
+      "keys": [
+        ["跑"],
+        ["出去"],
+        ["了"]
+      ],
+      "alt_en": ["He ran outside."],
+      "tags": ["people", "direction", "le-done"]
+    },
+    {
+      "id": "s074",
+      "t": [
+        { "w": "您", "r": "subject" },
+        { "w": "要", "r": "auxiliary" },
+        { "w": "買", "r": "verb" },
+        { "w": "什麼", "r": "question" },
+        "？"
+      ],
+      "en": "What would you like to buy?",
+      "level": 1,
+      "blank": [2, 3],
+      "extra": ["賣", "的", "怎麼"],
+      "keys": [
+        ["要", "想"],
+        ["買"],
+        ["什麼"]
+      ],
+      "alt_en": ["What do you want to buy?"],
+      "tags": ["shopping", "dictation"]
+    },
+    {
+      "id": "s075",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "肚子", "r": "subject" },
+        { "w": "有一點", "r": "adverb" },
+        { "w": "痛", "r": "adjective" },
+        "。"
+      ],
+      "en": "My stomach hurts a little.",
+      "level": 1,
+      "blank": [2, 3],
+      "extra": ["一點", "得", "頭髮"],
+      "keys": [
+        ["肚子"],
+        ["有一點", "有點"],
+        ["痛"]
+      ],
+      "tags": ["health", "de-of", "dictation", "tone-change"]
+    },
+    {
+      "id": "s076",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "生日", "r": "subject" },
+        { "w": "是", "r": "verb" },
+        { "w": "什麼時候", "r": "question" },
+        "？"
+      ],
+      "en": "When is your birthday?",
+      "level": 1,
+      "orders": [
+        [4, 3, 0, 1, 2]
+      ],
+      "blank": [3, 4],
+      "extra": ["有", "了", "多久"],
+      "keys": [
+        ["生日"],
+        ["什麼時候", "幾月", "哪天", "哪一天", "幾號"]
+      ],
+      "tags": ["people", "de-of", "dictation"]
+    },
+    {
+      "id": "s077",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "在", "r": "marker" },
+        { "w": "電影院", "r": "place" },
+        { "w": "門口", "r": "place" },
+        { "w": "等", "r": "verb" },
+        { "w": "你", "r": "object" },
+        "。"
+      ],
+      "en": "I am waiting for you at the entrance of the movie theater.",
+      "level": 1,
+      "blank": [1, 4],
+      "extra": ["再", "了", "從"],
+      "keys": [
+        ["電影院"],
+        ["門口"],
+        ["等"]
+      ],
+      "alt_en": ["I will wait for you at the entrance of the movie theater."],
+      "tags": ["free-time", "homophone-zai", "dictation", "tone-change"]
+    },
+    {
+      "id": "s078",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "現在", "r": "time" },
+        { "w": "不", "r": "adverb" },
+        { "w": "餓", "r": "adjective" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "I am not hungry anymore.",
+      "level": 1,
+      "orders": [
+        [1, 0, 2, 3, 4]
+      ],
+      "blank": [2, 4],
+      "extra": ["沒", "的", "過"],
+      "keys": [
+        ["不"],
+        ["餓"],
+        ["了"]
+      ],
+      "alt_en": ["I am no longer hungry."],
+      "tags": ["food", "le-change", "dictation", "tone-change"]
+    },
+    {
+      "id": "s079",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "車", "r": "subject" },
+        { "w": "停", "r": "verb" },
+        { "w": "在", "r": "marker" },
+        { "w": "醫院", "r": "place" },
+        { "w": "對面", "r": "place" },
+        "。"
+      ],
+      "en": "My car is parked across from the hospital.",
+      "level": 1,
+      "orders": [
+        [0, 2, 3, 4, 5, 1, 6]
+      ],
+      "blank": [3, 6],
+      "extra": ["開車", "坐", "得"],
+      "keys": [
+        ["車"],
+        ["停"],
+        ["醫院"],
+        ["對面"]
+      ],
+      "tags": ["transport", "city", "de-of", "dictation"]
+    },
+    {
+      "id": "s080",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "要", "r": "auxiliary" },
+        { "w": "不", "r": "adverb" },
+        { "w": "要", "r": "auxiliary" },
+        { "w": "喝", "r": "verb" },
+        { "w": "湯", "r": "object" },
+        "？"
+      ],
+      "en": "Do you want to have some soup?",
+      "level": 1,
+      "orders": [
+        [5, 0, 1, 2, 3, 4],
+        [0, 5, 1, 2, 3, 4]
+      ],
+      "blank": [2, 4],
+      "extra": ["沒", "的", "吃飯"],
+      "keys": [
+        ["要不要", "想不想", "要", "想"],
+        ["喝"],
+        ["湯"]
+      ],
+      "alt_en": ["Would you like some soup?"],
+      "tags": ["food", "a-not-a", "dictation", "tone-change"]
+    },
+    {
+      "id": "s081",
+      "t": [
+        { "w": "這", "r": "subject" },
+        { "w": "件", "r": "measure" },
+        { "w": "衣服", "r": "subject" },
+        { "w": "不", "r": "adverb" },
+        { "w": "貴", "r": "adjective" },
+        "。"
+      ],
+      "en": "This piece of clothing is not expensive.",
+      "level": 1,
+      "blank": [1, 3],
+      "extra": ["沒", "的", "個"],
+      "keys": [
+        ["這件"],
+        ["衣服"],
+        ["不"],
+        ["貴"]
+      ],
+      "tags": ["shopping", "measure", "dictation", "tone-change"]
+    },
+    {
+      "id": "s082",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "昨天", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "書店", "r": "place" },
+        { "w": "買", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "兩", "r": "number" },
+        { "w": "本", "r": "measure" },
+        { "w": "雜誌", "r": "object" },
+        "。"
+      ],
+      "en": "I bought two magazines at the bookstore yesterday.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8],
+        [1, 2, 3, 0, 4, 5, 6, 7, 8]
+      ],
+      "blank": [3, 6],
+      "extra": ["二", "的", "餐廳"],
+      "keys": [
+        ["昨天"],
+        ["書店"],
+        ["買"],
+        ["兩本"]
+      ],
+      "alt_en": ["Yesterday I bought two magazines at the bookstore."],
+      "tags": ["shopping", "le-done", "measure", "time-place"]
+    },
+    {
+      "id": "s083",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "上個", "r": "time" },
+        { "w": "星期", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "捷運站", "r": "place" },
+        { "w": "看到", "r": "verb" },
+        { "w": "我", "r": "object" },
+        { "w": "的", "r": "particle" },
+        { "w": "老師", "r": "object" },
+        "。"
+      ],
+      "en": "Last week I saw my teacher at the metro station.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8],
+        [1, 2, 3, 4, 0, 5, 6, 7, 8]
+      ],
+      "blank": [4, 5],
+      "extra": ["下個", "得", "地"],
+      "keys": [
+        ["上個星期", "上星期", "上週", "上個禮拜"],
+        ["捷運站"],
+        ["看到", "看見", "遇到"],
+        ["老師"]
+      ],
+      "tags": ["people", "transport", "de-of", "time-place"]
+    },
+    {
+      "id": "s084",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "星期天", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "海邊", "r": "place" },
+        { "w": "一起", "r": "manner" },
+        { "w": "拍", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "很", "r": "adverb" },
+        { "w": "多", "r": "adjective" },
+        { "w": "照片", "r": "object" },
+        "。"
+      ],
+      "en": "On Sunday we took a lot of photos together at the seaside.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8, 9],
+        [0, 1, 4, 2, 3, 5, 6, 7, 8, 9],
+        [1, 0, 4, 2, 3, 5, 6, 7, 8, 9],
+        [1, 2, 3, 0, 4, 5, 6, 7, 8, 9]
+      ],
+      "blank": [4, 5],
+      "extra": ["一樣", "看", "寫"],
+      "keys": [
+        ["星期天", "星期日", "禮拜天"],
+        ["海邊"],
+        ["拍", "照"],
+        ["照片"]
+      ],
+      "tags": ["free-time", "le-done", "time-place"]
+    },
+    {
+      "id": "s085",
+      "t": [
+        { "w": "爺爺", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "陽台", "r": "place" },
+        { "w": "安靜", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "看", "r": "verb" },
+        { "w": "報紙", "r": "object" },
+        "。"
+      ],
+      "en": "Grandpa quietly reads the newspaper on the balcony every morning.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8],
+        [0, 1, 2, 5, 6, 3, 4, 7, 8],
+        [1, 2, 0, 5, 6, 3, 4, 7, 8]
+      ],
+      "blank": [4, 6],
+      "extra": ["的", "得", "中午"],
+      "keys": [
+        ["爺爺"],
+        ["每天早上"],
+        ["陽台"],
+        ["報紙"]
+      ],
+      "alt_en": ["Every morning Grandpa reads the newspaper quietly on the balcony."],
+      "tags": ["home", "de-manner", "homophone-de", "time-place"]
+    },
+    {
+      "id": "s086",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "下課", "r": "time" },
+        { "w": "以後", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "圖書館", "r": "place" },
+        { "w": "一起", "r": "manner" },
+        { "w": "準備", "r": "verb" },
+        { "w": "考試", "r": "object" },
+        "。"
+      ],
+      "en": "After class we prepare for the test together in the library.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7],
+        [0, 1, 2, 5, 3, 4, 6, 7],
+        [1, 2, 0, 5, 3, 4, 6, 7]
+      ],
+      "blank": [2, 6],
+      "extra": ["以前", "的", "告訴"],
+      "keys": [
+        ["下課"],
+        ["圖書館"],
+        ["一起"],
+        ["準備"]
+      ],
+      "tags": ["school", "time-place"]
+    },
+    {
+      "id": "s087",
+      "t": [
+        { "w": "妹妹", "r": "subject" },
+        { "w": "昨天", "r": "time" },
+        { "w": "晚上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "客廳", "r": "place" },
+        { "w": "高興", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "打開", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "禮物", "r": "object" },
+        "。"
+      ],
+      "en": "Last night my younger sister happily opened the present in the living room.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8, 9],
+        [0, 1, 2, 5, 6, 3, 4, 7, 8, 9],
+        [1, 2, 0, 5, 6, 3, 4, 7, 8, 9],
+        [1, 2, 3, 4, 0, 5, 6, 7, 8, 9]
+      ],
+      "blank": [6, 7],
+      "extra": ["的", "得", "開始"],
+      "keys": [
+        ["昨天晚上", "昨晚"],
+        ["客廳"],
+        ["高興", "開心", "快樂"],
+        ["禮物"]
+      ],
+      "tags": ["home", "de-manner", "le-done", "homophone-de", "time-place"]
+    },
+    {
+      "id": "s088",
+      "t": [
+        { "w": "他們", "r": "subject" },
+        { "w": "星期六", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "廚房", "r": "place" },
+        { "w": "一起", "r": "manner" },
+        { "w": "做", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "一", "r": "number" },
+        { "w": "個", "r": "measure" },
+        { "w": "蛋糕", "r": "object" },
+        "。"
+      ],
+      "en": "On Saturday they made a cake together in the kitchen.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8, 9],
+        [0, 1, 4, 2, 3, 5, 6, 7, 8, 9],
+        [1, 0, 4, 2, 3, 5, 6, 7, 8, 9],
+        [1, 2, 3, 0, 4, 5, 6, 7, 8, 9]
+      ],
+      "blank": [3, 4],
+      "extra": ["一樣", "的", "杯子"],
+      "keys": [
+        ["星期六", "禮拜六"],
+        ["廚房"],
+        ["做"],
+        ["蛋糕"]
+      ],
+      "tags": ["food", "home", "le-done", "measure", "time-place"]
+    },
+    {
+      "id": "s089",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "晚上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "房間", "r": "place" },
+        { "w": "認真", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "練習", "r": "verb" },
+        { "w": "中文", "r": "object" },
+        "。"
+      ],
+      "en": "I practice Chinese seriously in my room every evening.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8],
+        [0, 1, 2, 5, 6, 3, 4, 7, 8],
+        [1, 2, 0, 5, 6, 3, 4, 7, 8]
+      ],
+      "blank": [5, 6],
+      "extra": ["的", "得", "簡單"],
+      "keys": [
+        ["每天晚上"],
+        ["房間"],
+        ["認真"],
+        ["練習"]
+      ],
+      "alt_en": ["Every evening I practice Chinese seriously in my room."],
+      "tags": ["school", "de-manner", "homophone-de", "time-place"]
+    },
+    {
+      "id": "s090",
+      "t": [
+        { "w": "哥哥", "r": "subject" },
+        { "w": "下班", "r": "time" },
+        { "w": "以後", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "家", "r": "place" },
+        { "w": "用", "r": "marker", "en": "with" },
+        { "w": "電腦", "r": "manner" },
+        { "w": "看", "r": "verb" },
+        { "w": "影片", "r": "object" },
+        "。"
+      ],
+      "en": "After work my older brother watches videos on the computer at home.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8]
+      ],
+      "blank": [5, 8],
+      "extra": ["幫", "的", "電梯"],
+      "keys": [
+        ["下班"],
+        ["家"],
+        ["電腦"],
+        ["影片"]
+      ],
+      "tags": ["free-time", "home", "time-place"]
+    },
+    {
+      "id": "s091",
+      "t": [
+        { "w": "店員", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "門口", "r": "place" },
+        { "w": "大聲", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "說", "r": "verb" },
+        { "w": "早安", "r": "object" },
+        "。"
+      ],
+      "en": "Every morning the clerk says good morning in a loud voice at the entrance.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8],
+        [0, 1, 2, 5, 6, 3, 4, 7, 8],
+        [1, 2, 0, 5, 6, 3, 4, 7, 8]
+      ],
+      "blank": [4, 5],
+      "extra": ["的", "得", "問題"],
+      "keys": [
+        ["店員"],
+        ["門口"],
+        ["大聲"],
+        ["早安", "早"]
+      ],
+      "tags": ["shopping", "de-manner", "homophone-de", "time-place"]
+    },
+    {
+      "id": "s092",
+      "t": [
+        { "w": "學生", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "中午", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "教室", "r": "place" },
+        { "w": "安靜", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "睡", "r": "verb" },
+        { "w": "午覺", "r": "object" },
+        "。"
+      ],
+      "en": "At noon every day the students quietly take a nap in the classroom.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8],
+        [0, 1, 2, 5, 6, 3, 4, 7, 8],
+        [1, 2, 0, 5, 6, 3, 4, 7, 8]
+      ],
+      "blank": [6, 7],
+      "extra": ["的", "得", "做"],
+      "keys": [
+        ["學生"],
+        ["中午"],
+        ["教室"],
+        ["午覺"]
+      ],
+      "tags": ["school", "de-manner", "homophone-de", "time-place"]
+    },
+    {
+      "id": "s093",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "明天", "r": "time" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "學校", "r": "place" },
+        { "w": "有", "r": "verb" },
+        { "w": "一", "r": "number" },
+        { "w": "個", "r": "measure" },
+        { "w": "考試", "r": "object" },
+        "。"
+      ],
+      "en": "I have a test at school tomorrow morning.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8],
+        [1, 0, 2, 3, 4, 5, 6, 7, 8]
+      ],
+      "blank": [5, 7],
+      "extra": ["張", "的", "做"],
+      "keys": [
+        ["明天早上"],
+        ["學校"],
+        ["有"],
+        ["考試"]
+      ],
+      "alt_en": ["Tomorrow morning I have a test at school."],
+      "tags": ["school", "measure", "time-place"]
+    },
+    {
+      "id": "s094",
+      "t": [
+        { "w": "媽媽", "r": "subject" },
+        { "w": "剛才", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "廚房", "r": "place" },
+        { "w": "煮", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "一些", "r": "measure" },
+        { "w": "水餃", "r": "object" },
+        "。"
+      ],
+      "en": "Mom cooked some dumplings in the kitchen a moment ago.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7],
+        [1, 2, 3, 0, 4, 5, 6, 7]
+      ],
+      "blank": [4, 6],
+      "extra": ["洗", "的", "一下"],
+      "keys": [
+        ["剛才", "剛剛"],
+        ["廚房"],
+        ["煮"],
+        ["水餃", "餃子"]
+      ],
+      "tags": ["food", "home", "le-done", "time-place"]
+    },
+    {
+      "id": "s095",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "今天", "r": "time" },
+        { "w": "中午", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "辦公室", "r": "place" },
+        { "w": "吃", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "一", "r": "number" },
+        { "w": "個", "r": "measure" },
+        { "w": "便當", "r": "object" },
+        "。"
+      ],
+      "en": "I ate a boxed meal at the office at noon today.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8, 9],
+        [1, 0, 2, 3, 4, 5, 6, 7, 8, 9],
+        [1, 2, 3, 4, 0, 5, 6, 7, 8, 9]
+      ],
+      "blank": [4, 9],
+      "extra": ["果汁", "的", "浴室"],
+      "keys": [
+        ["今天中午"],
+        ["辦公室", "公司"],
+        ["吃"],
+        ["便當"]
+      ],
+      "tags": ["work", "food", "le-done", "measure", "time-place"]
+    },
+    {
+      "id": "s096",
+      "t": [
+        { "w": "醫生", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "醫院", "r": "place" },
+        { "w": "看", "r": "verb", "en": "to see (patients)" },
+        { "w": "很", "r": "adverb" },
+        { "w": "多", "r": "adjective" },
+        { "w": "病人", "r": "object" },
+        "。"
+      ],
+      "en": "The doctor sees many patients at the hospital every day.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7]
+      ],
+      "blank": [3, 7],
+      "extra": ["了", "問題", "郵局"],
+      "keys": [
+        ["醫生"],
+        ["每天"],
+        ["醫院"],
+        ["病人"]
+      ],
+      "tags": ["health", "work", "time-place"]
+    },
+    {
+      "id": "s097",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "弟弟", "r": "subject" },
+        { "w": "星期五", "r": "time" },
+        { "w": "晚上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "夜市", "r": "place" },
+        { "w": "買", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "一", "r": "number" },
+        { "w": "雙", "r": "measure" },
+        { "w": "襪子", "r": "object" },
+        "。"
+      ],
+      "en": "On Friday evening my younger brother bought a pair of socks at the night market.",
+      "level": 2,
+      "orders": [
+        [2, 3, 0, 1, 4, 5, 6, 7, 8, 9, 10],
+        [2, 3, 4, 5, 0, 1, 6, 7, 8, 9, 10]
+      ],
+      "blank": [7, 9],
+      "extra": ["件", "隻", "著"],
+      "keys": [
+        ["星期五", "禮拜五"],
+        ["夜市"],
+        ["買"],
+        ["襪子"]
+      ],
+      "tags": ["shopping", "le-done", "measure", "time-place"]
+    },
+    {
+      "id": "s098",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "明年", "r": "time" },
+        { "w": "要", "r": "auxiliary" },
+        { "w": "在", "r": "marker" },
+        { "w": "台灣", "r": "place" },
+        { "w": "學", "r": "verb" },
+        { "w": "中文", "r": "object" },
+        "。"
+      ],
+      "en": "We are going to study Chinese in Taiwan next year.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6]
+      ],
+      "blank": [1, 5],
+      "extra": ["去年", "的", "教"],
+      "keys": [
+        ["明年"],
+        ["台灣"],
+        ["學", "學習"],
+        ["中文", "華語"]
+      ],
+      "alt_en": ["Next year we are going to study Chinese in Taiwan."],
+      "tags": ["school", "travel", "time-place"]
+    },
+    {
+      "id": "s099",
+      "t": [
+        { "w": "那", "r": "subject" },
+        { "w": "位", "r": "measure" },
+        { "w": "司機", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "機場", "r": "place" },
+        { "w": "等", "r": "verb" },
+        { "w": "客人", "r": "object" },
+        "。"
+      ],
+      "en": "That driver waits for customers at the airport every morning.",
+      "level": 2,
+      "orders": [
+        [3, 4, 0, 1, 2, 5, 6, 7, 8]
+      ],
+      "blank": [6, 7],
+      "extra": ["的", "廚房", "從"],
+      "keys": [
+        ["司機"],
+        ["每天早上"],
+        ["機場"],
+        ["等"]
+      ],
+      "tags": ["transport", "work", "measure", "time-place"]
+    },
+    {
+      "id": "s100",
+      "t": [
+        { "w": "妹妹", "r": "subject" },
+        { "w": "剛才", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "路口", "r": "place" },
+        { "w": "看到", "r": "verb" },
+        { "w": "一", "r": "number" },
+        { "w": "隻", "r": "measure" },
+        { "w": "小", "r": "adjective" },
+        { "w": "狗", "r": "object" },
+        "。"
+      ],
+      "en": "A moment ago my younger sister saw a small dog at the intersection.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8],
+        [1, 2, 3, 0, 4, 5, 6, 7, 8]
+      ],
+      "blank": [6, 7],
+      "extra": ["張", "的", "少"],
+      "keys": [
+        ["剛才", "剛剛"],
+        ["路口"],
+        ["看到", "看見"],
+        ["狗"]
+      ],
+      "tags": ["city", "measure", "time-place"]
+    },
+    {
+      "id": "s101",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "去年", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "台灣", "r": "place" },
+        { "w": "認識", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "很", "r": "adverb" },
+        { "w": "多", "r": "adjective" },
+        { "w": "朋友", "r": "object" },
+        "。"
+      ],
+      "en": "I got to know many friends in Taiwan last year.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8],
+        [1, 2, 3, 0, 4, 5, 6, 7, 8]
+      ],
+      "blank": [2, 4],
+      "extra": ["知道", "從", "再"],
+      "keys": [
+        ["去年"],
+        ["台灣"],
+        ["認識", "交"],
+        ["朋友"]
+      ],
+      "alt_en": ["Last year I made many friends in Taiwan."],
+      "tags": ["travel", "people", "le-done", "homophone-zai", "time-place"]
+    },
+    {
+      "id": "s102",
+      "t": [
+        { "w": "鄰居", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "晚上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "樓下", "r": "place" },
+        { "w": "丟", "r": "verb" },
+        { "w": "垃圾", "r": "object" },
+        "。"
+      ],
+      "en": "The neighbors take out the trash downstairs every evening.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6]
+      ],
+      "blank": [4, 5],
+      "extra": ["了", "付", "下面"],
+      "keys": [
+        ["鄰居"],
+        ["每天晚上"],
+        ["樓下"],
+        ["垃圾"]
+      ],
+      "alt_en": ["Every evening the neighbors throw out their trash downstairs."],
+      "tags": ["home", "time-place"]
+    },
+    {
+      "id": "s103",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "去年", "r": "time" },
+        { "w": "夏天", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "山", "r": "place" },
+        { "w": "上", "r": "place" },
+        { "w": "住", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "三", "r": "number" },
+        { "w": "天", "r": "measure" },
+        "。"
+      ],
+      "en": "We stayed in the mountains for three days last summer.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8, 9],
+        [1, 2, 3, 4, 5, 0, 6, 7, 8, 9]
+      ],
+      "blank": [2, 6],
+      "extra": ["冷氣", "歲", "站"],
+      "keys": [
+        ["去年夏天"],
+        ["山上"],
+        ["住"],
+        ["三天"]
+      ],
+      "alt_en": ["Last summer we stayed in the mountains for three days."],
+      "tags": ["travel", "le-done", "time-place"]
+    },
+    {
+      "id": "s104",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "把", "r": "marker" },
+        { "w": "鑰匙", "r": "object" },
+        { "w": "放", "r": "verb" },
+        { "w": "在", "r": "marker" },
+        { "w": "桌子", "r": "place" },
+        { "w": "上", "r": "place" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "I put the key on the table.",
+      "level": 2,
+      "blank": [1, 3],
+      "extra": ["被", "的", "打"],
+      "keys": [
+        ["鑰匙"],
+        ["放"],
+        ["桌子", "桌"],
+        ["上"]
+      ],
+      "tags": ["home", "ba", "le-done"]
+    },
+    {
+      "id": "s105",
+      "t": [
+        { "w": "請", "r": "verb" },
+        { "w": "你", "r": "subject" },
+        { "w": "把", "r": "marker" },
+        { "w": "這", "r": "object" },
+        { "w": "封", "r": "measure" },
+        { "w": "信", "r": "object" },
+        { "w": "拿", "r": "verb" },
+        { "w": "給", "r": "marker" },
+        { "w": "老師", "r": "object" },
+        "。"
+      ],
+      "en": "Please take this letter to the teacher.",
+      "level": 2,
+      "blank": [4, 6],
+      "extra": ["朵", "了", "說"],
+      "keys": [
+        ["請"],
+        ["信"],
+        ["給"],
+        ["老師"]
+      ],
+      "tags": ["school", "ba", "measure"]
+    },
+    {
+      "id": "s106",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "腳踏車", "r": "subject" },
+        { "w": "被", "r": "marker" },
+        { "w": "朋友", "r": "object" },
+        { "w": "借", "r": "verb" },
+        { "w": "走", "r": "complement", "en": "away" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "My bicycle was borrowed by a friend.",
+      "level": 2,
+      "blank": [3, 5],
+      "extra": ["把", "得", "付"],
+      "keys": [
+        ["腳踏車", "自行車"],
+        ["被"],
+        ["朋友"],
+        ["借"]
+      ],
+      "alt_en": ["A friend borrowed my bicycle."],
+      "tags": ["transport", "bei", "result", "le-done", "de-of"]
+    },
+    {
+      "id": "s107",
+      "t": [
+        { "w": "窗戶", "r": "subject" },
+        { "w": "昨天", "r": "time" },
+        { "w": "被", "r": "marker" },
+        { "w": "風", "r": "object" },
+        { "w": "吹", "r": "verb" },
+        { "w": "開", "r": "complement", "en": "open" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "The window was blown open by the wind yesterday.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6]
+      ],
+      "blank": [2, 5],
+      "extra": ["把", "關", "完"],
+      "keys": [
+        ["窗戶", "窗子"],
+        ["被"],
+        ["風"],
+        ["開"]
+      ],
+      "alt_en": ["Yesterday the wind blew the window open."],
+      "tags": ["weather", "bei", "result", "le-done", "dictation"]
+    },
+    {
+      "id": "s108",
+      "t": [
+        { "w": "這", "r": "subject" },
+        { "w": "間", "r": "measure" },
+        { "w": "店", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "咖啡", "r": "subject" },
+        { "w": "比", "r": "marker" },
+        { "w": "那", "r": "object" },
+        { "w": "間", "r": "measure" },
+        { "w": "便宜", "r": "adjective" },
+        "。"
+      ],
+      "en": "The coffee at this shop is cheaper than at that one.",
+      "level": 2,
+      "orders": [
+        [0, 1, 3, 4, 5, 6, 7, 2, 8]
+      ],
+      "blank": [1, 5],
+      "extra": ["跟", "張", "得"],
+      "keys": [
+        ["這間", "這家"],
+        ["咖啡"],
+        ["比"],
+        ["便宜"]
+      ],
+      "tags": ["shopping", "food", "bi", "de-of", "measure"]
+    },
+    {
+      "id": "s109",
+      "t": [
+        { "w": "這", "r": "subject" },
+        { "w": "張", "r": "measure" },
+        { "w": "椅子", "r": "subject" },
+        { "w": "跟", "r": "marker" },
+        { "w": "那", "r": "object" },
+        { "w": "張", "r": "measure" },
+        { "w": "一樣", "r": "adjective" },
+        { "w": "舒服", "r": "adjective" },
+        "。"
+      ],
+      "en": "This chair is as comfortable as that one.",
+      "level": 2,
+      "orders": [
+        [0, 1, 3, 4, 5, 2, 6, 7]
+      ],
+      "blank": [1, 6],
+      "extra": ["比較", "的", "隻"],
+      "keys": [
+        ["椅子"],
+        ["跟", "和"],
+        ["一樣"],
+        ["舒服"]
+      ],
+      "tags": ["home", "gen-yiyang", "measure"]
+    },
+    {
+      "id": "s110",
+      "t": [
+        { "w": "今天", "r": "time" },
+        { "w": "的", "r": "particle" },
+        { "w": "考試", "r": "subject" },
+        { "w": "沒有", "r": "marker", "en": "not as" },
+        { "w": "上次", "r": "time" },
+        { "w": "那麼", "r": "adverb" },
+        { "w": "難", "r": "adjective" },
+        "。"
+      ],
+      "en": "Today's test is not as hard as the last one.",
+      "level": 2,
+      "blank": [3, 5],
+      "extra": ["比較", "不", "得"],
+      "keys": [
+        ["今天"],
+        ["考試"],
+        ["沒有", "沒"],
+        ["難"]
+      ],
+      "alt_en": ["The test today is not as difficult as last time."],
+      "tags": ["school", "meiyou-name", "de-of"]
+    },
+    {
+      "id": "s111",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "中文", "r": "subject" },
+        { "w": "越來越", "r": "adverb" },
+        { "w": "好", "r": "adjective" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "My Chinese is getting better and better.",
+      "level": 2,
+      "blank": [3, 4],
+      "extra": ["常常", "得", "多"],
+      "keys": [
+        ["中文", "華語"],
+        ["越來越"],
+        ["好"]
+      ],
+      "tags": ["school", "yuelaiyue", "le-change", "de-of", "dictation"]
+    },
+    {
+      "id": "s112",
+      "t": [
+        { "w": "最近", "r": "time" },
+        { "w": "天氣", "r": "subject" },
+        { "w": "越來越", "r": "adverb" },
+        { "w": "冷", "r": "adjective" },
+        { "w": "了", "r": "particle" },
+        "，",
+        { "w": "要", "r": "auxiliary", "en": "need to" },
+        { "w": "多", "r": "adverb", "en": "more" },
+        { "w": "穿", "r": "verb" },
+        { "w": "一", "r": "number" },
+        { "w": "件", "r": "measure" },
+        { "w": "外套", "r": "object" },
+        "。"
+      ],
+      "en": "It has been getting colder lately, so wear one more jacket.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        [5, 6, 7, 8, 9, 10, 0, 1, 2, 3, 4],
+        [5, 6, 7, 8, 9, 10, 1, 0, 2, 3, 4]
+      ],
+      "blank": [0, 2],
+      "extra": ["常常", "最", "剛才"],
+      "keys": [
+        ["最近"],
+        ["越來越"],
+        ["冷"],
+        ["外套"]
+      ],
+      "tags": ["weather", "yuelaiyue", "le-change", "measure"]
+    },
+    {
+      "id": "s113",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "還", "r": "adverb" },
+        { "w": "沒", "r": "adverb" },
+        { "w": "吃", "r": "verb" },
+        { "w": "過", "r": "particle" },
+        { "w": "這", "r": "object" },
+        { "w": "種", "r": "measure" },
+        { "w": "水果", "r": "object" },
+        "。"
+      ],
+      "en": "I have not eaten this kind of fruit yet.",
+      "level": 2,
+      "orders": [
+        [5, 6, 7, 0, 1, 2, 3, 4],
+        [0, 5, 6, 7, 1, 2, 3, 4]
+      ],
+      "blank": [2, 4],
+      "extra": ["不", "的", "著"],
+      "keys": [
+        ["沒", "沒有"],
+        ["吃過"],
+        ["這種"],
+        ["水果"]
+      ],
+      "alt_en": ["I have never tried this kind of fruit."],
+      "tags": ["food", "guo", "measure", "dictation", "tone-change"]
+    },
+    {
+      "id": "s114",
+      "t": [
+        { "w": "姐姐", "r": "subject" },
+        { "w": "喜歡", "r": "verb" },
+        { "w": "聽", "r": "verb" },
+        { "w": "著", "r": "particle" },
+        { "w": "音樂", "r": "object" },
+        { "w": "寫", "r": "verb" },
+        { "w": "功課", "r": "object" },
+        "。"
+      ],
+      "en": "My older sister likes to do her homework while listening to music.",
+      "level": 2,
+      "blank": [2, 3],
+      "extra": ["過", "的", "看"],
+      "keys": [
+        ["姐姐"],
+        ["喜歡"],
+        ["聽"],
+        ["功課", "作業"]
+      ],
+      "tags": ["school", "free-time", "zhe"]
+    },
+    {
+      "id": "s115",
+      "t": [
+        { "w": "門口", "r": "place" },
+        { "w": "的", "r": "particle" },
+        { "w": "燈", "r": "subject" },
+        { "w": "還", "r": "adverb" },
+        { "w": "開", "r": "verb", "en": "be switched on" },
+        { "w": "著", "r": "particle" },
+        "。"
+      ],
+      "en": "The light at the entrance is still on.",
+      "level": 2,
+      "blank": [4, 5],
+      "extra": ["過", "了", "打"],
+      "keys": [
+        ["門口"],
+        ["燈"],
+        ["還", "還是"],
+        ["開", "亮"]
+      ],
+      "tags": ["home", "zhe", "de-of", "dictation"]
+    },
+    {
+      "id": "s116",
+      "t": [
+        { "w": "哥哥", "r": "subject" },
+        { "w": "在", "r": "adverb" },
+        { "w": "跟", "r": "marker" },
+        { "w": "同學", "r": "object" },
+        { "w": "討論", "r": "verb" },
+        { "w": "功課", "r": "object" },
+        "。"
+      ],
+      "en": "My older brother is discussing homework with a classmate.",
+      "level": 2,
+      "orders": [
+        [0, 2, 3, 1, 4, 5]
+      ],
+      "blank": [1, 4],
+      "extra": ["再", "的", "回答"],
+      "keys": [
+        ["哥哥"],
+        ["在", "正在"],
+        ["同學"],
+        ["討論"]
+      ],
+      "tags": ["school", "zai-progress", "homophone-zai"]
+    },
+    {
+      "id": "s117",
+      "t": [
+        { "w": "電影", "r": "subject" },
+        { "w": "快", "r": "adverb" },
+        { "w": "要", "r": "auxiliary" },
+        { "w": "開始", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "，",
+        { "w": "我們", "r": "subject" },
+        { "w": "快", "r": "adverb" },
+        { "w": "進去", "r": "verb" },
+        { "w": "吧", "r": "particle" },
+        "。"
+      ],
+      "en": "The movie is about to start. Let's go in quickly.",
+      "level": 2,
+      "orders": [
+        [5, 6, 7, 8, 0, 1, 2, 3, 4]
+      ],
+      "blank": [2, 3],
+      "extra": ["能", "的", "結束"],
+      "keys": [
+        ["電影"],
+        ["快", "要"],
+        ["開始"],
+        ["進去"]
+      ],
+      "alt_en": ["The movie is about to begin, so let's hurry in."],
+      "tags": ["free-time", "yao-le"]
+    },
+    {
+      "id": "s118",
+      "t": [
+        { "w": "下個", "r": "time" },
+        { "w": "月", "r": "time" },
+        { "w": "他", "r": "subject" },
+        { "w": "就", "r": "adverb" },
+        { "w": "要", "r": "auxiliary" },
+        { "w": "回", "r": "verb" },
+        { "w": "美國", "r": "place" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "He is going back to the United States next month.",
+      "level": 2,
+      "orders": [
+        [2, 0, 1, 3, 4, 5, 6, 7]
+      ],
+      "blank": [0, 5],
+      "extra": ["上個", "的", "起來"],
+      "keys": [
+        ["下個月", "下月"],
+        ["回"],
+        ["美國"]
+      ],
+      "alt_en": ["Next month he will go back to the United States."],
+      "tags": ["travel", "yao-le", "jiu-cai"]
+    },
+    {
+      "id": "s119",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "說", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "太", "r": "adverb" },
+        { "w": "快", "r": "complement" },
+        "，",
+        { "w": "我", "r": "subject" },
+        { "w": "聽", "r": "verb" },
+        { "w": "不", "r": "adverb", "en": "cannot" },
+        { "w": "懂", "r": "complement" },
+        "。"
+      ],
+      "en": "He speaks too fast, and I cannot understand.",
+      "level": 2,
+      "orders": [
+        [5, 6, 7, 8, 0, 1, 2, 3, 4]
+      ],
+      "blank": [2, 9],
+      "extra": ["的", "地", "完"],
+      "keys": [
+        ["說", "講"],
+        ["太快"],
+        ["聽不懂"]
+      ],
+      "alt_en": ["He talks too fast for me to understand."],
+      "tags": ["school", "de-degree", "potential", "homophone-de"]
+    },
+    {
+      "id": "s120",
+      "t": [
+        { "w": "菜", "r": "subject" },
+        { "w": "太", "r": "adverb" },
+        { "w": "多", "r": "adjective" },
+        { "w": "了", "r": "particle" },
+        "，",
+        { "w": "我們", "r": "subject" },
+        { "w": "吃", "r": "verb" },
+        { "w": "不", "r": "adverb", "en": "cannot" },
+        { "w": "完", "r": "complement" },
+        "。"
+      ],
+      "en": "There is too much food. We cannot finish it.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7],
+        [4, 5, 6, 7, 0, 1, 2, 3],
+        [0, 1, 2, 4, 5, 6, 7, 3],
+        [1, 2, 0, 4, 5, 6, 7, 3]
+      ],
+      "blank": [1, 8],
+      "extra": ["最", "怎麼", "懂"],
+      "keys": [
+        ["菜", "食物", "東西"],
+        ["太多"],
+        ["吃不完"]
+      ],
+      "alt_en": ["There is so much food that we cannot finish it."],
+      "tags": ["food", "potential", "dictation"]
+    },
+    {
+      "id": "s121",
+      "t": [
+        { "w": "從", "r": "marker" },
+        { "w": "這裡", "r": "place" },
+        { "w": "看", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "見", "r": "complement" },
+        { "w": "那", "r": "object" },
+        { "w": "座", "r": "measure" },
+        { "w": "山", "r": "object" },
+        { "w": "嗎", "r": "particle" },
+        "？"
+      ],
+      "en": "Can you see that mountain from here?",
+      "level": 2,
+      "orders": [
+        [5, 6, 7, 0, 1, 2, 3, 4, 8]
+      ],
+      "blank": [0, 3],
+      "extra": ["離", "的", "地"],
+      "keys": [
+        ["這裡", "這邊"],
+        ["看得見", "看得到", "看到"],
+        ["山"]
+      ],
+      "alt_en": ["Is that mountain visible from here?"],
+      "tags": ["travel", "potential", "homophone-de", "ma", "measure"]
+    },
+    {
+      "id": "s122",
+      "t": [
+        { "w": "因為", "r": "connector" },
+        { "w": "我", "r": "subject" },
+        { "w": "感冒", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "，",
+        { "w": "所以", "r": "connector" },
+        { "w": "沒", "r": "adverb" },
+        { "w": "去", "r": "verb" },
+        { "w": "上班", "r": "verb" },
+        "。"
+      ],
+      "en": "I had a cold, so I did not go to work.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7],
+        [0, 2, 3, 4, 1, 5, 6, 7]
+      ],
+      "blank": [0, 5],
+      "extra": ["但是", "的", "不"],
+      "keys": [
+        ["因為"],
+        ["感冒", "生病"],
+        ["所以"],
+        ["沒", "沒有"]
+      ],
+      "alt_en": ["Because I had a cold, I did not go to work."],
+      "tags": ["health", "work", "yinwei-suoyi"]
+    },
+    {
+      "id": "s123",
+      "t": [
+        { "w": "雖然", "r": "connector" },
+        { "w": "他", "r": "subject" },
+        { "w": "很", "r": "adverb" },
+        { "w": "累", "r": "adjective" },
+        "，",
+        { "w": "但是", "r": "connector" },
+        { "w": "還", "r": "adverb" },
+        { "w": "在", "r": "adverb" },
+        { "w": "工作", "r": "verb" },
+        "。"
+      ],
+      "en": "Although he is tired, he is still working.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7],
+        [0, 2, 3, 4, 1, 5, 6, 7]
+      ],
+      "blank": [0, 5],
+      "extra": ["因為", "的", "所以"],
+      "keys": [
+        ["雖然"],
+        ["累"],
+        ["但是", "可是", "不過"],
+        ["工作", "上班"]
+      ],
+      "alt_en": ["He is tired, but he is still working."],
+      "tags": ["work", "suiran-danshi", "zai-progress", "hen-adj"]
+    },
+    {
+      "id": "s124",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "一", "r": "connector", "en": "as soon as" },
+        { "w": "到", "r": "verb" },
+        { "w": "家", "r": "place" },
+        { "w": "就", "r": "connector" },
+        { "w": "洗澡", "r": "verb" },
+        "。"
+      ],
+      "en": "I take a shower as soon as I get home.",
+      "level": 2,
+      "orders": [
+        [1, 2, 3, 0, 4, 5]
+      ],
+      "blank": [1, 4],
+      "extra": ["才", "的", "從"],
+      "keys": [
+        ["一"],
+        ["家"],
+        ["就"],
+        ["洗澡"]
+      ],
+      "alt_en": ["As soon as I get home, I take a shower."],
+      "tags": ["home", "yi-jiu", "dictation", "tone-change"]
+    },
+    {
+      "id": "s125",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "今天", "r": "time" },
+        { "w": "晚上", "r": "time" },
+        { "w": "要", "r": "auxiliary" },
+        { "w": "不", "r": "adverb" },
+        { "w": "要", "r": "auxiliary" },
+        { "w": "來", "r": "verb" },
+        { "w": "我", "r": "place" },
+        { "w": "家", "r": "place" },
+        { "w": "吃飯", "r": "verb" },
+        "？"
+      ],
+      "en": "Do you want to come to my home for dinner tonight?",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8, 9],
+        [0, 3, 4, 5, 1, 2, 6, 7, 8, 9],
+        [0, 1, 2, 6, 7, 8, 9, 3, 4, 5],
+        [1, 2, 0, 6, 7, 8, 9, 3, 4, 5]
+      ],
+      "blank": [4, 6],
+      "extra": ["沒", "了", "在"],
+      "keys": [
+        ["今天晚上", "今晚"],
+        ["要不要", "想不想", "要", "想"],
+        ["來"],
+        ["家"]
+      ],
+      "alt_en": ["Would you like to come to my house to eat this evening?"],
+      "tags": ["food", "people", "a-not-a"]
+    },
+    {
+      "id": "s126",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "是", "r": "verb" },
+        { "w": "在", "r": "marker" },
+        { "w": "學校", "r": "place" },
+        { "w": "認識", "r": "verb" },
+        { "w": "的", "r": "particle" },
+        "。"
+      ],
+      "en": "It was at school that we met.",
+      "level": 2,
+      "blank": [1, 5],
+      "extra": ["有", "了", "得"],
+      "keys": [
+        ["學校"],
+        ["認識"],
+        ["的"]
+      ],
+      "alt_en": ["We met at school."],
+      "tags": ["school", "people", "shi-de", "homophone-de", "dictation"]
+    },
+    {
+      "id": "s127",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "是", "r": "verb" },
+        { "w": "昨天", "r": "time" },
+        { "w": "晚上", "r": "time" },
+        { "w": "到", "r": "verb" },
+        { "w": "台灣", "r": "place" },
+        { "w": "的", "r": "particle" },
+        "。"
+      ],
+      "en": "It was last night that he arrived in Taiwan.",
+      "level": 2,
+      "blank": [1, 6],
+      "extra": ["有", "了", "得"],
+      "keys": [
+        ["昨天晚上", "昨晚"],
+        ["台灣"],
+        ["的"]
+      ],
+      "alt_en": ["He arrived in Taiwan last night."],
+      "tags": ["travel", "shi-de", "homophone-de"]
+    },
+    {
+      "id": "s128",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "是", "r": "verb" },
+        { "w": "怎麼", "r": "question" },
+        { "w": "來", "r": "verb" },
+        { "w": "學校", "r": "place" },
+        { "w": "的", "r": "particle" },
+        "？"
+      ],
+      "en": "How did you get to school?",
+      "level": 2,
+      "blank": [2, 5],
+      "extra": ["什麼", "了", "地"],
+      "keys": [
+        ["怎麼"],
+        ["學校"],
+        ["的"]
+      ],
+      "alt_en": ["How did you come to school?"],
+      "tags": ["transport", "school", "shi-de", "homophone-de", "dictation"]
+    },
+    {
+      "id": "s129",
+      "t": [
+        { "w": "孩子", "r": "subject" },
+        { "w": "從", "r": "marker" },
+        { "w": "教室", "r": "place" },
+        { "w": "裡", "r": "place" },
+        { "w": "跑", "r": "verb" },
+        { "w": "出來", "r": "complement" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "The child came running out of the classroom.",
+      "level": 2,
+      "blank": [1, 5],
+      "extra": ["往", "的", "見"],
+      "keys": [
+        ["孩子", "小孩"],
+        ["從"],
+        ["教室"],
+        ["出來"]
+      ],
+      "alt_en": ["The children ran out of the classroom."],
+      "tags": ["school", "direction", "le-done"]
+    },
+    {
+      "id": "s130",
+      "t": [
+        { "w": "請", "r": "verb" },
+        { "w": "你", "r": "subject" },
+        { "w": "把", "r": "marker" },
+        { "w": "垃圾", "r": "object" },
+        { "w": "拿", "r": "verb" },
+        { "w": "出去", "r": "complement" },
+        "。"
+      ],
+      "en": "Please take the trash out.",
+      "level": 2,
+      "blank": [2, 5],
+      "extra": ["被", "了", "起床"],
+      "keys": [
+        ["請"],
+        ["垃圾"],
+        ["拿"],
+        ["出去"]
+      ],
+      "alt_en": ["Please take out the garbage."],
+      "tags": ["home", "ba", "direction", "dictation", "tone-change"]
+    },
+    {
+      "id": "s131",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "想", "r": "auxiliary" },
+        { "w": "再", "r": "adverb" },
+        { "w": "喝", "r": "verb" },
+        { "w": "一", "r": "number" },
+        { "w": "碗", "r": "measure" },
+        { "w": "湯", "r": "object" },
+        "。"
+      ],
+      "en": "I would like to have another bowl of soup.",
+      "level": 2,
+      "orders": [
+        [6, 0, 1, 2, 3, 4, 5]
+      ],
+      "blank": [2, 5],
+      "extra": ["在", "又", "的"],
+      "keys": [
+        ["想", "想要", "要"],
+        ["再"],
+        ["碗"],
+        ["湯"]
+      ],
+      "alt_en": ["I want one more bowl of soup."],
+      "tags": ["food", "zai-you", "homophone-zai", "measure", "dictation", "tone-change"]
+    },
+    {
+      "id": "s132",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "今天", "r": "time" },
+        { "w": "又", "r": "adverb" },
+        { "w": "坐", "r": "verb" },
+        { "w": "錯", "r": "complement" },
+        { "w": "車", "r": "object" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "He got on the wrong bus again today.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6],
+        [0, 1, 2, 3, 4, 6, 5],
+        [1, 0, 2, 3, 4, 6, 5]
+      ],
+      "blank": [2, 4],
+      "extra": ["再", "的", "懂"],
+      "keys": [
+        ["今天"],
+        ["又"],
+        ["錯"],
+        ["車", "公車"]
+      ],
+      "alt_en": ["Today he took the wrong bus again."],
+      "tags": ["transport", "zai-you", "result", "le-done"]
+    },
+    {
+      "id": "s133",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "在", "r": "adverb" },
+        { "w": "開會", "r": "verb" },
+        "，",
+        { "w": "等一下", "r": "time" },
+        { "w": "再", "r": "adverb" },
+        { "w": "打", "r": "verb", "en": "to call" },
+        { "w": "給", "r": "marker" },
+        { "w": "你", "r": "object" },
+        "。"
+      ],
+      "en": "I am in a meeting. I will call you back later.",
+      "level": 2,
+      "orders": [
+        [3, 4, 5, 6, 7, 0, 1, 2],
+        [0, 3, 4, 5, 6, 7, 1, 2]
+      ],
+      "blank": [5, 6],
+      "extra": ["又", "的", "說話"],
+      "keys": [
+        ["開會"],
+        ["等一下", "等下", "待會", "晚點", "晚一點"],
+        ["再"],
+        ["打"]
+      ],
+      "tags": ["work", "zai-you", "zai-progress"]
+    },
+    {
+      "id": "s134",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "在", "r": "marker" },
+        { "w": "這裡", "r": "place" },
+        { "w": "等", "r": "verb" },
+        { "w": "一下", "r": "complement" },
+        "，",
+        { "w": "我", "r": "subject" },
+        { "w": "馬上", "r": "adverb" },
+        { "w": "回來", "r": "verb" },
+        "。"
+      ],
+      "en": "Wait here a moment. I will be right back.",
+      "level": 2,
+      "orders": [
+        [5, 6, 7, 0, 1, 2, 3, 4]
+      ],
+      "blank": [1, 4],
+      "extra": ["再", "的", "有一點"],
+      "keys": [
+        ["這裡", "這邊"],
+        ["等"],
+        ["馬上"],
+        ["回來"]
+      ],
+      "tags": ["people", "homophone-zai"]
+    },
+    {
+      "id": "s135",
+      "t": [
+        { "w": "先", "r": "adverb" },
+        { "w": "把", "r": "marker" },
+        { "w": "功課", "r": "object" },
+        { "w": "寫", "r": "verb" },
+        { "w": "完", "r": "complement" },
+        "，",
+        { "w": "再", "r": "adverb" },
+        { "w": "看", "r": "verb" },
+        { "w": "電視", "r": "object" },
+        "。"
+      ],
+      "en": "First finish your homework, and then watch TV.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7]
+      ],
+      "blank": [0, 6],
+      "extra": ["在", "的", "又"],
+      "keys": [
+        ["先"],
+        ["功課", "作業"],
+        ["再", "然後"],
+        ["電視"]
+      ],
+      "alt_en": ["Finish your homework before you watch TV."],
+      "tags": ["school", "ba", "result", "zai-you", "homophone-zai"]
+    },
+    {
+      "id": "s136",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "沒", "r": "adverb" },
+        { "w": "聽", "r": "verb" },
+        { "w": "清楚", "r": "complement" },
+        "，",
+        { "w": "請", "r": "verb" },
+        { "w": "你", "r": "subject" },
+        { "w": "再", "r": "adverb" },
+        { "w": "說", "r": "verb" },
+        { "w": "一", "r": "number" },
+        { "w": "次", "r": "measure" },
+        "。"
+      ],
+      "en": "I did not hear clearly. Please say it again.",
+      "level": 2,
+      "orders": [
+        [4, 5, 6, 7, 8, 9, 0, 1, 2, 3]
+      ],
+      "blank": [3, 7],
+      "extra": ["在", "的", "乾淨"],
+      "keys": [
+        ["沒", "沒有"],
+        ["聽"],
+        ["清楚"],
+        ["再"]
+      ],
+      "tags": ["people", "result", "zai-you", "homophone-zai"]
+    },
+    {
+      "id": "s137",
+      "t": [
+        { "w": "她", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "字", "r": "subject" },
+        { "w": "寫", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "又", "r": "adverb", "en": "both ... and" },
+        { "w": "快", "r": "complement" },
+        { "w": "又", "r": "adverb", "en": "both ... and" },
+        { "w": "漂亮", "r": "complement" },
+        "。"
+      ],
+      "en": "She writes characters quickly and beautifully.",
+      "level": 2,
+      "orders": [
+        [0, 1, 2, 3, 4, 5, 8, 7, 6]
+      ],
+      "blank": [1, 4],
+      "extra": ["地", "了", "還是"],
+      "keys": [
+        ["字"],
+        ["寫得"],
+        ["快"],
+        ["漂亮", "好看", "美"]
+      ],
+      "alt_en": ["Her writing is both quick and beautiful."],
+      "tags": ["school", "de-degree", "homophone-de", "de-of"]
+    },
+    {
+      "id": "s138",
+      "t": [
+        { "w": "弟弟", "r": "subject" },
+        { "w": "跑", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "比", "r": "marker" },
+        { "w": "我", "r": "object" },
+        { "w": "快", "r": "complement" },
+        "。"
+      ],
+      "en": "My younger brother runs faster than I do.",
+      "level": 2,
+      "orders": [
+        [0, 3, 4, 1, 2, 5]
+      ],
+      "blank": [2, 3],
+      "extra": ["的", "地", "跟"],
+      "keys": [
+        ["弟弟"],
+        ["跑"],
+        ["比我"],
+        ["快"]
+      ],
+      "tags": ["free-time", "de-degree", "homophone-de", "bi", "dictation", "tone-change"]
+    },
+    {
+      "id": "s139",
+      "t": [
+        { "w": "學生", "r": "subject" },
+        { "w": "安靜", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "走", "r": "verb" },
+        { "w": "進", "r": "complement" },
+        { "w": "教室", "r": "place" },
+        "。"
+      ],
+      "en": "The students walked quietly into the classroom.",
+      "level": 2,
+      "blank": [2, 4],
+      "extra": ["的", "得", "起來"],
+      "keys": [
+        ["學生"],
+        ["安靜"],
+        ["走進", "進"],
+        ["教室"]
+      ],
+      "tags": ["school", "de-manner", "direction", "homophone-de", "dictation"]
+    },
+    {
+      "id": "s140",
+      "t": [
+        { "w": "那", "r": "subject" },
+        { "w": "位", "r": "measure" },
+        { "w": "戴", "r": "verb" },
+        { "w": "帽子", "r": "object" },
+        { "w": "的", "r": "particle" },
+        { "w": "小姐", "r": "subject" },
+        { "w": "很", "r": "adverb" },
+        { "w": "有名", "r": "adjective" },
+        "。"
+      ],
+      "en": "The lady wearing a hat is famous.",
+      "level": 2,
+      "orders": [
+        [2, 3, 4, 0, 1, 5, 6, 7]
+      ],
+      "blank": [1, 2],
+      "extra": ["穿", "得", "本"],
+      "keys": [
+        ["戴"],
+        ["帽子"],
+        ["小姐", "女士"],
+        ["有名"]
+      ],
+      "alt_en": ["That lady with the hat is very famous."],
+      "tags": ["people", "de-of", "measure", "hen-adj"]
+    },
+    {
+      "id": "s141",
+      "t": [
+        { "w": "媽媽", "r": "subject" },
+        { "w": "做", "r": "verb" },
+        { "w": "的", "r": "particle" },
+        { "w": "菜", "r": "subject" },
+        { "w": "最", "r": "adverb" },
+        { "w": "好吃", "r": "adjective" },
+        "。"
+      ],
+      "en": "The food Mom makes tastes best.",
+      "level": 2,
+      "blank": [2, 4],
+      "extra": ["得", "地", "更"],
+      "keys": [
+        ["媽媽"],
+        ["做"],
+        ["菜"],
+        ["最"]
+      ],
+      "alt_en": ["Mom's cooking is the best."],
+      "tags": ["food", "homophone-de", "de-of", "dictation"]
+    },
+    {
+      "id": "s142",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "能", "r": "auxiliary" },
+        { "w": "不", "r": "adverb" },
+        { "w": "能", "r": "auxiliary" },
+        { "w": "幫", "r": "verb" },
+        { "w": "我", "r": "object" },
+        { "w": "拿", "r": "verb" },
+        { "w": "這", "r": "object" },
+        { "w": "個", "r": "measure" },
+        { "w": "袋子", "r": "object" },
+        "？"
+      ],
+      "en": "Can you help me carry this bag?",
+      "level": 2,
+      "orders": [
+        [7, 8, 9, 0, 1, 2, 3, 4, 5, 6]
+      ],
+      "blank": [1, 4],
+      "extra": ["用", "的", "嗎"],
+      "keys": [
+        ["能", "可以", "可不可以"],
+        ["幫"],
+        ["拿", "提"],
+        ["袋子"]
+      ],
+      "alt_en": ["Could you carry this bag for me?"],
+      "tags": ["people", "a-not-a", "hui-neng-keyi", "measure"]
+    },
+    {
+      "id": "s143",
+      "t": [
+        { "w": "弟弟", "r": "subject" },
+        { "w": "明年", "r": "time" },
+        { "w": "就", "r": "adverb" },
+        { "w": "可以", "r": "auxiliary" },
+        { "w": "上", "r": "verb", "en": "to attend" },
+        { "w": "大學", "r": "object" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "Next year my younger brother can start university.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6]
+      ],
+      "blank": [3, 4],
+      "extra": ["問", "的", "寫"],
+      "keys": [
+        ["明年"],
+        ["可以", "能"],
+        ["大學"]
+      ],
+      "tags": ["school", "hui-neng-keyi", "le-change", "jiu-cai"]
+    },
+    {
+      "id": "s144",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "會", "r": "auxiliary" },
+        { "w": "開車", "r": "verb" },
+        "，",
+        { "w": "可是", "r": "connector" },
+        { "w": "今天", "r": "time" },
+        { "w": "不", "r": "adverb" },
+        { "w": "能", "r": "auxiliary" },
+        { "w": "開", "r": "verb" },
+        "。"
+      ],
+      "en": "He knows how to drive, but he cannot drive today.",
+      "level": 2,
+      "blank": [1, 7],
+      "extra": ["覺得", "的", "知道"],
+      "keys": [
+        ["會"],
+        ["開車"],
+        ["可是", "但是", "不過"],
+        ["不能", "不可以"]
+      ],
+      "tags": ["transport", "hui-neng-keyi"]
+    },
+    {
+      "id": "s145",
+      "t": [
+        { "w": "明天", "r": "time" },
+        { "w": "可能", "r": "adverb" },
+        { "w": "會", "r": "auxiliary" },
+        { "w": "下雨", "r": "verb" },
+        "，",
+        { "w": "請", "r": "verb" },
+        { "w": "記得", "r": "verb" },
+        { "w": "帶", "r": "verb" },
+        { "w": "傘", "r": "object" },
+        "。"
+      ],
+      "en": "It may rain tomorrow. Please remember to bring an umbrella.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7],
+        [4, 5, 6, 7, 0, 1, 2, 3],
+        [4, 5, 6, 7, 1, 0, 2, 3]
+      ],
+      "blank": [1, 6],
+      "extra": ["已經", "的", "忘記"],
+      "keys": [
+        ["明天"],
+        ["可能", "也許"],
+        ["下雨"],
+        ["傘"]
+      ],
+      "tags": ["weather", "hui-neng-keyi"]
+    },
+    {
+      "id": "s146",
+      "t": [
+        { "w": "爸爸", "r": "subject" },
+        { "w": "以前", "r": "time" },
+        { "w": "很", "r": "adverb" },
+        { "w": "忙", "r": "adjective" },
+        "，",
+        { "w": "但是", "r": "connector" },
+        { "w": "現在", "r": "time" },
+        { "w": "比較", "r": "adverb" },
+        { "w": "有空", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "Dad used to be very busy, but now he has more free time.",
+      "level": 2,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8]
+      ],
+      "blank": [1, 5],
+      "extra": ["以後", "剛才", "所以"],
+      "keys": [
+        ["以前"],
+        ["忙"],
+        ["現在"],
+        ["有空", "有時間"]
+      ],
+      "tags": ["work", "le-change", "hen-adj"]
+    },
+    {
+      "id": "s147",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "說", "r": "verb" },
+        { "w": "的", "r": "particle" },
+        { "w": "話", "r": "object" },
+        { "w": "我", "r": "subject" },
+        { "w": "都", "r": "adverb" },
+        { "w": "記得", "r": "verb" },
+        "。"
+      ],
+      "en": "I remember everything you said.",
+      "level": 2,
+      "orders": [
+        [4, 5, 6, 0, 1, 2, 3]
+      ],
+      "blank": [2, 5],
+      "extra": ["得", "地", "知道"],
+      "keys": [
+        ["你說的", "你講的", "你說過的"],
+        ["話"],
+        ["都"],
+        ["記得"]
+      ],
+      "alt_en": ["I remember all the things you said."],
+      "tags": ["people", "homophone-de", "de-of", "dictation"]
+    },
+    {
+      "id": "s148",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "買", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "一", "r": "number" },
+        { "w": "個", "r": "measure" },
+        { "w": "蛋糕", "r": "object" },
+        { "w": "給", "r": "marker" },
+        { "w": "妹妹", "r": "object" },
+        "。"
+      ],
+      "en": "I bought a cake for my younger sister.",
+      "level": 2,
+      "orders": [
+        [0, 6, 7, 1, 2, 3, 4, 5]
+      ],
+      "blank": [4, 6],
+      "extra": ["把", "被", "本"],
+      "keys": [
+        ["買"],
+        ["蛋糕"],
+        ["給"],
+        ["妹妹"]
+      ],
+      "alt_en": ["I bought my younger sister a cake."],
+      "tags": ["shopping", "food", "le-done", "measure"]
+    },
+    {
+      "id": "s149",
+      "t": [
+        { "w": "請", "r": "verb" },
+        { "w": "你", "r": "subject" },
+        { "w": "到", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "以後", "r": "time" },
+        { "w": "打電話", "r": "verb" },
+        { "w": "給", "r": "marker" },
+        { "w": "我", "r": "object" },
+        "。"
+      ],
+      "en": "Please call me after you arrive.",
+      "level": 2,
+      "orders": [
+        [0, 1, 2, 3, 4, 6, 7, 5],
+        [1, 2, 3, 4, 0, 5, 6, 7],
+        [1, 2, 3, 4, 0, 6, 7, 5],
+        [2, 3, 4, 0, 1, 5, 6, 7],
+        [2, 3, 4, 0, 1, 6, 7, 5]
+      ],
+      "blank": [0, 4],
+      "extra": ["以前", "的", "被"],
+      "keys": [
+        ["請"],
+        ["到"],
+        ["以後", "之後"],
+        ["打電話", "打給"]
+      ],
+      "alt_en": ["After you arrive, please give me a call."],
+      "tags": ["people"]
+    },
+    {
+      "id": "s150",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "每", "r": "time" },
+        { "w": "個", "r": "measure" },
+        { "w": "星期", "r": "time" },
+        { "w": "運動", "r": "verb" },
+        { "w": "三", "r": "number" },
+        { "w": "次", "r": "measure" },
+        "。"
+      ],
+      "en": "I exercise three times a week.",
+      "level": 2,
+      "orders": [
+        [1, 2, 3, 0, 4, 5, 6]
+      ],
+      "blank": [1, 6],
+      "extra": ["本", "的", "上個"],
+      "keys": [
+        ["每個星期", "每星期", "每週", "每個禮拜"],
+        ["運動"],
+        ["三次"]
+      ],
+      "alt_en": ["Every week I exercise three times."],
+      "tags": ["health", "dictation", "tone-change"]
+    },
+    {
+      "id": "s151",
+      "t": [
+        { "w": "這", "r": "subject" },
+        { "w": "台", "r": "measure" },
+        { "w": "電腦", "r": "subject" },
+        { "w": "壞", "r": "adjective" },
+        { "w": "了", "r": "particle" },
+        "，",
+        { "w": "要", "r": "auxiliary", "en": "need to" },
+        { "w": "送", "r": "verb" },
+        { "w": "去", "r": "verb" },
+        { "w": "修", "r": "verb" },
+        "。"
+      ],
+      "en": "This computer is broken and needs to be taken in for repair.",
+      "level": 2,
+      "blank": [1, 3],
+      "extra": ["錯", "的", "杯"],
+      "keys": [
+        ["電腦"],
+        ["壞"],
+        ["修"]
+      ],
+      "alt_en": ["This computer is broken. It has to be sent for repair."],
+      "tags": ["work", "le-change", "measure"]
+    },
+    {
+      "id": "s152",
+      "t": [
+        { "w": "她", "r": "subject" },
+        { "w": "在", "r": "marker" },
+        { "w": "銀行", "r": "place" },
+        { "w": "工作", "r": "verb" },
+        { "w": "三", "r": "number" },
+        { "w": "年", "r": "measure" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "She has worked at a bank for three years.",
+      "level": 2,
+      "orders": [
+        [0, 1, 2, 3, 6, 4, 5]
+      ],
+      "blank": [2, 5],
+      "extra": ["歲", "從", "冰箱"],
+      "keys": [
+        ["銀行"],
+        ["工作", "上班"],
+        ["三年"],
+        ["了"]
+      ],
+      "alt_en": ["She has been working at a bank for three years."],
+      "tags": ["work", "le-change"]
+    },
+    {
+      "id": "s153",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "已經", "r": "adverb" },
+        { "w": "等", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "他", "r": "object" },
+        { "w": "半", "r": "number" },
+        { "w": "個", "r": "measure" },
+        { "w": "小時", "r": "time" },
+        "。"
+      ],
+      "en": "I have already waited for him for half an hour.",
+      "level": 2,
+      "orders": [
+        [0, 1, 2, 4, 5, 6, 7, 3],
+        [0, 2, 4, 1, 5, 6, 7, 3]
+      ],
+      "blank": [1, 5],
+      "extra": ["一點", "的", "馬上"],
+      "keys": [
+        ["已經"],
+        ["等"],
+        ["半個小時", "半小時", "半個鐘頭"]
+      ],
+      "tags": ["people", "le-done", "measure"]
+    },
+    {
+      "id": "s154",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "應該", "r": "auxiliary" },
+        { "w": "多", "r": "adverb", "en": "more" },
+        { "w": "喝", "r": "verb" },
+        { "w": "水", "r": "object" },
+        "，",
+        { "w": "少", "r": "adverb", "en": "less" },
+        { "w": "喝", "r": "verb" },
+        { "w": "飲料", "r": "object" },
+        "。"
+      ],
+      "en": "You should drink more water and fewer sweet drinks.",
+      "level": 2,
+      "orders": [
+        [0, 1, 5, 6, 7, 2, 3, 4]
+      ],
+      "blank": [1, 2],
+      "extra": ["大", "的", "好像"],
+      "keys": [
+        ["應該"],
+        ["水"],
+        ["少"],
+        ["飲料"]
+      ],
+      "tags": ["health"]
+    },
+    {
+      "id": "s155",
+      "t": [
+        { "w": "從", "r": "marker" },
+        { "w": "我", "r": "place" },
+        { "w": "家", "r": "place" },
+        { "w": "到", "r": "marker" },
+        { "w": "公司", "r": "place" },
+        { "w": "要", "r": "verb", "en": "to take (time)" },
+        { "w": "半", "r": "number" },
+        { "w": "個", "r": "measure" },
+        { "w": "小時", "r": "time" },
+        "。"
+      ],
+      "en": "It takes half an hour from my home to the office.",
+      "level": 2,
+      "blank": [3, 5],
+      "extra": ["離", "了", "是"],
+      "keys": [
+        ["從"],
+        ["到"],
+        ["公司"],
+        ["半個小時", "半小時", "半個鐘頭"]
+      ],
+      "tags": ["transport", "work", "measure"]
+    },
+    {
+      "id": "s156",
+      "t": [
+        { "w": "餐廳", "r": "place" },
+        { "w": "裡", "r": "place" },
+        { "w": "坐", "r": "verb" },
+        { "w": "滿", "r": "complement" },
+        { "w": "了", "r": "particle" },
+        { "w": "客人", "r": "object" },
+        "。"
+      ],
+      "en": "The restaurant is full of customers.",
+      "level": 2,
+      "orders": [
+        [0, 1, 5, 2, 3, 4]
+      ],
+      "blank": [3, 4],
+      "extra": ["懂", "著", "過"],
+      "keys": [
+        ["餐廳"],
+        ["滿"],
+        ["客人", "顧客"]
+      ],
+      "alt_en": ["All the seats in the restaurant are taken."],
+      "tags": ["food", "result", "le-done", "dictation"]
+    },
+    {
+      "id": "s157",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "找", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "很", "r": "adverb" },
+        { "w": "久", "r": "adjective" },
+        "，",
+        { "w": "還是", "r": "adverb" },
+        { "w": "找", "r": "verb" },
+        { "w": "不", "r": "adverb", "en": "cannot" },
+        { "w": "到", "r": "complement" },
+        { "w": "眼鏡", "r": "object" },
+        "。"
+      ],
+      "en": "I looked for a long time, but I still cannot find my glasses.",
+      "level": 2,
+      "orders": [
+        [9, 0, 1, 2, 3, 4, 5, 6, 7, 8],
+        [0, 9, 1, 2, 3, 4, 5, 6, 7, 8],
+        [0, 1, 2, 3, 4, 9, 5, 6, 7, 8]
+      ],
+      "blank": [4, 6],
+      "extra": ["或是", "完", "長"],
+      "keys": [
+        ["找"],
+        ["很久", "好久"],
+        ["找不到"],
+        ["眼鏡"]
+      ],
+      "tags": ["home", "potential", "le-done", "hen-adj"]
+    },
+    {
+      "id": "s158",
+      "t": [
+        { "w": "這", "r": "subject" },
+        { "w": "間", "r": "measure" },
+        { "w": "餐廳", "r": "subject" },
+        { "w": "不但", "r": "connector" },
+        { "w": "便宜", "r": "adjective" },
+        "，",
+        { "w": "而且", "r": "connector" },
+        { "w": "很", "r": "adverb" },
+        { "w": "好吃", "r": "adjective" },
+        "。"
+      ],
+      "en": "This restaurant is not only cheap but also good.",
+      "level": 2,
+      "orders": [
+        [0, 1, 2, 3, 6, 7, 5, 4],
+        [0, 1, 2, 3, 7, 5, 6, 4],
+        [0, 1, 2, 3, 6, 4, 5, 7]
+      ],
+      "blank": [3, 6],
+      "extra": ["還是", "的", "雖然"],
+      "keys": [
+        ["餐廳"],
+        ["不但", "不只"],
+        ["便宜"],
+        ["好吃"]
+      ],
+      "alt_en": ["This restaurant is cheap, and the food is also good."],
+      "tags": ["food", "measure", "hen-adj"]
+    },
+    {
+      "id": "s159",
+      "t": [
+        { "w": "爸爸", "r": "subject" },
+        { "w": "昨天", "r": "time" },
+        { "w": "晚上", "r": "time" },
+        { "w": "十", "r": "number" },
+        { "w": "點", "r": "time" },
+        { "w": "才", "r": "adverb" },
+        { "w": "回家", "r": "verb" },
+        "。"
+      ],
+      "en": "Dad did not get home until ten last night.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6],
+        [1, 2, 3, 4, 0, 5, 6],
+        [1, 0, 2, 3, 4, 5, 6]
+      ],
+      "blank": [5],
+      "extra": ["就", "了", "又"],
+      "keys": [
+        ["昨天晚上", "昨晚"],
+        ["十點"],
+        ["才"],
+        ["回家", "到家"]
+      ],
+      "alt_en": ["Last night Dad did not come home until ten o'clock."],
+      "tags": ["home", "work", "jiu-cai"]
+    },
+    {
+      "id": "s160",
+      "t": [
+        { "w": "妹妹", "r": "subject" },
+        { "w": "今天", "r": "time" },
+        { "w": "早上", "r": "time" },
+        { "w": "六", "r": "number" },
+        { "w": "點", "r": "time" },
+        { "w": "就", "r": "adverb" },
+        { "w": "起床", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "My younger sister was already up at six this morning.",
+      "level": 2,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7],
+        [1, 2, 3, 4, 0, 5, 6, 7],
+        [1, 0, 2, 3, 4, 5, 6, 7]
+      ],
+      "blank": [5],
+      "extra": ["才", "的", "還"],
+      "keys": [
+        ["今天早上"],
+        ["六點"],
+        ["就"],
+        ["起床", "起來"]
+      ],
+      "alt_en": ["This morning my younger sister got up as early as six."],
+      "tags": ["home", "jiu-cai", "le-done"]
+    },
+    {
+      "id": "s161",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "鄰居", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "公園", "r": "place" },
+        { "w": "認真", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "練習", "r": "verb" },
+        { "w": "跳舞", "r": "object" },
+        "。"
+      ],
+      "en": "My neighbor practices dancing seriously in the park every morning.",
+      "level": 3,
+      "orders": [
+        [3, 4, 0, 1, 2, 5, 6, 7, 8, 9, 10],
+        [0, 1, 2, 3, 4, 7, 8, 5, 6, 9, 10],
+        [3, 4, 0, 1, 2, 7, 8, 5, 6, 9, 10]
+      ],
+      "blank": [7, 8],
+      "extra": ["得", "了", "緊張"],
+      "keys": [
+        ["鄰居"],
+        ["每天早上"],
+        ["公園"],
+        ["跳舞"]
+      ],
+      "alt_en": ["Every morning my neighbor works hard at dance practice in the park."],
+      "tags": ["free-time", "de-manner", "homophone-de", "de-of", "time-place"]
+    },
+    {
+      "id": "s162",
+      "t": [
+        { "w": "雖然", "r": "connector" },
+        { "w": "昨天", "r": "time" },
+        { "w": "很", "r": "adverb" },
+        { "w": "冷", "r": "adjective" },
+        "，",
+        { "w": "但是", "r": "connector" },
+        { "w": "我們", "r": "subject" },
+        { "w": "還是", "r": "adverb" },
+        { "w": "在", "r": "marker" },
+        { "w": "海邊", "r": "place" },
+        { "w": "一起", "r": "manner" },
+        { "w": "拍", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "照片", "r": "object" },
+        "。"
+      ],
+      "en": "Although it was cold yesterday, we still took photos together at the seaside.",
+      "level": 3,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [0, 1, 2, 3, 4, 5, 6, 9, 7, 8, 10, 11, 12],
+        [1, 0, 2, 3, 4, 5, 6, 9, 7, 8, 10, 11, 12],
+        [0, 2, 3, 4, 5, 1, 6, 7, 8, 9, 10, 11, 12],
+        [0, 2, 3, 4, 5, 1, 6, 9, 7, 8, 10, 11, 12],
+        [0, 2, 3, 4, 1, 5, 6, 7, 8, 9, 10, 11, 12],
+        [0, 2, 3, 4, 1, 5, 6, 9, 7, 8, 10, 11, 12]
+      ],
+      "blank": [0, 7],
+      "extra": ["因為", "的", "或是"],
+      "keys": [
+        ["雖然"],
+        ["冷"],
+        ["海邊"],
+        ["照片"]
+      ],
+      "tags": ["free-time", "weather", "suiran-danshi", "le-done", "hen-adj"]
+    },
+    {
+      "id": "s163",
+      "t": [
+        { "w": "因為", "r": "connector" },
+        { "w": "昨天", "r": "time" },
+        { "w": "睡", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "太", "r": "adverb" },
+        { "w": "晚", "r": "complement" },
+        "，",
+        { "w": "所以", "r": "connector" },
+        { "w": "他", "r": "subject" },
+        { "w": "今天", "r": "time" },
+        { "w": "早上", "r": "time" },
+        { "w": "又", "r": "adverb" },
+        { "w": "遲到", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "Because he went to bed too late yesterday, he was late again this morning.",
+      "level": 3,
+      "orders": [
+        [0, 7, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+        [0, 1, 7, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+        [7, 0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+        [0, 1, 2, 3, 4, 5, 6, 8, 9, 7, 10, 11, 12],
+        [1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [7, 1, 0, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+        [1, 7, 0, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+        [1, 0, 7, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
+        [1, 0, 2, 3, 4, 5, 6, 8, 9, 7, 10, 11, 12]
+      ],
+      "blank": [0, 3],
+      "extra": ["的", "地", "雖然"],
+      "keys": [
+        ["因為"],
+        ["晚"],
+        ["所以"],
+        ["遲到"]
+      ],
+      "alt_en": ["He went to sleep too late last night, so he was late again this morning."],
+      "tags": ["school", "yinwei-suoyi", "de-degree", "zai-you", "le-done", "homophone-de"]
+    },
+    {
+      "id": "s164",
+      "t": [
+        { "w": "出門", "r": "time" },
+        { "w": "以前", "r": "time" },
+        "，",
+        { "w": "請", "r": "verb" },
+        { "w": "記得", "r": "verb" },
+        { "w": "把", "r": "marker" },
+        { "w": "客廳", "r": "place" },
+        { "w": "的", "r": "particle" },
+        { "w": "燈", "r": "object" },
+        { "w": "關", "r": "verb" },
+        { "w": "上", "r": "complement", "en": "off" },
+        "。"
+      ],
+      "en": "Before you go out, please remember to turn off the light in the living room.",
+      "level": 3,
+      "orders": [
+        [2, 3, 0, 1, 4, 5, 6, 7, 8, 9],
+        [2, 0, 1, 3, 4, 5, 6, 7, 8, 9]
+      ],
+      "blank": [1, 5],
+      "extra": ["被", "以後", "了"],
+      "keys": [
+        ["出門", "出去"],
+        ["記得"],
+        ["燈"],
+        ["關"]
+      ],
+      "alt_en": ["Please remember to turn off the living room light before you leave."],
+      "tags": ["home", "ba", "result", "de-of"]
+    },
+    {
+      "id": "s165",
+      "t": [
+        { "w": "老師", "r": "subject" },
+        { "w": "寫", "r": "verb" },
+        { "w": "在", "r": "marker" },
+        { "w": "黑板", "r": "place" },
+        { "w": "上", "r": "place" },
+        { "w": "的", "r": "particle" },
+        { "w": "字", "r": "object" },
+        "，",
+        { "w": "我", "r": "subject" },
+        { "w": "看", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "懂", "r": "complement" },
+        "，",
+        { "w": "可是", "r": "connector" },
+        { "w": "不", "r": "adverb" },
+        { "w": "會", "r": "auxiliary" },
+        { "w": "寫", "r": "verb" },
+        "。"
+      ],
+      "en": "I can read the characters the teacher wrote on the blackboard, but I do not know how to write them.",
+      "level": 3,
+      "orders": [
+        [0, 2, 3, 4, 1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+        [7, 8, 9, 10, 0, 1, 2, 3, 4, 5, 6, 11, 12, 13, 14],
+        [7, 8, 9, 10, 0, 2, 3, 4, 1, 5, 6, 11, 12, 13, 14]
+      ],
+      "blank": [10, 15],
+      "extra": ["地", "知道", "覺得"],
+      "keys": [
+        ["老師"],
+        ["黑板"],
+        ["看得懂"],
+        ["會寫"]
+      ],
+      "tags": ["school", "potential", "hui-neng-keyi", "homophone-de", "de-of"]
+    },
+    {
+      "id": "s166",
+      "t": [
+        { "w": "弟弟", "r": "subject" },
+        { "w": "每天", "r": "time" },
+        { "w": "一", "r": "connector", "en": "as soon as" },
+        { "w": "下課", "r": "verb" },
+        { "w": "就", "r": "connector" },
+        { "w": "跑", "r": "verb" },
+        { "w": "到", "r": "complement" },
+        { "w": "外面", "r": "place" },
+        { "w": "打", "r": "verb" },
+        { "w": "球", "r": "object" },
+        "。"
+      ],
+      "en": "Every day my younger brother runs outside to play ball as soon as class ends.",
+      "level": 3,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8, 9],
+        [1, 2, 3, 0, 4, 5, 6, 7, 8, 9]
+      ],
+      "blank": [2, 4],
+      "extra": ["才", "的", "從"],
+      "keys": [
+        ["每天"],
+        ["一下課"],
+        ["就"],
+        ["球"]
+      ],
+      "alt_en": ["Every day, as soon as class is over, my younger brother runs outside to play ball."],
+      "tags": ["school", "free-time", "yi-jiu"]
+    },
+    {
+      "id": "s167",
+      "t": [
+        { "w": "這", "r": "subject" },
+        { "w": "件", "r": "measure" },
+        { "w": "外套", "r": "subject" },
+        { "w": "比", "r": "marker" },
+        { "w": "那", "r": "object" },
+        { "w": "件", "r": "measure" },
+        { "w": "貴", "r": "adjective" },
+        { "w": "三", "r": "number" },
+        { "w": "百", "r": "number" },
+        { "w": "塊", "r": "measure" },
+        "，",
+        { "w": "可是", "r": "connector" },
+        { "w": "比較", "r": "adverb" },
+        { "w": "好看", "r": "adjective" },
+        "。"
+      ],
+      "en": "This jacket costs three hundred dollars more than that one, but it looks better.",
+      "level": 3,
+      "orders": [
+        [0, 1, 3, 4, 5, 2, 6, 7, 8, 9, 10, 11, 12]
+      ],
+      "blank": [3, 9],
+      "extra": ["跟", "的", "號"],
+      "keys": [
+        ["外套"],
+        ["比"],
+        ["貴"],
+        ["三百塊", "三百元", "三百"]
+      ],
+      "tags": ["shopping", "bi", "measure"]
+    },
+    {
+      "id": "s168",
+      "t": [
+        { "w": "我們", "r": "subject" },
+        { "w": "下個", "r": "time" },
+        { "w": "星期五", "r": "time" },
+        { "w": "要", "r": "auxiliary" },
+        { "w": "在", "r": "marker" },
+        { "w": "教室", "r": "place" },
+        { "w": "一起", "r": "manner" },
+        { "w": "幫", "r": "marker", "en": "for" },
+        { "w": "老師", "r": "object" },
+        { "w": "過", "r": "verb", "en": "to celebrate" },
+        { "w": "生日", "r": "object" },
+        "。"
+      ],
+      "en": "Next Friday we are going to celebrate our teacher's birthday together in the classroom.",
+      "level": 3,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10],
+        [0, 1, 2, 3, 6, 4, 5, 7, 8, 9, 10],
+        [1, 2, 0, 3, 6, 4, 5, 7, 8, 9, 10]
+      ],
+      "blank": [1, 9],
+      "extra": ["上個", "的", "開始"],
+      "keys": [
+        ["星期五", "禮拜五"],
+        ["教室"],
+        ["老師"],
+        ["生日"]
+      ],
+      "tags": ["school", "people", "time-place"]
+    },
+    {
+      "id": "s169",
+      "t": [
+        { "w": "哥哥", "r": "subject" },
+        { "w": "昨天", "r": "time" },
+        { "w": "晚上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "餐廳", "r": "place" },
+        { "w": "很", "r": "adverb" },
+        { "w": "快", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "吃", "r": "verb" },
+        { "w": "完", "r": "complement" },
+        { "w": "了", "r": "particle" },
+        { "w": "一", "r": "number" },
+        { "w": "碗", "r": "measure" },
+        { "w": "麵", "r": "object" },
+        "。"
+      ],
+      "en": "Last night my older brother quickly finished a bowl of noodles at the restaurant.",
+      "level": 3,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+        [0, 1, 2, 5, 6, 7, 3, 4, 8, 9, 10, 11, 12, 13],
+        [1, 2, 0, 5, 6, 7, 3, 4, 8, 9, 10, 11, 12, 13],
+        [1, 2, 3, 4, 0, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+      ],
+      "blank": [7, 9],
+      "extra": ["的", "得", "見"],
+      "keys": [
+        ["昨天晚上", "昨晚"],
+        ["餐廳"],
+        ["快"],
+        ["麵"]
+      ],
+      "tags": ["food", "de-manner", "result", "le-done", "homophone-de", "measure", "time-place"]
+    },
+    {
+      "id": "s170",
+      "t": [
+        { "w": "爸爸", "r": "subject" },
+        { "w": "星期天", "r": "time" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "客廳", "r": "place" },
+        { "w": "安靜", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "看", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "兩", "r": "number" },
+        { "w": "個", "r": "measure" },
+        { "w": "小時", "r": "time" },
+        { "w": "的", "r": "particle" },
+        { "w": "書", "r": "object" },
+        "。"
+      ],
+      "en": "On Sunday morning Dad read quietly in the living room for two hours.",
+      "level": 3,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+        [0, 1, 2, 5, 6, 3, 4, 7, 8, 9, 10, 11, 12, 13],
+        [1, 2, 0, 5, 6, 3, 4, 7, 8, 9, 10, 11, 12, 13],
+        [1, 2, 3, 4, 0, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+      ],
+      "blank": [5, 9],
+      "extra": ["得", "二", "方便"],
+      "keys": [
+        ["星期天", "星期日", "禮拜天"],
+        ["客廳"],
+        ["安靜"],
+        ["兩個小時", "兩小時", "兩個鐘頭"]
+      ],
+      "tags": ["home", "free-time", "de-manner", "le-done", "de-of", "measure", "time-place"]
+    },
+    {
+      "id": "s171",
+      "t": [
+        { "w": "老闆", "r": "subject" },
+        { "w": "今天", "r": "time" },
+        { "w": "早上", "r": "time" },
+        { "w": "在", "r": "marker" },
+        { "w": "店", "r": "place" },
+        { "w": "裡", "r": "place" },
+        { "w": "大聲", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "告訴", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "大家", "r": "object" },
+        { "w": "一", "r": "number" },
+        { "w": "個", "r": "measure" },
+        { "w": "好", "r": "adjective" },
+        { "w": "消息", "r": "object" },
+        "。"
+      ],
+      "en": "This morning the boss told everyone some good news in a loud voice in the shop.",
+      "level": 3,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+        [0, 1, 2, 6, 7, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14],
+        [1, 2, 0, 6, 7, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14],
+        [1, 2, 3, 4, 5, 0, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+      ],
+      "blank": [6, 8],
+      "extra": ["說話", "得", "有名"],
+      "keys": [
+        ["老闆"],
+        ["大聲"],
+        ["告訴"],
+        ["消息"]
+      ],
+      "alt_en": ["In the shop this morning, the boss loudly told everyone a piece of good news."],
+      "tags": ["work", "de-manner", "le-done", "measure", "time-place"]
+    },
+    {
+      "id": "s172",
+      "t": [
+        { "w": "剛才", "r": "time" },
+        { "w": "我", "r": "subject" },
+        { "w": "在", "r": "marker" },
+        { "w": "捷運", "r": "place" },
+        { "w": "上", "r": "place" },
+        { "w": "遇到", "r": "verb" },
+        { "w": "一", "r": "number" },
+        { "w": "位", "r": "measure" },
+        { "w": "很", "r": "adverb" },
+        { "w": "久", "r": "adjective" },
+        { "w": "沒", "r": "adverb" },
+        { "w": "見", "r": "verb" },
+        { "w": "的", "r": "particle" },
+        { "w": "同學", "r": "object" },
+        "。"
+      ],
+      "en": "A moment ago on the metro I ran into a classmate I had not seen for a long time.",
+      "level": 3,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+        [0, 2, 3, 4, 1, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+        [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 6, 7, 13],
+        [1, 0, 2, 3, 4, 5, 8, 9, 10, 11, 12, 6, 7, 13],
+        [0, 2, 3, 4, 1, 5, 8, 9, 10, 11, 12, 6, 7, 13]
+      ],
+      "blank": [5, 7],
+      "extra": ["得", "覺得", "張"],
+      "keys": [
+        ["剛才", "剛剛"],
+        ["捷運"],
+        ["遇到", "碰到", "看到"],
+        ["同學"]
+      ],
+      "tags": ["transport", "people", "de-of", "measure", "hen-adj", "time-place"]
+    },
+    {
+      "id": "s173",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "本來", "r": "adverb" },
+        { "w": "想", "r": "auxiliary" },
+        { "w": "買", "r": "verb" },
+        { "w": "那", "r": "object" },
+        { "w": "支", "r": "measure" },
+        { "w": "手機", "r": "object" },
+        "，",
+        { "w": "可是", "r": "connector" },
+        { "w": "錢", "r": "object" },
+        { "w": "帶", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "不", "r": "adverb" },
+        { "w": "夠", "r": "complement" },
+        "。"
+      ],
+      "en": "I was going to buy that phone, but I did not bring enough money.",
+      "level": 3,
+      "orders": [
+        [1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [4, 5, 6, 0, 1, 2, 3, 7, 8, 9, 10, 11, 12],
+        [4, 5, 6, 1, 0, 2, 3, 7, 8, 9, 10, 11, 12]
+      ],
+      "blank": [1, 13],
+      "extra": ["馬上", "了", "少"],
+      "keys": [
+        ["本來", "原本"],
+        ["手機"],
+        ["可是", "但是", "不過"],
+        ["錢"]
+      ],
+      "tags": ["shopping", "de-degree", "measure"]
+    },
+    {
+      "id": "s174",
+      "t": [
+        { "w": "昨天", "r": "time" },
+        { "w": "晚上", "r": "time" },
+        { "w": "有", "r": "verb" },
+        { "w": "人", "r": "subject" },
+        { "w": "把", "r": "marker" },
+        { "w": "我", "r": "object" },
+        { "w": "的", "r": "particle" },
+        { "w": "腳踏車", "r": "object" },
+        { "w": "騎", "r": "verb" },
+        { "w": "走", "r": "complement", "en": "away" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "Last night someone rode off on my bicycle.",
+      "level": 3,
+      "orders": [
+        [2, 3, 0, 1, 4, 5, 6, 7, 8, 9, 10]
+      ],
+      "blank": [4, 9],
+      "extra": ["被", "得", "完"],
+      "keys": [
+        ["昨天晚上", "昨晚"],
+        ["有人"],
+        ["腳踏車", "自行車"],
+        ["騎走"]
+      ],
+      "alt_en": ["Someone rode my bicycle away last night."],
+      "tags": ["transport", "ba", "result", "le-done", "de-of"]
+    },
+    {
+      "id": "s175",
+      "t": [
+        { "w": "她", "r": "subject" },
+        { "w": "的", "r": "particle" },
+        { "w": "錢包", "r": "subject" },
+        { "w": "被", "r": "marker" },
+        { "w": "人", "r": "object" },
+        { "w": "拿", "r": "verb" },
+        { "w": "走", "r": "complement", "en": "away" },
+        { "w": "了", "r": "particle" },
+        "，",
+        { "w": "所以", "r": "connector" },
+        { "w": "她", "r": "subject" },
+        { "w": "很", "r": "adverb" },
+        { "w": "擔心", "r": "verb" },
+        "。"
+      ],
+      "en": "Her wallet was taken by someone, so she is worried.",
+      "level": 3,
+      "blank": [3, 9],
+      "extra": ["把", "得", "因為"],
+      "keys": [
+        ["錢包", "皮包"],
+        ["被"],
+        ["拿走", "偷走"],
+        ["擔心"]
+      ],
+      "alt_en": ["Someone took her wallet, so she is very worried."],
+      "tags": ["people", "bei", "result", "le-done", "de-of"]
+    },
+    {
+      "id": "s176",
+      "t": [
+        { "w": "如果", "r": "connector" },
+        { "w": "明天", "r": "time" },
+        { "w": "的", "r": "particle" },
+        { "w": "天氣", "r": "subject" },
+        { "w": "好", "r": "adjective" },
+        "，",
+        { "w": "我們", "r": "subject" },
+        { "w": "就", "r": "adverb" },
+        { "w": "去", "r": "verb" },
+        { "w": "爬山", "r": "verb" },
+        "。"
+      ],
+      "en": "If the weather is good tomorrow, we will go hiking.",
+      "level": 3,
+      "orders": [
+        [5, 0, 1, 2, 3, 4, 6, 7, 8],
+        [1, 2, 3, 0, 4, 5, 6, 7, 8]
+      ],
+      "blank": [0, 7],
+      "extra": ["又", "得", "雖然"],
+      "keys": [
+        ["如果", "要是"],
+        ["明天"],
+        ["天氣"],
+        ["爬山"]
+      ],
+      "alt_en": ["We will go hiking if the weather is good tomorrow."],
+      "tags": ["free-time", "weather", "de-of"]
+    },
+    {
+      "id": "s177",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "覺得", "r": "verb" },
+        { "w": "學", "r": "verb" },
+        { "w": "中文", "r": "object" },
+        { "w": "沒有", "r": "marker", "en": "not as" },
+        { "w": "我", "r": "subject" },
+        { "w": "以前", "r": "time" },
+        { "w": "想", "r": "verb" },
+        { "w": "的", "r": "particle" },
+        { "w": "那麼", "r": "adverb" },
+        { "w": "難", "r": "adjective" },
+        "。"
+      ],
+      "en": "I feel that learning Chinese is not as hard as I used to think.",
+      "level": 3,
+      "orders": [
+        [0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10],
+        [2, 3, 0, 1, 4, 5, 6, 7, 8, 9, 10],
+        [2, 3, 0, 1, 4, 6, 5, 7, 8, 9, 10]
+      ],
+      "blank": [6, 9],
+      "extra": ["比較", "以後", "得"],
+      "keys": [
+        ["覺得"],
+        ["學中文", "學華語"],
+        ["以前"],
+        ["難"]
+      ],
+      "tags": ["school", "meiyou-name", "de-of"]
+    },
+    {
+      "id": "s178",
+      "t": [
+        { "w": "姐姐", "r": "subject" },
+        { "w": "不但", "r": "connector" },
+        { "w": "會", "r": "auxiliary" },
+        { "w": "說", "r": "verb" },
+        { "w": "中文", "r": "object" },
+        "，",
+        { "w": "而且", "r": "connector" },
+        { "w": "說", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "跟", "r": "marker" },
+        { "w": "台灣", "r": "object" },
+        { "w": "人", "r": "object" },
+        { "w": "一樣", "r": "adjective" },
+        { "w": "好", "r": "complement" },
+        "。"
+      ],
+      "en": "My older sister not only can speak Chinese, she speaks it as well as a Taiwanese person.",
+      "level": 3,
+      "orders": [
+        [0, 1, 2, 3, 4, 5, 8, 9, 10, 6, 7, 11, 12]
+      ],
+      "blank": [1, 8],
+      "extra": ["的", "地", "雖然"],
+      "keys": [
+        ["不但", "不只"],
+        ["中文", "華語"],
+        ["台灣人"],
+        ["一樣"]
+      ],
+      "tags": ["school", "gen-yiyang", "de-degree", "hui-neng-keyi", "homophone-de"]
+    },
+    {
+      "id": "s179",
+      "t": [
+        { "w": "那", "r": "subject" },
+        { "w": "個", "r": "measure" },
+        { "w": "坐", "r": "verb" },
+        { "w": "在", "r": "marker" },
+        { "w": "窗戶", "r": "place" },
+        { "w": "旁邊", "r": "place" },
+        { "w": "的", "r": "particle" },
+        { "w": "人", "r": "subject" },
+        { "w": "一直", "r": "adverb" },
+        { "w": "在", "r": "adverb" },
+        { "w": "看", "r": "verb" },
+        { "w": "手機", "r": "object" },
+        "。"
+      ],
+      "en": "The person sitting by the window has been looking at a phone the whole time.",
+      "level": 3,
+      "orders": [
+        [2, 3, 4, 5, 6, 0, 1, 7, 8, 9, 10, 11]
+      ],
+      "blank": [5, 8],
+      "extra": ["了", "再", "一樣"],
+      "keys": [
+        ["窗戶", "窗邊"],
+        ["人"],
+        ["一直"],
+        ["手機"]
+      ],
+      "alt_en": ["That person sitting next to the window keeps looking at a phone."],
+      "tags": ["people", "zai-progress", "de-of", "measure"]
+    },
+    {
+      "id": "s180",
+      "t": [
+        { "w": "老師", "r": "subject" },
+        { "w": "把", "r": "marker" },
+        { "w": "考試", "r": "object" },
+        { "w": "的", "r": "particle" },
+        { "w": "時間", "r": "object" },
+        { "w": "從", "r": "marker" },
+        { "w": "星期三", "r": "time" },
+        { "w": "改", "r": "verb" },
+        { "w": "到", "r": "complement" },
+        { "w": "星期五", "r": "time" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "The teacher moved the test from Wednesday to Friday.",
+      "level": 3,
+      "orders": [
+        [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 9]
+      ],
+      "blank": [1, 5],
+      "extra": ["被", "離", "地"],
+      "keys": [
+        ["考試"],
+        ["星期三", "禮拜三"],
+        ["改"],
+        ["星期五", "禮拜五"]
+      ],
+      "alt_en": ["The teacher changed the time of the test from Wednesday to Friday."],
+      "tags": ["school", "ba", "le-done", "de-of"]
+    },
+    {
+      "id": "s181",
+      "t": [
+        { "w": "你", "r": "subject" },
+        { "w": "先", "r": "adverb" },
+        { "w": "在", "r": "marker" },
+        { "w": "前面", "r": "place" },
+        { "w": "的", "r": "particle" },
+        { "w": "路口", "r": "place" },
+        { "w": "左轉", "r": "verb" },
+        "，",
+        { "w": "再", "r": "adverb" },
+        { "w": "一直", "r": "adverb" },
+        { "w": "走", "r": "verb" },
+        { "w": "就", "r": "adverb" },
+        { "w": "到", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "First turn left at the intersection ahead, then go straight and you will be there.",
+      "level": 3,
+      "orders": [
+        [0, 2, 3, 4, 5, 1, 6, 7, 8, 9, 10, 11, 12],
+        [2, 3, 4, 5, 0, 1, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 0, 7, 8, 9, 10, 11, 12]
+      ],
+      "blank": [1, 8],
+      "extra": ["又", "還是", "得"],
+      "keys": [
+        ["先"],
+        ["路口"],
+        ["左轉"],
+        ["一直走", "直走"]
+      ],
+      "tags": ["city", "transport", "zai-you", "homophone-zai", "de-of"]
+    },
+    {
+      "id": "s182",
+      "t": [
+        { "w": "妹妹", "r": "subject" },
+        { "w": "看書", "r": "verb" },
+        { "w": "看", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "太", "r": "adverb" },
+        { "w": "久", "r": "complement" },
+        "，",
+        { "w": "眼睛", "r": "subject" },
+        { "w": "有一點", "r": "adverb" },
+        { "w": "不", "r": "adverb" },
+        { "w": "舒服", "r": "adjective" },
+        "。"
+      ],
+      "en": "My younger sister read for too long, and her eyes feel a little uncomfortable.",
+      "level": 3,
+      "blank": [3, 8],
+      "extra": ["的", "地", "一點"],
+      "keys": [
+        ["看書"],
+        ["太久"],
+        ["眼睛"],
+        ["不舒服"]
+      ],
+      "tags": ["health", "de-degree", "homophone-de"]
+    },
+    {
+      "id": "s183",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "每", "r": "time" },
+        { "w": "次", "r": "measure" },
+        { "w": "去", "r": "verb" },
+        { "w": "那", "r": "place" },
+        { "w": "間", "r": "measure" },
+        { "w": "書店", "r": "place" },
+        { "w": "都", "r": "adverb" },
+        { "w": "會", "r": "auxiliary" },
+        { "w": "買", "r": "verb" },
+        { "w": "一", "r": "number" },
+        { "w": "兩", "r": "number" },
+        { "w": "本", "r": "measure" },
+        { "w": "書", "r": "object" },
+        "。"
+      ],
+      "en": "Every time I go to that bookstore, I buy one or two books.",
+      "level": 3,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+        [1, 2, 3, 4, 5, 6, 0, 7, 8, 9, 10, 11, 12, 13],
+        [0, 3, 4, 5, 6, 1, 2, 7, 8, 9, 10, 11, 12, 13],
+        [4, 5, 6, 0, 1, 2, 3, 7, 8, 9, 10, 11, 12, 13]
+      ],
+      "blank": [7, 12],
+      "extra": ["張", "的", "又"],
+      "keys": [
+        ["每次"],
+        ["書店"],
+        ["都"],
+        ["一兩本"]
+      ],
+      "tags": ["shopping", "measure"]
+    },
+    {
+      "id": "s184",
+      "t": [
+        { "w": "外面", "r": "place" },
+        { "w": "的", "r": "particle" },
+        { "w": "雨", "r": "subject" },
+        { "w": "越來越", "r": "adverb" },
+        { "w": "大", "r": "adjective" },
+        "，",
+        { "w": "我們", "r": "subject" },
+        { "w": "等一下", "r": "time" },
+        { "w": "再", "r": "adverb" },
+        { "w": "出去", "r": "verb" },
+        { "w": "吧", "r": "particle" },
+        "。"
+      ],
+      "en": "The rain outside is getting heavier. Let's go out later.",
+      "level": 3,
+      "orders": [
+        [0, 1, 2, 3, 4, 6, 5, 7, 8, 9],
+        [5, 6, 7, 8, 9, 0, 1, 2, 3, 4],
+        [6, 5, 7, 8, 9, 0, 1, 2, 3, 4]
+      ],
+      "blank": [3, 8],
+      "extra": ["又", "常常", "得"],
+      "keys": [
+        ["雨"],
+        ["越來越"],
+        ["等一下", "等下", "待會", "晚一點"],
+        ["出去"]
+      ],
+      "tags": ["weather", "yuelaiyue", "zai-you", "homophone-zai", "de-of"]
+    },
+    {
+      "id": "s185",
+      "t": [
+        { "w": "這", "r": "object" },
+        { "w": "道", "r": "measure" },
+        { "w": "菜", "r": "object" },
+        { "w": "我", "r": "subject" },
+        { "w": "吃", "r": "verb" },
+        { "w": "過", "r": "particle" },
+        { "w": "兩", "r": "number" },
+        { "w": "次", "r": "measure" },
+        "，",
+        { "w": "每", "r": "time" },
+        { "w": "次", "r": "measure" },
+        { "w": "都", "r": "adverb" },
+        { "w": "覺得", "r": "verb" },
+        { "w": "很", "r": "adverb" },
+        { "w": "好吃", "r": "adjective" },
+        "。"
+      ],
+      "en": "I have eaten this dish twice, and each time I thought it was delicious.",
+      "level": 3,
+      "orders": [
+        [3, 4, 5, 6, 7, 0, 1, 2, 8, 9, 10, 11, 12, 13],
+        [3, 4, 5, 0, 1, 2, 6, 7, 8, 9, 10, 11, 12, 13],
+        [3, 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+      ],
+      "blank": [1, 5],
+      "extra": ["著", "的", "枝"],
+      "keys": [
+        ["這道菜", "這個菜"],
+        ["吃過"],
+        ["兩次"],
+        ["每次"]
+      ],
+      "tags": ["food", "guo", "measure", "hen-adj"]
+    },
+    {
+      "id": "s186",
+      "t": [
+        { "w": "因為", "r": "connector" },
+        { "w": "路", "r": "place" },
+        { "w": "上", "r": "place" },
+        { "w": "的", "r": "particle" },
+        { "w": "車子", "r": "subject" },
+        { "w": "太", "r": "adverb" },
+        { "w": "多", "r": "adjective" },
+        "，",
+        { "w": "所以", "r": "connector" },
+        { "w": "司機", "r": "subject" },
+        { "w": "開", "r": "verb" },
+        { "w": "得", "r": "particle" },
+        { "w": "很", "r": "adverb" },
+        { "w": "慢", "r": "complement" },
+        "。"
+      ],
+      "en": "Because there were too many cars on the road, the driver drove slowly.",
+      "level": 3,
+      "orders": [
+        [8, 0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12]
+      ],
+      "blank": [8, 11],
+      "extra": ["地", "少", "但是"],
+      "keys": [
+        ["因為"],
+        ["車子", "車"],
+        ["所以"],
+        ["慢"]
+      ],
+      "alt_en": ["There were too many cars on the road, so the driver drove slowly."],
+      "tags": ["transport", "yinwei-suoyi", "de-degree", "homophone-de", "de-of"]
+    },
+    {
+      "id": "s187",
+      "t": [
+        { "w": "我", "r": "subject" },
+        { "w": "剛", "r": "adverb" },
+        { "w": "把", "r": "marker" },
+        { "w": "衣服", "r": "object" },
+        { "w": "洗", "r": "verb" },
+        { "w": "好", "r": "complement", "en": "finished" },
+        "，",
+        { "w": "就", "r": "adverb" },
+        { "w": "開始", "r": "verb" },
+        { "w": "下雨", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        "。"
+      ],
+      "en": "I had just finished washing the clothes when it started to rain.",
+      "level": 3,
+      "blank": [1, 2],
+      "extra": ["被", "才", "最"],
+      "keys": [
+        ["剛", "剛剛"],
+        ["衣服"],
+        ["洗"],
+        ["下雨"]
+      ],
+      "tags": ["home", "weather", "ba", "result", "le-change"]
+    },
+    {
+      "id": "s188",
+      "t": [
+        { "w": "聽說", "r": "verb" },
+        { "w": "那", "r": "subject" },
+        { "w": "部", "r": "measure" },
+        { "w": "電影", "r": "subject" },
+        { "w": "很", "r": "adverb" },
+        { "w": "有意思", "r": "adjective" },
+        "，",
+        { "w": "你", "r": "subject" },
+        { "w": "想", "r": "auxiliary" },
+        { "w": "不", "r": "adverb" },
+        { "w": "想", "r": "auxiliary" },
+        { "w": "週末", "r": "time" },
+        { "w": "一起", "r": "manner" },
+        { "w": "去", "r": "verb" },
+        { "w": "看", "r": "verb" },
+        "？"
+      ],
+      "en": "I hear that movie is interesting. Do you want to go see it together this weekend?",
+      "level": 3,
+      "orders": [
+        [0, 1, 2, 3, 4, 5, 6, 10, 7, 8, 9, 11, 12, 13],
+        [0, 1, 2, 3, 4, 5, 10, 6, 7, 8, 9, 11, 12, 13],
+        [1, 2, 3, 0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+        [1, 2, 3, 0, 4, 5, 6, 10, 7, 8, 9, 11, 12, 13],
+        [1, 2, 3, 0, 4, 5, 10, 6, 7, 8, 9, 11, 12, 13]
+      ],
+      "blank": [2, 12],
+      "extra": ["一樣", "的", "張"],
+      "keys": [
+        ["聽說"],
+        ["電影"],
+        ["週末"],
+        ["一起"]
+      ],
+      "tags": ["free-time", "a-not-a", "measure", "hen-adj"]
+    },
+    {
+      "id": "s189",
+      "t": [
+        { "w": "她", "r": "subject" },
+        { "w": "慢慢", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "走", "r": "verb" },
+        { "w": "到", "r": "complement" },
+        { "w": "門口", "r": "place" },
+        "，",
+        { "w": "小聲", "r": "manner" },
+        { "w": "地", "r": "particle" },
+        { "w": "說", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "一", "r": "number" },
+        { "w": "句", "r": "measure" },
+        { "w": "話", "r": "object" },
+        "。"
+      ],
+      "en": "She walked slowly to the door and said something in a low voice.",
+      "level": 3,
+      "orders": [
+        [1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      ],
+      "blank": [1, 2],
+      "extra": ["的", "得", "安靜"],
+      "keys": [
+        ["慢慢"],
+        ["走到"],
+        ["小聲"],
+        ["說", "講"]
+      ],
+      "alt_en": ["She slowly walked to the door and quietly said one sentence."],
+      "tags": ["people", "de-manner", "le-done", "homophone-de", "measure"]
+    },
+    {
+      "id": "s190",
+      "t": [
+        { "w": "醫生", "r": "subject" },
+        { "w": "告訴", "r": "verb" },
+        { "w": "爸爸", "r": "object" },
+        "，",
+        { "w": "每天", "r": "time" },
+        { "w": "應該", "r": "auxiliary" },
+        { "w": "走", "r": "verb" },
+        { "w": "半", "r": "number" },
+        { "w": "個", "r": "measure" },
+        { "w": "小時", "r": "time" },
+        { "w": "的", "r": "particle" },
+        { "w": "路", "r": "object" },
+        "。"
+      ],
+      "en": "The doctor told Dad that he should walk for half an hour every day.",
+      "level": 3,
+      "orders": [
+        [0, 1, 2, 4, 3, 5, 6, 7, 8, 9, 10]
+      ],
+      "blank": [1, 5],
+      "extra": ["說話", "得", "覺得"],
+      "keys": [
+        ["醫生"],
+        ["告訴", "跟"],
+        ["每天"],
+        ["半個小時", "半小時", "半個鐘頭"]
+      ],
+      "tags": ["health", "de-of", "measure"]
+    },
+    {
+      "id": "s191",
+      "t": [
+        { "w": "他", "r": "subject" },
+        { "w": "把", "r": "marker" },
+        { "w": "那", "r": "object" },
+        { "w": "本", "r": "measure" },
+        { "w": "書", "r": "object" },
+        { "w": "看", "r": "verb" },
+        { "w": "了", "r": "particle" },
+        { "w": "三", "r": "number" },
+        { "w": "次", "r": "measure" },
+        "，",
+        { "w": "現在", "r": "time" },
+        { "w": "還", "r": "adverb" },
+        { "w": "想", "r": "auxiliary" },
+        { "w": "再", "r": "adverb" },
+        { "w": "看", "r": "verb" },
+        { "w": "一", "r": "number" },
+        { "w": "次", "r": "measure" },
+        "。"
+      ],
+      "en": "He has read that book three times, and now he still wants to read it once more.",
+      "level": 3,
+      "blank": [1, 13],
+      "extra": ["被", "在", "又"],
+      "keys": [
+        ["書"],
+        ["三次", "三遍"],
+        ["還想"],
+        ["再"]
+      ],
+      "tags": ["free-time", "ba", "zai-you", "homophone-zai", "le-done", "measure"]
+    }
+  ],
+  "passages": [
+    {
+      "id": "p01",
+      "title_en": "A rainy morning",
+      "level": 1,
+      "lines": [
+        {
+          "t": [
+            { "w": "今天", "r": "time" },
+            { "w": "早上", "r": "time" },
+            { "w": "我", "r": "subject" },
+            { "w": "起床", "r": "verb" },
+            { "w": "起", "r": "verb" },
+            { "w": "得", "r": "particle" },
+            { "w": "很", "r": "adverb" },
+            { "w": "晚", "r": "complement" },
+            "。"
+          ],
+          "en": "This morning I got up late."
+        },
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "沒", "r": "adverb" },
+            { "w": "吃", "r": "verb" },
+            { "w": "早餐", "r": "object" },
+            "，",
+            { "w": "就", "r": "adverb" },
+            { "w": "跑", "r": "verb" },
+            { "w": "出去", "r": "complement" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "I ran out without eating breakfast."
+        },
+        {
+          "t": [
+            { "w": "到", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "車站", "r": "place" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "才", "r": "adverb" },
+            { "w": "知道", "r": "verb" },
+            { "w": "忘記", "r": "verb" },
+            { "w": "帶", "r": "verb" },
+            { "w": "傘", "r": "object" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "Only when I arrived at the station did I realize I had forgotten my umbrella."
+        },
+        {
+          "t": [
+            { "w": "雨", "r": "subject" },
+            { "w": "下", "r": "verb", "en": "to fall (rain)" },
+            { "w": "得", "r": "particle" },
+            { "w": "很", "r": "adverb" },
+            { "w": "大", "r": "complement" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "的", "r": "particle" },
+            { "w": "衣服", "r": "subject" },
+            { "w": "和", "r": "connector" },
+            { "w": "鞋子", "r": "subject" },
+            { "w": "都", "r": "adverb" },
+            { "w": "濕", "r": "adjective" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "It was raining hard, and my clothes and shoes were all wet."
+        }
+      ],
+      "notice": "In 到了車站, 了 comes right after the verb because the arrival is complete before the next event. Where 了 stands at the end of a sentence, it tells you that the situation is now different."
+    },
+    {
+      "id": "p02",
+      "title_en": "At the night market",
+      "level": 1,
+      "lines": [
+        {
+          "t": [
+            { "w": "昨天", "r": "time" },
+            { "w": "晚上", "r": "time" },
+            { "w": "我", "r": "subject" },
+            { "w": "跟", "r": "marker" },
+            { "w": "姐姐", "r": "object" },
+            { "w": "去", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "夜市", "r": "place" },
+            "。"
+          ],
+          "en": "Last night I went to the night market with my older sister."
+        },
+        {
+          "t": [
+            { "w": "我們", "r": "subject" },
+            { "w": "吃", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "一", "r": "number" },
+            { "w": "碗", "r": "measure" },
+            { "w": "麵", "r": "object" },
+            "，",
+            { "w": "也", "r": "adverb" },
+            { "w": "喝", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "兩", "r": "number" },
+            { "w": "杯", "r": "measure" },
+            { "w": "果汁", "r": "object" },
+            "。"
+          ],
+          "en": "We ate a bowl of noodles and also drank two glasses of fruit juice."
+        },
+        {
+          "t": [
+            { "w": "姐姐", "r": "subject" },
+            { "w": "買", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "一", "r": "number" },
+            { "w": "件", "r": "measure" },
+            { "w": "外套", "r": "object" },
+            "。"
+          ],
+          "en": "My sister bought a jacket."
+        },
+        {
+          "t": [
+            { "w": "我們", "r": "subject" },
+            { "w": "走", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "很", "r": "adverb" },
+            { "w": "久", "r": "adjective" },
+            "，",
+            { "w": "後來", "r": "time" },
+            { "w": "腳", "r": "subject" },
+            { "w": "都", "r": "adverb" },
+            { "w": "痛", "r": "adjective" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "We walked for a long time, and later our feet hurt."
+        }
+      ],
+      "notice": "When the sentence says how much or how many, 了 comes right after the verb: 吃了一碗麵, 喝了兩杯果汁, 買了一件外套. In the last sentence, the 了 at the end shows a change: now the feet hurt."
+    },
+    {
+      "id": "p03",
+      "title_en": "The new bicycle",
+      "level": 2,
+      "lines": [
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "以前", "r": "time" },
+            { "w": "每天", "r": "time" },
+            { "w": "坐", "r": "verb" },
+            { "w": "公車", "r": "object" },
+            { "w": "上學", "r": "verb" },
+            "，",
+            { "w": "現在", "r": "time" },
+            { "w": "不", "r": "adverb" },
+            { "w": "坐", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "I used to take the bus to school every day, but I do not take it anymore."
+        },
+        {
+          "t": [
+            { "w": "上個", "r": "time" },
+            { "w": "星期", "r": "time" },
+            "，",
+            { "w": "爸爸", "r": "subject" },
+            { "w": "買", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "一", "r": "number" },
+            { "w": "輛", "r": "measure" },
+            { "w": "腳踏車", "r": "object" },
+            { "w": "給", "r": "marker" },
+            { "w": "我", "r": "object" },
+            "。"
+          ],
+          "en": "Last week Dad bought me a bicycle."
+        },
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "練習", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "三", "r": "number" },
+            { "w": "天", "r": "measure" },
+            "，",
+            { "w": "就", "r": "adverb" },
+            { "w": "會", "r": "auxiliary" },
+            { "w": "騎", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "I practiced for three days, and then I could ride it."
+        },
+        {
+          "t": [
+            { "w": "今天", "r": "time" },
+            { "w": "我", "r": "subject" },
+            { "w": "騎", "r": "manner" },
+            { "w": "腳踏車", "r": "manner" },
+            { "w": "去", "r": "verb" },
+            { "w": "學校", "r": "place" },
+            "，",
+            { "w": "只", "r": "adverb" },
+            { "w": "花", "r": "verb", "en": "to spend" },
+            { "w": "了", "r": "particle" },
+            { "w": "十", "r": "number" },
+            { "w": "分鐘", "r": "measure" },
+            "。"
+          ],
+          "en": "Today I rode my bicycle to school, and it took only ten minutes."
+        }
+      ],
+      "notice": "不坐了 and 會騎了 have 了 at the end because something is different from before. 買了, 練習了 and 花了 have 了 after the verb because the sentence says what or how much was completed."
+    },
+    {
+      "id": "p04",
+      "title_en": "The cat comes home",
+      "level": 2,
+      "lines": [
+        {
+          "t": [
+            { "w": "昨天", "r": "time" },
+            { "w": "鄰居", "r": "subject" },
+            { "w": "的", "r": "particle" },
+            { "w": "貓", "r": "subject" },
+            { "w": "不見", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "，",
+            { "w": "大家", "r": "subject" },
+            { "w": "都", "r": "adverb" },
+            { "w": "很", "r": "adverb" },
+            { "w": "擔心", "r": "verb" },
+            "。"
+          ],
+          "en": "Yesterday the neighbor's cat disappeared, and everyone was worried."
+        },
+        {
+          "t": [
+            { "w": "我們", "r": "subject" },
+            { "w": "在", "r": "marker" },
+            { "w": "公園", "r": "place" },
+            { "w": "找", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "兩", "r": "number" },
+            { "w": "個", "r": "measure" },
+            { "w": "小時", "r": "time" },
+            "，",
+            { "w": "沒有", "r": "adverb" },
+            { "w": "找到", "r": "verb" },
+            "。"
+          ],
+          "en": "We looked in the park for two hours and did not find it."
+        },
+        {
+          "t": [
+            { "w": "晚上", "r": "time" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "聽到", "r": "verb" },
+            { "w": "門口", "r": "place" },
+            { "w": "有", "r": "verb" },
+            { "w": "聲音", "r": "object" },
+            "。"
+          ],
+          "en": "In the evening I heard a sound at the door."
+        },
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "打開", "r": "verb" },
+            { "w": "門", "r": "object" },
+            "，",
+            { "w": "貓", "r": "subject" },
+            { "w": "就", "r": "adverb" },
+            { "w": "走", "r": "verb" },
+            { "w": "進來", "r": "complement" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "I opened the door, and the cat walked in."
+        },
+        {
+          "t": [
+            { "w": "牠", "r": "subject" },
+            { "w": "喝", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "一點", "r": "measure" },
+            { "w": "水", "r": "object" },
+            "，",
+            { "w": "就", "r": "adverb" },
+            { "w": "在", "r": "marker" },
+            { "w": "沙發", "r": "place" },
+            { "w": "上", "r": "place" },
+            { "w": "睡著", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "It drank a little water and then fell asleep on the sofa."
+        }
+      ],
+      "notice": "找了兩個小時 says how long, so 了 follows the verb. 不見了, 走進來了 and 睡著了 end with 了 because the situation is new. 沒有找到 has no 了, because 沒有 says that the action did not happen."
+    },
+    {
+      "id": "p05",
+      "title_en": "Before the guests arrive",
+      "level": 2,
+      "lines": [
+        {
+          "t": [
+            { "w": "今天", "r": "time" },
+            { "w": "晚上", "r": "time" },
+            { "w": "有", "r": "verb" },
+            { "w": "客人", "r": "subject" },
+            { "w": "要", "r": "auxiliary" },
+            { "w": "來", "r": "verb" },
+            { "w": "我們", "r": "place" },
+            { "w": "家", "r": "place" },
+            { "w": "吃飯", "r": "verb" },
+            "。"
+          ],
+          "en": "Tonight guests are coming to our home for dinner."
+        },
+        {
+          "t": [
+            { "w": "媽媽", "r": "subject" },
+            { "w": "請", "r": "verb", "en": "to ask (someone to do something)" },
+            { "w": "我", "r": "object" },
+            { "w": "先", "r": "adverb" },
+            { "w": "把", "r": "marker" },
+            { "w": "客廳", "r": "object" },
+            { "w": "打掃", "r": "verb" },
+            { "w": "乾淨", "r": "complement" },
+            "。"
+          ],
+          "en": "Mom asked me to clean the living room first."
+        },
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "把", "r": "marker" },
+            { "w": "書", "r": "object" },
+            { "w": "放", "r": "verb" },
+            { "w": "回", "r": "complement" },
+            { "w": "房間", "r": "place" },
+            "，",
+            { "w": "再", "r": "adverb" },
+            { "w": "把", "r": "marker" },
+            { "w": "垃圾", "r": "object" },
+            { "w": "拿", "r": "verb" },
+            { "w": "出去", "r": "complement" },
+            "。"
+          ],
+          "en": "I put the books back in my room and then took the trash out."
+        },
+        {
+          "t": [
+            { "w": "最後", "r": "connector" },
+            "，",
+            { "w": "爸爸", "r": "subject" },
+            { "w": "把", "r": "marker" },
+            { "w": "菜", "r": "object" },
+            { "w": "放", "r": "verb" },
+            { "w": "在", "r": "marker" },
+            { "w": "桌子", "r": "place" },
+            { "w": "上", "r": "place" },
+            "，",
+            { "w": "客人", "r": "subject" },
+            { "w": "就", "r": "adverb" },
+            { "w": "到", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "Finally Dad put the food on the table, and then the guests arrived."
+        }
+      ],
+      "notice": "After 把 comes a particular thing that the listener can identify. The verb comes next, and then the result or the new place of the thing: 乾淨, 回房間, 出去, 在桌子上."
+    },
+    {
+      "id": "p06",
+      "title_en": "Moving the desk",
+      "level": 2,
+      "lines": [
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "的", "r": "particle" },
+            { "w": "房間", "r": "subject" },
+            { "w": "很", "r": "adverb" },
+            { "w": "小", "r": "adjective" },
+            "，",
+            { "w": "東西", "r": "subject" },
+            { "w": "也", "r": "adverb" },
+            { "w": "太", "r": "adverb" },
+            { "w": "多", "r": "adjective" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "My room is small, and there are also too many things in it."
+        },
+        {
+          "t": [
+            { "w": "今天", "r": "time" },
+            { "w": "早上", "r": "time" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "先", "r": "adverb" },
+            { "w": "把", "r": "marker" },
+            { "w": "桌子", "r": "object" },
+            { "w": "搬", "r": "verb" },
+            { "w": "到", "r": "complement" },
+            { "w": "窗戶", "r": "place" },
+            { "w": "旁邊", "r": "place" },
+            "。"
+          ],
+          "en": "This morning I first moved the desk next to the window."
+        },
+        {
+          "t": [
+            { "w": "然後", "r": "connector" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "把", "r": "marker" },
+            { "w": "舊", "r": "adjective" },
+            { "w": "雜誌", "r": "object" },
+            { "w": "放", "r": "verb" },
+            { "w": "進", "r": "complement" },
+            { "w": "盒子", "r": "place" },
+            { "w": "裡", "r": "place" },
+            "。"
+          ],
+          "en": "Then I put the old magazines into a box."
+        },
+        {
+          "t": [
+            { "w": "弟弟", "r": "subject" },
+            { "w": "幫", "r": "verb" },
+            { "w": "我", "r": "object" },
+            { "w": "把", "r": "marker" },
+            { "w": "盒子", "r": "object" },
+            { "w": "拿", "r": "verb" },
+            { "w": "到", "r": "complement" },
+            { "w": "樓下", "r": "place" },
+            "。"
+          ],
+          "en": "My younger brother helped me take the box downstairs."
+        },
+        {
+          "t": [
+            { "w": "現在", "r": "time" },
+            { "w": "房間", "r": "subject" },
+            { "w": "看起來", "r": "verb" },
+            { "w": "比較", "r": "adverb" },
+            { "w": "大", "r": "adjective" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "Now the room looks bigger."
+        }
+      ],
+      "notice": "Each 把 sentence tells where a thing goes: 到窗戶旁邊, 進盒子裡, 到樓下. The place comes after the verb."
+    },
+    {
+      "id": "p07",
+      "title_en": "An unlucky day",
+      "level": 2,
+      "lines": [
+        {
+          "t": [
+            { "w": "今天", "r": "time" },
+            { "w": "我", "r": "subject" },
+            { "w": "的", "r": "particle" },
+            { "w": "運氣", "r": "subject" },
+            { "w": "不", "r": "adverb" },
+            { "w": "太", "r": "adverb" },
+            { "w": "好", "r": "adjective" },
+            "。"
+          ],
+          "en": "My luck was not very good today."
+        },
+        {
+          "t": [
+            { "w": "早上", "r": "time" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "的", "r": "particle" },
+            { "w": "雨傘", "r": "subject" },
+            { "w": "被", "r": "marker" },
+            { "w": "別人", "r": "object" },
+            { "w": "拿", "r": "verb" },
+            { "w": "走", "r": "complement", "en": "away" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "In the morning someone else took my umbrella."
+        },
+        {
+          "t": [
+            { "w": "中午", "r": "time" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "的", "r": "particle" },
+            { "w": "筆", "r": "subject" },
+            { "w": "被", "r": "marker" },
+            { "w": "同學", "r": "object" },
+            { "w": "借", "r": "verb" },
+            { "w": "走", "r": "complement", "en": "away" },
+            { "w": "了", "r": "particle" },
+            "，",
+            { "w": "可是", "r": "connector" },
+            { "w": "他", "r": "subject" },
+            { "w": "忘記", "r": "verb" },
+            { "w": "還", "r": "verb", "en": "to give back", "zy": "ㄏㄨㄢˊ", "py": "huán" },
+            { "w": "我", "r": "object" },
+            "。"
+          ],
+          "en": "At noon a classmate borrowed my pen, but he forgot to give it back to me."
+        },
+        {
+          "t": [
+            { "w": "下午", "r": "time" },
+            { "w": "回家", "r": "verb" },
+            { "w": "的", "r": "particle" },
+            { "w": "時候", "r": "time" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "的", "r": "particle" },
+            { "w": "衣服", "r": "subject" },
+            { "w": "被", "r": "marker" },
+            { "w": "雨", "r": "object" },
+            { "w": "淋", "r": "verb" },
+            { "w": "濕", "r": "complement" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "On the way home in the afternoon, my clothes got soaked by the rain."
+        }
+      ],
+      "notice": "The word before 被 is the thing that something happened to. The word after 被 is the one who did it: 別人, 同學, 雨."
+    },
+    {
+      "id": "p08",
+      "title_en": "Who ate the cake?",
+      "level": 2,
+      "lines": [
+        {
+          "t": [
+            { "w": "冰箱", "r": "place" },
+            { "w": "裡", "r": "place" },
+            { "w": "的", "r": "particle" },
+            { "w": "蛋糕", "r": "subject" },
+            { "w": "不見", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "The cake in the refrigerator is gone."
+        },
+        {
+          "t": [
+            { "w": "哥哥", "r": "subject" },
+            { "w": "說", "r": "verb" },
+            "，",
+            { "w": "蛋糕", "r": "subject" },
+            { "w": "不", "r": "adverb" },
+            { "w": "是", "r": "verb" },
+            { "w": "被", "r": "marker" },
+            { "w": "他", "r": "object" },
+            { "w": "吃", "r": "verb" },
+            { "w": "掉", "r": "complement" },
+            { "w": "的", "r": "particle" },
+            "。"
+          ],
+          "en": "My older brother said that he was not the one who ate the cake."
+        },
+        {
+          "t": [
+            { "w": "妹妹", "r": "subject" },
+            { "w": "說", "r": "verb" },
+            "，",
+            { "w": "蛋糕", "r": "subject" },
+            { "w": "也", "r": "adverb" },
+            { "w": "不", "r": "adverb" },
+            { "w": "是", "r": "verb" },
+            { "w": "被", "r": "marker" },
+            { "w": "她", "r": "object" },
+            { "w": "吃", "r": "verb" },
+            { "w": "掉", "r": "complement" },
+            { "w": "的", "r": "particle" },
+            "。"
+          ],
+          "en": "My younger sister said that she was not the one who ate it either."
+        },
+        {
+          "t": [
+            { "w": "後來", "r": "time" },
+            "，",
+            { "w": "我們", "r": "subject" },
+            { "w": "看到", "r": "verb" },
+            { "w": "狗", "r": "subject" },
+            { "w": "的", "r": "particle" },
+            { "w": "鼻子", "r": "place" },
+            { "w": "上", "r": "place" },
+            { "w": "有", "r": "verb" },
+            { "w": "蛋糕", "r": "object" },
+            "。"
+          ],
+          "en": "Later we saw cake on the dog's nose."
+        },
+        {
+          "t": [
+            { "w": "原來", "r": "adverb" },
+            { "w": "蛋糕", "r": "subject" },
+            { "w": "被", "r": "marker" },
+            { "w": "狗", "r": "object" },
+            { "w": "吃", "r": "verb" },
+            { "w": "完", "r": "complement" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "It turned out that the dog had eaten the whole cake."
+        }
+      ],
+      "notice": "The eater comes after 被, and the cake comes before it. 不是 before 被 says that this person was not the one who ate it."
+    },
+    {
+      "id": "p09",
+      "title_en": "How I get to school",
+      "level": 1,
+      "lines": [
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "每天", "r": "time" },
+            { "w": "早上", "r": "time" },
+            { "w": "七", "r": "number" },
+            { "w": "點", "r": "time" },
+            { "w": "出門", "r": "verb" },
+            "。"
+          ],
+          "en": "I leave home at seven every morning."
+        },
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "先", "r": "adverb" },
+            { "w": "走路", "r": "manner" },
+            { "w": "去", "r": "verb" },
+            { "w": "捷運站", "r": "place" },
+            "，",
+            { "w": "再", "r": "adverb" },
+            { "w": "坐", "r": "verb" },
+            { "w": "四", "r": "number" },
+            { "w": "站", "r": "measure", "en": "stop" },
+            "。"
+          ],
+          "en": "First I walk to the metro station, and then I ride four stops."
+        },
+        {
+          "t": [
+            { "w": "下車", "r": "verb" },
+            { "w": "以後", "r": "time" },
+            "，",
+            { "w": "還", "r": "adverb" },
+            { "w": "要", "r": "auxiliary", "en": "need to" },
+            { "w": "走", "r": "verb" },
+            { "w": "五", "r": "number" },
+            { "w": "分鐘", "r": "measure" },
+            "。"
+          ],
+          "en": "After getting off, I still need to walk for five minutes."
+        },
+        {
+          "t": [
+            { "w": "差不多", "r": "adverb" },
+            { "w": "八", "r": "number" },
+            { "w": "點", "r": "time" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "就", "r": "adverb" },
+            { "w": "到", "r": "verb" },
+            { "w": "學校", "r": "place" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "At about eight o'clock I am at school."
+        }
+      ],
+      "notice": "The words 先, 再 and 就 show the order of the steps."
+    },
+    {
+      "id": "p10",
+      "title_en": "Two breakfast shops",
+      "level": 2,
+      "lines": [
+        {
+          "t": [
+            { "w": "我", "r": "place" },
+            { "w": "家", "r": "place" },
+            { "w": "附近", "r": "place" },
+            { "w": "有", "r": "verb" },
+            { "w": "兩", "r": "number" },
+            { "w": "間", "r": "measure" },
+            { "w": "早餐店", "r": "object" },
+            "。"
+          ],
+          "en": "There are two breakfast shops near my home."
+        },
+        {
+          "t": [
+            { "w": "左邊", "r": "place" },
+            { "w": "那", "r": "subject" },
+            { "w": "間", "r": "measure" },
+            { "w": "比較", "r": "adverb" },
+            { "w": "便宜", "r": "adjective" },
+            "，",
+            { "w": "可是", "r": "connector" },
+            { "w": "常常", "r": "adverb" },
+            { "w": "要", "r": "auxiliary", "en": "need to" },
+            { "w": "排隊", "r": "verb" },
+            "。"
+          ],
+          "en": "The one on the left is cheaper, but you often need to stand in line."
+        },
+        {
+          "t": [
+            { "w": "右邊", "r": "place" },
+            { "w": "那", "r": "subject" },
+            { "w": "間", "r": "measure" },
+            { "w": "比", "r": "marker" },
+            { "w": "左邊", "r": "place" },
+            { "w": "那", "r": "object" },
+            { "w": "間", "r": "measure" },
+            { "w": "貴", "r": "adjective" },
+            { "w": "十", "r": "number" },
+            { "w": "塊", "r": "measure" },
+            "，",
+            { "w": "但是", "r": "connector" },
+            { "w": "不", "r": "adverb" },
+            { "w": "用", "r": "auxiliary", "en": "need to" },
+            { "w": "等", "r": "verb" },
+            "。"
+          ],
+          "en": "The one on the right costs ten dollars more than the one on the left, but you do not need to wait."
+        },
+        {
+          "t": [
+            { "w": "早上", "r": "time" },
+            { "w": "有", "r": "verb" },
+            { "w": "時間", "r": "object" },
+            { "w": "的", "r": "particle" },
+            { "w": "時候", "r": "time" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "去", "r": "verb" },
+            { "w": "左邊", "r": "place" },
+            { "w": "那", "r": "place" },
+            { "w": "間", "r": "measure" },
+            "。"
+          ],
+          "en": "When I have time in the morning, I go to the one on the left."
+        }
+      ],
+      "notice": "貴十塊 puts the size of the difference after the adjective. Use 比較 when the sentence does not name the other shop, and 比 when it does."
+    }
+  ],
+  "senses": [
+    {
+      "w": "要",
+      "senses": ["want (a thing)", "be going to, be about to", "need to", "take (time)"],
+      "uses": [
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "要", "r": "verb" },
+            { "w": "一", "r": "number" },
+            { "w": "杯", "r": "measure" },
+            { "w": "熱", "r": "adjective" },
+            { "w": "茶", "r": "object" },
+            "。"
+          ],
+          "en": "I want a cup of hot tea.",
+          "sense": 0,
+          "why": "The word after 要 is a thing, 一杯熱茶, so 要 means \"want\"."
+        },
+        {
+          "t": [
+            { "w": "下個", "r": "time" },
+            { "w": "月", "r": "time" },
+            { "w": "我們", "r": "subject" },
+            { "w": "要", "r": "auxiliary" },
+            { "w": "去", "r": "verb" },
+            { "w": "旅行", "r": "verb" },
+            "。"
+          ],
+          "en": "We are going to travel next month.",
+          "sense": 1,
+          "why": "下個月 is in the future and 要 stands before a verb, so it tells a plan."
+        },
+        {
+          "t": [
+            { "w": "你", "r": "subject" },
+            { "w": "感冒", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "，",
+            { "w": "要", "r": "auxiliary" },
+            { "w": "多", "r": "adverb", "en": "more" },
+            { "w": "休息", "r": "verb" },
+            "。"
+          ],
+          "en": "You have a cold, so you need to rest more.",
+          "sense": 2,
+          "why": "The speaker gives advice. 要 before a verb here means that the action is necessary."
+        },
+        {
+          "t": [
+            { "w": "從", "r": "marker" },
+            { "w": "這裡", "r": "place" },
+            { "w": "到", "r": "marker" },
+            { "w": "機場", "r": "place" },
+            { "w": "要", "r": "verb" },
+            { "w": "一", "r": "number" },
+            { "w": "個", "r": "measure" },
+            { "w": "小時", "r": "time" },
+            "。"
+          ],
+          "en": "It takes one hour from here to the airport.",
+          "sense": 3,
+          "why": "The words after 要 are a length of time, 一個小時."
+        },
+        {
+          "t": [
+            { "w": "公車", "r": "subject" },
+            { "w": "要", "r": "auxiliary" },
+            { "w": "來", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "，",
+            { "w": "我們", "r": "subject" },
+            { "w": "快", "r": "adverb" },
+            { "w": "走", "r": "verb" },
+            { "w": "吧", "r": "particle" },
+            "。"
+          ],
+          "en": "The bus is about to come. Let's go quickly.",
+          "sense": 1,
+          "why": "要 and 了 together say that something will happen very soon."
+        }
+      ]
+    },
+    {
+      "w": "會",
+      "senses": ["know how to", "will, be likely to", "usually do (a habit)"],
+      "uses": [
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "妹妹", "r": "subject" },
+            { "w": "會", "r": "auxiliary" },
+            { "w": "騎", "r": "verb" },
+            { "w": "腳踏車", "r": "object" },
+            "。"
+          ],
+          "en": "My younger sister can ride a bicycle.",
+          "sense": 0,
+          "why": "Riding a bicycle is a skill that a person learns, so 會 means \"know how to\"."
+        },
+        {
+          "t": [
+            { "w": "明天", "r": "time" },
+            { "w": "會", "r": "auxiliary" },
+            { "w": "下雨", "r": "verb" },
+            { "w": "嗎", "r": "particle" },
+            "？"
+          ],
+          "en": "Will it rain tomorrow?",
+          "sense": 1,
+          "why": "明天 points to the future, and the sentence asks what will happen, so 會 means \"will\"."
+        },
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "睡覺", "r": "verb" },
+            { "w": "以前", "r": "time" },
+            { "w": "都", "r": "adverb" },
+            { "w": "會", "r": "auxiliary" },
+            { "w": "喝", "r": "verb" },
+            { "w": "一", "r": "number" },
+            { "w": "杯", "r": "measure" },
+            { "w": "牛奶", "r": "object" },
+            "。"
+          ],
+          "en": "I always drink a glass of milk before I go to sleep.",
+          "sense": 2,
+          "why": "都 and 會 together describe what the person does each time."
+        },
+        {
+          "t": [
+            { "w": "你", "r": "subject" },
+            { "w": "會", "r": "auxiliary" },
+            { "w": "用", "r": "verb" },
+            { "w": "筷子", "r": "object" },
+            { "w": "嗎", "r": "particle" },
+            "？"
+          ],
+          "en": "Do you know how to use chopsticks?",
+          "sense": 0,
+          "why": "Using chopsticks is something a person learns to do."
+        },
+        {
+          "t": [
+            { "w": "別", "r": "adverb" },
+            { "w": "擔心", "r": "verb" },
+            "，",
+            { "w": "他", "r": "subject" },
+            { "w": "等一下", "r": "time" },
+            { "w": "就", "r": "adverb" },
+            { "w": "會", "r": "auxiliary" },
+            { "w": "回來", "r": "verb" },
+            "。"
+          ],
+          "en": "Do not worry. He will come back in a little while.",
+          "sense": 1,
+          "why": "等一下 points to a later time, so 會 tells what will happen."
+        }
+      ]
+    },
+    {
+      "w": "就",
+      "senses": ["earlier or sooner than expected", "right after that", "exactly, right (in a place)", "then (if something is true)"],
+      "uses": [
+        {
+          "t": [
+            { "w": "他", "r": "subject" },
+            { "w": "今天", "r": "time" },
+            { "w": "早上", "r": "time" },
+            { "w": "五", "r": "number" },
+            { "w": "點", "r": "time" },
+            { "w": "就", "r": "adverb" },
+            { "w": "起床", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "He was already up at five this morning.",
+          "sense": 0,
+          "why": "就 follows the time 五點 and says that the speaker thinks it is early."
+        },
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "吃", "r": "verb" },
+            { "w": "完", "r": "complement" },
+            { "w": "飯", "r": "object" },
+            { "w": "就", "r": "adverb" },
+            { "w": "去", "r": "verb" },
+            { "w": "找", "r": "verb" },
+            { "w": "你", "r": "object" },
+            "。"
+          ],
+          "en": "I will come and see you right after I finish eating.",
+          "sense": 1,
+          "why": "Two actions follow each other, and 就 stands before the second one."
+        },
+        {
+          "t": [
+            { "w": "廁所", "r": "subject" },
+            { "w": "就", "r": "adverb" },
+            { "w": "在", "r": "verb" },
+            { "w": "電梯", "r": "place" },
+            { "w": "旁邊", "r": "place" },
+            "。"
+          ],
+          "en": "The restroom is right next to the elevator.",
+          "sense": 2,
+          "why": "就 stands before 在 and a place, and it makes the place exact."
+        },
+        {
+          "t": [
+            { "w": "如果", "r": "connector" },
+            { "w": "你", "r": "subject" },
+            { "w": "累", "r": "adjective" },
+            { "w": "了", "r": "particle" },
+            "，",
+            { "w": "就", "r": "adverb" },
+            { "w": "休息", "r": "verb" },
+            { "w": "一下", "r": "complement" },
+            "。"
+          ],
+          "en": "If you are tired, then rest for a while.",
+          "sense": 3,
+          "why": "如果 gives a condition, and 就 begins the result."
+        },
+        {
+          "t": [
+            { "w": "她", "r": "subject" },
+            { "w": "三", "r": "number" },
+            { "w": "歲", "r": "measure" },
+            { "w": "就", "r": "adverb" },
+            { "w": "會", "r": "auxiliary" },
+            { "w": "游泳", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "She could already swim when she was three years old.",
+          "sense": 0,
+          "why": "就 follows the age 三歲 and says that this is younger than people expect."
+        }
+      ]
+    },
+    {
+      "w": "打",
+      "senses": ["hit", "play (a ball game)", "make (a phone call)", "type"],
+      "uses": [
+        {
+          "t": [
+            { "w": "生氣", "r": "adjective" },
+            { "w": "的", "r": "particle" },
+            { "w": "時候", "r": "time" },
+            { "w": "也", "r": "adverb" },
+            { "w": "不", "r": "adverb" },
+            { "w": "可以", "r": "auxiliary" },
+            { "w": "打", "r": "verb" },
+            { "w": "人", "r": "object" },
+            "。"
+          ],
+          "en": "You may not hit people even when you are angry.",
+          "sense": 0,
+          "why": "The object is 人, a person, so 打 means \"hit\"."
+        },
+        {
+          "t": [
+            { "w": "下課", "r": "verb" },
+            { "w": "以後", "r": "time" },
+            "，",
+            { "w": "我們", "r": "subject" },
+            { "w": "去", "r": "verb" },
+            { "w": "打", "r": "verb" },
+            { "w": "籃球", "r": "object" },
+            { "w": "吧", "r": "particle" },
+            "。"
+          ],
+          "en": "Let's go play basketball after class.",
+          "sense": 1,
+          "why": "The object is 籃球, a ball game."
+        },
+        {
+          "t": [
+            { "w": "到", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "以後", "r": "time" },
+            "，",
+            { "w": "請", "r": "verb" },
+            { "w": "打", "r": "verb" },
+            { "w": "電話", "r": "object" },
+            { "w": "給", "r": "marker" },
+            { "w": "我", "r": "object" },
+            "。"
+          ],
+          "en": "After you arrive, please call me.",
+          "sense": 2,
+          "why": "打 with 電話 means to make a phone call."
+        },
+        {
+          "t": [
+            { "w": "請", "r": "verb" },
+            { "w": "把", "r": "marker" },
+            { "w": "你", "r": "object" },
+            { "w": "的", "r": "particle" },
+            { "w": "名字", "r": "object" },
+            { "w": "打", "r": "verb" },
+            { "w": "在", "r": "marker" },
+            { "w": "這裡", "r": "place" },
+            "。"
+          ],
+          "en": "Please type your name here.",
+          "sense": 3,
+          "why": "The thing is 名字, a name that goes into a computer or phone, so 打 means \"type\"."
+        },
+        {
+          "t": [
+            { "w": "他", "r": "subject" },
+            { "w": "星期天", "r": "time" },
+            { "w": "常常", "r": "adverb" },
+            { "w": "跟", "r": "marker" },
+            { "w": "朋友", "r": "object" },
+            { "w": "打", "r": "verb" },
+            { "w": "網球", "r": "object" },
+            "。"
+          ],
+          "en": "He often plays tennis with friends on Sundays.",
+          "sense": 1,
+          "why": "The object is 網球, a ball game."
+        }
+      ]
+    },
+    {
+      "w": "開",
+      "senses": ["open", "turn on (a machine or light)", "drive", "start (a shop or business)"],
+      "uses": [
+        {
+          "t": [
+            { "w": "房間", "r": "subject" },
+            { "w": "很", "r": "adverb" },
+            { "w": "熱", "r": "adjective" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "可以", "r": "auxiliary" },
+            { "w": "開", "r": "verb" },
+            { "w": "窗戶", "r": "object" },
+            { "w": "嗎", "r": "particle" },
+            "？"
+          ],
+          "en": "The room is hot. May I open the window?",
+          "sense": 0,
+          "why": "The object is 窗戶, which can open and close."
+        },
+        {
+          "t": [
+            { "w": "今天", "r": "time" },
+            { "w": "很", "r": "adverb" },
+            { "w": "熱", "r": "adjective" },
+            "，",
+            { "w": "我們", "r": "subject" },
+            { "w": "開", "r": "verb" },
+            { "w": "冷氣", "r": "object" },
+            { "w": "吧", "r": "particle" },
+            "。"
+          ],
+          "en": "It is hot today. Let's turn on the air conditioner.",
+          "sense": 1,
+          "why": "The object is 冷氣, a machine that runs on electricity."
+        },
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "不", "r": "adverb" },
+            { "w": "會", "r": "auxiliary" },
+            { "w": "開", "r": "verb" },
+            { "w": "這", "r": "object" },
+            { "w": "種", "r": "measure" },
+            { "w": "車子", "r": "object" },
+            "。"
+          ],
+          "en": "I do not know how to drive this kind of car.",
+          "sense": 2,
+          "why": "The object is 車子, and 不會 is about a skill, so 開 means \"drive\"."
+        },
+        {
+          "t": [
+            { "w": "她", "r": "subject" },
+            { "w": "想", "r": "auxiliary" },
+            { "w": "在", "r": "marker" },
+            { "w": "學校", "r": "place" },
+            { "w": "附近", "r": "place" },
+            { "w": "開", "r": "verb" },
+            { "w": "一", "r": "number" },
+            { "w": "間", "r": "measure" },
+            { "w": "咖啡店", "r": "object" },
+            "。"
+          ],
+          "en": "She would like to open a coffee shop near the school.",
+          "sense": 3,
+          "why": "The object is 一間咖啡店, a new business. 想 shows that the shop does not exist yet."
+        },
+        {
+          "t": [
+            { "w": "你", "r": "subject" },
+            { "w": "先", "r": "adverb" },
+            { "w": "開", "r": "verb" },
+            { "w": "電腦", "r": "object" },
+            "，",
+            { "w": "再", "r": "adverb" },
+            { "w": "上網", "r": "verb" },
+            "。"
+          ],
+          "en": "Turn on the computer first, and then go online.",
+          "sense": 1,
+          "why": "The object is 電腦, a machine."
+        }
+      ]
+    },
+    {
+      "w": "上",
+      "senses": ["on, on top of", "go to, attend", "get on (a bus, train or car)", "go up"],
+      "uses": [
+        {
+          "t": [
+            { "w": "貓", "r": "subject" },
+            { "w": "在", "r": "marker" },
+            { "w": "椅子", "r": "place" },
+            { "w": "上", "r": "place" },
+            { "w": "睡覺", "r": "verb" },
+            "。"
+          ],
+          "en": "The cat is sleeping on the chair.",
+          "sense": 0,
+          "why": "上 comes after the noun 椅子 and tells where the cat is."
+        },
+        {
+          "t": [
+            { "w": "弟弟", "r": "subject" },
+            { "w": "今年", "r": "time" },
+            { "w": "上", "r": "verb" },
+            { "w": "大學", "r": "object" },
+            { "w": "了", "r": "particle" },
+            "。"
+          ],
+          "en": "My younger brother started university this year.",
+          "sense": 1,
+          "why": "上 is a verb here, and its object is a school."
+        },
+        {
+          "t": [
+            { "w": "公車", "r": "subject" },
+            { "w": "來", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            "，",
+            { "w": "快", "r": "adverb" },
+            { "w": "上", "r": "verb" },
+            { "w": "車", "r": "object" },
+            { "w": "吧", "r": "particle" },
+            "。"
+          ],
+          "en": "The bus is here. Get on quickly.",
+          "sense": 2,
+          "why": "The object is 車, so 上 means to get on."
+        },
+        {
+          "t": [
+            { "w": "我們", "r": "subject" },
+            { "w": "坐", "r": "manner" },
+            { "w": "電梯", "r": "manner" },
+            { "w": "上", "r": "verb" },
+            { "w": "八", "r": "number" },
+            { "w": "樓", "r": "object" },
+            "。"
+          ],
+          "en": "We take the elevator up to the eighth floor.",
+          "sense": 3,
+          "why": "上 is a verb, and the place 八樓 is higher than where the people are."
+        },
+        {
+          "t": [
+            { "w": "牆", "r": "place" },
+            { "w": "上", "r": "place" },
+            { "w": "有", "r": "verb" },
+            { "w": "一", "r": "number" },
+            { "w": "張", "r": "measure" },
+            { "w": "地圖", "r": "object" },
+            "。"
+          ],
+          "en": "There is a map on the wall.",
+          "sense": 0,
+          "why": "上 comes after the noun 牆. For a wall, 上 means on its surface."
+        }
+      ]
+    },
+    {
+      "w": "想",
+      "senses": ["would like to", "think", "miss (a person or place)"],
+      "uses": [
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "想", "r": "auxiliary" },
+            { "w": "買", "r": "verb" },
+            { "w": "一", "r": "number" },
+            { "w": "雙", "r": "measure" },
+            { "w": "新", "r": "adjective" },
+            { "w": "鞋子", "r": "object" },
+            "。"
+          ],
+          "en": "I would like to buy a new pair of shoes.",
+          "sense": 0,
+          "why": "想 stands before the verb 買, so it tells what the person wishes to do."
+        },
+        {
+          "t": [
+            { "w": "這", "r": "object" },
+            { "w": "個", "r": "measure" },
+            { "w": "問題", "r": "object" },
+            "，",
+            { "w": "請", "r": "verb" },
+            { "w": "你", "r": "subject" },
+            { "w": "想", "r": "verb" },
+            { "w": "一下", "r": "complement" },
+            { "w": "再", "r": "adverb" },
+            { "w": "回答", "r": "verb" },
+            "。"
+          ],
+          "en": "Please think about this question for a moment and then answer.",
+          "sense": 1,
+          "why": "想一下 is about using the mind for a short time."
+        },
+        {
+          "t": [
+            { "w": "爸爸", "r": "subject" },
+            { "w": "在", "r": "marker" },
+            { "w": "國外", "r": "place" },
+            { "w": "工作", "r": "verb" },
+            "，",
+            { "w": "我", "r": "subject" },
+            { "w": "很", "r": "adverb" },
+            { "w": "想", "r": "verb" },
+            { "w": "他", "r": "object" },
+            "。"
+          ],
+          "en": "Dad works abroad, and I miss him very much.",
+          "sense": 2,
+          "why": "The object is a person who is far away, and 很 can stand before this 想."
+        },
+        {
+          "t": [
+            { "w": "你", "r": "subject" },
+            { "w": "在", "r": "adverb" },
+            { "w": "想", "r": "verb" },
+            { "w": "什麼", "r": "question" },
+            "？"
+          ],
+          "en": "What are you thinking about?",
+          "sense": 1,
+          "why": "在 says that the action is going on now, so 想 is the action of thinking."
+        },
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "到", "r": "verb" },
+            { "w": "了", "r": "particle" },
+            { "w": "美國", "r": "place" },
+            { "w": "以後", "r": "time" },
+            "，",
+            { "w": "一直", "r": "adverb" },
+            { "w": "很", "r": "adverb" },
+            { "w": "想", "r": "verb" },
+            { "w": "家", "r": "object" },
+            "。"
+          ],
+          "en": "I have been homesick ever since I got to the United States.",
+          "sense": 2,
+          "why": "The object is 家, the home that the speaker left."
+        }
+      ]
+    },
+    {
+      "w": "過",
+      "senses": ["have done before", "cross", "spend or celebrate (a day)"],
+      "uses": [
+        {
+          "t": [
+            { "w": "你", "r": "subject" },
+            { "w": "吃", "r": "verb" },
+            { "w": "過", "r": "particle" },
+            { "w": "這", "r": "object" },
+            { "w": "種", "r": "measure" },
+            { "w": "水餃", "r": "object" },
+            { "w": "嗎", "r": "particle" },
+            "？"
+          ],
+          "en": "Have you ever eaten this kind of dumpling?",
+          "sense": 0,
+          "why": "過 comes right after the verb 吃 and asks about experience."
+        },
+        {
+          "t": [
+            { "w": "過", "r": "verb" },
+            { "w": "馬路", "r": "object" },
+            { "w": "的", "r": "particle" },
+            { "w": "時候", "r": "time" },
+            { "w": "要", "r": "auxiliary", "en": "need to" },
+            { "w": "小心", "r": "adjective" },
+            "。"
+          ],
+          "en": "Be careful when you cross the street.",
+          "sense": 1,
+          "why": "過 is the main verb here, and its object is 馬路."
+        },
+        {
+          "t": [
+            { "w": "你", "r": "subject" },
+            { "w": "今年", "r": "time" },
+            { "w": "想", "r": "auxiliary" },
+            { "w": "怎麼", "r": "question" },
+            { "w": "過", "r": "verb" },
+            { "w": "生日", "r": "object" },
+            "？"
+          ],
+          "en": "How would you like to spend your birthday this year?",
+          "sense": 2,
+          "why": "The object is 生日, a special day."
+        },
+        {
+          "t": [
+            { "w": "我", "r": "subject" },
+            { "w": "沒", "r": "adverb" },
+            { "w": "坐", "r": "verb" },
+            { "w": "過", "r": "particle" },
+            { "w": "飛機", "r": "object" },
+            "。"
+          ],
+          "en": "I have never been on an airplane.",
+          "sense": 0,
+          "why": "沒 before the verb and 過 after it say that something never happened."
+        },
+        {
+          "t": [
+            { "w": "紅綠燈", "r": "subject" },
+            { "w": "壞", "r": "adjective" },
+            { "w": "了", "r": "particle" },
+            "，",
+            { "w": "大家", "r": "subject" },
+            { "w": "慢慢", "r": "manner" },
+            { "w": "地", "r": "particle" },
+            { "w": "過", "r": "verb" },
+            { "w": "路口", "r": "place" },
+            "。"
+          ],
+          "en": "The traffic light is broken, and everyone is crossing the intersection slowly.",
+          "sense": 1,
+          "why": "過 is a verb of movement here, from one side of 路口 to the other."
+        }
+      ]
+    }
+  ]
+}

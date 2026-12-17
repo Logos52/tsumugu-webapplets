@@ -1,0 +1,444 @@
+[
+  {
+    "w": "有空",
+    "zy": "ㄧㄡˇ ㄎㄨㄥˋ",
+    "py": "yǒu kòng",
+    "en": "to have free time",
+    "pos": "verb"
+  },
+  {
+    "w": "慢慢",
+    "zy": "ㄇㄢˋ ㄇㄢˋ",
+    "py": "màn màn",
+    "en": "slowly",
+    "pos": "adverb"
+  },
+  {
+    "w": "唱",
+    "zy": "ㄔㄤˋ",
+    "py": "chàng",
+    "en": "to sing",
+    "pos": "verb"
+  },
+  {
+    "w": "清楚",
+    "zy": "ㄑㄧㄥ ㄔㄨˇ",
+    "py": "qīng chǔ",
+    "en": "clear, easy to see or hear",
+    "pos": "adjective"
+  },
+  {
+    "w": "停車",
+    "zy": "ㄊㄧㄥˊ ㄔㄜ",
+    "py": "tíng chē",
+    "en": "to park a car",
+    "pos": "verb"
+  },
+  {
+    "w": "痛",
+    "zy": "ㄊㄨㄥˋ",
+    "py": "tòng",
+    "en": "to hurt; painful",
+    "pos": "adjective"
+  },
+  {
+    "w": "那麼",
+    "zy": "ㄋㄚˋ ˙ㄇㄜ",
+    "py": "nà me",
+    "en": "so, to that degree; in that case",
+    "pos": "adverb"
+  },
+  {
+    "w": "拍",
+    "zy": "ㄆㄞ",
+    "py": "pāi",
+    "en": "to pat; to take a photo",
+    "pos": "verb"
+  },
+  {
+    "w": "陽台",
+    "zy": "ㄧㄤˊ ㄊㄞˊ",
+    "py": "yáng tái",
+    "en": "balcony",
+    "pos": "noun",
+    "mw": ["個"]
+  },
+  {
+    "w": "報紙",
+    "zy": "ㄅㄠˋ ㄓˇ",
+    "py": "bào zhǐ",
+    "en": "newspaper",
+    "pos": "noun",
+    "mw": ["份", "張"]
+  },
+  {
+    "w": "打開",
+    "zy": "ㄉㄚˇ ㄎㄞ",
+    "py": "dǎ kāi",
+    "en": "to open up",
+    "pos": "verb"
+  },
+  {
+    "w": "禮物",
+    "zy": "ㄌㄧˇ ㄨˋ",
+    "py": "lǐ wù",
+    "en": "present, gift",
+    "pos": "noun",
+    "mw": ["個", "份", "件"]
+  },
+  {
+    "w": "大聲",
+    "zy": "ㄉㄚˋ ㄕㄥ",
+    "py": "dà shēng",
+    "en": "in a loud voice",
+    "pos": "adjective"
+  },
+  {
+    "w": "小聲",
+    "zy": "ㄒㄧㄠˇ ㄕㄥ",
+    "py": "xiǎo shēng",
+    "en": "quiet, in a low voice",
+    "pos": "adjective"
+  },
+  {
+    "w": "早安",
+    "zy": "ㄗㄠˇ ㄢ",
+    "py": "zǎo ān",
+    "en": "good morning",
+    "pos": "phrase"
+  },
+  {
+    "w": "午覺",
+    "zy": "ㄨˇ ㄐㄧㄠˋ",
+    "py": "wǔ jiào",
+    "en": "nap after lunch",
+    "pos": "noun"
+  },
+  {
+    "w": "病人",
+    "zy": "ㄅㄧㄥˋ ㄖㄣˊ",
+    "py": "bìng rén",
+    "en": "sick person, patient",
+    "pos": "noun",
+    "mw": ["個", "位"]
+  },
+  {
+    "w": "樓下",
+    "zy": "ㄌㄡˊ ㄒㄧㄚˋ",
+    "py": "lóu xià",
+    "en": "downstairs",
+    "pos": "place"
+  },
+  {
+    "w": "夏天",
+    "zy": "ㄒㄧㄚˋ ㄊㄧㄢ",
+    "py": "xià tiān",
+    "en": "summer",
+    "pos": "time"
+  },
+  {
+    "w": "風",
+    "zy": "ㄈㄥ",
+    "py": "fēng",
+    "en": "wind",
+    "pos": "noun",
+    "mw": ["陣"]
+  },
+  {
+    "w": "吹",
+    "zy": "ㄔㄨㄟ",
+    "py": "chuī",
+    "en": "to blow",
+    "pos": "verb"
+  },
+  {
+    "w": "上次",
+    "zy": "ㄕㄤˋ ㄘˋ",
+    "py": "shàng cì",
+    "en": "last time",
+    "pos": "time"
+  },
+  {
+    "w": "最近",
+    "zy": "ㄗㄨㄟˋ ㄐㄧㄣˋ",
+    "py": "zuì jìn",
+    "en": "lately, recently",
+    "pos": "time"
+  },
+  {
+    "w": "討論",
+    "zy": "ㄊㄠˇ ㄌㄨㄣˋ",
+    "py": "tǎo lùn",
+    "en": "to discuss",
+    "pos": "verb"
+  },
+  {
+    "w": "美國",
+    "zy": "ㄇㄟˇ ㄍㄨㄛˊ",
+    "py": "měi guó",
+    "en": "the United States",
+    "pos": "place"
+  },
+  {
+    "w": "出來",
+    "zy": "ㄔㄨ ㄌㄞˊ",
+    "py": "chū lái",
+    "en": "to come out",
+    "pos": "verb"
+  },
+  {
+    "w": "車",
+    "zy": "ㄔㄜ",
+    "py": "chē",
+    "en": "vehicle with wheels",
+    "pos": "noun",
+    "mw": ["台", "輛", "部"]
+  },
+  {
+    "w": "等一下",
+    "zy": "ㄉㄥˇ ㄧ ㄒㄧㄚˋ",
+    "py": "děng yī xià",
+    "en": "in a little while",
+    "pos": "time"
+  },
+  {
+    "w": "滿",
+    "zy": "ㄇㄢˇ",
+    "py": "mǎn",
+    "en": "full; quite",
+    "pos": "adjective"
+  },
+  {
+    "w": "出門",
+    "zy": "ㄔㄨ ㄇㄣˊ",
+    "py": "chū mén",
+    "en": "to leave home, go out",
+    "pos": "verb"
+  },
+  {
+    "w": "黑板",
+    "zy": "ㄏㄟ ㄅㄢˇ",
+    "py": "hēi bǎn",
+    "en": "blackboard",
+    "pos": "noun",
+    "mw": ["塊", "面"]
+  },
+  {
+    "w": "好看",
+    "zy": "ㄏㄠˇ ㄎㄢˋ",
+    "py": "hǎo kàn",
+    "en": "good-looking; enjoyable to watch",
+    "pos": "adjective"
+  },
+  {
+    "w": "消息",
+    "zy": "ㄒㄧㄠ ㄒㄧˊ",
+    "py": "xiāo xí",
+    "en": "news, message",
+    "pos": "noun",
+    "mw": ["個"]
+  },
+  {
+    "w": "遇到",
+    "zy": "ㄩˋ ㄉㄠˋ",
+    "py": "yù dào",
+    "en": "to meet by chance",
+    "pos": "verb"
+  },
+  {
+    "w": "本來",
+    "zy": "ㄅㄣˇ ㄌㄞˊ",
+    "py": "běn lái",
+    "en": "originally, at first",
+    "pos": "adverb"
+  },
+  {
+    "w": "夠",
+    "zy": "ㄍㄡˋ",
+    "py": "gòu",
+    "en": "enough",
+    "pos": "adjective"
+  },
+  {
+    "w": "錢包",
+    "zy": "ㄑㄧㄢˊ ㄅㄠ",
+    "py": "qián bāo",
+    "en": "wallet",
+    "pos": "noun",
+    "mw": ["個"]
+  },
+  {
+    "w": "改",
+    "zy": "ㄍㄞˇ",
+    "py": "gǎi",
+    "en": "to change",
+    "pos": "verb"
+  },
+  {
+    "w": "左轉",
+    "zy": "ㄗㄨㄛˇ ㄓㄨㄢˇ",
+    "py": "zuǒ zhuǎn",
+    "en": "to turn left",
+    "pos": "verb"
+  },
+  {
+    "w": "聽說",
+    "zy": "ㄊㄧㄥ ㄕㄨㄛ",
+    "py": "tīng shuō",
+    "en": "I hear that; people say",
+    "pos": "verb"
+  },
+  {
+    "w": "說話",
+    "zy": "ㄕㄨㄛ ㄏㄨㄚˋ",
+    "py": "shuō huà",
+    "en": "to speak, to talk",
+    "pos": "verb"
+  },
+  {
+    "w": "後來",
+    "zy": "ㄏㄡˋ ㄌㄞˊ",
+    "py": "hòu lái",
+    "en": "later on (in the past)",
+    "pos": "time"
+  },
+  {
+    "w": "濕",
+    "zy": "ㄕ",
+    "py": "shī",
+    "en": "wet",
+    "pos": "adjective"
+  },
+  {
+    "w": "起",
+    "zy": "ㄑㄧˇ",
+    "py": "qǐ",
+    "en": "to get up, to rise",
+    "pos": "verb"
+  },
+  {
+    "w": "不見",
+    "zy": "ㄅㄨˋ ㄐㄧㄢˋ",
+    "py": "bù jiàn",
+    "en": "to be missing",
+    "pos": "verb"
+  },
+  {
+    "w": "聲音",
+    "zy": "ㄕㄥ ㄧㄣ",
+    "py": "shēng yīn",
+    "en": "sound, voice",
+    "pos": "noun",
+    "mw": ["個"]
+  },
+  {
+    "w": "牠",
+    "zy": "ㄊㄚ",
+    "py": "tā",
+    "en": "it (an animal)",
+    "pos": "pronoun"
+  },
+  {
+    "w": "睡著",
+    "zy": "ㄕㄨㄟˋ ㄓㄠˊ",
+    "py": "shuì zháo",
+    "en": "to fall asleep",
+    "pos": "verb"
+  },
+  {
+    "w": "看起來",
+    "zy": "ㄎㄢˋ ㄑㄧˇ ㄌㄞˊ",
+    "py": "kàn qǐ lái",
+    "en": "to look, to appear",
+    "pos": "verb"
+  },
+  {
+    "w": "運氣",
+    "zy": "ㄩㄣˋ ㄑㄧˋ",
+    "py": "yùn qì",
+    "en": "luck",
+    "pos": "noun"
+  },
+  {
+    "w": "淋",
+    "zy": "ㄌㄧㄣˊ",
+    "py": "lín",
+    "en": "to pour on, drench",
+    "pos": "verb"
+  },
+  {
+    "w": "原來",
+    "zy": "ㄩㄢˊ ㄌㄞˊ",
+    "py": "yuán lái",
+    "en": "as it turns out",
+    "pos": "adverb"
+  },
+  {
+    "w": "下車",
+    "zy": "ㄒㄧㄚˋ ㄔㄜ",
+    "py": "xià chē",
+    "en": "to get off (a bus, train)",
+    "pos": "verb"
+  },
+  {
+    "w": "差不多",
+    "zy": "ㄔㄚ ㄅㄨˋ ㄉㄨㄛ",
+    "py": "chā bù duō",
+    "en": "about, almost",
+    "pos": "adverb"
+  },
+  {
+    "w": "網球",
+    "zy": "ㄨㄤˇ ㄑㄧㄡˊ",
+    "py": "wǎng qiú",
+    "en": "tennis; tennis ball",
+    "pos": "noun",
+    "mw": ["顆"]
+  },
+  {
+    "w": "咖啡店",
+    "zy": "ㄎㄚ ㄈㄟ ㄉㄧㄢˋ",
+    "py": "kā fēi diàn",
+    "en": "coffee shop",
+    "pos": "noun",
+    "mw": ["間"]
+  },
+  {
+    "w": "樓",
+    "zy": "ㄌㄡˊ",
+    "py": "lóu",
+    "en": "floor, story; tall building",
+    "pos": "noun",
+    "mw": ["層"]
+  },
+  {
+    "w": "牆",
+    "zy": "ㄑㄧㄤˊ",
+    "py": "qiáng",
+    "en": "wall",
+    "pos": "noun",
+    "mw": ["面", "道"]
+  },
+  {
+    "w": "國外",
+    "zy": "ㄍㄨㄛˊ ㄨㄞˋ",
+    "py": "guó wài",
+    "en": "abroad",
+    "pos": "place"
+  },
+  {
+    "w": "馬路",
+    "zy": "ㄇㄚˇ ㄌㄨˋ",
+    "py": "mǎ lù",
+    "en": "street, road for cars",
+    "pos": "noun",
+    "mw": ["條"]
+  },
+  {
+    "w": "小心",
+    "zy": "ㄒㄧㄠˇ ㄒㄧㄣ",
+    "py": "xiǎo xīn",
+    "en": "careful",
+    "pos": "adjective"
+  }
+]

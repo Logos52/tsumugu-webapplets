@@ -1,0 +1,6597 @@
+{
+  "version": 1,
+  "parts": [
+    {
+      "c": "人",
+      "en": "person",
+      "zy": "ㄖㄣˊ",
+      "py": "rén",
+      "forms": [
+        "亻"
+      ],
+      "note": "A standing person. On the left side it is written 亻."
+    },
+    {
+      "c": "水",
+      "en": "water",
+      "zy": "ㄕㄨㄟˇ",
+      "py": "shuǐ",
+      "forms": [
+        "氵"
+      ],
+      "note": "Water. On the left side it is written 氵, with three strokes."
+    },
+    {
+      "c": "手",
+      "en": "hand",
+      "zy": "ㄕㄡˇ",
+      "py": "shǒu",
+      "forms": [
+        "扌"
+      ],
+      "note": "A hand. On the left side it is written 扌 and points to an action done by hand."
+    },
+    {
+      "c": "心",
+      "en": "heart, mind",
+      "zy": "ㄒㄧㄣ",
+      "py": "xīn",
+      "forms": [
+        "忄"
+      ],
+      "note": "The heart. It marks thoughts and feelings. On the left side it is written 忄."
+    },
+    {
+      "c": "火",
+      "en": "fire",
+      "zy": "ㄏㄨㄛˇ",
+      "py": "huǒ",
+      "forms": [
+        "灬"
+      ],
+      "note": "Fire. At the bottom of many characters it is written as four dots, 灬."
+    },
+    {
+      "c": "艸",
+      "en": "grass, plants",
+      "zy": "ㄘㄠˇ",
+      "py": "cǎo",
+      "forms": [
+        "艹"
+      ],
+      "note": "Plants. In modern characters it is written 艹 at the top."
+    },
+    {
+      "c": "言",
+      "en": "speech",
+      "zy": "ㄧㄢˊ",
+      "py": "yán",
+      "note": "Speech. It marks talking, asking and other uses of words."
+    },
+    {
+      "c": "糸",
+      "en": "silk, thread",
+      "zy": "ㄇㄧˋ",
+      "py": "mì",
+      "forms": [
+        "糹"
+      ],
+      "note": "Thread. On the left side it is written 糹 and marks thread, cloth and colors."
+    },
+    {
+      "c": "食",
+      "en": "food, to eat",
+      "zy": "ㄕˊ",
+      "py": "shí",
+      "forms": [
+        "飠"
+      ],
+      "note": "Food. On the left side it is written 飠."
+    },
+    {
+      "c": "犬",
+      "en": "dog",
+      "zy": "ㄑㄩㄢˇ",
+      "py": "quǎn",
+      "forms": [
+        "犭"
+      ],
+      "note": "A dog. On the left side it is written 犭 and marks many kinds of animal."
+    },
+    {
+      "c": "玉",
+      "en": "jade",
+      "zy": "ㄩˋ",
+      "py": "yù",
+      "forms": [
+        "王"
+      ],
+      "note": "Jade. On the left side it is written without the dot and looks like 王 (king)."
+    },
+    {
+      "c": "刀",
+      "en": "knife",
+      "zy": "ㄉㄠ",
+      "py": "dāo",
+      "forms": [
+        "刂"
+      ],
+      "note": "A knife. On the right side it is written 刂 and often marks cutting."
+    },
+    {
+      "c": "肉",
+      "en": "flesh, meat",
+      "zy": "ㄖㄡˋ",
+      "py": "ròu",
+      "forms": [
+        "月"
+      ],
+      "note": "Flesh. On the left side it looks like 月 (moon) and marks parts of the body."
+    },
+    {
+      "c": "辵",
+      "en": "to walk, movement",
+      "zy": "ㄔㄨㄛˋ",
+      "py": "chuò",
+      "forms": [
+        "辶"
+      ],
+      "note": "Movement along a road. It is written 辶, below and to the left of the other part."
+    },
+    {
+      "c": "攴",
+      "en": "to tap, action",
+      "zy": "ㄆㄨ",
+      "py": "pū",
+      "forms": [
+        "攵"
+      ],
+      "note": "A hand holding a stick. It is written 攵 on the right side and marks an action."
+    },
+    {
+      "c": "阜",
+      "en": "hill, mound",
+      "zy": "ㄈㄨˋ",
+      "py": "fù",
+      "forms": [
+        "阝"
+      ],
+      "note": "A mound of earth. It is written 阝 on the left side. The same shape on the right side is another part, 邑 (town)."
+    },
+    {
+      "c": "网",
+      "en": "net",
+      "zy": "ㄨㄤˇ",
+      "py": "wǎng",
+      "forms": [
+        "罒"
+      ],
+      "note": "A net. At the top of a character it is written 罒."
+    },
+    {
+      "c": "竹",
+      "en": "bamboo",
+      "zy": "ㄓㄨˊ",
+      "py": "zhú",
+      "forms": [
+        "⺮"
+      ],
+      "note": "Bamboo. At the top of a character it marks things that were made of bamboo."
+    },
+    {
+      "c": "木",
+      "en": "tree, wood",
+      "zy": "ㄇㄨˋ",
+      "py": "mù",
+      "note": "A tree. It marks trees, parts of trees and things made of wood."
+    },
+    {
+      "c": "日",
+      "en": "sun, day",
+      "zy": "ㄖˋ",
+      "py": "rì",
+      "note": "The sun. It marks light, weather and time."
+    },
+    {
+      "c": "月",
+      "en": "moon, month",
+      "zy": "ㄩㄝˋ",
+      "py": "yuè",
+      "note": "The moon. In some characters the same shape stands for 肉 (flesh)."
+    },
+    {
+      "c": "女",
+      "en": "woman",
+      "zy": "ㄋㄩˇ",
+      "py": "nǚ",
+      "note": "A woman. It marks many words for female family members."
+    },
+    {
+      "c": "子",
+      "en": "child",
+      "zy": "ㄗˇ",
+      "py": "zǐ",
+      "note": "A child. It also gives the sound in a few characters."
+    },
+    {
+      "c": "口",
+      "en": "mouth",
+      "zy": "ㄎㄡˇ",
+      "py": "kǒu",
+      "note": "A mouth. It marks eating, drinking and sounds made with the mouth."
+    },
+    {
+      "c": "目",
+      "en": "eye",
+      "zy": "ㄇㄨˋ",
+      "py": "mù",
+      "note": "An eye, turned upright. It marks the eyes and seeing."
+    },
+    {
+      "c": "耳",
+      "en": "ear",
+      "zy": "ㄦˇ",
+      "py": "ěr",
+      "note": "An ear. It marks hearing."
+    },
+    {
+      "c": "足",
+      "en": "foot",
+      "zy": "ㄗㄨˊ",
+      "py": "zú",
+      "note": "A foot. On the left side it is narrower, and it marks actions done with the feet."
+    },
+    {
+      "c": "文",
+      "en": "pattern; writing",
+      "zy": "ㄨㄣˊ",
+      "py": "wén",
+      "note": "It first meant a pattern. Today it means writing or language."
+    },
+    {
+      "c": "父",
+      "en": "father",
+      "zy": "ㄈㄨˋ",
+      "py": "fù",
+      "note": "Father. It is the top part of words for older men in a family."
+    },
+    {
+      "c": "土",
+      "en": "earth, soil",
+      "zy": "ㄊㄨˇ",
+      "py": "tǔ",
+      "note": "Earth. It marks land and places."
+    },
+    {
+      "c": "石",
+      "en": "stone",
+      "zy": "ㄕˊ",
+      "py": "shí",
+      "note": "Stone. It marks rocks and hard materials."
+    },
+    {
+      "c": "田",
+      "en": "field",
+      "zy": "ㄊㄧㄢˊ",
+      "py": "tián",
+      "note": "A field divided into four. In some characters it replaced an older shape."
+    },
+    {
+      "c": "金",
+      "en": "metal, gold",
+      "zy": "ㄐㄧㄣ",
+      "py": "jīn",
+      "note": "Metal. On the left side it is a little narrower."
+    },
+    {
+      "c": "雨",
+      "en": "rain",
+      "zy": "ㄩˇ",
+      "py": "yǔ",
+      "note": "Rain. At the top of a character it marks weather."
+    },
+    {
+      "c": "米",
+      "en": "rice",
+      "zy": "ㄇㄧˇ",
+      "py": "mǐ",
+      "note": "Grains of rice. It marks grain and powder."
+    },
+    {
+      "c": "禾",
+      "en": "grain plant",
+      "zy": "ㄏㄜˊ",
+      "py": "hé",
+      "note": "A grain plant with a bent top. It marks crops."
+    },
+    {
+      "c": "羊",
+      "en": "sheep",
+      "zy": "ㄧㄤˊ",
+      "py": "yáng",
+      "note": "A sheep. At the top of some characters its vertical line is shorter."
+    },
+    {
+      "c": "牛",
+      "en": "ox, cow",
+      "zy": "ㄋㄧㄡˊ",
+      "py": "niú",
+      "note": "An ox. On the left side its lower line slants up."
+    },
+    {
+      "c": "馬",
+      "en": "horse",
+      "zy": "ㄇㄚˇ",
+      "py": "mǎ",
+      "note": "A horse. It is the sound part of several common characters."
+    },
+    {
+      "c": "豕",
+      "en": "pig",
+      "zy": "ㄕˇ",
+      "py": "shǐ",
+      "note": "An old character for a pig. It is seen today only inside other characters."
+    },
+    {
+      "c": "豸",
+      "en": "animal with claws",
+      "zy": "ㄓˋ",
+      "py": "zhì",
+      "note": "An animal with a long body. It marks a small group of animals."
+    },
+    {
+      "c": "隹",
+      "en": "bird",
+      "zy": "ㄓㄨㄟ",
+      "py": "zhuī",
+      "note": "An old character for a bird. It is different from 佳, which has 亻."
+    },
+    {
+      "c": "羽",
+      "en": "feather",
+      "zy": "ㄩˇ",
+      "py": "yǔ",
+      "note": "Two feathers. It marks wings and flying."
+    },
+    {
+      "c": "貝",
+      "en": "shell, money",
+      "zy": "ㄅㄟˋ",
+      "py": "bèi",
+      "note": "A shell. Shells were once used as money, so it marks buying, selling and value."
+    },
+    {
+      "c": "車",
+      "en": "vehicle",
+      "zy": "ㄔㄜ",
+      "py": "chē",
+      "note": "A cart seen from above. It marks vehicles and their parts."
+    },
+    {
+      "c": "門",
+      "en": "door, gate",
+      "zy": "ㄇㄣˊ",
+      "py": "mén",
+      "note": "A gate with two doors. The other part is written between them."
+    },
+    {
+      "c": "戶",
+      "en": "door, household",
+      "zy": "ㄏㄨˋ",
+      "py": "hù",
+      "note": "A door with one panel. The other part is written below and to the right."
+    },
+    {
+      "c": "宀",
+      "en": "roof, house",
+      "zy": "ㄇㄧㄢˊ",
+      "py": "mián",
+      "note": "A roof. It is used only at the top of other characters."
+    },
+    {
+      "c": "穴",
+      "en": "cave, hole",
+      "zy": "ㄒㄩㄝˋ",
+      "py": "xuè",
+      "note": "A hole or cave. It marks empty spaces."
+    },
+    {
+      "c": "广",
+      "en": "building",
+      "zy": "ㄧㄢˇ",
+      "py": "yǎn",
+      "note": "A roof with an open side. It marks buildings and rooms."
+    },
+    {
+      "c": "疒",
+      "en": "illness",
+      "zy": "ㄔㄨㄤˊ",
+      "py": "chuáng",
+      "note": "A sick person on a bed. It marks illness and pain."
+    },
+    {
+      "c": "囗",
+      "en": "enclosure",
+      "zy": "ㄨㄟˊ",
+      "py": "wéi",
+      "note": "A border on all four sides. It is larger than 口 (mouth) and is written around another part."
+    },
+    {
+      "c": "尸",
+      "en": "body; covering",
+      "zy": "ㄕ",
+      "py": "shī",
+      "note": "A body shape. In some characters it stands for a roof or covering."
+    },
+    {
+      "c": "走",
+      "en": "to walk",
+      "zy": "ㄗㄡˇ",
+      "py": "zǒu",
+      "note": "Walking. Its last stroke is long, and the other part sits on it."
+    },
+    {
+      "c": "彳",
+      "en": "step, road",
+      "zy": "ㄔˋ",
+      "py": "chì",
+      "note": "The left half of 行, which was a crossroads. It marks roads and movement."
+    },
+    {
+      "c": "亍",
+      "en": "right half of 行",
+      "zy": "ㄔㄨˋ",
+      "py": "chù",
+      "note": "The right half of 行, which was a crossroads. It is rarely used alone."
+    },
+    {
+      "c": "力",
+      "en": "strength",
+      "zy": "ㄌㄧˋ",
+      "py": "lì",
+      "note": "Strength. It marks effort and work."
+    },
+    {
+      "c": "弓",
+      "en": "bow",
+      "zy": "ㄍㄨㄥ",
+      "py": "gōng",
+      "note": "A bow for arrows."
+    },
+    {
+      "c": "皿",
+      "en": "dish",
+      "zy": "ㄇㄧㄣˇ",
+      "py": "mǐn",
+      "note": "A dish or bowl. It is written at the bottom of words for containers."
+    },
+    {
+      "c": "大",
+      "en": "big",
+      "zy": "ㄉㄚˋ",
+      "py": "dà",
+      "note": "A standing person with arms spread. It means big."
+    },
+    {
+      "c": "夕",
+      "en": "evening",
+      "zy": "ㄒㄧˋ",
+      "py": "xì",
+      "note": "Evening. It came from the shape of the moon."
+    },
+    {
+      "c": "十",
+      "en": "ten",
+      "zy": "ㄕˊ",
+      "py": "shí",
+      "note": "The number ten. In some characters it is only what is left of an older shape."
+    },
+    {
+      "c": "聿",
+      "en": "writing brush",
+      "zy": "ㄩˋ",
+      "py": "yù",
+      "note": "A hand holding a writing brush."
+    },
+    {
+      "c": "彐",
+      "en": "hand shape",
+      "zy": "ㄐㄧˋ",
+      "py": "jì",
+      "note": "A three-line shape. In many characters it is what is left of an older part."
+    },
+    {
+      "c": "气",
+      "en": "air, vapor",
+      "zy": "ㄑㄧˋ",
+      "py": "qì",
+      "note": "Air or vapor. It is the older, simpler form of 氣."
+    },
+    {
+      "c": "青",
+      "en": "blue-green",
+      "zy": "ㄑㄧㄥ",
+      "py": "qīng",
+      "note": "The color between green and blue. It is a common sound part."
+    },
+    {
+      "c": "巴",
+      "en": "to hope for; sound part",
+      "zy": "ㄅㄚ",
+      "py": "bā",
+      "note": "A common sound part. It appears in 把 and 爸."
+    },
+    {
+      "c": "包",
+      "en": "to wrap; bag",
+      "zy": "ㄅㄠ",
+      "py": "bāo",
+      "note": "To wrap. It is a common sound part."
+    },
+    {
+      "c": "方",
+      "en": "square; direction",
+      "zy": "ㄈㄤ",
+      "py": "fāng",
+      "note": "Square, or a direction. It is a common sound part."
+    },
+    {
+      "c": "分",
+      "en": "to divide",
+      "zy": "ㄈㄣ",
+      "py": "fēn",
+      "note": "To divide. It has 刀 (knife) at the bottom."
+    },
+    {
+      "c": "工",
+      "en": "work",
+      "zy": "ㄍㄨㄥ",
+      "py": "gōng",
+      "note": "Work. It is a common sound part."
+    },
+    {
+      "c": "同",
+      "en": "same",
+      "zy": "ㄊㄨㄥˊ",
+      "py": "tóng",
+      "note": "Same. It is a common sound part."
+    },
+    {
+      "c": "寺",
+      "en": "temple",
+      "zy": "ㄙˋ",
+      "py": "sì",
+      "note": "A temple. As a sound part it has many different modern readings."
+    },
+    {
+      "c": "交",
+      "en": "to cross; to hand over",
+      "zy": "ㄐㄧㄠ",
+      "py": "jiāo",
+      "note": "To cross or hand over. It is a common sound part."
+    },
+    {
+      "c": "艮",
+      "en": "sound part",
+      "zy": "ㄍㄣˋ",
+      "py": "gèn",
+      "note": "A sound part. It looks like 良 without the dot on top."
+    },
+    {
+      "c": "羕",
+      "en": "long (of water)",
+      "zy": "ㄧㄤˋ",
+      "py": "yàng",
+      "note": "A rare character. Today it is seen as the sound part of 樣."
+    },
+    {
+      "c": "兌",
+      "en": "to exchange",
+      "zy": "ㄉㄨㄟˋ",
+      "py": "duì",
+      "note": "To exchange. It is the right side of 說."
+    },
+    {
+      "c": "舌",
+      "en": "tongue",
+      "zy": "ㄕㄜˊ",
+      "py": "shé",
+      "note": "The tongue. In 話 the same shape replaced an older part."
+    },
+    {
+      "c": "吾",
+      "en": "I (old written word)",
+      "zy": "ㄨˊ",
+      "py": "wú",
+      "note": "An old written word for I. It is the sound part of 語."
+    },
+    {
+      "c": "可",
+      "en": "can, may",
+      "zy": "ㄎㄜˇ",
+      "py": "kě",
+      "note": "Can or may. It is a common sound part."
+    },
+    {
+      "c": "每",
+      "en": "every",
+      "zy": "ㄇㄟˇ",
+      "py": "měi",
+      "note": "Every. It is the sound part of 海."
+    },
+    {
+      "c": "丁",
+      "en": "fourth; a small cube",
+      "zy": "ㄉㄧㄥ",
+      "py": "dīng",
+      "note": "The fourth item in an old counting series. It is a simple sound part."
+    },
+    {
+      "c": "是",
+      "en": "to be",
+      "zy": "ㄕˋ",
+      "py": "shì",
+      "note": "To be. It is the sound part of 提 and 題."
+    },
+    {
+      "c": "尔",
+      "en": "you (old written word)",
+      "zy": "ㄦˇ",
+      "py": "ěr",
+      "note": "A short form of 爾, an old written word for you."
+    },
+    {
+      "c": "也",
+      "en": "also",
+      "zy": "ㄧㄝˇ",
+      "py": "yě",
+      "note": "Also. In several characters its job is not clear today."
+    },
+    {
+      "c": "主",
+      "en": "main; host",
+      "zy": "ㄓㄨˇ",
+      "py": "zhǔ",
+      "note": "Main, or host. It is the sound part of 住."
+    },
+    {
+      "c": "立",
+      "en": "to stand",
+      "zy": "ㄌㄧˋ",
+      "py": "lì",
+      "note": "A person standing on the ground."
+    },
+    {
+      "c": "乍",
+      "en": "suddenly",
+      "zy": "ㄓㄚˋ",
+      "py": "zhà",
+      "note": "Suddenly. It is the sound part of 作 and 昨."
+    },
+    {
+      "c": "反",
+      "en": "opposite",
+      "zy": "ㄈㄢˇ",
+      "py": "fǎn",
+      "note": "Opposite. It is the sound part of 飯 and 板."
+    },
+    {
+      "c": "我",
+      "en": "I, me",
+      "zy": "ㄨㄛˇ",
+      "py": "wǒ",
+      "note": "I or me. It is the sound part of 餓."
+    },
+    {
+      "c": "各",
+      "en": "each",
+      "zy": "ㄍㄜˋ",
+      "py": "gè",
+      "note": "Each. It is the sound part of 客 and 路."
+    },
+    {
+      "c": "合",
+      "en": "to join, to fit",
+      "zy": "ㄏㄜˊ",
+      "py": "hé",
+      "note": "To join or to fit. The top looks like a lid over 口."
+    },
+    {
+      "c": "氏",
+      "en": "family name, clan",
+      "zy": "ㄕˋ",
+      "py": "shì",
+      "note": "A clan or family name. It is the sound part of 紙."
+    },
+    {
+      "c": "且",
+      "en": "moreover",
+      "zy": "ㄑㄧㄝˇ",
+      "py": "qiě",
+      "note": "Moreover. It is the sound part of 姐."
+    },
+    {
+      "c": "未",
+      "en": "not yet",
+      "zy": "ㄨㄟˋ",
+      "py": "wèi",
+      "note": "Not yet. It is the sound part of 妹 and 味."
+    },
+    {
+      "c": "生",
+      "en": "to be born, to grow",
+      "zy": "ㄕㄥ",
+      "py": "shēng",
+      "note": "A plant growing from the ground. It means to be born or to grow."
+    },
+    {
+      "c": "乞",
+      "en": "to beg",
+      "zy": "ㄑㄧˇ",
+      "py": "qǐ",
+      "note": "To beg. It is the sound part of 吃."
+    },
+    {
+      "c": "曷",
+      "en": "what (old written word)",
+      "zy": "ㄏㄜˊ",
+      "py": "hé",
+      "note": "An old question word. It is the sound part of 喝."
+    },
+    {
+      "c": "昌",
+      "en": "flourishing",
+      "zy": "ㄔㄤ",
+      "py": "chāng",
+      "note": "Flourishing. It is the sound part of 唱."
+    },
+    {
+      "c": "白",
+      "en": "white",
+      "zy": "ㄅㄞˊ",
+      "py": "bái",
+      "note": "White. It is the sound part of 怕 and 拍."
+    },
+    {
+      "c": "先",
+      "en": "first",
+      "zy": "ㄒㄧㄢ",
+      "py": "xiān",
+      "note": "First. It is the sound part of 洗."
+    },
+    {
+      "c": "奇",
+      "en": "strange",
+      "zy": "ㄑㄧˊ",
+      "py": "qí",
+      "note": "Strange. It is the sound part of 椅."
+    },
+    {
+      "c": "支",
+      "en": "branch; to support",
+      "zy": "ㄓ",
+      "py": "zhī",
+      "note": "A branch, or to support. It is the sound part of 枝."
+    },
+    {
+      "c": "喬",
+      "en": "tall",
+      "zy": "ㄑㄧㄠˊ",
+      "py": "qiáo",
+      "note": "Tall. It is the sound part of 橋."
+    },
+    {
+      "c": "句",
+      "en": "sentence",
+      "zy": "ㄐㄩˋ",
+      "py": "jù",
+      "note": "A sentence. It is the sound part of 狗."
+    },
+    {
+      "c": "戔",
+      "en": "small; sound part",
+      "zy": "ㄐㄧㄢ",
+      "py": "jiān",
+      "note": "Two 戈, one above the other. It is the sound part of 錢."
+    },
+    {
+      "c": "夬",
+      "en": "sound part",
+      "zy": "ㄍㄨㄞˋ",
+      "py": "guài",
+      "note": "A rare character. It is the sound part of 快."
+    },
+    {
+      "c": "亡",
+      "en": "to lose, to perish",
+      "zy": "ㄨㄤˊ",
+      "py": "wáng",
+      "note": "To lose or perish. It is the sound part of 忙 and 忘."
+    },
+    {
+      "c": "至",
+      "en": "to arrive",
+      "zy": "ㄓˋ",
+      "py": "zhì",
+      "note": "To arrive. It came from an arrow reaching the ground."
+    },
+    {
+      "c": "另",
+      "en": "other",
+      "zy": "ㄌㄧㄥˋ",
+      "py": "lìng",
+      "note": "Other. In 別 the same shape replaced an older part."
+    },
+    {
+      "c": "元",
+      "en": "first; dollar",
+      "zy": "ㄩㄢˊ",
+      "py": "yuán",
+      "note": "First, or a unit of money. It is the sound part of 玩 and 完."
+    },
+    {
+      "c": "求",
+      "en": "to ask for",
+      "zy": "ㄑㄧㄡˊ",
+      "py": "qiú",
+      "note": "To ask for. It is the sound part of 球."
+    },
+    {
+      "c": "己",
+      "en": "self",
+      "zy": "ㄐㄧˇ",
+      "py": "jǐ",
+      "note": "Self. Its left side is open."
+    },
+    {
+      "c": "果",
+      "en": "fruit",
+      "zy": "ㄍㄨㄛˇ",
+      "py": "guǒ",
+      "note": "Fruit on a tree. It is the sound part of 課."
+    },
+    {
+      "c": "不",
+      "en": "not",
+      "zy": "ㄅㄨˋ",
+      "py": "bù",
+      "note": "Not. It is the sound part of 杯."
+    },
+    {
+      "c": "化",
+      "en": "to change",
+      "zy": "ㄏㄨㄚˋ",
+      "py": "huà",
+      "note": "To change. It is the sound part of 花 and 貨."
+    },
+    {
+      "c": "采",
+      "en": "to pick",
+      "zy": "ㄘㄞˇ",
+      "py": "cǎi",
+      "note": "A hand above a tree. It is the sound part of 菜."
+    },
+    {
+      "c": "相",
+      "en": "each other",
+      "zy": "ㄒㄧㄤ",
+      "py": "xiāng",
+      "note": "Each other. It is the sound part of 想 and 箱."
+    },
+    {
+      "c": "音",
+      "en": "sound",
+      "zy": "ㄧㄣ",
+      "py": "yīn",
+      "note": "Sound. It is the top part of 意."
+    },
+    {
+      "c": "今",
+      "en": "now",
+      "zy": "ㄐㄧㄣ",
+      "py": "jīn",
+      "note": "Now. It is the sound part of 念."
+    },
+    {
+      "c": "云",
+      "en": "cloud (old form)",
+      "zy": "ㄩㄣˊ",
+      "py": "yún",
+      "note": "The old form of 雲. It also meant to say."
+    },
+    {
+      "c": "者",
+      "en": "one who",
+      "zy": "ㄓㄜˇ",
+      "py": "zhě",
+      "note": "One who does something. It is the sound part of 煮."
+    },
+    {
+      "c": "昭",
+      "en": "bright, clear",
+      "zy": "ㄓㄠ",
+      "py": "zhāo",
+      "note": "Bright or clear. It is the sound part of 照."
+    },
+    {
+      "c": "首",
+      "en": "head",
+      "zy": "ㄕㄡˇ",
+      "py": "shǒu",
+      "note": "A head. It also means first or chief."
+    },
+    {
+      "c": "斤",
+      "en": "catty; ax",
+      "zy": "ㄐㄧㄣ",
+      "py": "jīn",
+      "note": "A unit of weight. The shape came from an ax."
+    },
+    {
+      "c": "袁",
+      "en": "sound part; a family name",
+      "zy": "ㄩㄢˊ",
+      "py": "yuán",
+      "note": "Seen mostly as a sound part. It is also a family name."
+    },
+    {
+      "c": "咼",
+      "en": "sound part",
+      "zy": "ㄎㄨㄞ",
+      "py": "kuāi",
+      "note": "A rare character. It is the sound part of 過."
+    },
+    {
+      "c": "軍",
+      "en": "army",
+      "zy": "ㄐㄩㄣ",
+      "py": "jūn",
+      "note": "Army. It is the sound part of 運."
+    },
+    {
+      "c": "召",
+      "en": "to summon",
+      "zy": "ㄓㄠˋ",
+      "py": "zhào",
+      "note": "To call someone to come. It is the sound part of 超."
+    },
+    {
+      "c": "占",
+      "en": "to occupy",
+      "zy": "ㄓㄢˋ",
+      "py": "zhàn",
+      "note": "To occupy. It is the sound part of 店 and 站."
+    },
+    {
+      "c": "坐",
+      "en": "to sit",
+      "zy": "ㄗㄨㄛˋ",
+      "py": "zuò",
+      "note": "Two people sitting on the ground, 土."
+    },
+    {
+      "c": "丙",
+      "en": "third",
+      "zy": "ㄅㄧㄥˇ",
+      "py": "bǐng",
+      "note": "The third item in an old counting series. It is the sound part of 病."
+    },
+    {
+      "c": "冬",
+      "en": "winter",
+      "zy": "ㄉㄨㄥ",
+      "py": "dōng",
+      "note": "Winter. It is the sound part of 疼."
+    },
+    {
+      "c": "或",
+      "en": "or",
+      "zy": "ㄏㄨㄛˋ",
+      "py": "huò",
+      "note": "Or. It first meant a territory and is the inner part of 國."
+    },
+    {
+      "c": "員",
+      "en": "member",
+      "zy": "ㄩㄢˊ",
+      "py": "yuán",
+      "note": "A member of a group. It is the sound part of 圓."
+    },
+    {
+      "c": "韋",
+      "en": "leather; sound part",
+      "zy": "ㄨㄟˊ",
+      "py": "wéi",
+      "note": "Leather. It is the sound part of 圍 and 偉."
+    },
+    {
+      "c": "古",
+      "en": "old, ancient",
+      "zy": "ㄍㄨˇ",
+      "py": "gǔ",
+      "note": "Old. It is a common sound part."
+    },
+    {
+      "c": "專",
+      "en": "special, focused",
+      "zy": "ㄓㄨㄢ",
+      "py": "zhuān",
+      "note": "Special or focused. It is the sound part of 團."
+    },
+    {
+      "c": "圭",
+      "en": "jade tablet",
+      "zy": "ㄍㄨㄟ",
+      "py": "guī",
+      "note": "A jade tablet. It is written as two 土, one above the other."
+    },
+    {
+      "c": "朮",
+      "en": "a plant name",
+      "zy": "ㄓㄨˊ",
+      "py": "zhú",
+      "note": "The name of a plant used as medicine. It is the sound part of 術."
+    },
+    {
+      "c": "重",
+      "en": "heavy",
+      "zy": "ㄓㄨㄥˋ",
+      "py": "zhòng",
+      "note": "Heavy. It is the sound part of 衝."
+    },
+    {
+      "c": "辛",
+      "en": "hard, spicy",
+      "zy": "ㄒㄧㄣ",
+      "py": "xīn",
+      "note": "Hard work, or a spicy taste. It came from a sharp tool."
+    }
+  ],
+  "chars": [
+    {
+      "c": "休",
+      "zy": "ㄒㄧㄡ",
+      "py": "xiū",
+      "en": "to rest",
+      "ids": "⿰亻木",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "亻",
+          "role": "meaning",
+          "note": "A person."
+        },
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "A tree. A person beside a tree is resting."
+        }
+      ],
+      "radical": "人",
+      "rest": 4
+    },
+    {
+      "c": "明",
+      "zy": "ㄇㄧㄥˊ",
+      "py": "míng",
+      "en": "bright",
+      "ids": "⿰日月",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "日",
+          "role": "meaning",
+          "note": "The sun, which gives light."
+        },
+        {
+          "c": "月",
+          "role": "meaning",
+          "note": "The moon, which also gives light."
+        }
+      ],
+      "radical": "日",
+      "rest": 4
+    },
+    {
+      "c": "好",
+      "zy": "ㄏㄠˇ",
+      "py": "hǎo",
+      "en": "good",
+      "ids": "⿰女子",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "女",
+          "role": "meaning",
+          "note": "A woman."
+        },
+        {
+          "c": "子",
+          "role": "meaning",
+          "note": "A child. The usual explanation is that a mother with her child stood for something good."
+        }
+      ],
+      "radical": "女",
+      "rest": 3
+    },
+    {
+      "c": "林",
+      "zy": "ㄌㄧㄣˊ",
+      "py": "lín",
+      "en": "woods",
+      "ids": "⿰木木",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "A tree."
+        },
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "A second tree. Two trees stand for a group of trees."
+        }
+      ],
+      "radical": "木",
+      "rest": 4
+    },
+    {
+      "c": "很",
+      "zy": "ㄏㄣˇ",
+      "py": "hěn",
+      "en": "very",
+      "ids": "⿰彳艮",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "彳",
+          "role": "form",
+          "note": "The step part. The character had another meaning before it was used for \"very\"."
+        },
+        {
+          "c": "艮",
+          "role": "sound",
+          "note": "艮 is the sound part of 很. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "彳",
+      "rest": 6
+    },
+    {
+      "c": "樣",
+      "zy": "ㄧㄤˋ",
+      "py": "yàng",
+      "en": "kind; appearance",
+      "ids": "⿰木羕",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "木",
+          "role": "form",
+          "note": "The tree part. The character first meant an acorn, so it does not help with today's meaning."
+        },
+        {
+          "c": "羕",
+          "role": "sound",
+          "note": "羕 gives the sound of 樣. The two have the same reading."
+        }
+      ],
+      "radical": "木",
+      "rest": 11
+    },
+    {
+      "c": "清",
+      "zy": "ㄑㄧㄥ",
+      "py": "qīng",
+      "en": "clear, clean",
+      "ids": "⿰氵青",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "氵",
+          "role": "meaning",
+          "note": "Water. Clear water is the basic meaning."
+        },
+        {
+          "c": "青",
+          "role": "sound",
+          "note": "青 gives the sound of 清. The two have the same reading."
+        }
+      ],
+      "radical": "水",
+      "rest": 8
+    },
+    {
+      "c": "晴",
+      "zy": "ㄑㄧㄥˊ",
+      "py": "qíng",
+      "en": "sunny, clear",
+      "ids": "⿰日青",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "日",
+          "role": "meaning",
+          "note": "The sun, which can be seen on a clear day."
+        },
+        {
+          "c": "青",
+          "role": "sound",
+          "note": "青 gives the sound of 晴. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "日",
+      "rest": 8
+    },
+    {
+      "c": "請",
+      "zy": "ㄑㄧㄥˇ",
+      "py": "qǐng",
+      "en": "please; to invite",
+      "ids": "⿰言青",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "言",
+          "role": "meaning",
+          "note": "Speech. A person asks or invites with words."
+        },
+        {
+          "c": "青",
+          "role": "sound",
+          "note": "青 gives the sound of 請. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "言",
+      "rest": 8
+    },
+    {
+      "c": "情",
+      "zy": "ㄑㄧㄥˊ",
+      "py": "qíng",
+      "en": "feeling",
+      "ids": "⿰忄青",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "忄",
+          "role": "meaning",
+          "note": "The heart, for feelings."
+        },
+        {
+          "c": "青",
+          "role": "sound",
+          "note": "青 gives the sound of 情. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "心",
+      "rest": 8
+    },
+    {
+      "c": "精",
+      "zy": "ㄐㄧㄥ",
+      "py": "jīng",
+      "en": "refined; energy",
+      "ids": "⿰米青",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "米",
+          "role": "meaning",
+          "note": "Rice. The first meaning was carefully cleaned rice."
+        },
+        {
+          "c": "青",
+          "role": "sound",
+          "note": "青 is the sound part of 精. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "米",
+      "rest": 8
+    },
+    {
+      "c": "睛",
+      "zy": "ㄐㄧㄥ",
+      "py": "jīng",
+      "en": "eyeball",
+      "ids": "⿰目青",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "目",
+          "role": "meaning",
+          "note": "An eye. The character is used in 眼睛 (eye)."
+        },
+        {
+          "c": "青",
+          "role": "sound",
+          "note": "青 is the sound part of 睛. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "目",
+      "rest": 8
+    },
+    {
+      "c": "猜",
+      "zy": "ㄘㄞ",
+      "py": "cāi",
+      "en": "to guess",
+      "ids": "⿰犭青",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "犭",
+          "role": "form",
+          "note": "The dog part. Its link to guessing is not clear today."
+        },
+        {
+          "c": "青",
+          "role": "sound",
+          "note": "青 is an old sound part of 猜. The two readings are different today."
+        }
+      ],
+      "radical": "犬",
+      "rest": 8
+    },
+    {
+      "c": "媽",
+      "zy": "ㄇㄚ",
+      "py": "mā",
+      "en": "mom",
+      "ids": "⿰女馬",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "女",
+          "role": "meaning",
+          "note": "A woman. The word is for a mother."
+        },
+        {
+          "c": "馬",
+          "role": "sound",
+          "note": "馬 gives the sound of 媽. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "女",
+      "rest": 10
+    },
+    {
+      "c": "嗎",
+      "zy": "˙ㄇㄚ",
+      "py": "ma",
+      "en": "yes-or-no question word",
+      "ids": "⿰口馬",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "口",
+          "role": "meaning",
+          "note": "A mouth. It marks a small word used in speech."
+        },
+        {
+          "c": "馬",
+          "role": "sound",
+          "note": "馬 gives the sound of 嗎. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "口",
+      "rest": 10
+    },
+    {
+      "c": "碼",
+      "zy": "ㄇㄚˇ",
+      "py": "mǎ",
+      "en": "number, code",
+      "ids": "⿰石馬",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "石",
+          "role": "form",
+          "note": "The stone part. It does not help with today's meaning."
+        },
+        {
+          "c": "馬",
+          "role": "sound",
+          "note": "馬 gives the sound of 碼. The two have the same reading."
+        }
+      ],
+      "radical": "石",
+      "rest": 10
+    },
+    {
+      "c": "說",
+      "zy": "ㄕㄨㄛ",
+      "py": "shuō",
+      "en": "to say",
+      "ids": "⿰言兌",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "言",
+          "role": "meaning",
+          "note": "Speech. The character means to say."
+        },
+        {
+          "c": "兌",
+          "role": "sound",
+          "note": "兌 is an old sound part of 說. The two readings are different today."
+        }
+      ],
+      "radical": "言",
+      "rest": 7
+    },
+    {
+      "c": "話",
+      "zy": "ㄏㄨㄚˋ",
+      "py": "huà",
+      "en": "speech, words",
+      "ids": "⿰言舌",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "言",
+          "role": "meaning",
+          "note": "Speech. The character means spoken words."
+        },
+        {
+          "c": "舌",
+          "role": "form",
+          "note": "It looks like 舌 (tongue), but it replaced an older sound part."
+        }
+      ],
+      "radical": "言",
+      "rest": 6
+    },
+    {
+      "c": "語",
+      "zy": "ㄩˇ",
+      "py": "yǔ",
+      "en": "language",
+      "ids": "⿰言吾",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "言",
+          "role": "meaning",
+          "note": "Speech. A language is made of words."
+        },
+        {
+          "c": "吾",
+          "role": "sound",
+          "note": "吾 is an old sound part of 語. The two readings are different today."
+        }
+      ],
+      "radical": "言",
+      "rest": 7
+    },
+    {
+      "c": "詩",
+      "zy": "ㄕ",
+      "py": "shī",
+      "en": "poem",
+      "ids": "⿰言寺",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "言",
+          "role": "meaning",
+          "note": "Words. A poem is made of words."
+        },
+        {
+          "c": "寺",
+          "role": "sound",
+          "note": "寺 is the sound part of 詩. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "言",
+      "rest": 6
+    },
+    {
+      "c": "訪",
+      "zy": "ㄈㄤˇ",
+      "py": "fǎng",
+      "en": "to visit",
+      "ids": "⿰言方",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "言",
+          "role": "meaning",
+          "note": "Speech. The first meaning was to ask people for advice."
+        },
+        {
+          "c": "方",
+          "role": "sound",
+          "note": "方 gives the sound of 訪. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "言",
+      "rest": 4
+    },
+    {
+      "c": "記",
+      "zy": "ㄐㄧˋ",
+      "py": "jì",
+      "en": "to remember; to note",
+      "ids": "⿰言己",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "言",
+          "role": "meaning",
+          "note": "Words. They are written down so that people remember them."
+        },
+        {
+          "c": "己",
+          "role": "sound",
+          "note": "己 gives the sound of 記. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "言",
+      "rest": 3
+    },
+    {
+      "c": "課",
+      "zy": "ㄎㄜˋ",
+      "py": "kè",
+      "en": "class, lesson",
+      "ids": "⿰言果",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "言",
+          "role": "meaning",
+          "note": "Speech. The first meaning was to test someone, and \"lesson\" came later."
+        },
+        {
+          "c": "果",
+          "role": "sound",
+          "note": "果 is an old sound part of 課. The two readings are different today."
+        }
+      ],
+      "radical": "言",
+      "rest": 8
+    },
+    {
+      "c": "河",
+      "zy": "ㄏㄜˊ",
+      "py": "hé",
+      "en": "river",
+      "ids": "⿰氵可",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "氵",
+          "role": "meaning",
+          "note": "Water. A river is moving water."
+        },
+        {
+          "c": "可",
+          "role": "sound",
+          "note": "可 is the sound part of 河. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "水",
+      "rest": 5
+    },
+    {
+      "c": "海",
+      "zy": "ㄏㄞˇ",
+      "py": "hǎi",
+      "en": "sea",
+      "ids": "⿰氵每",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "氵",
+          "role": "meaning",
+          "note": "Water. The sea is a large body of water."
+        },
+        {
+          "c": "每",
+          "role": "sound",
+          "note": "每 is an old sound part of 海. The two readings are different today."
+        }
+      ],
+      "radical": "水",
+      "rest": 7
+    },
+    {
+      "c": "洗",
+      "zy": "ㄒㄧˇ",
+      "py": "xǐ",
+      "en": "to wash",
+      "ids": "⿰氵先",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "氵",
+          "role": "meaning",
+          "note": "Water, which is used for washing."
+        },
+        {
+          "c": "先",
+          "role": "sound",
+          "note": "先 is the sound part of 洗. The first sounds match, and the ends differ."
+        }
+      ],
+      "radical": "水",
+      "rest": 6
+    },
+    {
+      "c": "泡",
+      "zy": "ㄆㄠˋ",
+      "py": "pào",
+      "en": "to soak; bubble",
+      "ids": "⿰氵包",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "氵",
+          "role": "meaning",
+          "note": "Water. Things soak in it, and bubbles form in it."
+        },
+        {
+          "c": "包",
+          "role": "sound",
+          "note": "包 is the sound part of 泡. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "水",
+      "rest": 5
+    },
+    {
+      "c": "洞",
+      "zy": "ㄉㄨㄥˋ",
+      "py": "dòng",
+      "en": "hole, cave",
+      "ids": "⿰氵同",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "氵",
+          "role": "meaning",
+          "note": "Water. The first meaning was fast-moving water, and \"cave\" came later."
+        },
+        {
+          "c": "同",
+          "role": "sound",
+          "note": "同 is the sound part of 洞. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "水",
+      "rest": 6
+    },
+    {
+      "c": "打",
+      "zy": "ㄉㄚˇ",
+      "py": "dǎ",
+      "en": "to hit",
+      "ids": "⿰扌丁",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "扌",
+          "role": "meaning",
+          "note": "A hand, which does the hitting."
+        },
+        {
+          "c": "丁",
+          "role": "sound",
+          "note": "丁 is the sound part of 打. The first sounds match, and the ends differ."
+        }
+      ],
+      "radical": "手",
+      "rest": 2
+    },
+    {
+      "c": "把",
+      "zy": "ㄅㄚˇ",
+      "py": "bǎ",
+      "en": "to hold; marker before an object",
+      "ids": "⿰扌巴",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "扌",
+          "role": "meaning",
+          "note": "A hand. The basic meaning is to hold something."
+        },
+        {
+          "c": "巴",
+          "role": "sound",
+          "note": "巴 gives the sound of 把. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "手",
+      "rest": 4
+    },
+    {
+      "c": "提",
+      "zy": "ㄊㄧˊ",
+      "py": "tí",
+      "en": "to lift, to carry",
+      "ids": "⿰扌是",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "扌",
+          "role": "meaning",
+          "note": "A hand, which lifts or carries something."
+        },
+        {
+          "c": "是",
+          "role": "sound",
+          "note": "是 is an old sound part of 提. The two readings are different today."
+        }
+      ],
+      "radical": "手",
+      "rest": 9
+    },
+    {
+      "c": "抱",
+      "zy": "ㄅㄠˋ",
+      "py": "bào",
+      "en": "to hug, to hold",
+      "ids": "⿰扌包",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "扌",
+          "role": "meaning",
+          "note": "A hand. People hold things in their hands and arms."
+        },
+        {
+          "c": "包",
+          "role": "sound",
+          "note": "包 gives the sound of 抱. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "手",
+      "rest": 5
+    },
+    {
+      "c": "拍",
+      "zy": "ㄆㄞ",
+      "py": "pāi",
+      "en": "to pat; to take a photo",
+      "ids": "⿰扌白",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "扌",
+          "role": "meaning",
+          "note": "A hand, which pats or claps."
+        },
+        {
+          "c": "白",
+          "role": "sound",
+          "note": "白 is the sound part of 拍. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "手",
+      "rest": 5
+    },
+    {
+      "c": "持",
+      "zy": "ㄔˊ",
+      "py": "chí",
+      "en": "to hold, to keep up",
+      "ids": "⿰扌寺",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "扌",
+          "role": "meaning",
+          "note": "A hand, which holds something."
+        },
+        {
+          "c": "寺",
+          "role": "sound",
+          "note": "寺 is the sound part of 持. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "手",
+      "rest": 6
+    },
+    {
+      "c": "你",
+      "zy": "ㄋㄧˇ",
+      "py": "nǐ",
+      "en": "you",
+      "ids": "⿰亻尔",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "亻",
+          "role": "meaning",
+          "note": "A person. The word is for the person spoken to."
+        },
+        {
+          "c": "尔",
+          "role": "meaning",
+          "note": "A short form of 爾, an old written word for \"you\"."
+        }
+      ],
+      "radical": "人",
+      "rest": 5
+    },
+    {
+      "c": "他",
+      "zy": "ㄊㄚ",
+      "py": "tā",
+      "en": "he, him",
+      "ids": "⿰亻也",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "亻",
+          "role": "meaning",
+          "note": "A person. The word is for another person."
+        },
+        {
+          "c": "也",
+          "role": "form",
+          "note": "It looks like 也 (also). It replaced an older sound part, 它."
+        }
+      ],
+      "radical": "人",
+      "rest": 3
+    },
+    {
+      "c": "她",
+      "zy": "ㄊㄚ",
+      "py": "tā",
+      "en": "she, her",
+      "ids": "⿰女也",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "女",
+          "role": "meaning",
+          "note": "A woman. The word is for a female person."
+        },
+        {
+          "c": "也",
+          "role": "form",
+          "note": "This part was kept from 他 when 她 was made."
+        }
+      ],
+      "radical": "女",
+      "rest": 3
+    },
+    {
+      "c": "住",
+      "zy": "ㄓㄨˋ",
+      "py": "zhù",
+      "en": "to live, to stay",
+      "ids": "⿰亻主",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "亻",
+          "role": "meaning",
+          "note": "A person. The word is about where a person stays."
+        },
+        {
+          "c": "主",
+          "role": "sound",
+          "note": "主 gives the sound of 住. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "人",
+      "rest": 5
+    },
+    {
+      "c": "位",
+      "zy": "ㄨㄟˋ",
+      "py": "wèi",
+      "en": "position, seat",
+      "ids": "⿰亻立",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "亻",
+          "role": "meaning",
+          "note": "A person."
+        },
+        {
+          "c": "立",
+          "role": "meaning",
+          "note": "To stand. The place where a person stands is a position."
+        }
+      ],
+      "radical": "人",
+      "rest": 5
+    },
+    {
+      "c": "作",
+      "zy": "ㄗㄨㄛˋ",
+      "py": "zuò",
+      "en": "to do, to make",
+      "ids": "⿰亻乍",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "亻",
+          "role": "meaning",
+          "note": "A person, who does the work."
+        },
+        {
+          "c": "乍",
+          "role": "sound",
+          "note": "乍 is an old sound part of 作. The two readings are different today."
+        }
+      ],
+      "radical": "人",
+      "rest": 5
+    },
+    {
+      "c": "份",
+      "zy": "ㄈㄣˋ",
+      "py": "fèn",
+      "en": "share, portion",
+      "ids": "⿰亻分",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "亻",
+          "role": "form",
+          "note": "The person part. The character had another meaning before it was used for a share."
+        },
+        {
+          "c": "分",
+          "role": "sound",
+          "note": "分 gives the sound. It also means to divide, which fits the meaning \"share\"."
+        }
+      ],
+      "radical": "人",
+      "rest": 4
+    },
+    {
+      "c": "待",
+      "zy": "ㄉㄞˋ",
+      "py": "dài",
+      "en": "to wait; to treat",
+      "ids": "⿰彳寺",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "彳",
+          "role": "form",
+          "note": "The step part. Its link to waiting is not clear today."
+        },
+        {
+          "c": "寺",
+          "role": "sound",
+          "note": "寺 is an old sound part of 待. The two readings are different today."
+        }
+      ],
+      "radical": "彳",
+      "rest": 6
+    },
+    {
+      "c": "地",
+      "zy": "ㄉㄧˋ",
+      "py": "dì",
+      "en": "ground, earth",
+      "ids": "⿰土也",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "土",
+          "role": "meaning",
+          "note": "Earth. The character means the ground."
+        },
+        {
+          "c": "也",
+          "role": "form",
+          "note": "It looks like 也 (also). Scholars do not agree on its job here."
+        }
+      ],
+      "radical": "土",
+      "rest": 3
+    },
+    {
+      "c": "昨",
+      "zy": "ㄗㄨㄛˊ",
+      "py": "zuó",
+      "en": "yesterday",
+      "ids": "⿰日乍",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "日",
+          "role": "meaning",
+          "note": "The sun, which also stands for a day."
+        },
+        {
+          "c": "乍",
+          "role": "sound",
+          "note": "乍 is an old sound part of 昨. The two readings are different today."
+        }
+      ],
+      "radical": "日",
+      "rest": 5
+    },
+    {
+      "c": "時",
+      "zy": "ㄕˊ",
+      "py": "shí",
+      "en": "time",
+      "ids": "⿰日寺",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "日",
+          "role": "meaning",
+          "note": "The sun. People told the time by the sun."
+        },
+        {
+          "c": "寺",
+          "role": "sound",
+          "note": "寺 is the sound part of 時. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "日",
+      "rest": 6
+    },
+    {
+      "c": "特",
+      "zy": "ㄊㄜˋ",
+      "py": "tè",
+      "en": "special",
+      "ids": "⿰牛寺",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "牛",
+          "role": "meaning",
+          "note": "An ox. The first meaning was a bull, and \"special\" came later."
+        },
+        {
+          "c": "寺",
+          "role": "sound",
+          "note": "寺 is an old sound part of 特. The two readings are different today."
+        }
+      ],
+      "radical": "牛",
+      "rest": 6
+    },
+    {
+      "c": "飯",
+      "zy": "ㄈㄢˋ",
+      "py": "fàn",
+      "en": "cooked rice; meal",
+      "ids": "⿰飠反",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "飠",
+          "role": "meaning",
+          "note": "Food. The character means a meal."
+        },
+        {
+          "c": "反",
+          "role": "sound",
+          "note": "反 gives the sound of 飯. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "食",
+      "rest": 4
+    },
+    {
+      "c": "飽",
+      "zy": "ㄅㄠˇ",
+      "py": "bǎo",
+      "en": "full (after eating)",
+      "ids": "⿰飠包",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "飠",
+          "role": "meaning",
+          "note": "Food. A person is full after eating."
+        },
+        {
+          "c": "包",
+          "role": "sound",
+          "note": "包 gives the sound of 飽. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "食",
+      "rest": 5
+    },
+    {
+      "c": "餃",
+      "zy": "ㄐㄧㄠˇ",
+      "py": "jiǎo",
+      "en": "dumpling",
+      "ids": "⿰飠交",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "飠",
+          "role": "meaning",
+          "note": "Food. A dumpling is something to eat."
+        },
+        {
+          "c": "交",
+          "role": "sound",
+          "note": "交 gives the sound of 餃. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "食",
+      "rest": 6
+    },
+    {
+      "c": "餓",
+      "zy": "ㄜˋ",
+      "py": "è",
+      "en": "hungry",
+      "ids": "⿰飠我",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "飠",
+          "role": "meaning",
+          "note": "Food. A hungry person needs it."
+        },
+        {
+          "c": "我",
+          "role": "sound",
+          "note": "我 is an old sound part of 餓. The two readings are different today."
+        }
+      ],
+      "radical": "食",
+      "rest": 7
+    },
+    {
+      "c": "跑",
+      "zy": "ㄆㄠˇ",
+      "py": "pǎo",
+      "en": "to run",
+      "ids": "⿰足包",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "足",
+          "role": "meaning",
+          "note": "A foot. People run on their feet."
+        },
+        {
+          "c": "包",
+          "role": "sound",
+          "note": "包 is the sound part of 跑. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "足",
+      "rest": 5
+    },
+    {
+      "c": "路",
+      "zy": "ㄌㄨˋ",
+      "py": "lù",
+      "en": "road",
+      "ids": "⿰足各",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "足",
+          "role": "meaning",
+          "note": "A foot. People walk on a road."
+        },
+        {
+          "c": "各",
+          "role": "sound",
+          "note": "各 is an old sound part of 路. The two readings are different today."
+        }
+      ],
+      "radical": "足",
+      "rest": 6
+    },
+    {
+      "c": "跟",
+      "zy": "ㄍㄣ",
+      "py": "gēn",
+      "en": "heel; with",
+      "ids": "⿰足艮",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "足",
+          "role": "meaning",
+          "note": "A foot. The first meaning was the heel."
+        },
+        {
+          "c": "艮",
+          "role": "sound",
+          "note": "艮 gives the sound of 跟. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "足",
+      "rest": 6
+    },
+    {
+      "c": "校",
+      "zy": "ㄒㄧㄠˋ",
+      "py": "xiào",
+      "en": "school",
+      "ids": "⿰木交",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "Wood. The first meaning was a wooden frame, and \"school\" came later."
+        },
+        {
+          "c": "交",
+          "role": "sound",
+          "note": "交 is the sound part of 校. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "木",
+      "rest": 6
+    },
+    {
+      "c": "根",
+      "zy": "ㄍㄣ",
+      "py": "gēn",
+      "en": "root",
+      "ids": "⿰木艮",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "A tree. Roots are part of it."
+        },
+        {
+          "c": "艮",
+          "role": "sound",
+          "note": "艮 gives the sound of 根. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "木",
+      "rest": 6
+    },
+    {
+      "c": "枝",
+      "zy": "ㄓ",
+      "py": "zhī",
+      "en": "branch",
+      "ids": "⿰木支",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "A tree. Branches are part of it."
+        },
+        {
+          "c": "支",
+          "role": "sound",
+          "note": "支 gives the sound of 枝. The two have the same reading."
+        }
+      ],
+      "radical": "木",
+      "rest": 4
+    },
+    {
+      "c": "板",
+      "zy": "ㄅㄢˇ",
+      "py": "bǎn",
+      "en": "board",
+      "ids": "⿰木反",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "Wood. A board is cut from wood."
+        },
+        {
+          "c": "反",
+          "role": "sound",
+          "note": "反 is the sound part of 板. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "木",
+      "rest": 4
+    },
+    {
+      "c": "椅",
+      "zy": "ㄧˇ",
+      "py": "yǐ",
+      "en": "chair",
+      "ids": "⿰木奇",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "Wood. Many chairs are made of it."
+        },
+        {
+          "c": "奇",
+          "role": "sound",
+          "note": "奇 is the sound part of 椅. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "木",
+      "rest": 8
+    },
+    {
+      "c": "橋",
+      "zy": "ㄑㄧㄠˊ",
+      "py": "qiáo",
+      "en": "bridge",
+      "ids": "⿰木喬",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "Wood. Early bridges were made of it."
+        },
+        {
+          "c": "喬",
+          "role": "sound",
+          "note": "喬 gives the sound of 橋. The two have the same reading."
+        }
+      ],
+      "radical": "木",
+      "rest": 12
+    },
+    {
+      "c": "杯",
+      "zy": "ㄅㄟ",
+      "py": "bēi",
+      "en": "cup",
+      "ids": "⿰木不",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "Wood. Early cups were made of it."
+        },
+        {
+          "c": "不",
+          "role": "sound",
+          "note": "不 is the sound part of 杯. The first sounds match, and the ends differ."
+        }
+      ],
+      "radical": "木",
+      "rest": 4
+    },
+    {
+      "c": "較",
+      "zy": "ㄐㄧㄠˋ",
+      "py": "jiào",
+      "en": "to compare",
+      "ids": "⿰車交",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "車",
+          "role": "meaning",
+          "note": "A vehicle. The first meaning was a part of a carriage, and \"compare\" came later."
+        },
+        {
+          "c": "交",
+          "role": "sound",
+          "note": "交 gives the sound of 較. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "車",
+      "rest": 6
+    },
+    {
+      "c": "紅",
+      "zy": "ㄏㄨㄥˊ",
+      "py": "hóng",
+      "en": "red",
+      "ids": "⿰糹工",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "糹",
+          "role": "meaning",
+          "note": "Thread. Colors were named for dyed silk."
+        },
+        {
+          "c": "工",
+          "role": "sound",
+          "note": "工 is the sound part of 紅. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "糸",
+      "rest": 3
+    },
+    {
+      "c": "給",
+      "zy": "ㄍㄟˇ",
+      "py": "gěi",
+      "en": "to give",
+      "ids": "⿰糹合",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "糹",
+          "role": "form",
+          "note": "The thread part. Its link to giving is not clear today."
+        },
+        {
+          "c": "合",
+          "role": "sound",
+          "note": "合 is an old sound part of 給. The two readings are different today."
+        }
+      ],
+      "radical": "糸",
+      "rest": 6
+    },
+    {
+      "c": "紙",
+      "zy": "ㄓˇ",
+      "py": "zhǐ",
+      "en": "paper",
+      "ids": "⿰糹氏",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "糹",
+          "role": "meaning",
+          "note": "Thread. Early paper was made from fibers."
+        },
+        {
+          "c": "氏",
+          "role": "sound",
+          "note": "氏 is the sound part of 紙. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "糸",
+      "rest": 4
+    },
+    {
+      "c": "銅",
+      "zy": "ㄊㄨㄥˊ",
+      "py": "tóng",
+      "en": "copper",
+      "ids": "⿰金同",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "金",
+          "role": "meaning",
+          "note": "Metal. Copper is a metal."
+        },
+        {
+          "c": "同",
+          "role": "sound",
+          "note": "同 gives the sound of 銅. The two have the same reading."
+        }
+      ],
+      "radical": "金",
+      "rest": 6
+    },
+    {
+      "c": "錢",
+      "zy": "ㄑㄧㄢˊ",
+      "py": "qián",
+      "en": "money",
+      "ids": "⿰金戔",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "金",
+          "role": "meaning",
+          "note": "Metal. Coins are made of it."
+        },
+        {
+          "c": "戔",
+          "role": "sound",
+          "note": "戔 is the sound part of 錢. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "金",
+      "rest": 8
+    },
+    {
+      "c": "功",
+      "zy": "ㄍㄨㄥ",
+      "py": "gōng",
+      "en": "effort; achievement",
+      "ids": "⿰工力",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "工",
+          "role": "sound",
+          "note": "工 gives the sound of 功. The two have the same reading."
+        },
+        {
+          "c": "力",
+          "role": "meaning",
+          "note": "Strength. An achievement takes effort."
+        }
+      ],
+      "radical": "力",
+      "rest": 3
+    },
+    {
+      "c": "放",
+      "zy": "ㄈㄤˋ",
+      "py": "fàng",
+      "en": "to put; to let go",
+      "ids": "⿰方攵",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "方",
+          "role": "sound",
+          "note": "方 gives the sound of 放. The syllable is the same, and only the tone differs."
+        },
+        {
+          "c": "攵",
+          "role": "meaning",
+          "note": "An action done with the hand."
+        }
+      ],
+      "radical": "攴",
+      "rest": 4
+    },
+    {
+      "c": "粉",
+      "zy": "ㄈㄣˇ",
+      "py": "fěn",
+      "en": "powder",
+      "ids": "⿰米分",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "米",
+          "role": "meaning",
+          "note": "Rice. The first meaning was rice ground into powder."
+        },
+        {
+          "c": "分",
+          "role": "sound",
+          "note": "分 gives the sound of 粉. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "米",
+      "rest": 4
+    },
+    {
+      "c": "肚",
+      "zy": "ㄉㄨˋ",
+      "py": "dù",
+      "en": "belly",
+      "ids": "⿰月土",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "月",
+          "role": "meaning",
+          "note": "This is 肉 (flesh), written like 月. It marks a part of the body."
+        },
+        {
+          "c": "土",
+          "role": "sound",
+          "note": "土 is the sound part of 肚. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "肉",
+      "rest": 3
+    },
+    {
+      "c": "姐",
+      "zy": "ㄐㄧㄝˇ",
+      "py": "jiě",
+      "en": "older sister",
+      "ids": "⿰女且",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "女",
+          "role": "meaning",
+          "note": "A woman. The word is for a female family member."
+        },
+        {
+          "c": "且",
+          "role": "sound",
+          "note": "且 is the sound part of 姐. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "女",
+      "rest": 5
+    },
+    {
+      "c": "妹",
+      "zy": "ㄇㄟˋ",
+      "py": "mèi",
+      "en": "younger sister",
+      "ids": "⿰女未",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "女",
+          "role": "meaning",
+          "note": "A woman. The word is for a female family member."
+        },
+        {
+          "c": "未",
+          "role": "sound",
+          "note": "未 is an old sound part of 妹. The two readings are different today."
+        }
+      ],
+      "radical": "女",
+      "rest": 5
+    },
+    {
+      "c": "姓",
+      "zy": "ㄒㄧㄥˋ",
+      "py": "xìng",
+      "en": "family name",
+      "ids": "⿰女生",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "女",
+          "role": "meaning",
+          "note": "A woman. In early times the family name was linked to the mother."
+        },
+        {
+          "c": "生",
+          "role": "meaning",
+          "note": "To be born. A person has a family name from birth. It is also an old sound part."
+        }
+      ],
+      "radical": "女",
+      "rest": 5
+    },
+    {
+      "c": "吃",
+      "zy": "ㄔ",
+      "py": "chī",
+      "en": "to eat",
+      "ids": "⿰口乞",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "口",
+          "role": "meaning",
+          "note": "A mouth, which is used for eating."
+        },
+        {
+          "c": "乞",
+          "role": "sound",
+          "note": "乞 is an old sound part of 吃. The two readings are different today."
+        }
+      ],
+      "radical": "口",
+      "rest": 3
+    },
+    {
+      "c": "喝",
+      "zy": "ㄏㄜ",
+      "py": "hē",
+      "en": "to drink",
+      "ids": "⿰口曷",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "口",
+          "role": "meaning",
+          "note": "A mouth, which is used for drinking."
+        },
+        {
+          "c": "曷",
+          "role": "sound",
+          "note": "曷 gives the sound of 喝. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "口",
+      "rest": 9
+    },
+    {
+      "c": "唱",
+      "zy": "ㄔㄤˋ",
+      "py": "chàng",
+      "en": "to sing",
+      "ids": "⿰口昌",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "口",
+          "role": "meaning",
+          "note": "A mouth, which is used for singing."
+        },
+        {
+          "c": "昌",
+          "role": "sound",
+          "note": "昌 gives the sound of 唱. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "口",
+      "rest": 8
+    },
+    {
+      "c": "吧",
+      "zy": "˙ㄅㄚ",
+      "py": "ba",
+      "en": "suggestion word",
+      "ids": "⿰口巴",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "口",
+          "role": "meaning",
+          "note": "A mouth. It marks a small word used in speech."
+        },
+        {
+          "c": "巴",
+          "role": "sound",
+          "note": "巴 gives the sound of 吧. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "口",
+      "rest": 4
+    },
+    {
+      "c": "怕",
+      "zy": "ㄆㄚˋ",
+      "py": "pà",
+      "en": "to be afraid",
+      "ids": "⿰忄白",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "忄",
+          "role": "meaning",
+          "note": "The heart. Fear is a feeling."
+        },
+        {
+          "c": "白",
+          "role": "sound",
+          "note": "白 is an old sound part of 怕. The two readings are different today."
+        }
+      ],
+      "radical": "心",
+      "rest": 5
+    },
+    {
+      "c": "快",
+      "zy": "ㄎㄨㄞˋ",
+      "py": "kuài",
+      "en": "fast",
+      "ids": "⿰忄夬",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "忄",
+          "role": "meaning",
+          "note": "The heart. The first meaning was happy, and \"fast\" came later."
+        },
+        {
+          "c": "夬",
+          "role": "sound",
+          "note": "夬 is the sound part of 快. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "心",
+      "rest": 4
+    },
+    {
+      "c": "忙",
+      "zy": "ㄇㄤˊ",
+      "py": "máng",
+      "en": "busy",
+      "ids": "⿰忄亡",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "忄",
+          "role": "meaning",
+          "note": "The heart or mind. A busy person has many things to think about."
+        },
+        {
+          "c": "亡",
+          "role": "sound",
+          "note": "亡 is an old sound part of 忙. The two readings are different today."
+        }
+      ],
+      "radical": "心",
+      "rest": 3
+    },
+    {
+      "c": "狗",
+      "zy": "ㄍㄡˇ",
+      "py": "gǒu",
+      "en": "dog",
+      "ids": "⿰犭句",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "犭",
+          "role": "meaning",
+          "note": "An animal. The character means a dog."
+        },
+        {
+          "c": "句",
+          "role": "sound",
+          "note": "句 is an old sound part of 狗. The usual readings are different today, but an old reading of 句 matches 狗 except for the tone."
+        }
+      ],
+      "radical": "犬",
+      "rest": 5
+    },
+    {
+      "c": "貓",
+      "zy": "ㄇㄠ",
+      "py": "māo",
+      "en": "cat",
+      "ids": "⿰豸苗",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "豸",
+          "role": "meaning",
+          "note": "An animal with claws. A cat is one."
+        },
+        {
+          "c": "苗",
+          "role": "sound",
+          "note": "苗 is the sound part of 貓. The first sounds match, and the ends differ."
+        }
+      ],
+      "radical": "豸",
+      "rest": 9
+    },
+    {
+      "c": "到",
+      "zy": "ㄉㄠˋ",
+      "py": "dào",
+      "en": "to arrive",
+      "ids": "⿰至刂",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "至",
+          "role": "meaning",
+          "note": "To arrive. It has the same meaning as the whole character."
+        },
+        {
+          "c": "刂",
+          "role": "sound",
+          "note": "刀 gives the sound of 到. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "刀",
+      "rest": 6
+    },
+    {
+      "c": "別",
+      "zy": "ㄅㄧㄝˊ",
+      "py": "bié",
+      "en": "other; don't",
+      "ids": "⿰另刂",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "另",
+          "role": "form",
+          "note": "It looks like 另 (other), but it replaced an older part that showed bones."
+        },
+        {
+          "c": "刂",
+          "role": "meaning",
+          "note": "A knife. The first meaning was to cut apart."
+        }
+      ],
+      "radical": "刀",
+      "rest": 5
+    },
+    {
+      "c": "玩",
+      "zy": "ㄨㄢˊ",
+      "py": "wán",
+      "en": "to play",
+      "ids": "⿰王元",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "王",
+          "role": "meaning",
+          "note": "This is 玉 (jade). The first meaning was to handle a piece of jade for pleasure."
+        },
+        {
+          "c": "元",
+          "role": "sound",
+          "note": "元 is an old sound part of 玩. The two readings are different today."
+        }
+      ],
+      "radical": "玉",
+      "rest": 4
+    },
+    {
+      "c": "球",
+      "zy": "ㄑㄧㄡˊ",
+      "py": "qiú",
+      "en": "ball",
+      "ids": "⿰王求",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "王",
+          "role": "meaning",
+          "note": "This is 玉 (jade). The first meaning was a kind of jade, and \"ball\" came later."
+        },
+        {
+          "c": "求",
+          "role": "sound",
+          "note": "求 gives the sound of 球. The two have the same reading."
+        }
+      ],
+      "radical": "玉",
+      "rest": 7
+    },
+    {
+      "c": "院",
+      "zy": "ㄩㄢˋ",
+      "py": "yuàn",
+      "en": "courtyard; institution",
+      "ids": "⿰阝完",
+      "layout": "left-right",
+      "parts": [
+        {
+          "c": "阝",
+          "role": "meaning",
+          "note": "This is 阜 (mound). It points to an earth wall around a place."
+        },
+        {
+          "c": "完",
+          "role": "sound",
+          "note": "完 is an old sound part of 院. The two readings are different today."
+        }
+      ],
+      "radical": "阜",
+      "rest": 7
+    },
+    {
+      "c": "花",
+      "zy": "ㄏㄨㄚ",
+      "py": "huā",
+      "en": "flower",
+      "ids": "⿱艹化",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "艹",
+          "role": "meaning",
+          "note": "Plants. A flower is part of a plant."
+        },
+        {
+          "c": "化",
+          "role": "sound",
+          "note": "化 gives the sound of 花. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "艸",
+      "rest": 4
+    },
+    {
+      "c": "草",
+      "zy": "ㄘㄠˇ",
+      "py": "cǎo",
+      "en": "grass",
+      "ids": "⿱艹早",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "艹",
+          "role": "meaning",
+          "note": "Plants. Grass is a plant."
+        },
+        {
+          "c": "早",
+          "role": "sound",
+          "note": "早 is the sound part of 草. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "艸",
+      "rest": 6
+    },
+    {
+      "c": "菜",
+      "zy": "ㄘㄞˋ",
+      "py": "cài",
+      "en": "vegetable; dish",
+      "ids": "⿱艹采",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "艹",
+          "role": "meaning",
+          "note": "Plants. Vegetables are plants that people eat."
+        },
+        {
+          "c": "采",
+          "role": "sound",
+          "note": "采 gives the sound of 菜. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "艸",
+      "rest": 8
+    },
+    {
+      "c": "苗",
+      "zy": "ㄇㄧㄠˊ",
+      "py": "miáo",
+      "en": "young plant",
+      "ids": "⿱艹田",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "艹",
+          "role": "meaning",
+          "note": "Plants."
+        },
+        {
+          "c": "田",
+          "role": "meaning",
+          "note": "A field. Young plants grow in it."
+        }
+      ],
+      "radical": "艸",
+      "rest": 5
+    },
+    {
+      "c": "茶",
+      "zy": "ㄔㄚˊ",
+      "py": "chá",
+      "en": "tea",
+      "ids": "⿳艹人木",
+      "layout": "top-middle-bottom",
+      "parts": [
+        {
+          "c": "艹",
+          "role": "meaning",
+          "note": "Plants. Tea is made from leaves."
+        },
+        {
+          "c": "人",
+          "role": "form",
+          "note": "It looks like 人 (person), but it is only the middle of an older shape, 余."
+        },
+        {
+          "c": "木",
+          "role": "form",
+          "note": "It looks like 木 (tree), but it is only the bottom of an older shape, 余."
+        }
+      ],
+      "radical": "艸",
+      "rest": 6
+    },
+    {
+      "c": "森",
+      "zy": "ㄙㄣ",
+      "py": "sēn",
+      "en": "forest",
+      "ids": "⿱木林",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "A tree."
+        },
+        {
+          "c": "林",
+          "role": "meaning",
+          "note": "Woods. Three trees together stand for a forest."
+        }
+      ],
+      "radical": "木",
+      "rest": 8
+    },
+    {
+      "c": "早",
+      "zy": "ㄗㄠˇ",
+      "py": "zǎo",
+      "en": "early",
+      "ids": "⿱日十",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "日",
+          "role": "meaning",
+          "note": "The sun. Early is when the sun comes up."
+        },
+        {
+          "c": "十",
+          "role": "form",
+          "note": "It looks like 十 (ten), but its origin is not certain."
+        }
+      ],
+      "radical": "日",
+      "rest": 2
+    },
+    {
+      "c": "星",
+      "zy": "ㄒㄧㄥ",
+      "py": "xīng",
+      "en": "star",
+      "ids": "⿱日生",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "日",
+          "role": "meaning",
+          "note": "It stands for a star here. An older form had three of these shapes."
+        },
+        {
+          "c": "生",
+          "role": "sound",
+          "note": "生 is an old sound part of 星. The two readings are different today."
+        }
+      ],
+      "radical": "日",
+      "rest": 5
+    },
+    {
+      "c": "香",
+      "zy": "ㄒㄧㄤ",
+      "py": "xiāng",
+      "en": "fragrant",
+      "ids": "⿱禾日",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "禾",
+          "role": "meaning",
+          "note": "A grain plant. Cooked grain smells good."
+        },
+        {
+          "c": "日",
+          "role": "form",
+          "note": "It looks like 日 (sun), but it replaced 甘 (sweet)."
+        }
+      ],
+      "radical": "香",
+      "rest": 0
+    },
+    {
+      "c": "美",
+      "zy": "ㄇㄟˇ",
+      "py": "měi",
+      "en": "beautiful",
+      "ids": "⿱羊大",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "羊",
+          "role": "form",
+          "note": "It looks like 羊 (sheep). Scholars do not agree on its job here."
+        },
+        {
+          "c": "大",
+          "role": "form",
+          "note": "It is 大, a standing person. Scholars do not agree on its job here."
+        }
+      ],
+      "radical": "羊",
+      "rest": 3
+    },
+    {
+      "c": "想",
+      "zy": "ㄒㄧㄤˇ",
+      "py": "xiǎng",
+      "en": "to think; to want",
+      "ids": "⿱相心",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "相",
+          "role": "sound",
+          "note": "相 gives the sound of 想. The syllable is the same, and only the tone differs."
+        },
+        {
+          "c": "心",
+          "role": "meaning",
+          "note": "The heart or mind. People think with it."
+        }
+      ],
+      "radical": "心",
+      "rest": 9
+    },
+    {
+      "c": "思",
+      "zy": "ㄙ",
+      "py": "sī",
+      "en": "to think",
+      "ids": "⿱田心",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "田",
+          "role": "form",
+          "note": "It looks like 田 (field), but it replaced an older part for the top of the head."
+        },
+        {
+          "c": "心",
+          "role": "meaning",
+          "note": "The heart or mind. People think with it."
+        }
+      ],
+      "radical": "心",
+      "rest": 5
+    },
+    {
+      "c": "忘",
+      "zy": "ㄨㄤˋ",
+      "py": "wàng",
+      "en": "to forget",
+      "ids": "⿱亡心",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "亡",
+          "role": "sound",
+          "note": "亡 gives the sound. It also means to lose, which fits the meaning \"forget\"."
+        },
+        {
+          "c": "心",
+          "role": "meaning",
+          "note": "The heart or mind. Something has gone from the mind."
+        }
+      ],
+      "radical": "心",
+      "rest": 3
+    },
+    {
+      "c": "意",
+      "zy": "ㄧˋ",
+      "py": "yì",
+      "en": "meaning; idea",
+      "ids": "⿱音心",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "音",
+          "role": "meaning",
+          "note": "Sound. Spoken words show what a person means."
+        },
+        {
+          "c": "心",
+          "role": "meaning",
+          "note": "The heart or mind. An idea is in the mind."
+        }
+      ],
+      "radical": "心",
+      "rest": 9
+    },
+    {
+      "c": "怎",
+      "zy": "ㄗㄣˇ",
+      "py": "zěn",
+      "en": "how",
+      "ids": "⿱乍心",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "乍",
+          "role": "sound",
+          "note": "乍 is an old sound part of 怎. The two readings are different today."
+        },
+        {
+          "c": "心",
+          "role": "form",
+          "note": "The heart part. It does not help with the meaning \"how\"."
+        }
+      ],
+      "radical": "心",
+      "rest": 5
+    },
+    {
+      "c": "您",
+      "zy": "ㄋㄧㄣˊ",
+      "py": "nín",
+      "en": "you (polite)",
+      "ids": "⿱你心",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "你",
+          "role": "meaning",
+          "note": "You. The whole character is the polite form of 你."
+        },
+        {
+          "c": "心",
+          "role": "form",
+          "note": "The heart part. It keeps the polite form apart from 你."
+        }
+      ],
+      "radical": "心",
+      "rest": 7
+    },
+    {
+      "c": "念",
+      "zy": "ㄋㄧㄢˋ",
+      "py": "niàn",
+      "en": "to read aloud, to study; to miss",
+      "ids": "⿱今心",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "今",
+          "role": "sound",
+          "note": "今 is an old sound part of 念. The two readings are different today."
+        },
+        {
+          "c": "心",
+          "role": "meaning",
+          "note": "The heart or mind. To think of someone is an old meaning."
+        }
+      ],
+      "radical": "心",
+      "rest": 4
+    },
+    {
+      "c": "男",
+      "zy": "ㄋㄢˊ",
+      "py": "nán",
+      "en": "male",
+      "ids": "⿱田力",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "田",
+          "role": "meaning",
+          "note": "A field."
+        },
+        {
+          "c": "力",
+          "role": "meaning",
+          "note": "Strength. Farm work in the field stood for a man."
+        }
+      ],
+      "radical": "田",
+      "rest": 2
+    },
+    {
+      "c": "字",
+      "zy": "ㄗˋ",
+      "py": "zì",
+      "en": "character, written word",
+      "ids": "⿱宀子",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "宀",
+          "role": "meaning",
+          "note": "A roof. The first meaning was to raise children in a house."
+        },
+        {
+          "c": "子",
+          "role": "sound",
+          "note": "子 gives the sound. It means child, which fits the first meaning."
+        }
+      ],
+      "radical": "子",
+      "rest": 3
+    },
+    {
+      "c": "安",
+      "zy": "ㄢ",
+      "py": "ān",
+      "en": "peaceful, safe",
+      "ids": "⿱宀女",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "宀",
+          "role": "meaning",
+          "note": "A roof."
+        },
+        {
+          "c": "女",
+          "role": "meaning",
+          "note": "A woman sitting. The usual explanation is that a person at rest in a house is safe."
+        }
+      ],
+      "radical": "宀",
+      "rest": 3
+    },
+    {
+      "c": "家",
+      "zy": "ㄐㄧㄚ",
+      "py": "jiā",
+      "en": "home, family",
+      "ids": "⿱宀豕",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "宀",
+          "role": "meaning",
+          "note": "A roof. A home is a house."
+        },
+        {
+          "c": "豕",
+          "role": "meaning",
+          "note": "A pig. The usual explanation is that families kept pigs at home."
+        }
+      ],
+      "radical": "宀",
+      "rest": 7
+    },
+    {
+      "c": "完",
+      "zy": "ㄨㄢˊ",
+      "py": "wán",
+      "en": "to finish; whole",
+      "ids": "⿱宀元",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "宀",
+          "role": "meaning",
+          "note": "A roof. The first meaning was whole, with nothing missing."
+        },
+        {
+          "c": "元",
+          "role": "sound",
+          "note": "元 is an old sound part of 完. The two readings are different today."
+        }
+      ],
+      "radical": "宀",
+      "rest": 4
+    },
+    {
+      "c": "客",
+      "zy": "ㄎㄜˋ",
+      "py": "kè",
+      "en": "guest",
+      "ids": "⿱宀各",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "宀",
+          "role": "meaning",
+          "note": "A roof. A guest stays in someone's house."
+        },
+        {
+          "c": "各",
+          "role": "sound",
+          "note": "各 is the sound part of 客. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "宀",
+      "rest": 6
+    },
+    {
+      "c": "空",
+      "zy": "ㄎㄨㄥ",
+      "py": "kōng",
+      "en": "empty; air",
+      "ids": "⿱穴工",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "穴",
+          "role": "meaning",
+          "note": "A hole. The inside of a hole is empty."
+        },
+        {
+          "c": "工",
+          "role": "sound",
+          "note": "工 is the sound part of 空. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "穴",
+      "rest": 3
+    },
+    {
+      "c": "爸",
+      "zy": "ㄅㄚˋ",
+      "py": "bà",
+      "en": "dad",
+      "ids": "⿱父巴",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "父",
+          "role": "meaning",
+          "note": "Father. The character means dad."
+        },
+        {
+          "c": "巴",
+          "role": "sound",
+          "note": "巴 gives the sound of 爸. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "父",
+      "rest": 4
+    },
+    {
+      "c": "筆",
+      "zy": "ㄅㄧˇ",
+      "py": "bǐ",
+      "en": "pen",
+      "ids": "⿱竹聿",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "竹",
+          "role": "meaning",
+          "note": "Bamboo. Brush handles are made of it."
+        },
+        {
+          "c": "聿",
+          "role": "meaning",
+          "note": "A hand holding a writing brush."
+        }
+      ],
+      "radical": "竹",
+      "rest": 6
+    },
+    {
+      "c": "筷",
+      "zy": "ㄎㄨㄞˋ",
+      "py": "kuài",
+      "en": "chopsticks",
+      "ids": "⿱竹快",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "竹",
+          "role": "meaning",
+          "note": "Bamboo. Many chopsticks are made of it."
+        },
+        {
+          "c": "快",
+          "role": "sound",
+          "note": "快 gives the sound of 筷. The two have the same reading."
+        }
+      ],
+      "radical": "竹",
+      "rest": 7
+    },
+    {
+      "c": "筒",
+      "zy": "ㄊㄨㄥˇ",
+      "py": "tǒng",
+      "en": "tube",
+      "ids": "⿱竹同",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "竹",
+          "role": "meaning",
+          "note": "Bamboo. A piece of bamboo is a tube."
+        },
+        {
+          "c": "同",
+          "role": "sound",
+          "note": "同 gives the sound of 筒. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "竹",
+      "rest": 6
+    },
+    {
+      "c": "答",
+      "zy": "ㄉㄚˊ",
+      "py": "dá",
+      "en": "to answer",
+      "ids": "⿱竹合",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "竹",
+          "role": "form",
+          "note": "The bamboo part. An older form had 艹 here, so it does not show the meaning."
+        },
+        {
+          "c": "合",
+          "role": "sound",
+          "note": "合 is an old sound part of 答. The two readings are different today."
+        }
+      ],
+      "radical": "竹",
+      "rest": 6
+    },
+    {
+      "c": "等",
+      "zy": "ㄉㄥˇ",
+      "py": "děng",
+      "en": "to wait; and so on",
+      "ids": "⿱竹寺",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "竹",
+          "role": "meaning",
+          "note": "Bamboo. The first meaning was to put strips of bamboo in order."
+        },
+        {
+          "c": "寺",
+          "role": "form",
+          "note": "It looks like 寺 (temple). Scholars do not agree on its job here."
+        }
+      ],
+      "radical": "竹",
+      "rest": 6
+    },
+    {
+      "c": "箱",
+      "zy": "ㄒㄧㄤ",
+      "py": "xiāng",
+      "en": "box",
+      "ids": "⿱竹相",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "竹",
+          "role": "meaning",
+          "note": "Bamboo. Some boxes were made of it."
+        },
+        {
+          "c": "相",
+          "role": "sound",
+          "note": "相 gives the sound of 箱. The two have the same reading."
+        }
+      ],
+      "radical": "竹",
+      "rest": 9
+    },
+    {
+      "c": "雪",
+      "zy": "ㄒㄩㄝˇ",
+      "py": "xuě",
+      "en": "snow",
+      "ids": "⿱雨彐",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "雨",
+          "role": "meaning",
+          "note": "Rain. It marks weather."
+        },
+        {
+          "c": "彐",
+          "role": "form",
+          "note": "It is what is left of 彗, an older sound part."
+        }
+      ],
+      "radical": "雨",
+      "rest": 3
+    },
+    {
+      "c": "雲",
+      "zy": "ㄩㄣˊ",
+      "py": "yún",
+      "en": "cloud",
+      "ids": "⿱雨云",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "雨",
+          "role": "meaning",
+          "note": "Rain. It marks weather."
+        },
+        {
+          "c": "云",
+          "role": "sound",
+          "note": "云 gives the sound. It is also the oldest way to write \"cloud\"."
+        }
+      ],
+      "radical": "雨",
+      "rest": 4
+    },
+    {
+      "c": "雷",
+      "zy": "ㄌㄟˊ",
+      "py": "léi",
+      "en": "thunder",
+      "ids": "⿱雨田",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "雨",
+          "role": "meaning",
+          "note": "Rain. It marks weather."
+        },
+        {
+          "c": "田",
+          "role": "form",
+          "note": "It looks like 田 (field), but it is what is left of an older, larger part."
+        }
+      ],
+      "radical": "雨",
+      "rest": 5
+    },
+    {
+      "c": "盆",
+      "zy": "ㄆㄣˊ",
+      "py": "pén",
+      "en": "basin",
+      "ids": "⿱分皿",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "分",
+          "role": "sound",
+          "note": "分 is the sound part of 盆. The ends match, and the first sounds differ."
+        },
+        {
+          "c": "皿",
+          "role": "meaning",
+          "note": "A dish. A basin is a container."
+        }
+      ],
+      "radical": "皿",
+      "rest": 4
+    },
+    {
+      "c": "買",
+      "zy": "ㄇㄞˇ",
+      "py": "mǎi",
+      "en": "to buy",
+      "ids": "⿱罒貝",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "罒",
+          "role": "meaning",
+          "note": "This is 网 (net). It stood for gathering things."
+        },
+        {
+          "c": "貝",
+          "role": "meaning",
+          "note": "A shell. Shells were once used as money."
+        }
+      ],
+      "radical": "貝",
+      "rest": 5
+    },
+    {
+      "c": "貨",
+      "zy": "ㄏㄨㄛˋ",
+      "py": "huò",
+      "en": "goods",
+      "ids": "⿱化貝",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "化",
+          "role": "sound",
+          "note": "化 is the sound part of 貨. The first sounds match, and the ends differ."
+        },
+        {
+          "c": "貝",
+          "role": "meaning",
+          "note": "A shell. It marks things that have a price."
+        }
+      ],
+      "radical": "貝",
+      "rest": 4
+    },
+    {
+      "c": "多",
+      "zy": "ㄉㄨㄛ",
+      "py": "duō",
+      "en": "many, much",
+      "ids": "⿱夕夕",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "夕",
+          "role": "form",
+          "note": "It looks like 夕 (evening). Many scholars think it was a piece of meat."
+        },
+        {
+          "c": "夕",
+          "role": "form",
+          "note": "The same shape again. Two of them stood for \"many\"."
+        }
+      ],
+      "radical": "夕",
+      "rest": 3
+    },
+    {
+      "c": "名",
+      "zy": "ㄇㄧㄥˊ",
+      "py": "míng",
+      "en": "name",
+      "ids": "⿱夕口",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "夕",
+          "role": "meaning",
+          "note": "Evening. The usual explanation is that people said their names in the dark."
+        },
+        {
+          "c": "口",
+          "role": "meaning",
+          "note": "A mouth, which says the name."
+        }
+      ],
+      "radical": "口",
+      "rest": 3
+    },
+    {
+      "c": "煮",
+      "zy": "ㄓㄨˇ",
+      "py": "zhǔ",
+      "en": "to boil, to cook",
+      "ids": "⿱者灬",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "者",
+          "role": "sound",
+          "note": "者 is the sound part of 煮. The first sounds match, and the ends differ."
+        },
+        {
+          "c": "灬",
+          "role": "meaning",
+          "note": "This is 火 (fire). Food is cooked over it."
+        }
+      ],
+      "radical": "火",
+      "rest": 8
+    },
+    {
+      "c": "照",
+      "zy": "ㄓㄠˋ",
+      "py": "zhào",
+      "en": "to shine on; photo",
+      "ids": "⿱昭灬",
+      "layout": "top-bottom",
+      "parts": [
+        {
+          "c": "昭",
+          "role": "sound",
+          "note": "昭 gives the sound of 照. The syllable is the same, and only the tone differs."
+        },
+        {
+          "c": "灬",
+          "role": "meaning",
+          "note": "This is 火 (fire). Fire gives light."
+        }
+      ],
+      "radical": "火",
+      "rest": 9
+    },
+    {
+      "c": "問",
+      "zy": "ㄨㄣˋ",
+      "py": "wèn",
+      "en": "to ask",
+      "ids": "⿵門口",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "門",
+          "role": "sound",
+          "note": "門 is an old sound part of 問. The two readings are different today."
+        },
+        {
+          "c": "口",
+          "role": "meaning",
+          "note": "A mouth, which asks the question."
+        }
+      ],
+      "radical": "口",
+      "rest": 8
+    },
+    {
+      "c": "間",
+      "zy": "ㄐㄧㄢ",
+      "py": "jiān",
+      "en": "between; room",
+      "ids": "⿵門日",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "門",
+          "role": "meaning",
+          "note": "A gate."
+        },
+        {
+          "c": "日",
+          "role": "meaning",
+          "note": "The sun. Its light comes through the space between the doors."
+        }
+      ],
+      "radical": "門",
+      "rest": 4
+    },
+    {
+      "c": "聞",
+      "zy": "ㄨㄣˊ",
+      "py": "wén",
+      "en": "to smell; news",
+      "ids": "⿵門耳",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "門",
+          "role": "sound",
+          "note": "門 is an old sound part of 聞. The two readings are different today."
+        },
+        {
+          "c": "耳",
+          "role": "meaning",
+          "note": "An ear. The first meaning was to hear."
+        }
+      ],
+      "radical": "耳",
+      "rest": 8
+    },
+    {
+      "c": "閃",
+      "zy": "ㄕㄢˇ",
+      "py": "shǎn",
+      "en": "to flash; to dodge",
+      "ids": "⿵門人",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "門",
+          "role": "meaning",
+          "note": "A gate."
+        },
+        {
+          "c": "人",
+          "role": "meaning",
+          "note": "A person, seen in the gate for a moment."
+        }
+      ],
+      "radical": "門",
+      "rest": 2
+    },
+    {
+      "c": "道",
+      "zy": "ㄉㄠˋ",
+      "py": "dào",
+      "en": "road, way",
+      "ids": "⿺辶首",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "辶",
+          "role": "meaning",
+          "note": "Movement. People move along a road."
+        },
+        {
+          "c": "首",
+          "role": "form",
+          "note": "A head. Some scholars take it as a meaning part, others as a sound part."
+        }
+      ],
+      "radical": "辵",
+      "rest": 9
+    },
+    {
+      "c": "這",
+      "zy": "ㄓㄜˋ",
+      "py": "zhè",
+      "en": "this",
+      "ids": "⿺辶言",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "辶",
+          "role": "form",
+          "note": "The movement part. The character was borrowed to write \"this\"."
+        },
+        {
+          "c": "言",
+          "role": "form",
+          "note": "It looks like 言 (speech). It does not help with the meaning \"this\"."
+        }
+      ],
+      "radical": "辵",
+      "rest": 7
+    },
+    {
+      "c": "近",
+      "zy": "ㄐㄧㄣˋ",
+      "py": "jìn",
+      "en": "near",
+      "ids": "⿺辶斤",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "辶",
+          "role": "meaning",
+          "note": "Movement. The character is about how far there is to go."
+        },
+        {
+          "c": "斤",
+          "role": "sound",
+          "note": "斤 gives the sound of 近. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "辵",
+      "rest": 4
+    },
+    {
+      "c": "遠",
+      "zy": "ㄩㄢˇ",
+      "py": "yuǎn",
+      "en": "far",
+      "ids": "⿺辶袁",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "辶",
+          "role": "meaning",
+          "note": "Movement. The character is about how far there is to go."
+        },
+        {
+          "c": "袁",
+          "role": "sound",
+          "note": "袁 gives the sound of 遠. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "辵",
+      "rest": 10
+    },
+    {
+      "c": "過",
+      "zy": "ㄍㄨㄛˋ",
+      "py": "guò",
+      "en": "to pass; after doing",
+      "ids": "⿺辶咼",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "辶",
+          "role": "meaning",
+          "note": "Movement. The basic meaning is to go past."
+        },
+        {
+          "c": "咼",
+          "role": "sound",
+          "note": "咼 is an old sound part of 過. The two readings are different today."
+        }
+      ],
+      "radical": "辵",
+      "rest": 9
+    },
+    {
+      "c": "進",
+      "zy": "ㄐㄧㄣˋ",
+      "py": "jìn",
+      "en": "to enter, to go forward",
+      "ids": "⿺辶隹",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "辶",
+          "role": "meaning",
+          "note": "Movement. The character means to go forward."
+        },
+        {
+          "c": "隹",
+          "role": "form",
+          "note": "An old character for a bird. Scholars do not agree on its job here."
+        }
+      ],
+      "radical": "辵",
+      "rest": 8
+    },
+    {
+      "c": "運",
+      "zy": "ㄩㄣˋ",
+      "py": "yùn",
+      "en": "to transport; luck",
+      "ids": "⿺辶軍",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "辶",
+          "role": "meaning",
+          "note": "Movement. Goods are moved from place to place."
+        },
+        {
+          "c": "軍",
+          "role": "sound",
+          "note": "軍 is the sound part of 運. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "辵",
+      "rest": 9
+    },
+    {
+      "c": "迷",
+      "zy": "ㄇㄧˊ",
+      "py": "mí",
+      "en": "lost; confused",
+      "ids": "⿺辶米",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "辶",
+          "role": "meaning",
+          "note": "Movement. A person can lose the way while moving."
+        },
+        {
+          "c": "米",
+          "role": "sound",
+          "note": "米 gives the sound of 迷. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "辵",
+      "rest": 6
+    },
+    {
+      "c": "起",
+      "zy": "ㄑㄧˇ",
+      "py": "qǐ",
+      "en": "to get up, to rise",
+      "ids": "⿺走己",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "走",
+          "role": "meaning",
+          "note": "To walk. A person gets up before walking."
+        },
+        {
+          "c": "己",
+          "role": "sound",
+          "note": "己 is the sound part of 起. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "走",
+      "rest": 3
+    },
+    {
+      "c": "超",
+      "zy": "ㄔㄠ",
+      "py": "chāo",
+      "en": "to go beyond",
+      "ids": "⿺走召",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "走",
+          "role": "meaning",
+          "note": "To walk. The basic meaning is to go past someone."
+        },
+        {
+          "c": "召",
+          "role": "sound",
+          "note": "召 is the sound part of 超. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "走",
+      "rest": 5
+    },
+    {
+      "c": "房",
+      "zy": "ㄈㄤˊ",
+      "py": "fáng",
+      "en": "house, room",
+      "ids": "⿸戶方",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "戶",
+          "role": "meaning",
+          "note": "A door. A room has one."
+        },
+        {
+          "c": "方",
+          "role": "sound",
+          "note": "方 gives the sound of 房. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "戶",
+      "rest": 4
+    },
+    {
+      "c": "扇",
+      "zy": "ㄕㄢˋ",
+      "py": "shàn",
+      "en": "fan; door panel",
+      "ids": "⿸戶羽",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "戶",
+          "role": "meaning",
+          "note": "A door. The first meaning was a door panel."
+        },
+        {
+          "c": "羽",
+          "role": "meaning",
+          "note": "Feathers. A door panel opens like a wing, and some fans are made of feathers."
+        }
+      ],
+      "radical": "戶",
+      "rest": 6
+    },
+    {
+      "c": "店",
+      "zy": "ㄉㄧㄢˋ",
+      "py": "diàn",
+      "en": "shop",
+      "ids": "⿸广占",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "广",
+          "role": "meaning",
+          "note": "A building. A shop is in one."
+        },
+        {
+          "c": "占",
+          "role": "sound",
+          "note": "占 is an old sound part of 店. The two readings are different today."
+        }
+      ],
+      "radical": "广",
+      "rest": 5
+    },
+    {
+      "c": "床",
+      "zy": "ㄔㄨㄤˊ",
+      "py": "chuáng",
+      "en": "bed",
+      "ids": "⿸广木",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "广",
+          "role": "meaning",
+          "note": "A building. A bed is inside one."
+        },
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "Wood. Beds are made of it."
+        }
+      ],
+      "radical": "广",
+      "rest": 4
+    },
+    {
+      "c": "座",
+      "zy": "ㄗㄨㄛˋ",
+      "py": "zuò",
+      "en": "seat",
+      "ids": "⿸广坐",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "广",
+          "role": "meaning",
+          "note": "A building. A seat is a place inside it."
+        },
+        {
+          "c": "坐",
+          "role": "sound",
+          "note": "坐 gives the sound. It means to sit, which also fits the meaning."
+        }
+      ],
+      "radical": "广",
+      "rest": 7
+    },
+    {
+      "c": "病",
+      "zy": "ㄅㄧㄥˋ",
+      "py": "bìng",
+      "en": "illness",
+      "ids": "⿸疒丙",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "疒",
+          "role": "meaning",
+          "note": "Illness. The character means to be ill."
+        },
+        {
+          "c": "丙",
+          "role": "sound",
+          "note": "丙 gives the sound of 病. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "疒",
+      "rest": 5
+    },
+    {
+      "c": "疼",
+      "zy": "ㄊㄥˊ",
+      "py": "téng",
+      "en": "to hurt",
+      "ids": "⿸疒冬",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "疒",
+          "role": "meaning",
+          "note": "Illness. It marks pain."
+        },
+        {
+          "c": "冬",
+          "role": "sound",
+          "note": "冬 is an old sound part of 疼. The two readings are different today."
+        }
+      ],
+      "radical": "疒",
+      "rest": 5
+    },
+    {
+      "c": "屋",
+      "zy": "ㄨ",
+      "py": "wū",
+      "en": "house",
+      "ids": "⿸尸至",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "尸",
+          "role": "meaning",
+          "note": "It stands for a roof or covering here."
+        },
+        {
+          "c": "至",
+          "role": "meaning",
+          "note": "To arrive. A house is where people arrive and stay."
+        }
+      ],
+      "radical": "尸",
+      "rest": 6
+    },
+    {
+      "c": "氣",
+      "zy": "ㄑㄧˋ",
+      "py": "qì",
+      "en": "air; gas; mood",
+      "ids": "⿹气米",
+      "layout": "half-enclosure",
+      "parts": [
+        {
+          "c": "气",
+          "role": "sound",
+          "note": "气 gives the sound of 氣. The two have the same reading."
+        },
+        {
+          "c": "米",
+          "role": "meaning",
+          "note": "Rice. The first meaning was to give someone grain."
+        }
+      ],
+      "radical": "气",
+      "rest": 6
+    },
+    {
+      "c": "國",
+      "zy": "ㄍㄨㄛˊ",
+      "py": "guó",
+      "en": "country",
+      "ids": "⿴囗或",
+      "layout": "full-enclosure",
+      "parts": [
+        {
+          "c": "囗",
+          "role": "meaning",
+          "note": "A border around an area."
+        },
+        {
+          "c": "或",
+          "role": "meaning",
+          "note": "It first meant a territory. The outer border was added later."
+        }
+      ],
+      "radical": "囗",
+      "rest": 8
+    },
+    {
+      "c": "園",
+      "zy": "ㄩㄢˊ",
+      "py": "yuán",
+      "en": "garden, park",
+      "ids": "⿴囗袁",
+      "layout": "full-enclosure",
+      "parts": [
+        {
+          "c": "囗",
+          "role": "meaning",
+          "note": "A border. A garden has a wall or fence around it."
+        },
+        {
+          "c": "袁",
+          "role": "sound",
+          "note": "袁 gives the sound of 園. The two have the same reading."
+        }
+      ],
+      "radical": "囗",
+      "rest": 10
+    },
+    {
+      "c": "圓",
+      "zy": "ㄩㄢˊ",
+      "py": "yuán",
+      "en": "round",
+      "ids": "⿴囗員",
+      "layout": "full-enclosure",
+      "parts": [
+        {
+          "c": "囗",
+          "role": "meaning",
+          "note": "A border. It stands for a closed shape."
+        },
+        {
+          "c": "員",
+          "role": "sound",
+          "note": "員 gives the sound of 圓. The two have the same reading."
+        }
+      ],
+      "radical": "囗",
+      "rest": 10
+    },
+    {
+      "c": "圍",
+      "zy": "ㄨㄟˊ",
+      "py": "wéi",
+      "en": "to surround",
+      "ids": "⿴囗韋",
+      "layout": "full-enclosure",
+      "parts": [
+        {
+          "c": "囗",
+          "role": "meaning",
+          "note": "A border on all sides, which surrounds something."
+        },
+        {
+          "c": "韋",
+          "role": "sound",
+          "note": "韋 gives the sound of 圍. The two have the same reading."
+        }
+      ],
+      "radical": "囗",
+      "rest": 9
+    },
+    {
+      "c": "固",
+      "zy": "ㄍㄨˋ",
+      "py": "gù",
+      "en": "firm, solid",
+      "ids": "⿴囗古",
+      "layout": "full-enclosure",
+      "parts": [
+        {
+          "c": "囗",
+          "role": "meaning",
+          "note": "A border. A place with strong walls is firm."
+        },
+        {
+          "c": "古",
+          "role": "sound",
+          "note": "古 gives the sound of 固. The syllable is the same, and only the tone differs."
+        }
+      ],
+      "radical": "囗",
+      "rest": 5
+    },
+    {
+      "c": "團",
+      "zy": "ㄊㄨㄢˊ",
+      "py": "tuán",
+      "en": "group; round",
+      "ids": "⿴囗專",
+      "layout": "full-enclosure",
+      "parts": [
+        {
+          "c": "囗",
+          "role": "meaning",
+          "note": "A border. It stands for a round, closed shape."
+        },
+        {
+          "c": "專",
+          "role": "sound",
+          "note": "專 is the sound part of 團. The ends match, and the first sounds differ."
+        }
+      ],
+      "radical": "囗",
+      "rest": 11
+    },
+    {
+      "c": "困",
+      "zy": "ㄎㄨㄣˋ",
+      "py": "kùn",
+      "en": "stuck, in difficulty",
+      "ids": "⿴囗木",
+      "layout": "full-enclosure",
+      "parts": [
+        {
+          "c": "囗",
+          "role": "meaning",
+          "note": "A border on all sides."
+        },
+        {
+          "c": "木",
+          "role": "meaning",
+          "note": "A tree. It has no room to grow inside the border."
+        }
+      ],
+      "radical": "囗",
+      "rest": 4
+    },
+    {
+      "c": "因",
+      "zy": "ㄧㄣ",
+      "py": "yīn",
+      "en": "cause",
+      "ids": "⿴囗大",
+      "layout": "full-enclosure",
+      "parts": [
+        {
+          "c": "囗",
+          "role": "form",
+          "note": "It looks like a border. Many scholars think it was a mat."
+        },
+        {
+          "c": "大",
+          "role": "form",
+          "note": "It is 大, a person with arms spread. Many scholars think the person was lying on a mat."
+        }
+      ],
+      "radical": "囗",
+      "rest": 3
+    },
+    {
+      "c": "回",
+      "zy": "ㄏㄨㄟˊ",
+      "py": "huí",
+      "en": "to return; a time",
+      "ids": "⿴囗口",
+      "layout": "full-enclosure",
+      "parts": [
+        {
+          "c": "囗",
+          "role": "form",
+          "note": "It looks like a border. The whole character came from a turning line."
+        },
+        {
+          "c": "口",
+          "role": "form",
+          "note": "It looks like 口 (mouth), but it is the inner end of the same turning line."
+        }
+      ],
+      "radical": "囗",
+      "rest": 3
+    },
+    {
+      "c": "湖",
+      "zy": "ㄏㄨˊ",
+      "py": "hú",
+      "en": "lake",
+      "ids": "⿲氵古月",
+      "layout": "left-middle-right",
+      "parts": [
+        {
+          "c": "氵",
+          "role": "meaning",
+          "note": "Water. A lake is a body of water."
+        },
+        {
+          "c": "古",
+          "role": "sound",
+          "note": "古 is the sound part inside 胡, the right side of 湖. The ends match, and the first sounds differ."
+        },
+        {
+          "c": "月",
+          "role": "form",
+          "note": "It looks like 月 (moon). With 古 it makes 胡, which has the same reading as 湖."
+        }
+      ],
+      "radical": "水",
+      "rest": 9
+    },
+    {
+      "c": "街",
+      "zy": "ㄐㄧㄝ",
+      "py": "jiē",
+      "en": "street",
+      "ids": "⿲彳圭亍",
+      "layout": "left-middle-right",
+      "parts": [
+        {
+          "c": "彳",
+          "role": "meaning",
+          "note": "The left half of 行, which was a crossroads."
+        },
+        {
+          "c": "圭",
+          "role": "sound",
+          "note": "圭 is an old sound part of 街. The two readings are different today."
+        },
+        {
+          "c": "亍",
+          "role": "meaning",
+          "note": "The right half of 行, which was a crossroads."
+        }
+      ],
+      "radical": "行",
+      "rest": 6
+    },
+    {
+      "c": "術",
+      "zy": "ㄕㄨˋ",
+      "py": "shù",
+      "en": "skill, method",
+      "ids": "⿲彳朮亍",
+      "layout": "left-middle-right",
+      "parts": [
+        {
+          "c": "彳",
+          "role": "meaning",
+          "note": "The left half of 行. The first meaning was a road, and \"method\" came later."
+        },
+        {
+          "c": "朮",
+          "role": "sound",
+          "note": "朮 is the sound part of 術. The ends match, and the first sounds differ."
+        },
+        {
+          "c": "亍",
+          "role": "meaning",
+          "note": "The right half of 行. The two halves stand around the sound part."
+        }
+      ],
+      "radical": "行",
+      "rest": 5
+    },
+    {
+      "c": "衝",
+      "zy": "ㄔㄨㄥ",
+      "py": "chōng",
+      "en": "to rush",
+      "ids": "⿲彳重亍",
+      "layout": "left-middle-right",
+      "parts": [
+        {
+          "c": "彳",
+          "role": "meaning",
+          "note": "The left half of 行. The character is about moving along a road."
+        },
+        {
+          "c": "重",
+          "role": "sound",
+          "note": "重 is the sound part of 衝. The ends match, and the first sounds differ."
+        },
+        {
+          "c": "亍",
+          "role": "meaning",
+          "note": "The right half of 行. The two halves stand around the sound part."
+        }
+      ],
+      "radical": "行",
+      "rest": 9
+    },
+    {
+      "c": "辦",
+      "zy": "ㄅㄢˋ",
+      "py": "bàn",
+      "en": "to handle, to do",
+      "ids": "⿲辛力辛",
+      "layout": "left-middle-right",
+      "parts": [
+        {
+          "c": "辛",
+          "role": "form",
+          "note": "The left half of a pair. Two 辛 together make an old sound part."
+        },
+        {
+          "c": "力",
+          "role": "meaning",
+          "note": "Strength. It takes effort to do a job."
+        },
+        {
+          "c": "辛",
+          "role": "form",
+          "note": "The right half of a pair. Two 辛 together make an old sound part."
+        }
+      ],
+      "radical": "辛",
+      "rest": 9
+    },
+    {
+      "c": "班",
+      "zy": "ㄅㄢ",
+      "py": "bān",
+      "en": "class, shift",
+      "ids": "⿲王刂王",
+      "layout": "left-middle-right",
+      "parts": [
+        {
+          "c": "王",
+          "role": "meaning",
+          "note": "This is 玉 (jade), one half of a piece that was divided."
+        },
+        {
+          "c": "刂",
+          "role": "meaning",
+          "note": "A knife. The first meaning was to divide jade in two, and \"group\" came later."
+        },
+        {
+          "c": "王",
+          "role": "meaning",
+          "note": "This is 玉 (jade), the other half of the piece."
+        }
+      ],
+      "radical": "玉",
+      "rest": 6
+    },
+    {
+      "c": "粥",
+      "zy": "ㄓㄡ",
+      "py": "zhōu",
+      "en": "rice porridge",
+      "ids": "⿲弓米弓",
+      "layout": "left-middle-right",
+      "parts": [
+        {
+          "c": "弓",
+          "role": "form",
+          "note": "It looks like 弓 (bow). An older form had steam rising on the two sides."
+        },
+        {
+          "c": "米",
+          "role": "meaning",
+          "note": "Rice. Porridge is made of it."
+        },
+        {
+          "c": "弓",
+          "role": "form",
+          "note": "The same shape as on the left. It does not mean a bow here."
+        }
+      ],
+      "radical": "米",
+      "rest": 6
+    },
+    {
+      "c": "衛",
+      "zy": "ㄨㄟˋ",
+      "py": "wèi",
+      "en": "to guard",
+      "ids": "⿲彳韋亍",
+      "layout": "left-middle-right",
+      "parts": [
+        {
+          "c": "彳",
+          "role": "meaning",
+          "note": "The left half of 行, a road. Guards walk around a place."
+        },
+        {
+          "c": "韋",
+          "role": "sound",
+          "note": "韋 gives the sound of 衛. The syllable is the same, and only the tone differs."
+        },
+        {
+          "c": "亍",
+          "role": "meaning",
+          "note": "The right half of 行. The two halves stand around the sound part."
+        }
+      ],
+      "radical": "行",
+      "rest": 9
+    },
+    {
+      "c": "斑",
+      "zy": "ㄅㄢ",
+      "py": "bān",
+      "en": "spot, patch of color",
+      "ids": "⿲王文王",
+      "layout": "left-middle-right",
+      "parts": [
+        {
+          "c": "王",
+          "role": "form",
+          "note": "It looks like 王 (king). It does not show the meaning today."
+        },
+        {
+          "c": "文",
+          "role": "meaning",
+          "note": "A pattern. Spots form a pattern on a surface."
+        },
+        {
+          "c": "王",
+          "role": "form",
+          "note": "The same shape as on the left. The two stand around 文."
+        }
+      ],
+      "radical": "文",
+      "rest": 8
+    },
+    {
+      "c": "掰",
+      "zy": "ㄅㄞ",
+      "py": "bāi",
+      "en": "to break apart by hand",
+      "ids": "⿲手分手",
+      "layout": "left-middle-right",
+      "parts": [
+        {
+          "c": "手",
+          "role": "meaning",
+          "note": "One hand."
+        },
+        {
+          "c": "分",
+          "role": "meaning",
+          "note": "To divide. The two hands divide one thing."
+        },
+        {
+          "c": "手",
+          "role": "meaning",
+          "note": "The other hand. Both hands pull the thing apart."
+        }
+      ],
+      "radical": "手",
+      "rest": 8
+    }
+  ],
+  "series": [
+    {
+      "sound": "青",
+      "zy": "ㄑㄧㄥ",
+      "py": "qīng",
+      "en": "blue-green",
+      "members": [
+        {
+          "c": "清",
+          "zy": "ㄑㄧㄥ",
+          "py": "qīng",
+          "en": "clear, clean",
+          "regular": true
+        },
+        {
+          "c": "晴",
+          "zy": "ㄑㄧㄥˊ",
+          "py": "qíng",
+          "en": "sunny, clear",
+          "regular": true
+        },
+        {
+          "c": "請",
+          "zy": "ㄑㄧㄥˇ",
+          "py": "qǐng",
+          "en": "please; to invite",
+          "regular": true
+        },
+        {
+          "c": "情",
+          "zy": "ㄑㄧㄥˊ",
+          "py": "qíng",
+          "en": "feeling",
+          "regular": true
+        },
+        {
+          "c": "精",
+          "zy": "ㄐㄧㄥ",
+          "py": "jīng",
+          "en": "refined; energy",
+          "regular": false
+        },
+        {
+          "c": "睛",
+          "zy": "ㄐㄧㄥ",
+          "py": "jīng",
+          "en": "eyeball",
+          "regular": false
+        },
+        {
+          "c": "猜",
+          "zy": "ㄘㄞ",
+          "py": "cāi",
+          "en": "to guess",
+          "regular": false
+        }
+      ]
+    },
+    {
+      "sound": "馬",
+      "zy": "ㄇㄚˇ",
+      "py": "mǎ",
+      "en": "horse",
+      "members": [
+        {
+          "c": "媽",
+          "zy": "ㄇㄚ",
+          "py": "mā",
+          "en": "mom",
+          "regular": true
+        },
+        {
+          "c": "碼",
+          "zy": "ㄇㄚˇ",
+          "py": "mǎ",
+          "en": "number, code",
+          "regular": true
+        },
+        {
+          "c": "罵",
+          "zy": "ㄇㄚˋ",
+          "py": "mà",
+          "en": "to scold",
+          "regular": true
+        },
+        {
+          "c": "螞",
+          "zy": "ㄇㄚˇ",
+          "py": "mǎ",
+          "en": "ant (in 螞蟻)",
+          "regular": true
+        },
+        {
+          "c": "嗎",
+          "zy": "˙ㄇㄚ",
+          "py": "ma",
+          "en": "yes-or-no question word",
+          "regular": true
+        }
+      ]
+    },
+    {
+      "sound": "巴",
+      "zy": "ㄅㄚ",
+      "py": "bā",
+      "en": "to hope for; sound part",
+      "members": [
+        {
+          "c": "爸",
+          "zy": "ㄅㄚˋ",
+          "py": "bà",
+          "en": "dad",
+          "regular": true
+        },
+        {
+          "c": "把",
+          "zy": "ㄅㄚˇ",
+          "py": "bǎ",
+          "en": "to hold; marker before an object",
+          "regular": true
+        },
+        {
+          "c": "吧",
+          "zy": "˙ㄅㄚ",
+          "py": "ba",
+          "en": "suggestion word",
+          "regular": true
+        },
+        {
+          "c": "疤",
+          "zy": "ㄅㄚ",
+          "py": "bā",
+          "en": "scar",
+          "regular": true
+        },
+        {
+          "c": "靶",
+          "zy": "ㄅㄚˇ",
+          "py": "bǎ",
+          "en": "target",
+          "regular": true
+        },
+        {
+          "c": "爬",
+          "zy": "ㄆㄚˊ",
+          "py": "pá",
+          "en": "to climb, to crawl",
+          "regular": false
+        }
+      ]
+    },
+    {
+      "sound": "包",
+      "zy": "ㄅㄠ",
+      "py": "bāo",
+      "en": "to wrap; bag",
+      "members": [
+        {
+          "c": "抱",
+          "zy": "ㄅㄠˋ",
+          "py": "bào",
+          "en": "to hug, to hold",
+          "regular": true
+        },
+        {
+          "c": "飽",
+          "zy": "ㄅㄠˇ",
+          "py": "bǎo",
+          "en": "full (after eating)",
+          "regular": true
+        },
+        {
+          "c": "胞",
+          "zy": "ㄅㄠ",
+          "py": "bāo",
+          "en": "cell (in 細胞)",
+          "regular": true
+        },
+        {
+          "c": "跑",
+          "zy": "ㄆㄠˇ",
+          "py": "pǎo",
+          "en": "to run",
+          "regular": false
+        },
+        {
+          "c": "泡",
+          "zy": "ㄆㄠˋ",
+          "py": "pào",
+          "en": "to soak; bubble",
+          "regular": false
+        },
+        {
+          "c": "炮",
+          "zy": "ㄆㄠˋ",
+          "py": "pào",
+          "en": "cannon; firecracker (in 鞭炮)",
+          "regular": false
+        },
+        {
+          "c": "袍",
+          "zy": "ㄆㄠˊ",
+          "py": "páo",
+          "en": "long robe",
+          "regular": false
+        }
+      ]
+    },
+    {
+      "sound": "方",
+      "zy": "ㄈㄤ",
+      "py": "fāng",
+      "en": "square; direction",
+      "members": [
+        {
+          "c": "房",
+          "zy": "ㄈㄤˊ",
+          "py": "fáng",
+          "en": "house, room",
+          "regular": true
+        },
+        {
+          "c": "放",
+          "zy": "ㄈㄤˋ",
+          "py": "fàng",
+          "en": "to put; to let go",
+          "regular": true
+        },
+        {
+          "c": "訪",
+          "zy": "ㄈㄤˇ",
+          "py": "fǎng",
+          "en": "to visit",
+          "regular": true
+        },
+        {
+          "c": "防",
+          "zy": "ㄈㄤˊ",
+          "py": "fáng",
+          "en": "to prevent",
+          "regular": true
+        },
+        {
+          "c": "芳",
+          "zy": "ㄈㄤ",
+          "py": "fāng",
+          "en": "fragrant",
+          "regular": true
+        },
+        {
+          "c": "仿",
+          "zy": "ㄈㄤˇ",
+          "py": "fǎng",
+          "en": "to imitate",
+          "regular": true
+        }
+      ]
+    },
+    {
+      "sound": "分",
+      "zy": "ㄈㄣ",
+      "py": "fēn",
+      "en": "to divide",
+      "members": [
+        {
+          "c": "份",
+          "zy": "ㄈㄣˋ",
+          "py": "fèn",
+          "en": "share, portion",
+          "regular": true
+        },
+        {
+          "c": "粉",
+          "zy": "ㄈㄣˇ",
+          "py": "fěn",
+          "en": "powder",
+          "regular": true
+        },
+        {
+          "c": "紛",
+          "zy": "ㄈㄣ",
+          "py": "fēn",
+          "en": "many and mixed",
+          "regular": true
+        },
+        {
+          "c": "芬",
+          "zy": "ㄈㄣ",
+          "py": "fēn",
+          "en": "fragrance",
+          "regular": true
+        },
+        {
+          "c": "盆",
+          "zy": "ㄆㄣˊ",
+          "py": "pén",
+          "en": "basin",
+          "regular": false
+        },
+        {
+          "c": "盼",
+          "zy": "ㄆㄢˋ",
+          "py": "pàn",
+          "en": "to hope for",
+          "regular": false
+        }
+      ]
+    },
+    {
+      "sound": "工",
+      "zy": "ㄍㄨㄥ",
+      "py": "gōng",
+      "en": "work",
+      "members": [
+        {
+          "c": "功",
+          "zy": "ㄍㄨㄥ",
+          "py": "gōng",
+          "en": "effort; achievement",
+          "regular": true
+        },
+        {
+          "c": "攻",
+          "zy": "ㄍㄨㄥ",
+          "py": "gōng",
+          "en": "to attack",
+          "regular": true
+        },
+        {
+          "c": "貢",
+          "zy": "ㄍㄨㄥˋ",
+          "py": "gòng",
+          "en": "to contribute (in 貢獻)",
+          "regular": true
+        },
+        {
+          "c": "紅",
+          "zy": "ㄏㄨㄥˊ",
+          "py": "hóng",
+          "en": "red",
+          "regular": false
+        },
+        {
+          "c": "江",
+          "zy": "ㄐㄧㄤ",
+          "py": "jiāng",
+          "en": "large river",
+          "regular": false
+        },
+        {
+          "c": "空",
+          "zy": "ㄎㄨㄥ",
+          "py": "kōng",
+          "en": "empty; air",
+          "regular": false
+        },
+        {
+          "c": "項",
+          "zy": "ㄒㄧㄤˋ",
+          "py": "xiàng",
+          "en": "item",
+          "regular": false
+        }
+      ]
+    },
+    {
+      "sound": "同",
+      "zy": "ㄊㄨㄥˊ",
+      "py": "tóng",
+      "en": "same",
+      "members": [
+        {
+          "c": "銅",
+          "zy": "ㄊㄨㄥˊ",
+          "py": "tóng",
+          "en": "copper",
+          "regular": true
+        },
+        {
+          "c": "筒",
+          "zy": "ㄊㄨㄥˇ",
+          "py": "tǒng",
+          "en": "tube",
+          "regular": true
+        },
+        {
+          "c": "桐",
+          "zy": "ㄊㄨㄥˊ",
+          "py": "tóng",
+          "en": "a kind of tree",
+          "regular": true
+        },
+        {
+          "c": "茼",
+          "zy": "ㄊㄨㄥˊ",
+          "py": "tóng",
+          "en": "a leafy vegetable (in 茼蒿)",
+          "regular": true
+        },
+        {
+          "c": "洞",
+          "zy": "ㄉㄨㄥˋ",
+          "py": "dòng",
+          "en": "hole, cave",
+          "regular": false
+        }
+      ]
+    },
+    {
+      "sound": "寺",
+      "zy": "ㄙˋ",
+      "py": "sì",
+      "en": "temple",
+      "members": [
+        {
+          "c": "時",
+          "zy": "ㄕˊ",
+          "py": "shí",
+          "en": "time",
+          "regular": false
+        },
+        {
+          "c": "詩",
+          "zy": "ㄕ",
+          "py": "shī",
+          "en": "poem",
+          "regular": false
+        },
+        {
+          "c": "持",
+          "zy": "ㄔˊ",
+          "py": "chí",
+          "en": "to hold, to keep up",
+          "regular": false
+        },
+        {
+          "c": "侍",
+          "zy": "ㄕˋ",
+          "py": "shì",
+          "en": "to serve",
+          "regular": false
+        },
+        {
+          "c": "待",
+          "zy": "ㄉㄞˋ",
+          "py": "dài",
+          "en": "to wait; to treat",
+          "regular": false
+        },
+        {
+          "c": "特",
+          "zy": "ㄊㄜˋ",
+          "py": "tè",
+          "en": "special",
+          "regular": false
+        }
+      ]
+    },
+    {
+      "sound": "交",
+      "zy": "ㄐㄧㄠ",
+      "py": "jiāo",
+      "en": "to cross; to hand over",
+      "members": [
+        {
+          "c": "餃",
+          "zy": "ㄐㄧㄠˇ",
+          "py": "jiǎo",
+          "en": "dumpling",
+          "regular": true
+        },
+        {
+          "c": "較",
+          "zy": "ㄐㄧㄠˋ",
+          "py": "jiào",
+          "en": "to compare",
+          "regular": true
+        },
+        {
+          "c": "郊",
+          "zy": "ㄐㄧㄠ",
+          "py": "jiāo",
+          "en": "outskirts",
+          "regular": true
+        },
+        {
+          "c": "絞",
+          "zy": "ㄐㄧㄠˇ",
+          "py": "jiǎo",
+          "en": "to twist",
+          "regular": true
+        },
+        {
+          "c": "校",
+          "zy": "ㄒㄧㄠˋ",
+          "py": "xiào",
+          "en": "school",
+          "regular": false
+        },
+        {
+          "c": "效",
+          "zy": "ㄒㄧㄠˋ",
+          "py": "xiào",
+          "en": "effect",
+          "regular": false
+        },
+        {
+          "c": "咬",
+          "zy": "ㄧㄠˇ",
+          "py": "yǎo",
+          "en": "to bite",
+          "regular": false
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "part": "氵",
+      "en": "water",
+      "members": [
+        {
+          "w": "河",
+          "zy": "ㄏㄜˊ",
+          "py": "hé",
+          "en": "river",
+          "pos": "noun"
+        },
+        {
+          "w": "海",
+          "zy": "ㄏㄞˇ",
+          "py": "hǎi",
+          "en": "sea",
+          "pos": "noun"
+        },
+        {
+          "w": "湖",
+          "zy": "ㄏㄨˊ",
+          "py": "hú",
+          "en": "lake",
+          "pos": "noun"
+        },
+        {
+          "w": "洗",
+          "zy": "ㄒㄧˇ",
+          "py": "xǐ",
+          "en": "to wash",
+          "pos": "verb"
+        },
+        {
+          "w": "游",
+          "zy": "ㄧㄡˊ",
+          "py": "yóu",
+          "en": "to swim",
+          "pos": "verb"
+        },
+        {
+          "w": "湯",
+          "zy": "ㄊㄤ",
+          "py": "tāng",
+          "en": "soup",
+          "pos": "noun"
+        },
+        {
+          "w": "流",
+          "zy": "ㄌㄧㄡˊ",
+          "py": "liú",
+          "en": "to flow",
+          "pos": "verb"
+        },
+        {
+          "w": "汗",
+          "zy": "ㄏㄢˋ",
+          "py": "hàn",
+          "en": "sweat",
+          "pos": "noun"
+        }
+      ]
+    },
+    {
+      "part": "言",
+      "en": "speech",
+      "members": [
+        {
+          "w": "說",
+          "zy": "ㄕㄨㄛ",
+          "py": "shuō",
+          "en": "to say",
+          "pos": "verb"
+        },
+        {
+          "w": "話",
+          "zy": "ㄏㄨㄚˋ",
+          "py": "huà",
+          "en": "speech, words",
+          "pos": "noun"
+        },
+        {
+          "w": "語",
+          "zy": "ㄩˇ",
+          "py": "yǔ",
+          "en": "language",
+          "pos": "noun"
+        },
+        {
+          "w": "讀",
+          "zy": "ㄉㄨˊ",
+          "py": "dú",
+          "en": "to read",
+          "pos": "verb"
+        },
+        {
+          "w": "談",
+          "zy": "ㄊㄢˊ",
+          "py": "tán",
+          "en": "to talk about",
+          "pos": "verb"
+        },
+        {
+          "w": "訴",
+          "zy": "ㄙㄨˋ",
+          "py": "sù",
+          "en": "to tell (in 告訴)",
+          "pos": "verb"
+        },
+        {
+          "w": "請",
+          "zy": "ㄑㄧㄥˇ",
+          "py": "qǐng",
+          "en": "please; to invite",
+          "pos": "verb"
+        },
+        {
+          "w": "謝",
+          "zy": "ㄒㄧㄝˋ",
+          "py": "xiè",
+          "en": "to thank",
+          "pos": "verb"
+        }
+      ]
+    },
+    {
+      "part": "心",
+      "en": "heart, mind (忄 on the left side)",
+      "members": [
+        {
+          "w": "想",
+          "zy": "ㄒㄧㄤˇ",
+          "py": "xiǎng",
+          "en": "to think; to want",
+          "pos": "auxiliary"
+        },
+        {
+          "w": "忘",
+          "zy": "ㄨㄤˋ",
+          "py": "wàng",
+          "en": "to forget",
+          "pos": "verb"
+        },
+        {
+          "w": "急",
+          "zy": "ㄐㄧˊ",
+          "py": "jí",
+          "en": "anxious, in a hurry",
+          "pos": "adjective"
+        },
+        {
+          "w": "感",
+          "zy": "ㄍㄢˇ",
+          "py": "gǎn",
+          "en": "to feel",
+          "pos": "verb"
+        },
+        {
+          "w": "意",
+          "zy": "ㄧˋ",
+          "py": "yì",
+          "en": "meaning; idea",
+          "pos": "noun"
+        },
+        {
+          "w": "怕",
+          "zy": "ㄆㄚˋ",
+          "py": "pà",
+          "en": "to be afraid",
+          "pos": "verb"
+        },
+        {
+          "w": "情",
+          "zy": "ㄑㄧㄥˊ",
+          "py": "qíng",
+          "en": "feeling",
+          "pos": "noun"
+        },
+        {
+          "w": "懂",
+          "zy": "ㄉㄨㄥˇ",
+          "py": "dǒng",
+          "en": "to understand",
+          "pos": "verb"
+        }
+      ]
+    },
+    {
+      "part": "扌",
+      "en": "hand",
+      "members": [
+        {
+          "w": "打",
+          "zy": "ㄉㄚˇ",
+          "py": "dǎ",
+          "en": "to hit",
+          "pos": "verb"
+        },
+        {
+          "w": "提",
+          "zy": "ㄊㄧˊ",
+          "py": "tí",
+          "en": "to lift, to carry",
+          "pos": "verb"
+        },
+        {
+          "w": "拍",
+          "zy": "ㄆㄞ",
+          "py": "pāi",
+          "en": "to pat; to take a photo",
+          "pos": "verb"
+        },
+        {
+          "w": "推",
+          "zy": "ㄊㄨㄟ",
+          "py": "tuī",
+          "en": "to push",
+          "pos": "verb"
+        },
+        {
+          "w": "抱",
+          "zy": "ㄅㄠˋ",
+          "py": "bào",
+          "en": "to hug, to hold",
+          "pos": "verb"
+        },
+        {
+          "w": "搬",
+          "zy": "ㄅㄢ",
+          "py": "bān",
+          "en": "to move something heavy",
+          "pos": "verb"
+        },
+        {
+          "w": "掃",
+          "zy": "ㄙㄠˇ",
+          "py": "sǎo",
+          "en": "to sweep",
+          "pos": "verb"
+        },
+        {
+          "w": "拉",
+          "zy": "ㄌㄚ",
+          "py": "lā",
+          "en": "to pull",
+          "pos": "verb"
+        }
+      ]
+    },
+    {
+      "part": "木",
+      "en": "tree, wood",
+      "members": [
+        {
+          "w": "樹",
+          "zy": "ㄕㄨˋ",
+          "py": "shù",
+          "en": "tree",
+          "pos": "noun"
+        },
+        {
+          "w": "林",
+          "zy": "ㄌㄧㄣˊ",
+          "py": "lín",
+          "en": "woods",
+          "pos": "noun"
+        },
+        {
+          "w": "椅",
+          "zy": "ㄧˇ",
+          "py": "yǐ",
+          "en": "chair",
+          "pos": "noun"
+        },
+        {
+          "w": "桌",
+          "zy": "ㄓㄨㄛ",
+          "py": "zhuō",
+          "en": "table",
+          "pos": "noun"
+        },
+        {
+          "w": "板",
+          "zy": "ㄅㄢˇ",
+          "py": "bǎn",
+          "en": "board",
+          "pos": "noun"
+        },
+        {
+          "w": "橋",
+          "zy": "ㄑㄧㄠˊ",
+          "py": "qiáo",
+          "en": "bridge",
+          "pos": "noun"
+        },
+        {
+          "w": "枝",
+          "zy": "ㄓ",
+          "py": "zhī",
+          "en": "branch",
+          "pos": "noun"
+        },
+        {
+          "w": "根",
+          "zy": "ㄍㄣ",
+          "py": "gēn",
+          "en": "root",
+          "pos": "noun"
+        }
+      ]
+    },
+    {
+      "part": "艹",
+      "en": "plants",
+      "members": [
+        {
+          "w": "花",
+          "zy": "ㄏㄨㄚ",
+          "py": "huā",
+          "en": "flower",
+          "pos": "noun"
+        },
+        {
+          "w": "草",
+          "zy": "ㄘㄠˇ",
+          "py": "cǎo",
+          "en": "grass",
+          "pos": "noun"
+        },
+        {
+          "w": "苗",
+          "zy": "ㄇㄧㄠˊ",
+          "py": "miáo",
+          "en": "young plant",
+          "pos": "noun"
+        },
+        {
+          "w": "芽",
+          "zy": "ㄧㄚˊ",
+          "py": "yá",
+          "en": "sprout",
+          "pos": "noun"
+        },
+        {
+          "w": "蒜",
+          "zy": "ㄙㄨㄢˋ",
+          "py": "suàn",
+          "en": "garlic",
+          "pos": "noun"
+        },
+        {
+          "w": "薑",
+          "zy": "ㄐㄧㄤ",
+          "py": "jiāng",
+          "en": "ginger",
+          "pos": "noun"
+        },
+        {
+          "w": "蕉",
+          "zy": "ㄐㄧㄠ",
+          "py": "jiāo",
+          "en": "banana (in 香蕉)",
+          "pos": "noun"
+        },
+        {
+          "w": "蘋",
+          "zy": "ㄆㄧㄥˊ",
+          "py": "píng",
+          "en": "apple (in 蘋果)",
+          "pos": "noun"
+        }
+      ]
+    },
+    {
+      "part": "口",
+      "en": "mouth",
+      "members": [
+        {
+          "w": "吃",
+          "zy": "ㄔ",
+          "py": "chī",
+          "en": "to eat",
+          "pos": "verb"
+        },
+        {
+          "w": "喝",
+          "zy": "ㄏㄜ",
+          "py": "hē",
+          "en": "to drink",
+          "pos": "verb"
+        },
+        {
+          "w": "唱",
+          "zy": "ㄔㄤˋ",
+          "py": "chàng",
+          "en": "to sing",
+          "pos": "verb"
+        },
+        {
+          "w": "叫",
+          "zy": "ㄐㄧㄠˋ",
+          "py": "jiào",
+          "en": "to call, to shout",
+          "pos": "verb"
+        },
+        {
+          "w": "吹",
+          "zy": "ㄔㄨㄟ",
+          "py": "chuī",
+          "en": "to blow",
+          "pos": "verb"
+        },
+        {
+          "w": "咬",
+          "zy": "ㄧㄠˇ",
+          "py": "yǎo",
+          "en": "to bite",
+          "pos": "verb"
+        },
+        {
+          "w": "問",
+          "zy": "ㄨㄣˋ",
+          "py": "wèn",
+          "en": "to ask",
+          "pos": "verb"
+        },
+        {
+          "w": "味",
+          "zy": "ㄨㄟˋ",
+          "py": "wèi",
+          "en": "taste, smell",
+          "pos": "noun"
+        }
+      ]
+    },
+    {
+      "part": "女",
+      "en": "woman, female family members",
+      "members": [
+        {
+          "w": "媽",
+          "zy": "ㄇㄚ",
+          "py": "mā",
+          "en": "mom",
+          "pos": "noun"
+        },
+        {
+          "w": "姐",
+          "zy": "ㄐㄧㄝˇ",
+          "py": "jiě",
+          "en": "older sister",
+          "pos": "noun"
+        },
+        {
+          "w": "妹",
+          "zy": "ㄇㄟˋ",
+          "py": "mèi",
+          "en": "younger sister",
+          "pos": "noun"
+        },
+        {
+          "w": "奶",
+          "zy": "ㄋㄞˇ",
+          "py": "nǎi",
+          "en": "milk; grandmother (in 奶奶)",
+          "pos": "noun"
+        },
+        {
+          "w": "姑",
+          "zy": "ㄍㄨ",
+          "py": "gū",
+          "en": "father's sister",
+          "pos": "noun"
+        },
+        {
+          "w": "姨",
+          "zy": "ㄧˊ",
+          "py": "yí",
+          "en": "mother's sister",
+          "pos": "noun"
+        },
+        {
+          "w": "婆",
+          "zy": "ㄆㄛˊ",
+          "py": "pó",
+          "en": "grandmother (in 外婆)",
+          "pos": "noun"
+        },
+        {
+          "w": "她",
+          "zy": "ㄊㄚ",
+          "py": "tā",
+          "en": "she, her",
+          "pos": "pronoun"
+        }
+      ]
+    },
+    {
+      "part": "食",
+      "en": "food (飠 on the left side)",
+      "members": [
+        {
+          "w": "飯",
+          "zy": "ㄈㄢˋ",
+          "py": "fàn",
+          "en": "cooked rice; meal",
+          "pos": "noun"
+        },
+        {
+          "w": "餓",
+          "zy": "ㄜˋ",
+          "py": "è",
+          "en": "hungry",
+          "pos": "adjective"
+        },
+        {
+          "w": "飽",
+          "zy": "ㄅㄠˇ",
+          "py": "bǎo",
+          "en": "full (after eating)",
+          "pos": "adjective"
+        },
+        {
+          "w": "餃",
+          "zy": "ㄐㄧㄠˇ",
+          "py": "jiǎo",
+          "en": "dumpling",
+          "pos": "noun"
+        },
+        {
+          "w": "餅",
+          "zy": "ㄅㄧㄥˇ",
+          "py": "bǐng",
+          "en": "flat round cake",
+          "pos": "noun"
+        },
+        {
+          "w": "飲",
+          "zy": "ㄧㄣˇ",
+          "py": "yǐn",
+          "en": "to drink (in 飲料)",
+          "pos": "verb"
+        },
+        {
+          "w": "餐",
+          "zy": "ㄘㄢ",
+          "py": "cān",
+          "en": "meal",
+          "pos": "noun"
+        },
+        {
+          "w": "餵",
+          "zy": "ㄨㄟˋ",
+          "py": "wèi",
+          "en": "to feed",
+          "pos": "verb"
+        }
+      ]
+    }
+  ],
+  "lookalikes": [
+    {
+      "members": [
+        {
+          "c": "未",
+          "zy": "ㄨㄟˋ",
+          "py": "wèi",
+          "en": "not yet",
+          "tip": "Look at the two horizontal lines. The top one is shorter."
+        },
+        {
+          "c": "末",
+          "zy": "ㄇㄛˋ",
+          "py": "mò",
+          "en": "end",
+          "tip": "Look at the two horizontal lines. The top one is longer."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "己",
+          "zy": "ㄐㄧˇ",
+          "py": "jǐ",
+          "en": "self",
+          "tip": "Look at the left side. It is fully open, and the last stroke starts at the middle line."
+        },
+        {
+          "c": "已",
+          "zy": "ㄧˇ",
+          "py": "yǐ",
+          "en": "already",
+          "tip": "Look at the left side. It is half closed, because the last stroke starts a little above the middle line."
+        },
+        {
+          "c": "巳",
+          "zy": "ㄙˋ",
+          "py": "sì",
+          "en": "sixth of the twelve Earthly Branches",
+          "tip": "Look at the left side. It is closed, because the last stroke starts at the top line."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "買",
+          "zy": "ㄇㄞˇ",
+          "py": "mǎi",
+          "en": "to buy",
+          "tip": "Look at the top. The character starts with 罒, and nothing is above it."
+        },
+        {
+          "c": "賣",
+          "zy": "ㄇㄞˋ",
+          "py": "mài",
+          "en": "to sell",
+          "tip": "Look at the top. 士 is written above 罒."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "土",
+          "zy": "ㄊㄨˇ",
+          "py": "tǔ",
+          "en": "earth, soil",
+          "tip": "Look at the two horizontal lines. The bottom one is longer."
+        },
+        {
+          "c": "士",
+          "zy": "ㄕˋ",
+          "py": "shì",
+          "en": "soldier; trained person",
+          "tip": "Look at the two horizontal lines. The top one is longer."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "人",
+          "zy": "ㄖㄣˊ",
+          "py": "rén",
+          "en": "person",
+          "tip": "Look at the top. The left stroke is higher, and the right stroke starts partway down it."
+        },
+        {
+          "c": "入",
+          "zy": "ㄖㄨˋ",
+          "py": "rù",
+          "en": "to enter",
+          "tip": "Look at the top. The right stroke is higher, and the left stroke starts below its top."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "日",
+          "zy": "ㄖˋ",
+          "py": "rì",
+          "en": "sun, day",
+          "tip": "Look at the whole shape. It is taller than it is wide."
+        },
+        {
+          "c": "曰",
+          "zy": "ㄩㄝ",
+          "py": "yuē",
+          "en": "to say (old written word)",
+          "tip": "Look at the whole shape. It is wider than it is tall."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "大",
+          "zy": "ㄉㄚˋ",
+          "py": "dà",
+          "en": "big",
+          "tip": "Look for a dot. There is none."
+        },
+        {
+          "c": "太",
+          "zy": "ㄊㄞˋ",
+          "py": "tài",
+          "en": "too, excessively",
+          "tip": "Look for a dot. It is at the bottom, between the two legs."
+        },
+        {
+          "c": "犬",
+          "zy": "ㄑㄩㄢˇ",
+          "py": "quǎn",
+          "en": "dog",
+          "tip": "Look for a dot. It is at the top right."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "午",
+          "zy": "ㄨˇ",
+          "py": "wǔ",
+          "en": "noon",
+          "tip": "Look at the vertical line. It stops at the long horizontal line and does not go above it."
+        },
+        {
+          "c": "牛",
+          "zy": "ㄋㄧㄡˊ",
+          "py": "niú",
+          "en": "ox, cow",
+          "tip": "Look at the vertical line. It goes up past the long horizontal line."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "干",
+          "zy": "ㄍㄢ",
+          "py": "gān",
+          "en": "to interfere (in 干擾)",
+          "tip": "Look at the top stroke. It is a level horizontal line."
+        },
+        {
+          "c": "千",
+          "zy": "ㄑㄧㄢ",
+          "py": "qiān",
+          "en": "thousand",
+          "tip": "Look at the top stroke. It is short and slants down to the left."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "問",
+          "zy": "ㄨㄣˋ",
+          "py": "wèn",
+          "en": "to ask",
+          "tip": "Look inside the gate. The part there is 口, an empty box."
+        },
+        {
+          "c": "間",
+          "zy": "ㄐㄧㄢ",
+          "py": "jiān",
+          "en": "between; room",
+          "tip": "Look inside the gate. The part there is 日, a box with a line inside it."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "晴",
+          "zy": "ㄑㄧㄥˊ",
+          "py": "qíng",
+          "en": "sunny, clear",
+          "tip": "Look at the left side. It is 日, with one line inside the box."
+        },
+        {
+          "c": "睛",
+          "zy": "ㄐㄧㄥ",
+          "py": "jīng",
+          "en": "eyeball",
+          "tip": "Look at the left side. It is 目, with two lines inside the box."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "找",
+          "zy": "ㄓㄠˇ",
+          "py": "zhǎo",
+          "en": "to look for",
+          "tip": "Look at the middle. There is a gap between 扌 on the left and 戈 on the right."
+        },
+        {
+          "c": "我",
+          "zy": "ㄨㄛˇ",
+          "py": "wǒ",
+          "en": "I, me",
+          "tip": "Look at the middle. One long horizontal line joins the left and right sides."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "住",
+          "zy": "ㄓㄨˋ",
+          "py": "zhù",
+          "en": "to live, to stay",
+          "tip": "Look at the left side. It is 亻, with one slanting stroke at the top."
+        },
+        {
+          "c": "往",
+          "zy": "ㄨㄤˇ",
+          "py": "wǎng",
+          "en": "toward",
+          "tip": "Look at the left side. It is 彳, with two slanting strokes at the top."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "處",
+          "zy": "ㄔㄨˋ",
+          "py": "chù",
+          "en": "place",
+          "tip": "Look below the top part 虍. There are two parts side by side, 夂 and 几."
+        },
+        {
+          "c": "虎",
+          "zy": "ㄏㄨˇ",
+          "py": "hǔ",
+          "en": "tiger",
+          "tip": "Look below the top part 虍. There is only 儿, two strokes like legs."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "綠",
+          "zy": "ㄌㄩˋ",
+          "py": "lǜ",
+          "en": "green",
+          "tip": "Look at the lower right. A vertical stroke with a hook is in the middle, with two short strokes on each side, as in 水."
+        },
+        {
+          "c": "緣",
+          "zy": "ㄩㄢˊ",
+          "py": "yuán",
+          "en": "edge (in 邊緣)",
+          "tip": "Look at the lower right. A curved stroke has short strokes slanting down to the left, as in 豕."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "王",
+          "zy": "ㄨㄤˊ",
+          "py": "wáng",
+          "en": "king",
+          "tip": "Look for a dot. There is none."
+        },
+        {
+          "c": "玉",
+          "zy": "ㄩˋ",
+          "py": "yù",
+          "en": "jade",
+          "tip": "Look for a dot. It is at the lower right, next to the bottom line."
+        },
+        {
+          "c": "主",
+          "zy": "ㄓㄨˇ",
+          "py": "zhǔ",
+          "en": "main; host",
+          "tip": "Look for a dot. It is at the top, above the first line."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "刀",
+          "zy": "ㄉㄠ",
+          "py": "dāo",
+          "en": "knife",
+          "tip": "Look at the top. The slanting stroke starts at the top line and does not go above it."
+        },
+        {
+          "c": "力",
+          "zy": "ㄌㄧˋ",
+          "py": "lì",
+          "en": "strength",
+          "tip": "Look at the top. The slanting stroke goes up past the top line."
+        }
+      ]
+    },
+    {
+      "members": [
+        {
+          "c": "喝",
+          "zy": "ㄏㄜ",
+          "py": "hē",
+          "en": "to drink",
+          "tip": "Look at the left side. It is 口. People drink with the mouth."
+        },
+        {
+          "c": "渴",
+          "zy": "ㄎㄜˇ",
+          "py": "kě",
+          "en": "thirsty",
+          "tip": "Look at the left side. It is 氵. A thirsty person needs water."
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "w": "早安",
+      "zy": "ㄗㄠˇ ㄢ",
+      "py": "zǎo ān",
+      "en": "good morning",
+      "pos": "phrase"
+    },
+    {
+      "w": "您好",
+      "zy": "ㄋㄧㄣˊ ㄏㄠˇ",
+      "py": "nín hǎo",
+      "en": "hello (polite)",
+      "pos": "phrase"
+    },
+    {
+      "w": "請問",
+      "zy": "ㄑㄧㄥˇ ㄨㄣˋ",
+      "py": "qǐng wèn",
+      "en": "excuse me (before a question)",
+      "pos": "phrase"
+    },
+    {
+      "w": "名字",
+      "zy": "ㄇㄧㄥˊ ˙ㄗ",
+      "py": "míng zi",
+      "en": "name",
+      "pos": "noun",
+      "mw": [
+        "個"
+      ]
+    },
+    {
+      "w": "姓名",
+      "zy": "ㄒㄧㄥˋ ㄇㄧㄥˊ",
+      "py": "xìng míng",
+      "en": "full name",
+      "pos": "noun"
+    },
+    {
+      "w": "國家",
+      "zy": "ㄍㄨㄛˊ ㄐㄧㄚ",
+      "py": "guó jiā",
+      "en": "country",
+      "pos": "noun"
+    },
+    {
+      "w": "國語",
+      "zy": "ㄍㄨㄛˊ ㄩˇ",
+      "py": "guó yǔ",
+      "en": "Mandarin Chinese, as it is called in Taiwan",
+      "pos": "noun"
+    },
+    {
+      "w": "說話",
+      "zy": "ㄕㄨㄛ ㄏㄨㄚˋ",
+      "py": "shuō huà",
+      "en": "to speak, to talk",
+      "pos": "verb"
+    },
+    {
+      "w": "說明",
+      "zy": "ㄕㄨㄛ ㄇㄧㄥˊ",
+      "py": "shuō míng",
+      "en": "to explain",
+      "pos": "verb"
+    },
+    {
+      "w": "記住",
+      "zy": "ㄐㄧˋ ㄓㄨˋ",
+      "py": "jì zhù",
+      "en": "to remember, to keep in mind",
+      "pos": "verb"
+    },
+    {
+      "w": "時間",
+      "zy": "ㄕˊ ㄐㄧㄢ",
+      "py": "shí jiān",
+      "en": "time",
+      "pos": "noun",
+      "mw": [
+        "段"
+      ]
+    },
+    {
+      "w": "房間",
+      "zy": "ㄈㄤˊ ㄐㄧㄢ",
+      "py": "fáng jiān",
+      "en": "room",
+      "pos": "noun",
+      "mw": [
+        "個",
+        "間"
+      ]
+    },
+    {
+      "w": "空間",
+      "zy": "ㄎㄨㄥ ㄐㄧㄢ",
+      "py": "kōng jiān",
+      "en": "space, room",
+      "pos": "noun"
+    },
+    {
+      "w": "座位",
+      "zy": "ㄗㄨㄛˋ ㄨㄟˋ",
+      "py": "zuò wèi",
+      "en": "seat",
+      "pos": "noun"
+    },
+    {
+      "w": "花園",
+      "zy": "ㄏㄨㄚ ㄩㄢˊ",
+      "py": "huā yuán",
+      "en": "garden",
+      "pos": "noun"
+    },
+    {
+      "w": "茶園",
+      "zy": "ㄔㄚˊ ㄩㄢˊ",
+      "py": "chá yuán",
+      "en": "tea farm",
+      "pos": "noun"
+    },
+    {
+      "w": "校園",
+      "zy": "ㄒㄧㄠˋ ㄩㄢˊ",
+      "py": "xiào yuán",
+      "en": "school grounds, campus",
+      "pos": "noun"
+    },
+    {
+      "w": "回家",
+      "zy": "ㄏㄨㄟˊ ㄐㄧㄚ",
+      "py": "huí jiā",
+      "en": "to go home",
+      "pos": "verb"
+    },
+    {
+      "w": "請客",
+      "zy": "ㄑㄧㄥˇ ㄎㄜˋ",
+      "py": "qǐng kè",
+      "en": "to pay for other people's meal",
+      "pos": "verb"
+    },
+    {
+      "w": "回答",
+      "zy": "ㄏㄨㄟˊ ㄉㄚˊ",
+      "py": "huí dá",
+      "en": "to answer",
+      "pos": "verb"
+    },
+    {
+      "w": "吃飯",
+      "zy": "ㄔ ㄈㄢˋ",
+      "py": "chī fàn",
+      "en": "to have a meal",
+      "pos": "verb"
+    },
+    {
+      "w": "買菜",
+      "zy": "ㄇㄞˇ ㄘㄞˋ",
+      "py": "mǎi cài",
+      "en": "to shop for groceries",
+      "pos": "verb"
+    },
+    {
+      "w": "香菜",
+      "zy": "ㄒㄧㄤ ㄘㄞˋ",
+      "py": "xiāng cài",
+      "en": "cilantro",
+      "pos": "noun"
+    },
+    {
+      "w": "紅茶",
+      "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+      "py": "hóng chá",
+      "en": "black tea",
+      "pos": "noun"
+    },
+    {
+      "w": "好吃",
+      "zy": "ㄏㄠˇ ㄔ",
+      "py": "hǎo chī",
+      "en": "tasty (food)",
+      "pos": "adjective"
+    },
+    {
+      "w": "好喝",
+      "zy": "ㄏㄠˇ ㄏㄜ",
+      "py": "hǎo hē",
+      "en": "tasty (drink)",
+      "pos": "adjective"
+    },
+    {
+      "w": "好玩",
+      "zy": "ㄏㄠˇ ㄨㄢˊ",
+      "py": "hǎo wán",
+      "en": "fun",
+      "pos": "adjective"
+    },
+    {
+      "w": "飯店",
+      "zy": "ㄈㄢˋ ㄉㄧㄢˋ",
+      "py": "fàn diàn",
+      "en": "hotel",
+      "pos": "noun"
+    },
+    {
+      "w": "花店",
+      "zy": "ㄏㄨㄚ ㄉㄧㄢˋ",
+      "py": "huā diàn",
+      "en": "flower shop",
+      "pos": "noun"
+    },
+    {
+      "w": "起床",
+      "zy": "ㄑㄧˇ ㄔㄨㄤˊ",
+      "py": "qǐ chuáng",
+      "en": "to get out of bed",
+      "pos": "verb"
+    },
+    {
+      "w": "住院",
+      "zy": "ㄓㄨˋ ㄩㄢˋ",
+      "py": "zhù yuàn",
+      "en": "to stay in the hospital",
+      "pos": "verb"
+    },
+    {
+      "w": "道路",
+      "zy": "ㄉㄠˋ ㄌㄨˋ",
+      "py": "dào lù",
+      "en": "road",
+      "pos": "noun"
+    },
+    {
+      "w": "街道",
+      "zy": "ㄐㄧㄝ ㄉㄠˋ",
+      "py": "jiē dào",
+      "en": "street",
+      "pos": "noun"
+    },
+    {
+      "w": "跑道",
+      "zy": "ㄆㄠˇ ㄉㄠˋ",
+      "py": "pǎo dào",
+      "en": "running track; runway",
+      "pos": "noun"
+    },
+    {
+      "w": "問路",
+      "zy": "ㄨㄣˋ ㄌㄨˋ",
+      "py": "wèn lù",
+      "en": "to ask for directions",
+      "pos": "verb"
+    },
+    {
+      "w": "迷路",
+      "zy": "ㄇㄧˊ ㄌㄨˋ",
+      "py": "mí lù",
+      "en": "to lose one's way",
+      "pos": "verb"
+    },
+    {
+      "w": "花草",
+      "zy": "ㄏㄨㄚ ㄘㄠˇ",
+      "py": "huā cǎo",
+      "en": "flowers and other plants",
+      "pos": "noun"
+    },
+    {
+      "w": "草地",
+      "zy": "ㄘㄠˇ ㄉㄧˋ",
+      "py": "cǎo dì",
+      "en": "lawn, grassy ground",
+      "pos": "noun"
+    },
+    {
+      "w": "忘記",
+      "zy": "ㄨㄤˋ ㄐㄧˋ",
+      "py": "wàng jì",
+      "en": "to forget",
+      "pos": "verb"
+    },
+    {
+      "w": "森林",
+      "zy": "ㄙㄣ ㄌㄧㄣˊ",
+      "py": "sēn lín",
+      "en": "forest",
+      "pos": "noun"
+    },
+    {
+      "w": "打球",
+      "zy": "ㄉㄚˇ ㄑㄧㄡˊ",
+      "py": "dǎ qiú",
+      "en": "to play a ball game",
+      "pos": "verb"
+    },
+    {
+      "w": "氣球",
+      "zy": "ㄑㄧˋ ㄑㄧㄡˊ",
+      "py": "qì qiú",
+      "en": "balloon",
+      "pos": "noun"
+    },
+    {
+      "w": "地球",
+      "zy": "ㄉㄧˋ ㄑㄧㄡˊ",
+      "py": "dì qiú",
+      "en": "the Earth",
+      "pos": "noun"
+    },
+    {
+      "w": "空氣",
+      "zy": "ㄎㄨㄥ ㄑㄧˋ",
+      "py": "kōng qì",
+      "en": "air",
+      "pos": "noun"
+    },
+    {
+      "w": "運氣",
+      "zy": "ㄩㄣˋ ㄑㄧˋ",
+      "py": "yùn qì",
+      "en": "luck",
+      "pos": "noun"
+    }
+  ]
+}

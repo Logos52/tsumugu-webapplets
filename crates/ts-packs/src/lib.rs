@@ -1311,10 +1311,8 @@ mod tests {
 
     #[test]
     fn sentence_accepts_listed_orders_only() {
-        let s: Sentence = serde_json::from_str(
-            r#"{"id":"x","t":["我","明天","去","。"],"en":"","level":1,"orders":[[1,0,2]],"blank":[1]}"#,
-        )
-        .unwrap();
+        let s: Sentence =
+            serde_json::from_str(r#"{"id":"x","t":["我","明天","去","。"],"en":"","level":1,"orders":[[1,0,2]],"blank":[1]}"#).unwrap();
         let o = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
         assert!(s.accepts(&o(&["我", "明天", "去"])));
         assert!(s.accepts(&o(&["明天", "我", "去"])));

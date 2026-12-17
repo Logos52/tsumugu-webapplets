@@ -1,0 +1,934 @@
+{
+  "version": 1,
+  "verbs": [
+    {
+      "v": "打",
+      "en": "to make (a call), play (a ball game), type; to hit",
+      "objects": [
+        {
+          "w": "電話",
+          "en": "phone call",
+          "phrase_en": "to make a phone call",
+          "split": {
+            "t": [
+              {
+                "w": "打",
+                "r": "verb",
+                "en": "make"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "一",
+                "r": "number"
+              },
+              {
+                "w": "通",
+                "r": "measure"
+              },
+              {
+                "w": "電話",
+                "r": "object",
+                "en": "phone call"
+              }
+            ],
+            "en": "made a phone call"
+          }
+        },
+        {
+          "w": "籃球",
+          "en": "basketball",
+          "phrase_en": "to play basketball"
+        },
+        {
+          "w": "字",
+          "en": "characters, text",
+          "phrase_en": "to type"
+        },
+        {
+          "w": "針",
+          "en": "injection",
+          "phrase_en": "to get or give an injection",
+          "split": {
+            "t": [
+              {
+                "w": "打",
+                "r": "verb",
+                "en": "get"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "兩",
+                "r": "number"
+              },
+              {
+                "w": "次",
+                "r": "measure"
+              },
+              {
+                "w": "針",
+                "r": "object",
+                "en": "injection"
+              }
+            ],
+            "en": "got an injection twice"
+          }
+        },
+        {
+          "w": "招呼",
+          "en": "greeting",
+          "phrase_en": "to say hello to someone",
+          "split": {
+            "t": [
+              {
+                "w": "打",
+                "r": "verb",
+                "en": "give"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "一",
+                "r": "number"
+              },
+              {
+                "w": "個",
+                "r": "measure"
+              },
+              {
+                "w": "招呼",
+                "r": "object"
+              }
+            ],
+            "en": "said hello"
+          }
+        }
+      ],
+      "why_not": "打 goes with calls, ball games played with the hands, typing, injections and greetings. The pairs are fixed, so learn each one with its noun. With other nouns 打 usually means to hit.",
+      "wrong": {
+        "信": "You type text with 打字. A letter takes 寫, even when you write it on a computer.",
+        "門": "To knock on a door, say 敲門. To open it, say 開門.",
+        "音樂": "打 is for ball games and not for music. To hear music, say 聽音樂.",
+        "功課": "Homework takes 寫 or 做, also when you type it.",
+        "車": "In Taiwan people do not say 打車 for taking a taxi. They say 坐計程車 or 搭計程車.",
+        "電視": "打 is for calls and not for television. To watch it, say 看電視. To turn it on, say 開電視.",
+        "歌": "打歌 is only said of a singer who promotes a new song. To hear a song, say 聽歌. To sing, say 唱歌."
+      }
+    },
+    {
+      "v": "開",
+      "en": "to open, turn on, drive, or hold (a meeting)",
+      "objects": [
+        {
+          "w": "車",
+          "en": "car",
+          "phrase_en": "to drive a car",
+          "split": {
+            "t": [
+              {
+                "w": "開",
+                "r": "verb",
+                "en": "drive"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "兩",
+                "r": "number"
+              },
+              {
+                "w": "個",
+                "r": "measure"
+              },
+              {
+                "w": "小時",
+                "r": "time"
+              },
+              {
+                "w": "的",
+                "r": "particle"
+              },
+              {
+                "w": "車",
+                "r": "object"
+              }
+            ],
+            "en": "drove for two hours"
+          }
+        },
+        {
+          "w": "門",
+          "en": "door",
+          "phrase_en": "to open the door"
+        },
+        {
+          "w": "會",
+          "en": "meeting",
+          "phrase_en": "to have a meeting",
+          "split": {
+            "t": [
+              {
+                "w": "開",
+                "r": "verb",
+                "en": "hold"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "一",
+                "r": "number"
+              },
+              {
+                "w": "個",
+                "r": "measure"
+              },
+              {
+                "w": "會",
+                "r": "object",
+                "en": "meeting"
+              }
+            ],
+            "en": "had a meeting"
+          }
+        },
+        {
+          "w": "電視",
+          "en": "television",
+          "phrase_en": "to turn on the television"
+        },
+        {
+          "w": "音樂",
+          "en": "music",
+          "phrase_en": "to turn on music"
+        }
+      ],
+      "why_not": "開 goes with doors, machines you turn on, cars you drive and meetings you hold.",
+      "wrong": {
+        "機車": "A scooter takes 騎, because you sit on it and not inside it. 開 is for cars.",
+        "書": "For a book, say 打開書. 開 alone is not used here.",
+        "捷運": "A passenger uses 坐 or 搭 with 捷運. Only the driver drives the train.",
+        "電話": "English can \"turn on the phone\", but 開電話 is not said. For a mobile phone, say 開機.",
+        "信": "To open an envelope, say 拆信. To read the letter, say 看信.",
+        "馬": "開 is for vehicles with an engine. A horse takes 騎.",
+        "高鐵": "A passenger uses 坐 or 搭 with 高鐵. Only the driver drives the train.",
+        "電梯": "A passenger uses 坐 or 搭 with 電梯.",
+        "歌": "To play a song on a phone or a computer, say 放歌. To turn on music in general, say 開音樂."
+      }
+    },
+    {
+      "v": "關",
+      "en": "to close or turn off",
+      "objects": [
+        {
+          "w": "門",
+          "en": "door",
+          "phrase_en": "to close the door"
+        },
+        {
+          "w": "電視",
+          "en": "television",
+          "phrase_en": "to turn off the television"
+        },
+        {
+          "w": "音樂",
+          "en": "music",
+          "phrase_en": "to turn off the music"
+        }
+      ],
+      "why_not": "關 goes with things that close and machines that turn off. Not every noun that takes 開 can take 關.",
+      "wrong": {
+        "車": "開車 means to drive. 關車 is not its opposite. To stop and park the car, say 停車.",
+        "會": "開會 means to have a meeting. When the meeting ends, say 會開完了.",
+        "書": "To close a book, say 把書合起來. 關 is for doors and machines.",
+        "電話": "To end a call, say 掛電話. To turn a mobile phone off, say 關機.",
+        "信": "關 is not used for paper things. A letter takes 寫 or 看.",
+        "歌": "關歌 is not a set pair. To turn the sound off, say 關音樂.",
+        "電梯": "關電梯 is only for staff who switch the elevator off. To close its doors, say 關門.",
+        "機車": "To turn off the engine of a scooter, say 熄火. To park it, say 停車."
+      }
+    },
+    {
+      "v": "看",
+      "en": "to look at, watch, read or visit",
+      "objects": [
+        {
+          "w": "書",
+          "en": "book",
+          "phrase_en": "to read a book",
+          "split": {
+            "t": [
+              {
+                "w": "看",
+                "r": "verb",
+                "en": "read"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "一",
+                "r": "number"
+              },
+              {
+                "w": "個",
+                "r": "measure"
+              },
+              {
+                "w": "小時",
+                "r": "time"
+              },
+              {
+                "w": "的",
+                "r": "particle"
+              },
+              {
+                "w": "書",
+                "r": "object"
+              }
+            ],
+            "en": "read for an hour"
+          }
+        },
+        {
+          "w": "電視",
+          "en": "television",
+          "phrase_en": "to watch television"
+        },
+        {
+          "w": "醫生",
+          "en": "doctor",
+          "phrase_en": "to see a doctor"
+        },
+        {
+          "w": "信",
+          "en": "letter",
+          "phrase_en": "to read a letter"
+        },
+        {
+          "w": "籃球",
+          "en": "basketball",
+          "phrase_en": "to watch basketball"
+        }
+      ],
+      "why_not": "看 goes with things you read or watch, and with a doctor you visit. With other things it only says that you look at them, and that is not a set pair.",
+      "wrong": {
+        "音樂": "Music is heard, so it takes 聽.",
+        "歌": "A song is heard, so it takes 聽.",
+        "電話": "看電話 does not mean to answer a call. For that, say 接電話. To be on the phone is 聽電話.",
+        "會": "You do not watch a meeting in Chinese. To have one, say 開會.",
+        "夢": "To have a dream, say 做夢. 看 is not used, although you see things in a dream.",
+        "衣服": "看衣服 only says that you look at clothes, for example in a shop. The usual verbs are 穿, 洗 and 買.",
+        "車": "看車 only says that you look at a car, for example before you buy it. The usual verbs are 開, 坐 and 洗.",
+        "功課": "看功課 only says that someone looks over homework. To do homework, use 寫 or 做.",
+        "字": "看字 only says that you look at characters. To read, name the thing you read: 看書 or 看信."
+      }
+    },
+    {
+      "v": "洗",
+      "en": "to wash",
+      "objects": [
+        {
+          "w": "手",
+          "en": "hand",
+          "phrase_en": "to wash your hands",
+          "split": {
+            "t": [
+              {
+                "w": "洗",
+                "r": "verb"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "兩",
+                "r": "number"
+              },
+              {
+                "w": "次",
+                "r": "measure"
+              },
+              {
+                "w": "手",
+                "r": "object"
+              }
+            ],
+            "en": "washed my hands twice"
+          }
+        },
+        {
+          "w": "衣服",
+          "en": "clothes",
+          "phrase_en": "to wash clothes"
+        },
+        {
+          "w": "澡",
+          "en": "bath, shower",
+          "phrase_en": "to take a shower or bath",
+          "split": {
+            "t": [
+              {
+                "w": "洗",
+                "r": "verb",
+                "en": "take"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "一",
+                "r": "number"
+              },
+              {
+                "w": "個",
+                "r": "measure"
+              },
+              {
+                "w": "澡",
+                "r": "object"
+              }
+            ],
+            "en": "took a shower"
+          }
+        },
+        {
+          "w": "車",
+          "en": "car",
+          "phrase_en": "to wash the car"
+        },
+        {
+          "w": "機車",
+          "en": "scooter",
+          "phrase_en": "to wash a scooter"
+        }
+      ],
+      "why_not": "洗 goes with things that people usually clean with water, such as hands, clothes and cars.",
+      "wrong": {
+        "功課": "Homework is not washed. It takes 寫 or 做.",
+        "電視": "A television cannot be washed with water. To clean it with a cloth, say 擦電視.",
+        "書": "A book cannot be washed with water. To read it, say 看書.",
+        "床": "Only the sheets are washed. 洗床 is not said.",
+        "蛋糕": "A cake is not washed. To make one, say 做蛋糕.",
+        "馬": "The usual verb for a horse is 騎. 洗馬 is only for someone who looks after horses.",
+        "門": "A door is usually cleaned with a cloth. Say 擦門.",
+        "字": "Characters on paper are not washed. To remove them, say 擦掉.",
+        "籃球": "A ball can be cleaned, but this is not a set pair. The usual verbs for basketball are 打 and 看.",
+        "捷運": "捷運 is the metro as a service. A passenger uses 坐 or 搭.",
+        "高鐵": "高鐵 is the high-speed rail as a service. A passenger uses 坐 or 搭."
+      }
+    },
+    {
+      "v": "做",
+      "en": "to do or make",
+      "objects": [
+        {
+          "w": "功課",
+          "en": "homework",
+          "phrase_en": "to do homework"
+        },
+        {
+          "w": "夢",
+          "en": "dream",
+          "phrase_en": "to have a dream",
+          "split": {
+            "t": [
+              {
+                "w": "做",
+                "r": "verb",
+                "en": "have"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "一",
+                "r": "number"
+              },
+              {
+                "w": "個",
+                "r": "measure"
+              },
+              {
+                "w": "夢",
+                "r": "object"
+              }
+            ],
+            "en": "had a dream"
+          }
+        },
+        {
+          "w": "蛋糕",
+          "en": "cake",
+          "phrase_en": "to make a cake"
+        },
+        {
+          "w": "早餐",
+          "en": "breakfast",
+          "phrase_en": "to make breakfast"
+        },
+        {
+          "w": "衣服",
+          "en": "clothes",
+          "phrase_en": "to make clothes"
+        }
+      ],
+      "why_not": "做 goes with work you carry out, things you produce, and dreams. Many English phrases with \"make\" or \"do\" take another verb in Chinese.",
+      "wrong": {
+        "電話": "English says \"make a call\", but Chinese uses 打: 打電話.",
+        "車": "做 and 坐 are both read ㄗㄨㄛˋ. To ride in a car, write 坐車.",
+        "籃球": "A ball game takes 打: 打籃球.",
+        "字": "To produce characters by hand, say 寫字. On a keyboard, say 打字.",
+        "湯": "To cook soup, people usually say 煮湯. To have soup, say 喝湯.",
+        "咖啡": "To prepare coffee, people usually say 泡咖啡 or 煮咖啡.",
+        "茶": "To prepare tea, people usually say 泡茶.",
+        "床": "做床 means to build a bed. To tidy a bed in the morning, say 整理床鋪.",
+        "音樂": "做音樂 is for people whose work is producing music. To hear music, say 聽音樂.",
+        "歌": "To create a song, say 寫歌. To hear one, say 聽歌.",
+        "醫生": "To work as a doctor, people in Taiwan usually say 當醫生.",
+        "會": "To have a meeting, say 開會.",
+        "招呼": "To greet someone, say 打招呼.",
+        "捷運": "做 and 坐 are both read ㄗㄨㄛˋ. To take the metro, write 坐捷運.",
+        "高鐵": "做 and 坐 are both read ㄗㄨㄛˋ. To take the high-speed train, write 坐高鐵.",
+        "電梯": "做 and 坐 are both read ㄗㄨㄛˋ. To take the elevator, write 坐電梯.",
+        "書": "To write a book, say 寫書. 做書 is only for people whose work is producing books.",
+        "信": "To write a letter, say 寫信."
+      }
+    },
+    {
+      "v": "寫",
+      "en": "to write",
+      "objects": [
+        {
+          "w": "字",
+          "en": "written character",
+          "phrase_en": "to write characters"
+        },
+        {
+          "w": "信",
+          "en": "letter",
+          "phrase_en": "to write a letter",
+          "split": {
+            "t": [
+              {
+                "w": "寫",
+                "r": "verb"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "一",
+                "r": "number"
+              },
+              {
+                "w": "封",
+                "r": "measure"
+              },
+              {
+                "w": "信",
+                "r": "object"
+              }
+            ],
+            "en": "wrote a letter"
+          }
+        },
+        {
+          "w": "功課",
+          "en": "homework",
+          "phrase_en": "to do homework"
+        },
+        {
+          "w": "書",
+          "en": "book",
+          "phrase_en": "to write a book"
+        },
+        {
+          "w": "歌",
+          "en": "song",
+          "phrase_en": "to write a song"
+        }
+      ],
+      "why_not": "寫 goes with things made of written words. Homework is included, and in Taiwan 寫功課 is very common.",
+      "wrong": {
+        "電話": "A phone call takes 打. To write down the number, say 寫電話號碼.",
+        "夢": "To have a dream, say 做夢.",
+        "話": "話 means spoken words, so it takes 說: 說話.",
+        "音樂": "A song can take 寫, but 音樂 usually does not. To write music, say 作曲.",
+        "會": "To have a meeting, say 開會.",
+        "招呼": "A greeting takes 打: 打招呼."
+      }
+    },
+    {
+      "v": "喝",
+      "en": "to drink",
+      "objects": [
+        {
+          "w": "茶",
+          "en": "tea",
+          "phrase_en": "to drink tea"
+        },
+        {
+          "w": "咖啡",
+          "en": "coffee",
+          "phrase_en": "to drink coffee",
+          "split": {
+            "t": [
+              {
+                "w": "喝",
+                "r": "verb"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "兩",
+                "r": "number"
+              },
+              {
+                "w": "杯",
+                "r": "measure"
+              },
+              {
+                "w": "咖啡",
+                "r": "object"
+              }
+            ],
+            "en": "drank two cups of coffee"
+          }
+        },
+        {
+          "w": "湯",
+          "en": "soup",
+          "phrase_en": "to have soup"
+        },
+        {
+          "w": "牛奶",
+          "en": "milk",
+          "phrase_en": "to drink milk"
+        }
+      ],
+      "why_not": "喝 goes with liquids. Soup is included. English often says \"eat soup\", but Chinese says 喝湯.",
+      "wrong": {
+        "蛋糕": "Cake is solid, so it takes 吃.",
+        "早餐": "A meal takes 吃, even when you only have a drink.",
+        "歌": "喝 ㄏㄜ and 歌 ㄍㄜ sound similar. To hear a song, say 聽歌.",
+        "車": "喝 ㄏㄜ and 車 ㄔㄜ sound similar, but a car is not a drink. Use 開 or 坐.",
+        "話": "話 means spoken words. Use 說 or 聽."
+      }
+    },
+    {
+      "v": "坐",
+      "en": "to ride as a passenger; to sit",
+      "objects": [
+        {
+          "w": "車",
+          "en": "car, bus",
+          "phrase_en": "to ride in a car or bus",
+          "split": {
+            "t": [
+              {
+                "w": "坐",
+                "r": "verb",
+                "en": "ride"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "一",
+                "r": "number"
+              },
+              {
+                "w": "個",
+                "r": "measure"
+              },
+              {
+                "w": "小時",
+                "r": "time"
+              },
+              {
+                "w": "的",
+                "r": "particle"
+              },
+              {
+                "w": "車",
+                "r": "object"
+              }
+            ],
+            "en": "rode for an hour"
+          }
+        },
+        {
+          "w": "捷運",
+          "en": "metro",
+          "phrase_en": "to take the metro"
+        },
+        {
+          "w": "電梯",
+          "en": "elevator",
+          "phrase_en": "to take the elevator"
+        },
+        {
+          "w": "高鐵",
+          "en": "high-speed rail",
+          "phrase_en": "to take the high-speed train"
+        },
+        {
+          "w": "機車",
+          "en": "scooter",
+          "phrase_en": "to ride on the back of a scooter"
+        }
+      ],
+      "why_not": "坐 goes with things that carry you while someone or something else drives. 搭 can replace it for public transport and elevators.",
+      "wrong": {
+        "馬": "You sit on a horse and control it yourself, so it takes 騎.",
+        "床": "坐 needs 在 before a place to sit: 坐在床上.",
+        "功課": "坐 and 做 are both read ㄗㄨㄛˋ. To do homework, write 做功課.",
+        "夢": "坐 and 做 are both read ㄗㄨㄛˋ. To have a dream, write 做夢.",
+        "蛋糕": "坐 and 做 are both read ㄗㄨㄛˋ. To make a cake, write 做蛋糕.",
+        "門": "坐 is not used with a door. To sit by the door, say 坐在門口."
+      }
+    },
+    {
+      "v": "騎",
+      "en": "to ride a bike, scooter or horse",
+      "objects": [
+        {
+          "w": "車",
+          "en": "bike or scooter",
+          "phrase_en": "to ride a bike or scooter",
+          "split": {
+            "t": [
+              {
+                "w": "騎",
+                "r": "verb"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "半",
+                "r": "number"
+              },
+              {
+                "w": "個",
+                "r": "measure"
+              },
+              {
+                "w": "小時",
+                "r": "time"
+              },
+              {
+                "w": "的",
+                "r": "particle"
+              },
+              {
+                "w": "車",
+                "r": "object",
+                "en": "bike"
+              }
+            ],
+            "en": "rode a bike for half an hour"
+          }
+        },
+        {
+          "w": "機車",
+          "en": "scooter",
+          "phrase_en": "to ride a scooter"
+        },
+        {
+          "w": "馬",
+          "en": "horse",
+          "phrase_en": "to ride a horse"
+        }
+      ],
+      "why_not": "騎 goes with things you sit on and control yourself: bicycles, scooters and horses. Things you sit inside take 坐 or 開.",
+      "wrong": {
+        "捷運": "You sit or stand inside the metro, so it takes 坐 or 搭.",
+        "高鐵": "You sit inside the train, so it takes 坐 or 搭.",
+        "電梯": "English can say \"ride the elevator\", but Chinese uses 坐 or 搭.",
+        "床": "騎 is for things that carry you along. To sleep in a bed, say 睡床."
+      }
+    },
+    {
+      "v": "聽",
+      "en": "to listen to",
+      "objects": [
+        {
+          "w": "音樂",
+          "en": "music",
+          "phrase_en": "to listen to music"
+        },
+        {
+          "w": "歌",
+          "en": "song",
+          "phrase_en": "to listen to songs",
+          "split": {
+            "t": [
+              {
+                "w": "聽",
+                "r": "verb"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "三",
+                "r": "number"
+              },
+              {
+                "w": "首",
+                "r": "measure"
+              },
+              {
+                "w": "歌",
+                "r": "object"
+              }
+            ],
+            "en": "listened to three songs"
+          }
+        },
+        {
+          "w": "電話",
+          "en": "phone call",
+          "phrase_en": "to be on the phone, to take a call"
+        },
+        {
+          "w": "話",
+          "en": "spoken words",
+          "phrase_en": "to listen and do as you are told",
+          "split": {
+            "t": [
+              {
+                "w": "聽",
+                "r": "verb"
+              },
+              {
+                "w": "媽媽",
+                "r": "object"
+              },
+              {
+                "w": "的",
+                "r": "particle"
+              },
+              {
+                "w": "話",
+                "r": "object"
+              }
+            ],
+            "en": "do what Mom says"
+          }
+        }
+      ],
+      "why_not": "聽 goes with things you hear: music, songs, calls and what people say.",
+      "wrong": {
+        "書": "A book is read, so it takes 看. For a recorded book, say 聽有聲書.",
+        "信": "A letter is read, so it takes 看.",
+        "電視": "The set verb for television is 看, although it also has sound.",
+        "醫生": "To do what a doctor says, say 聽醫生的話. To visit a doctor, say 看醫生.",
+        "字": "字 are written characters, so they take 寫, or 打 on a keyboard. To hear what someone says, use 聽 with 話.",
+        "會": "To have a meeting, say 開會."
+      }
+    },
+    {
+      "v": "睡",
+      "en": "to sleep",
+      "objects": [
+        {
+          "w": "覺",
+          "en": "a sleep",
+          "phrase_en": "to sleep",
+          "split": {
+            "t": [
+              {
+                "w": "睡",
+                "r": "verb"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "一",
+                "r": "number"
+              },
+              {
+                "w": "個",
+                "r": "measure"
+              },
+              {
+                "w": "覺",
+                "r": "object"
+              }
+            ],
+            "en": "had a sleep"
+          }
+        },
+        {
+          "w": "午覺",
+          "en": "nap after lunch",
+          "phrase_en": "to take a nap after lunch",
+          "split": {
+            "t": [
+              {
+                "w": "睡",
+                "r": "verb",
+                "en": "take"
+              },
+              {
+                "w": "了",
+                "r": "particle"
+              },
+              {
+                "w": "一",
+                "r": "number"
+              },
+              {
+                "w": "個",
+                "r": "measure"
+              },
+              {
+                "w": "午覺",
+                "r": "object"
+              }
+            ],
+            "en": "took a nap after lunch"
+          }
+        },
+        {
+          "w": "床",
+          "en": "bed",
+          "phrase_en": "to sleep in a bed"
+        }
+      ],
+      "why_not": "睡 goes with 覺, with kinds of sleep, and with the thing you sleep on.",
+      "wrong": {
+        "夢": "To have a dream, say 做夢.",
+        "車": "To sleep in a car, say 睡在車上.",
+        "早餐": "睡 does not mean to miss something by sleeping. Say 睡過頭，沒吃早餐.",
+        "電視": "To fall asleep in front of the television, say 看電視看到睡著.",
+        "捷運": "To sleep on the metro, say 在捷運上睡覺."
+      }
+    }
+  ]
+}

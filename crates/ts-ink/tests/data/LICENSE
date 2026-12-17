@@ -1,0 +1,13 @@
+strokes-sample.json
+
+Source: animCJK, https://github.com/parsimonhi/animCJK, file graphicsZhHant.txt
+Downloaded: 2026-12-17
+Characters: 必 馬 永 我 水 人 一 小 心 大
+Changes: selected characters, unchanged. The stroke outlines and centre lines are
+the same as in the source. Each source line is stored under its character as the key.
+
+The data is derived from the Arphic PL KaitiM Big5 and Arphic PL KaitiM GB fonts,
+Copyright (C) 1999 Arphic Technology Co., Ltd., through the Make Me a Hanzi project
+(https://github.com/skishore/makemeahanzi) and animCJK, Copyright 2016-2026 FM&SH.
+It is distributed under the Arphic Public License. The full text is in ARPHICPL.TXT
+in this folder. The licence of the rest of the repository does not apply to this file.

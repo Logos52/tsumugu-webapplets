@@ -1,0 +1,5106 @@
+{
+  "version": 1,
+  "source": "student",
+  "items": [
+    {
+      "id": "baba",
+      "hanzi": "爸爸",
+      "zhuyin": "ㄅㄚˋ ˙ㄅㄚ",
+      "pinyin": "bà ba",
+      "gloss": "dad, father",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "mama",
+      "hanzi": "媽媽",
+      "zhuyin": "ㄇㄚ ˙ㄇㄚ",
+      "pinyin": "mā ma",
+      "gloss": "mom, mother",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "gege",
+      "hanzi": "哥哥",
+      "zhuyin": "ㄍㄜ ˙ㄍㄜ",
+      "pinyin": "gē ge",
+      "gloss": "older brother",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "jiejie",
+      "hanzi": "姐姐",
+      "zhuyin": "ㄐㄧㄝˇ ˙ㄐㄧㄝ",
+      "pinyin": "jiě jie",
+      "gloss": "older sister",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "didi",
+      "hanzi": "弟弟",
+      "zhuyin": "ㄉㄧˋ ˙ㄉㄧ",
+      "pinyin": "dì di",
+      "gloss": "younger brother",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "meimei",
+      "hanzi": "妹妹",
+      "zhuyin": "ㄇㄟˋ ˙ㄇㄟ",
+      "pinyin": "mèi mei",
+      "gloss": "younger sister",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "yeye",
+      "hanzi": "爺爺",
+      "zhuyin": "ㄧㄝˊ ˙ㄧㄝ",
+      "pinyin": "yé ye",
+      "gloss": "grandfather (father's father)",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "people"
+      ]
+    },
+    {
+      "id": "nainai",
+      "hanzi": "奶奶",
+      "zhuyin": "ㄋㄞˇ ˙ㄋㄞ",
+      "pinyin": "nǎi nai",
+      "gloss": "grandmother (father's mother)",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "people"
+      ]
+    },
+    {
+      "id": "haizi",
+      "hanzi": "孩子",
+      "zhuyin": "ㄏㄞˊ ˙ㄗ",
+      "pinyin": "hái zi",
+      "gloss": "child",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "laoshi",
+      "hanzi": "老師",
+      "zhuyin": "ㄌㄠˇ ㄕ",
+      "pinyin": "lǎo shī",
+      "gloss": "teacher",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people",
+        "school"
+      ]
+    },
+    {
+      "id": "xuesheng",
+      "hanzi": "學生",
+      "zhuyin": "ㄒㄩㄝˊ ㄕㄥ",
+      "pinyin": "xué shēng",
+      "gloss": "student",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people",
+        "school"
+      ]
+    },
+    {
+      "id": "tongxue",
+      "hanzi": "同學",
+      "zhuyin": "ㄊㄨㄥˊ ㄒㄩㄝˊ",
+      "pinyin": "tóng xué",
+      "gloss": "classmate",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people",
+        "school"
+      ]
+    },
+    {
+      "id": "pengyou",
+      "hanzi": "朋友",
+      "zhuyin": "ㄆㄥˊ ㄧㄡˇ",
+      "pinyin": "péng yǒu",
+      "gloss": "friend",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "yisheng",
+      "hanzi": "醫生",
+      "zhuyin": "ㄧ ㄕㄥ",
+      "pinyin": "yī shēng",
+      "gloss": "doctor",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people",
+        "work"
+      ]
+    },
+    {
+      "id": "laoban",
+      "hanzi": "老闆",
+      "zhuyin": "ㄌㄠˇ ㄅㄢˇ",
+      "pinyin": "lǎo bǎn",
+      "gloss": "boss; shop owner",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "people",
+        "work"
+      ]
+    },
+    {
+      "id": "siji",
+      "hanzi": "司機",
+      "zhuyin": "ㄙ ㄐㄧ",
+      "pinyin": "sī jī",
+      "gloss": "driver (as a job)",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "位"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "people",
+        "transport"
+      ]
+    },
+    {
+      "id": "xiansheng",
+      "hanzi": "先生",
+      "zhuyin": "ㄒㄧㄢ ㄕㄥ",
+      "pinyin": "xiān shēng",
+      "gloss": "Mr.; husband",
+      "pos": "noun",
+      "measureWords": [
+        "位",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "zhuozi",
+      "hanzi": "桌子",
+      "zhuyin": "ㄓㄨㄛ ˙ㄗ",
+      "pinyin": "zhuō zi",
+      "gloss": "table; desk",
+      "pos": "noun",
+      "measureWords": [
+        "張"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "home"
+      ]
+    },
+    {
+      "id": "yizi",
+      "hanzi": "椅子",
+      "zhuyin": "ㄧˇ ˙ㄗ",
+      "pinyin": "yǐ zi",
+      "gloss": "chair",
+      "pos": "noun",
+      "measureWords": [
+        "把",
+        "張"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "home"
+      ]
+    },
+    {
+      "id": "chuang",
+      "hanzi": "床",
+      "zhuyin": "ㄔㄨㄤˊ",
+      "pinyin": "chuáng",
+      "gloss": "bed",
+      "pos": "noun",
+      "measureWords": [
+        "張"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "home"
+      ]
+    },
+    {
+      "id": "men",
+      "hanzi": "門",
+      "zhuyin": "ㄇㄣˊ",
+      "pinyin": "mén",
+      "gloss": "door",
+      "pos": "noun",
+      "measureWords": [
+        "扇",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "home"
+      ]
+    },
+    {
+      "id": "chuanghu",
+      "hanzi": "窗戶",
+      "zhuyin": "ㄔㄨㄤ ㄏㄨˋ",
+      "pinyin": "chuāng hù",
+      "gloss": "window",
+      "pos": "noun",
+      "measureWords": [
+        "扇",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home"
+      ]
+    },
+    {
+      "id": "bingxiang",
+      "hanzi": "冰箱",
+      "zhuyin": "ㄅㄧㄥ ㄒㄧㄤ",
+      "pinyin": "bīng xiāng",
+      "gloss": "refrigerator",
+      "pos": "noun",
+      "measureWords": [
+        "台",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "home"
+      ]
+    },
+    {
+      "id": "dianshi",
+      "hanzi": "電視",
+      "zhuyin": "ㄉㄧㄢˋ ㄕˋ",
+      "pinyin": "diàn shì",
+      "gloss": "television",
+      "pos": "noun",
+      "measureWords": [
+        "台"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "home"
+      ]
+    },
+    {
+      "id": "shafa",
+      "hanzi": "沙發",
+      "zhuyin": "ㄕㄚ ㄈㄚ",
+      "pinyin": "shā fā",
+      "gloss": "sofa",
+      "pos": "noun",
+      "measureWords": [
+        "張",
+        "組"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home"
+      ]
+    },
+    {
+      "id": "fangjian",
+      "hanzi": "房間",
+      "zhuyin": "ㄈㄤˊ ㄐㄧㄢ",
+      "pinyin": "fáng jiān",
+      "gloss": "room",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "home"
+      ]
+    },
+    {
+      "id": "chufang",
+      "hanzi": "廚房",
+      "zhuyin": "ㄔㄨˊ ㄈㄤˊ",
+      "pinyin": "chú fáng",
+      "gloss": "kitchen",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home"
+      ]
+    },
+    {
+      "id": "keting",
+      "hanzi": "客廳",
+      "zhuyin": "ㄎㄜˋ ㄊㄧㄥ",
+      "pinyin": "kè tīng",
+      "gloss": "living room",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home"
+      ]
+    },
+    {
+      "id": "yushi",
+      "hanzi": "浴室",
+      "zhuyin": "ㄩˋ ㄕˋ",
+      "pinyin": "yù shì",
+      "gloss": "bathroom (for washing)",
+      "pos": "noun",
+      "measureWords": [
+        "間",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home"
+      ]
+    },
+    {
+      "id": "jia",
+      "hanzi": "家",
+      "zhuyin": "ㄐㄧㄚ",
+      "pinyin": "jiā",
+      "gloss": "home; family",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "abstract",
+        "level-1",
+        "home"
+      ]
+    },
+    {
+      "id": "fangzi",
+      "hanzi": "房子",
+      "zhuyin": "ㄈㄤˊ ˙ㄗ",
+      "pinyin": "fáng zi",
+      "gloss": "house (the building)",
+      "pos": "noun",
+      "measureWords": [
+        "間",
+        "棟"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "home"
+      ]
+    },
+    {
+      "id": "beizi",
+      "hanzi": "杯子",
+      "zhuyin": "ㄅㄟ ˙ㄗ",
+      "pinyin": "bēi zi",
+      "gloss": "cup; glass",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "home",
+        "food"
+      ]
+    },
+    {
+      "id": "wan-bowl",
+      "hanzi": "碗",
+      "zhuyin": "ㄨㄢˇ",
+      "pinyin": "wǎn",
+      "gloss": "bowl",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home",
+        "food"
+      ]
+    },
+    {
+      "id": "panzi",
+      "hanzi": "盤子",
+      "zhuyin": "ㄆㄢˊ ˙ㄗ",
+      "pinyin": "pán zi",
+      "gloss": "plate",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home",
+        "food"
+      ]
+    },
+    {
+      "id": "kuaizi",
+      "hanzi": "筷子",
+      "zhuyin": "ㄎㄨㄞˋ ˙ㄗ",
+      "pinyin": "kuài zi",
+      "gloss": "chopsticks",
+      "pos": "noun",
+      "measureWords": [
+        "雙",
+        "枝"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home",
+        "food"
+      ]
+    },
+    {
+      "id": "dao",
+      "hanzi": "刀",
+      "zhuyin": "ㄉㄠ",
+      "pinyin": "dāo",
+      "gloss": "knife",
+      "pos": "noun",
+      "measureWords": [
+        "把"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home",
+        "food"
+      ]
+    },
+    {
+      "id": "maojin",
+      "hanzi": "毛巾",
+      "zhuyin": "ㄇㄠˊ ㄐㄧㄣ",
+      "pinyin": "máo jīn",
+      "gloss": "towel",
+      "pos": "noun",
+      "measureWords": [
+        "條"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home",
+        "body"
+      ]
+    },
+    {
+      "id": "yaoshi",
+      "hanzi": "鑰匙",
+      "zhuyin": "ㄧㄠˋ ˙ㄕ",
+      "pinyin": "yào shi",
+      "gloss": "key (for a lock)",
+      "pos": "noun",
+      "measureWords": [
+        "把"
+      ],
+      "tags": [
+        "concrete",
+        "level-3",
+        "home"
+      ]
+    },
+    {
+      "id": "deng-lamp",
+      "hanzi": "燈",
+      "zhuyin": "ㄉㄥ",
+      "pinyin": "dēng",
+      "gloss": "lamp; light",
+      "pos": "noun",
+      "measureWords": [
+        "盞"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home"
+      ]
+    },
+    {
+      "id": "lengqi",
+      "hanzi": "冷氣",
+      "zhuyin": "ㄌㄥˇ ㄑㄧˋ",
+      "pinyin": "lěng qì",
+      "gloss": "air conditioner",
+      "pos": "noun",
+      "measureWords": [
+        "台"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home",
+        "weather"
+      ]
+    },
+    {
+      "id": "xiyiji",
+      "hanzi": "洗衣機",
+      "zhuyin": "ㄒㄧˇ ㄧ ㄐㄧ",
+      "pinyin": "xǐ yī jī",
+      "gloss": "washing machine",
+      "pos": "noun",
+      "measureWords": [
+        "台"
+      ],
+      "tags": [
+        "concrete",
+        "level-3",
+        "home"
+      ]
+    },
+    {
+      "id": "lesetong",
+      "hanzi": "垃圾桶",
+      "zhuyin": "ㄌㄜˋ ㄙㄜˋ ㄊㄨㄥˇ",
+      "pinyin": "lè sè tǒng",
+      "gloss": "trash can",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-3",
+        "home"
+      ]
+    },
+    {
+      "id": "dianti",
+      "hanzi": "電梯",
+      "zhuyin": "ㄉㄧㄢˋ ㄊㄧ",
+      "pinyin": "diàn tī",
+      "gloss": "elevator",
+      "pos": "noun",
+      "measureWords": [
+        "部",
+        "台"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home",
+        "place"
+      ]
+    },
+    {
+      "id": "san",
+      "hanzi": "傘",
+      "zhuyin": "ㄙㄢˇ",
+      "pinyin": "sǎn",
+      "gloss": "umbrella",
+      "pos": "noun",
+      "measureWords": [
+        "把",
+        "支"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "home",
+        "weather"
+      ]
+    },
+    {
+      "id": "yusan",
+      "hanzi": "雨傘",
+      "zhuyin": "ㄩˇ ㄙㄢˇ",
+      "pinyin": "yǔ sǎn",
+      "gloss": "umbrella for rain",
+      "pos": "noun",
+      "measureWords": [
+        "把"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "home",
+        "weather"
+      ]
+    },
+    {
+      "id": "dongxi",
+      "hanzi": "東西",
+      "zhuyin": "ㄉㄨㄥ ˙ㄒㄧ",
+      "pinyin": "dōng xi",
+      "gloss": "thing, object",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "件"
+      ],
+      "tags": [
+        "abstract",
+        "level-1",
+        "home",
+        "shopping"
+      ]
+    },
+    {
+      "id": "fan",
+      "hanzi": "飯",
+      "zhuyin": "ㄈㄢˋ",
+      "pinyin": "fàn",
+      "gloss": "cooked rice; meal",
+      "pos": "noun",
+      "measureWords": [
+        "碗",
+        "頓"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "mian",
+      "hanzi": "麵",
+      "zhuyin": "ㄇㄧㄢˋ",
+      "pinyin": "miàn",
+      "gloss": "noodles",
+      "pos": "noun",
+      "measureWords": [
+        "碗"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "mianbao",
+      "hanzi": "麵包",
+      "zhuyin": "ㄇㄧㄢˋ ㄅㄠ",
+      "pinyin": "miàn bāo",
+      "gloss": "bread",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "片"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "jidan",
+      "hanzi": "雞蛋",
+      "zhuyin": "ㄐㄧ ㄉㄢˋ",
+      "pinyin": "jī dàn",
+      "gloss": "chicken egg",
+      "pos": "noun",
+      "measureWords": [
+        "顆",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "food"
+      ]
+    },
+    {
+      "id": "niunai",
+      "hanzi": "牛奶",
+      "zhuyin": "ㄋㄧㄡˊ ㄋㄞˇ",
+      "pinyin": "niú nǎi",
+      "gloss": "milk",
+      "pos": "noun",
+      "measureWords": [
+        "杯",
+        "瓶"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "shui",
+      "hanzi": "水",
+      "zhuyin": "ㄕㄨㄟˇ",
+      "pinyin": "shuǐ",
+      "gloss": "water",
+      "pos": "noun",
+      "measureWords": [
+        "杯",
+        "瓶"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "cha",
+      "hanzi": "茶",
+      "zhuyin": "ㄔㄚˊ",
+      "pinyin": "chá",
+      "gloss": "tea",
+      "pos": "noun",
+      "measureWords": [
+        "杯",
+        "壺"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "kafei",
+      "hanzi": "咖啡",
+      "zhuyin": "ㄎㄚ ㄈㄟ",
+      "pinyin": "kā fēi",
+      "gloss": "coffee",
+      "pos": "noun",
+      "measureWords": [
+        "杯"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "doujiang",
+      "hanzi": "豆漿",
+      "zhuyin": "ㄉㄡˋ ㄐㄧㄤ",
+      "pinyin": "dòu jiāng",
+      "gloss": "soy milk",
+      "pos": "noun",
+      "measureWords": [
+        "杯",
+        "碗"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "food"
+      ]
+    },
+    {
+      "id": "shuiguo",
+      "hanzi": "水果",
+      "zhuyin": "ㄕㄨㄟˇ ㄍㄨㄛˇ",
+      "pinyin": "shuǐ guǒ",
+      "gloss": "fruit",
+      "pos": "noun",
+      "measureWords": [
+        "種",
+        "顆"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "pingguo",
+      "hanzi": "蘋果",
+      "zhuyin": "ㄆㄧㄥˊ ㄍㄨㄛˇ",
+      "pinyin": "píng guǒ",
+      "gloss": "apple",
+      "pos": "noun",
+      "measureWords": [
+        "顆",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "xigua",
+      "hanzi": "西瓜",
+      "zhuyin": "ㄒㄧ ㄍㄨㄚ",
+      "pinyin": "xī guā",
+      "gloss": "watermelon",
+      "pos": "noun",
+      "measureWords": [
+        "顆",
+        "片"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "food"
+      ]
+    },
+    {
+      "id": "cai-dish",
+      "hanzi": "菜",
+      "zhuyin": "ㄘㄞˋ",
+      "pinyin": "cài",
+      "gloss": "vegetables; dish of food",
+      "pos": "noun",
+      "measureWords": [
+        "道",
+        "盤"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "niurou",
+      "hanzi": "牛肉",
+      "zhuyin": "ㄋㄧㄡˊ ㄖㄡˋ",
+      "pinyin": "niú ròu",
+      "gloss": "beef",
+      "pos": "noun",
+      "measureWords": [
+        "塊",
+        "片"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "food"
+      ]
+    },
+    {
+      "id": "tang-soup",
+      "hanzi": "湯",
+      "zhuyin": "ㄊㄤ",
+      "pinyin": "tāng",
+      "gloss": "soup",
+      "pos": "noun",
+      "measureWords": [
+        "碗"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "food"
+      ]
+    },
+    {
+      "id": "shuijiao-dumplings",
+      "hanzi": "水餃",
+      "zhuyin": "ㄕㄨㄟˇ ㄐㄧㄠˇ",
+      "pinyin": "shuǐ jiǎo",
+      "gloss": "boiled dumplings",
+      "pos": "noun",
+      "measureWords": [
+        "顆",
+        "盤"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "food"
+      ]
+    },
+    {
+      "id": "biandang",
+      "hanzi": "便當",
+      "zhuyin": "ㄅㄧㄢˋ ㄉㄤ",
+      "pinyin": "biàn dāng",
+      "gloss": "boxed meal",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "food"
+      ]
+    },
+    {
+      "id": "dangao",
+      "hanzi": "蛋糕",
+      "zhuyin": "ㄉㄢˋ ㄍㄠ",
+      "pinyin": "dàn gāo",
+      "gloss": "cake",
+      "pos": "noun",
+      "measureWords": [
+        "塊",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "food"
+      ]
+    },
+    {
+      "id": "tang-sugar",
+      "hanzi": "糖",
+      "zhuyin": "ㄊㄤˊ",
+      "pinyin": "táng",
+      "gloss": "sugar; candy",
+      "pos": "noun",
+      "measureWords": [
+        "顆",
+        "包"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "food"
+      ]
+    },
+    {
+      "id": "zaocan",
+      "hanzi": "早餐",
+      "zhuyin": "ㄗㄠˇ ㄘㄢ",
+      "pinyin": "zǎo cān",
+      "gloss": "breakfast",
+      "pos": "noun",
+      "measureWords": [
+        "頓",
+        "份"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food",
+        "time"
+      ]
+    },
+    {
+      "id": "wucan",
+      "hanzi": "午餐",
+      "zhuyin": "ㄨˇ ㄘㄢ",
+      "pinyin": "wǔ cān",
+      "gloss": "lunch",
+      "pos": "noun",
+      "measureWords": [
+        "頓",
+        "份"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food",
+        "time"
+      ]
+    },
+    {
+      "id": "wancan",
+      "hanzi": "晚餐",
+      "zhuyin": "ㄨㄢˇ ㄘㄢ",
+      "pinyin": "wǎn cān",
+      "gloss": "dinner, evening meal",
+      "pos": "noun",
+      "measureWords": [
+        "頓",
+        "份"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "food",
+        "time"
+      ]
+    },
+    {
+      "id": "shu-book",
+      "hanzi": "書",
+      "zhuyin": "ㄕㄨ",
+      "pinyin": "shū",
+      "gloss": "book",
+      "pos": "noun",
+      "measureWords": [
+        "本"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "school"
+      ]
+    },
+    {
+      "id": "zazhi",
+      "hanzi": "雜誌",
+      "zhuyin": "ㄗㄚˊ ㄓˋ",
+      "pinyin": "zá zhì",
+      "gloss": "magazine",
+      "pos": "noun",
+      "measureWords": [
+        "本"
+      ],
+      "tags": [
+        "concrete",
+        "level-3",
+        "school"
+      ]
+    },
+    {
+      "id": "zidian",
+      "hanzi": "字典",
+      "zhuyin": "ㄗˋ ㄉㄧㄢˇ",
+      "pinyin": "zì diǎn",
+      "gloss": "dictionary",
+      "pos": "noun",
+      "measureWords": [
+        "本"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "school"
+      ]
+    },
+    {
+      "id": "bi",
+      "hanzi": "筆",
+      "zhuyin": "ㄅㄧˇ",
+      "pinyin": "bǐ",
+      "gloss": "pen; writing tool",
+      "pos": "noun",
+      "measureWords": [
+        "枝",
+        "支"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "school"
+      ]
+    },
+    {
+      "id": "qianbi",
+      "hanzi": "鉛筆",
+      "zhuyin": "ㄑㄧㄢ ㄅㄧˇ",
+      "pinyin": "qiān bǐ",
+      "gloss": "pencil",
+      "pos": "noun",
+      "measureWords": [
+        "枝",
+        "支"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "school"
+      ]
+    },
+    {
+      "id": "zhi",
+      "hanzi": "紙",
+      "zhuyin": "ㄓˇ",
+      "pinyin": "zhǐ",
+      "gloss": "paper",
+      "pos": "noun",
+      "measureWords": [
+        "張"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "school"
+      ]
+    },
+    {
+      "id": "shubao",
+      "hanzi": "書包",
+      "zhuyin": "ㄕㄨ ㄅㄠ",
+      "pinyin": "shū bāo",
+      "gloss": "school bag",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "school"
+      ]
+    },
+    {
+      "id": "ditu",
+      "hanzi": "地圖",
+      "zhuyin": "ㄉㄧˋ ㄊㄨˊ",
+      "pinyin": "dì tú",
+      "gloss": "map",
+      "pos": "noun",
+      "measureWords": [
+        "張"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "school",
+        "transport"
+      ]
+    },
+    {
+      "id": "xuexiao",
+      "hanzi": "學校",
+      "zhuyin": "ㄒㄩㄝˊ ㄒㄧㄠˋ",
+      "pinyin": "xué xiào",
+      "gloss": "school",
+      "pos": "noun",
+      "measureWords": [
+        "所",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "school",
+        "place"
+      ]
+    },
+    {
+      "id": "jiaoshi",
+      "hanzi": "教室",
+      "zhuyin": "ㄐㄧㄠˋ ㄕˋ",
+      "pinyin": "jiào shì",
+      "gloss": "classroom",
+      "pos": "noun",
+      "measureWords": [
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "school",
+        "place"
+      ]
+    },
+    {
+      "id": "tushuguan",
+      "hanzi": "圖書館",
+      "zhuyin": "ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ",
+      "pinyin": "tú shū guǎn",
+      "gloss": "library",
+      "pos": "noun",
+      "measureWords": [
+        "間",
+        "座"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "school",
+        "place"
+      ]
+    },
+    {
+      "id": "daxue",
+      "hanzi": "大學",
+      "zhuyin": "ㄉㄚˋ ㄒㄩㄝˊ",
+      "pinyin": "dà xué",
+      "gloss": "university, college",
+      "pos": "noun",
+      "measureWords": [
+        "所",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "school",
+        "place"
+      ]
+    },
+    {
+      "id": "ke",
+      "hanzi": "課",
+      "zhuyin": "ㄎㄜˋ",
+      "pinyin": "kè",
+      "gloss": "class; lesson",
+      "pos": "noun",
+      "measureWords": [
+        "堂",
+        "節"
+      ],
+      "tags": [
+        "abstract",
+        "level-1",
+        "school"
+      ]
+    },
+    {
+      "id": "kaoshi",
+      "hanzi": "考試",
+      "zhuyin": "ㄎㄠˇ ㄕˋ",
+      "pinyin": "kǎo shì",
+      "gloss": "test; to take a test",
+      "pos": "noun",
+      "measureWords": [
+        "次"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "school"
+      ]
+    },
+    {
+      "id": "gongke",
+      "hanzi": "功課",
+      "zhuyin": "ㄍㄨㄥ ㄎㄜˋ",
+      "pinyin": "gōng kè",
+      "gloss": "homework",
+      "pos": "noun",
+      "measureWords": [
+        "份"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "school"
+      ]
+    },
+    {
+      "id": "zhongwen",
+      "hanzi": "中文",
+      "zhuyin": "ㄓㄨㄥ ㄨㄣˊ",
+      "pinyin": "zhōng wén",
+      "gloss": "Chinese language",
+      "pos": "noun",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "school"
+      ]
+    },
+    {
+      "id": "yingwen",
+      "hanzi": "英文",
+      "zhuyin": "ㄧㄥ ㄨㄣˊ",
+      "pinyin": "yīng wén",
+      "gloss": "English language",
+      "pos": "noun",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "school"
+      ]
+    },
+    {
+      "id": "zi",
+      "hanzi": "字",
+      "zhuyin": "ㄗˋ",
+      "pinyin": "zì",
+      "gloss": "written character",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "school"
+      ]
+    },
+    {
+      "id": "mingzi",
+      "hanzi": "名字",
+      "zhuyin": "ㄇㄧㄥˊ ˙ㄗ",
+      "pinyin": "míng zi",
+      "gloss": "name",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "abstract",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "wenti",
+      "hanzi": "問題",
+      "zhuyin": "ㄨㄣˋ ㄊㄧˊ",
+      "pinyin": "wèn tí",
+      "gloss": "question; problem",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "school",
+        "work"
+      ]
+    },
+    {
+      "id": "diannao",
+      "hanzi": "電腦",
+      "zhuyin": "ㄉㄧㄢˋ ㄋㄠˇ",
+      "pinyin": "diàn nǎo",
+      "gloss": "computer",
+      "pos": "noun",
+      "measureWords": [
+        "台"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "work",
+        "school"
+      ]
+    },
+    {
+      "id": "shouji",
+      "hanzi": "手機",
+      "zhuyin": "ㄕㄡˇ ㄐㄧ",
+      "pinyin": "shǒu jī",
+      "gloss": "mobile phone",
+      "pos": "noun",
+      "measureWords": [
+        "支"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "work"
+      ]
+    },
+    {
+      "id": "dianhua",
+      "hanzi": "電話",
+      "zhuyin": "ㄉㄧㄢˋ ㄏㄨㄚˋ",
+      "pinyin": "diàn huà",
+      "gloss": "telephone; phone call",
+      "pos": "noun",
+      "measureWords": [
+        "支",
+        "通"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "work",
+        "home"
+      ]
+    },
+    {
+      "id": "xin-letter",
+      "hanzi": "信",
+      "zhuyin": "ㄒㄧㄣˋ",
+      "pinyin": "xìn",
+      "gloss": "letter (mail)",
+      "pos": "noun",
+      "measureWords": [
+        "封"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "work"
+      ]
+    },
+    {
+      "id": "zhaopian",
+      "hanzi": "照片",
+      "zhuyin": "ㄓㄠˋ ㄆㄧㄢˋ",
+      "pinyin": "zhào piàn",
+      "gloss": "photograph",
+      "pos": "noun",
+      "measureWords": [
+        "張"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "leisure"
+      ]
+    },
+    {
+      "id": "yingpian",
+      "hanzi": "影片",
+      "zhuyin": "ㄧㄥˇ ㄆㄧㄢˋ",
+      "pinyin": "yǐng piàn",
+      "gloss": "video",
+      "pos": "noun",
+      "measureWords": [
+        "部",
+        "支"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "leisure"
+      ]
+    },
+    {
+      "id": "dianying",
+      "hanzi": "電影",
+      "zhuyin": "ㄉㄧㄢˋ ㄧㄥˇ",
+      "pinyin": "diàn yǐng",
+      "gloss": "movie",
+      "pos": "noun",
+      "measureWords": [
+        "部",
+        "場"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "leisure"
+      ]
+    },
+    {
+      "id": "yinyue",
+      "hanzi": "音樂",
+      "zhuyin": "ㄧㄣ ㄩㄝˋ",
+      "pinyin": "yīn yuè",
+      "gloss": "music",
+      "pos": "noun",
+      "measureWords": [
+        "首",
+        "段"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "leisure"
+      ]
+    },
+    {
+      "id": "gongsi",
+      "hanzi": "公司",
+      "zhuyin": "ㄍㄨㄥ ㄙ",
+      "pinyin": "gōng sī",
+      "gloss": "company, business",
+      "pos": "noun",
+      "measureWords": [
+        "家",
+        "間"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "work",
+        "place"
+      ]
+    },
+    {
+      "id": "bangongshi",
+      "hanzi": "辦公室",
+      "zhuyin": "ㄅㄢˋ ㄍㄨㄥ ㄕˋ",
+      "pinyin": "bàn gōng shì",
+      "gloss": "office",
+      "pos": "noun",
+      "measureWords": [
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-3",
+        "work",
+        "place"
+      ]
+    },
+    {
+      "id": "gongzuo",
+      "hanzi": "工作",
+      "zhuyin": "ㄍㄨㄥ ㄗㄨㄛˋ",
+      "pinyin": "gōng zuò",
+      "gloss": "job; to work",
+      "pos": "noun",
+      "measureWords": [
+        "份",
+        "個"
+      ],
+      "tags": [
+        "abstract",
+        "level-1",
+        "work"
+      ]
+    },
+    {
+      "id": "qian",
+      "hanzi": "錢",
+      "zhuyin": "ㄑㄧㄢˊ",
+      "pinyin": "qián",
+      "gloss": "money",
+      "pos": "noun",
+      "measureWords": [
+        "筆"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "shopping"
+      ]
+    },
+    {
+      "id": "gongche",
+      "hanzi": "公車",
+      "zhuyin": "ㄍㄨㄥ ㄔㄜ",
+      "pinyin": "gōng chē",
+      "gloss": "city bus",
+      "pos": "noun",
+      "measureWords": [
+        "輛",
+        "班"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "transport"
+      ]
+    },
+    {
+      "id": "jieyun",
+      "hanzi": "捷運",
+      "zhuyin": "ㄐㄧㄝˊ ㄩㄣˋ",
+      "pinyin": "jié yùn",
+      "gloss": "metro, city rail",
+      "pos": "noun",
+      "measureWords": [
+        "班"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "transport"
+      ]
+    },
+    {
+      "id": "huoche",
+      "hanzi": "火車",
+      "zhuyin": "ㄏㄨㄛˇ ㄔㄜ",
+      "pinyin": "huǒ chē",
+      "gloss": "train",
+      "pos": "noun",
+      "measureWords": [
+        "班",
+        "列"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "transport"
+      ]
+    },
+    {
+      "id": "jichengche",
+      "hanzi": "計程車",
+      "zhuyin": "ㄐㄧˋ ㄔㄥˊ ㄔㄜ",
+      "pinyin": "jì chéng chē",
+      "gloss": "taxi",
+      "pos": "noun",
+      "measureWords": [
+        "輛",
+        "台"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "transport"
+      ]
+    },
+    {
+      "id": "jiaotache",
+      "hanzi": "腳踏車",
+      "zhuyin": "ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ",
+      "pinyin": "jiǎo tà chē",
+      "gloss": "bicycle",
+      "pos": "noun",
+      "measureWords": [
+        "輛",
+        "台"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "transport"
+      ]
+    },
+    {
+      "id": "jiche",
+      "hanzi": "機車",
+      "zhuyin": "ㄐㄧ ㄔㄜ",
+      "pinyin": "jī chē",
+      "gloss": "motor scooter, motorcycle",
+      "pos": "noun",
+      "measureWords": [
+        "輛",
+        "台"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "transport"
+      ]
+    },
+    {
+      "id": "feiji",
+      "hanzi": "飛機",
+      "zhuyin": "ㄈㄟ ㄐㄧ",
+      "pinyin": "fēi jī",
+      "gloss": "airplane",
+      "pos": "noun",
+      "measureWords": [
+        "架",
+        "班"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "transport"
+      ]
+    },
+    {
+      "id": "chezi",
+      "hanzi": "車子",
+      "zhuyin": "ㄔㄜ ˙ㄗ",
+      "pinyin": "chē zi",
+      "gloss": "car, vehicle",
+      "pos": "noun",
+      "measureWords": [
+        "輛",
+        "台"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "transport"
+      ]
+    },
+    {
+      "id": "chezhan",
+      "hanzi": "車站",
+      "zhuyin": "ㄔㄜ ㄓㄢˋ",
+      "pinyin": "chē zhàn",
+      "gloss": "station (bus or train)",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "座"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "transport",
+        "place"
+      ]
+    },
+    {
+      "id": "huochezhan",
+      "hanzi": "火車站",
+      "zhuyin": "ㄏㄨㄛˇ ㄔㄜ ㄓㄢˋ",
+      "pinyin": "huǒ chē zhàn",
+      "gloss": "train station",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "座"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "transport",
+        "place"
+      ]
+    },
+    {
+      "id": "piao",
+      "hanzi": "票",
+      "zhuyin": "ㄆㄧㄠˋ",
+      "pinyin": "piào",
+      "gloss": "ticket",
+      "pos": "noun",
+      "measureWords": [
+        "張"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "transport",
+        "shopping"
+      ]
+    },
+    {
+      "id": "lu",
+      "hanzi": "路",
+      "zhuyin": "ㄌㄨˋ",
+      "pinyin": "lù",
+      "gloss": "road",
+      "pos": "noun",
+      "measureWords": [
+        "條"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "transport",
+        "place"
+      ]
+    },
+    {
+      "id": "honglvdeng",
+      "hanzi": "紅綠燈",
+      "zhuyin": "ㄏㄨㄥˊ ㄌㄩˋ ㄉㄥ",
+      "pinyin": "hóng lǜ dēng",
+      "gloss": "traffic light",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-3",
+        "transport"
+      ]
+    },
+    {
+      "id": "bianlishangdian",
+      "hanzi": "便利商店",
+      "zhuyin": "ㄅㄧㄢˋ ㄌㄧˋ ㄕㄤ ㄉㄧㄢˋ",
+      "pinyin": "biàn lì shāng diàn",
+      "gloss": "convenience store",
+      "pos": "noun",
+      "measureWords": [
+        "家",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "place",
+        "shopping"
+      ]
+    },
+    {
+      "id": "zaocandian",
+      "hanzi": "早餐店",
+      "zhuyin": "ㄗㄠˇ ㄘㄢ ㄉㄧㄢˋ",
+      "pinyin": "zǎo cān diàn",
+      "gloss": "breakfast shop",
+      "pos": "noun",
+      "measureWords": [
+        "家",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place",
+        "food"
+      ]
+    },
+    {
+      "id": "yeshi",
+      "hanzi": "夜市",
+      "zhuyin": "ㄧㄝˋ ㄕˋ",
+      "pinyin": "yè shì",
+      "gloss": "night market",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place",
+        "food"
+      ]
+    },
+    {
+      "id": "shichang",
+      "hanzi": "市場",
+      "zhuyin": "ㄕˋ ㄔㄤˇ",
+      "pinyin": "shì chǎng",
+      "gloss": "market",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place",
+        "shopping"
+      ]
+    },
+    {
+      "id": "shangdian",
+      "hanzi": "商店",
+      "zhuyin": "ㄕㄤ ㄉㄧㄢˋ",
+      "pinyin": "shāng diàn",
+      "gloss": "shop, store",
+      "pos": "noun",
+      "measureWords": [
+        "家",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "place",
+        "shopping"
+      ]
+    },
+    {
+      "id": "shudian",
+      "hanzi": "書店",
+      "zhuyin": "ㄕㄨ ㄉㄧㄢˋ",
+      "pinyin": "shū diàn",
+      "gloss": "bookstore",
+      "pos": "noun",
+      "measureWords": [
+        "家",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place",
+        "shopping"
+      ]
+    },
+    {
+      "id": "canting",
+      "hanzi": "餐廳",
+      "zhuyin": "ㄘㄢ ㄊㄧㄥ",
+      "pinyin": "cān tīng",
+      "gloss": "restaurant",
+      "pos": "noun",
+      "measureWords": [
+        "家",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "place",
+        "food"
+      ]
+    },
+    {
+      "id": "yiyuan",
+      "hanzi": "醫院",
+      "zhuyin": "ㄧ ㄩㄢˋ",
+      "pinyin": "yī yuàn",
+      "gloss": "hospital",
+      "pos": "noun",
+      "measureWords": [
+        "家",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "place",
+        "body"
+      ]
+    },
+    {
+      "id": "yinhang",
+      "hanzi": "銀行",
+      "zhuyin": "ㄧㄣˊ ㄏㄤˊ",
+      "pinyin": "yín háng",
+      "gloss": "bank (for money)",
+      "pos": "noun",
+      "measureWords": [
+        "家",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place"
+      ]
+    },
+    {
+      "id": "youju",
+      "hanzi": "郵局",
+      "zhuyin": "ㄧㄡˊ ㄐㄩˊ",
+      "pinyin": "yóu jú",
+      "gloss": "post office",
+      "pos": "noun",
+      "measureWords": [
+        "間",
+        "家"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place"
+      ]
+    },
+    {
+      "id": "gongyuan",
+      "hanzi": "公園",
+      "zhuyin": "ㄍㄨㄥ ㄩㄢˊ",
+      "pinyin": "gōng yuán",
+      "gloss": "park",
+      "pos": "noun",
+      "measureWords": [
+        "座",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place"
+      ]
+    },
+    {
+      "id": "dianyingyuan",
+      "hanzi": "電影院",
+      "zhuyin": "ㄉㄧㄢˋ ㄧㄥˇ ㄩㄢˋ",
+      "pinyin": "diàn yǐng yuàn",
+      "gloss": "movie theater",
+      "pos": "noun",
+      "measureWords": [
+        "家",
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place"
+      ]
+    },
+    {
+      "id": "cesuo",
+      "hanzi": "廁所",
+      "zhuyin": "ㄘㄜˋ ㄙㄨㄛˇ",
+      "pinyin": "cè suǒ",
+      "gloss": "toilet, restroom",
+      "pos": "noun",
+      "measureWords": [
+        "間"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "place"
+      ]
+    },
+    {
+      "id": "youyongchi",
+      "hanzi": "游泳池",
+      "zhuyin": "ㄧㄡˊ ㄩㄥˇ ㄔˊ",
+      "pinyin": "yóu yǒng chí",
+      "gloss": "swimming pool",
+      "pos": "noun",
+      "measureWords": [
+        "座",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place"
+      ]
+    },
+    {
+      "id": "taiwan",
+      "hanzi": "台灣",
+      "zhuyin": "ㄊㄞˊ ㄨㄢ",
+      "pinyin": "tái wān",
+      "gloss": "Taiwan",
+      "pos": "noun",
+      "measureWords": [],
+      "tags": [
+        "concrete",
+        "level-1",
+        "place"
+      ]
+    },
+    {
+      "id": "he-river",
+      "hanzi": "河",
+      "zhuyin": "ㄏㄜˊ",
+      "pinyin": "hé",
+      "gloss": "river",
+      "pos": "noun",
+      "measureWords": [
+        "條"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place",
+        "nature"
+      ]
+    },
+    {
+      "id": "shan",
+      "hanzi": "山",
+      "zhuyin": "ㄕㄢ",
+      "pinyin": "shān",
+      "gloss": "mountain",
+      "pos": "noun",
+      "measureWords": [
+        "座"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place",
+        "nature"
+      ]
+    },
+    {
+      "id": "haibian",
+      "hanzi": "海邊",
+      "zhuyin": "ㄏㄞˇ ㄅㄧㄢ",
+      "pinyin": "hǎi biān",
+      "gloss": "seaside",
+      "pos": "noun",
+      "measureWords": [],
+      "tags": [
+        "concrete",
+        "level-2",
+        "place",
+        "nature"
+      ]
+    },
+    {
+      "id": "difang",
+      "hanzi": "地方",
+      "zhuyin": "ㄉㄧˋ ㄈㄤ",
+      "pinyin": "dì fāng",
+      "gloss": "place",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "place"
+      ]
+    },
+    {
+      "id": "yifu",
+      "hanzi": "衣服",
+      "zhuyin": "ㄧ ㄈㄨˊ",
+      "pinyin": "yī fú",
+      "gloss": "clothes",
+      "pos": "noun",
+      "measureWords": [
+        "件"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "clothes"
+      ]
+    },
+    {
+      "id": "kuzi",
+      "hanzi": "褲子",
+      "zhuyin": "ㄎㄨˋ ˙ㄗ",
+      "pinyin": "kù zi",
+      "gloss": "pants, trousers",
+      "pos": "noun",
+      "measureWords": [
+        "條",
+        "件"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "clothes"
+      ]
+    },
+    {
+      "id": "qunzi",
+      "hanzi": "裙子",
+      "zhuyin": "ㄑㄩㄣˊ ˙ㄗ",
+      "pinyin": "qún zi",
+      "gloss": "skirt",
+      "pos": "noun",
+      "measureWords": [
+        "條",
+        "件"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "clothes"
+      ]
+    },
+    {
+      "id": "xiezi",
+      "hanzi": "鞋子",
+      "zhuyin": "ㄒㄧㄝˊ ˙ㄗ",
+      "pinyin": "xié zi",
+      "gloss": "shoes",
+      "pos": "noun",
+      "measureWords": [
+        "雙",
+        "隻"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "clothes"
+      ]
+    },
+    {
+      "id": "wazi",
+      "hanzi": "襪子",
+      "zhuyin": "ㄨㄚˋ ˙ㄗ",
+      "pinyin": "wà zi",
+      "gloss": "socks",
+      "pos": "noun",
+      "measureWords": [
+        "雙",
+        "隻"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "clothes"
+      ]
+    },
+    {
+      "id": "maozi",
+      "hanzi": "帽子",
+      "zhuyin": "ㄇㄠˋ ˙ㄗ",
+      "pinyin": "mào zi",
+      "gloss": "hat, cap",
+      "pos": "noun",
+      "measureWords": [
+        "頂",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "clothes"
+      ]
+    },
+    {
+      "id": "waitao",
+      "hanzi": "外套",
+      "zhuyin": "ㄨㄞˋ ㄊㄠˋ",
+      "pinyin": "wài tào",
+      "gloss": "jacket, coat",
+      "pos": "noun",
+      "measureWords": [
+        "件"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "clothes"
+      ]
+    },
+    {
+      "id": "yanjing-glasses",
+      "hanzi": "眼鏡",
+      "zhuyin": "ㄧㄢˇ ㄐㄧㄥˋ",
+      "pinyin": "yǎn jìng",
+      "gloss": "eyeglasses",
+      "pos": "noun",
+      "measureWords": [
+        "副"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "clothes",
+        "body"
+      ]
+    },
+    {
+      "id": "shoubiao",
+      "hanzi": "手錶",
+      "zhuyin": "ㄕㄡˇ ㄅㄧㄠˇ",
+      "pinyin": "shǒu biǎo",
+      "gloss": "wristwatch",
+      "pos": "noun",
+      "measureWords": [
+        "支"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "clothes",
+        "time"
+      ]
+    },
+    {
+      "id": "shou",
+      "hanzi": "手",
+      "zhuyin": "ㄕㄡˇ",
+      "pinyin": "shǒu",
+      "gloss": "hand",
+      "pos": "noun",
+      "measureWords": [
+        "隻",
+        "雙"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "body"
+      ]
+    },
+    {
+      "id": "tou",
+      "hanzi": "頭",
+      "zhuyin": "ㄊㄡˊ",
+      "pinyin": "tóu",
+      "gloss": "head",
+      "pos": "noun",
+      "measureWords": [
+        "個",
+        "顆"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "body"
+      ]
+    },
+    {
+      "id": "toufa",
+      "hanzi": "頭髮",
+      "zhuyin": "ㄊㄡˊ ㄈㄚˇ",
+      "pinyin": "tóu fǎ",
+      "gloss": "hair (on the head)",
+      "pos": "noun",
+      "measureWords": [
+        "根"
+      ],
+      "tags": [
+        "concrete",
+        "level-3",
+        "body"
+      ]
+    },
+    {
+      "id": "yanjing-eye",
+      "hanzi": "眼睛",
+      "zhuyin": "ㄧㄢˇ ㄐㄧㄥ",
+      "pinyin": "yǎn jīng",
+      "gloss": "eye",
+      "pos": "noun",
+      "measureWords": [
+        "隻",
+        "雙"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "body"
+      ]
+    },
+    {
+      "id": "erduo",
+      "hanzi": "耳朵",
+      "zhuyin": "ㄦˇ ㄉㄨㄛˇ",
+      "pinyin": "ěr duǒ",
+      "gloss": "ear",
+      "pos": "noun",
+      "measureWords": [
+        "隻",
+        "雙"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "body"
+      ]
+    },
+    {
+      "id": "bizi",
+      "hanzi": "鼻子",
+      "zhuyin": "ㄅㄧˊ ˙ㄗ",
+      "pinyin": "bí zi",
+      "gloss": "nose",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "body"
+      ]
+    },
+    {
+      "id": "zuiba",
+      "hanzi": "嘴巴",
+      "zhuyin": "ㄗㄨㄟˇ ㄅㄚ",
+      "pinyin": "zuǐ bā",
+      "gloss": "mouth",
+      "pos": "noun",
+      "measureWords": [
+        "張",
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "body"
+      ]
+    },
+    {
+      "id": "jiao",
+      "hanzi": "腳",
+      "zhuyin": "ㄐㄧㄠˇ",
+      "pinyin": "jiǎo",
+      "gloss": "foot",
+      "pos": "noun",
+      "measureWords": [
+        "隻",
+        "雙"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "body"
+      ]
+    },
+    {
+      "id": "duzi",
+      "hanzi": "肚子",
+      "zhuyin": "ㄉㄨˋ ˙ㄗ",
+      "pinyin": "dù zi",
+      "gloss": "belly, stomach",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "body"
+      ]
+    },
+    {
+      "id": "shenti",
+      "hanzi": "身體",
+      "zhuyin": "ㄕㄣ ㄊㄧˇ",
+      "pinyin": "shēn tǐ",
+      "gloss": "body; health",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "body"
+      ]
+    },
+    {
+      "id": "mao",
+      "hanzi": "貓",
+      "zhuyin": "ㄇㄠ",
+      "pinyin": "māo",
+      "gloss": "cat",
+      "pos": "noun",
+      "measureWords": [
+        "隻"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "animal"
+      ]
+    },
+    {
+      "id": "gou",
+      "hanzi": "狗",
+      "zhuyin": "ㄍㄡˇ",
+      "pinyin": "gǒu",
+      "gloss": "dog",
+      "pos": "noun",
+      "measureWords": [
+        "隻"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "animal"
+      ]
+    },
+    {
+      "id": "niao",
+      "hanzi": "鳥",
+      "zhuyin": "ㄋㄧㄠˇ",
+      "pinyin": "niǎo",
+      "gloss": "bird",
+      "pos": "noun",
+      "measureWords": [
+        "隻"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "animal"
+      ]
+    },
+    {
+      "id": "ji",
+      "hanzi": "雞",
+      "zhuyin": "ㄐㄧ",
+      "pinyin": "jī",
+      "gloss": "chicken",
+      "pos": "noun",
+      "measureWords": [
+        "隻"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "animal",
+        "food"
+      ]
+    },
+    {
+      "id": "yu-fish",
+      "hanzi": "魚",
+      "zhuyin": "ㄩˊ",
+      "pinyin": "yú",
+      "gloss": "fish",
+      "pos": "noun",
+      "measureWords": [
+        "條",
+        "隻"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "animal",
+        "food"
+      ]
+    },
+    {
+      "id": "hua",
+      "hanzi": "花",
+      "zhuyin": "ㄏㄨㄚ",
+      "pinyin": "huā",
+      "gloss": "flower",
+      "pos": "noun",
+      "measureWords": [
+        "朵",
+        "束"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "nature"
+      ]
+    },
+    {
+      "id": "shu-tree",
+      "hanzi": "樹",
+      "zhuyin": "ㄕㄨˋ",
+      "pinyin": "shù",
+      "gloss": "tree",
+      "pos": "noun",
+      "measureWords": [
+        "棵"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "nature"
+      ]
+    },
+    {
+      "id": "taiyang",
+      "hanzi": "太陽",
+      "zhuyin": "ㄊㄞˋ ㄧㄤˊ",
+      "pinyin": "tài yáng",
+      "gloss": "sun",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "weather",
+        "nature"
+      ]
+    },
+    {
+      "id": "yueliang",
+      "hanzi": "月亮",
+      "zhuyin": "ㄩㄝˋ ㄌㄧㄤˋ",
+      "pinyin": "yuè liàng",
+      "gloss": "moon",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-2",
+        "nature"
+      ]
+    },
+    {
+      "id": "yu-rain",
+      "hanzi": "雨",
+      "zhuyin": "ㄩˇ",
+      "pinyin": "yǔ",
+      "gloss": "rain",
+      "pos": "noun",
+      "measureWords": [
+        "場"
+      ],
+      "tags": [
+        "concrete",
+        "level-1",
+        "weather"
+      ]
+    },
+    {
+      "id": "tianqi",
+      "hanzi": "天氣",
+      "zhuyin": "ㄊㄧㄢ ㄑㄧˋ",
+      "pinyin": "tiān qì",
+      "gloss": "weather",
+      "pos": "noun",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "weather"
+      ]
+    },
+    {
+      "id": "taifeng",
+      "hanzi": "颱風",
+      "zhuyin": "ㄊㄞˊ ㄈㄥ",
+      "pinyin": "tái fēng",
+      "gloss": "typhoon",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "concrete",
+        "level-3",
+        "weather"
+      ]
+    },
+    {
+      "id": "xiayu",
+      "hanzi": "下雨",
+      "zhuyin": "ㄒㄧㄚˋ ㄩˇ",
+      "pinyin": "xià yǔ",
+      "gloss": "to rain",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "weather"
+      ]
+    },
+    {
+      "id": "jintian",
+      "hanzi": "今天",
+      "zhuyin": "ㄐㄧㄣ ㄊㄧㄢ",
+      "pinyin": "jīn tiān",
+      "gloss": "today",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "mingtian",
+      "hanzi": "明天",
+      "zhuyin": "ㄇㄧㄥˊ ㄊㄧㄢ",
+      "pinyin": "míng tiān",
+      "gloss": "tomorrow",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "zuotian",
+      "hanzi": "昨天",
+      "zhuyin": "ㄗㄨㄛˊ ㄊㄧㄢ",
+      "pinyin": "zuó tiān",
+      "gloss": "yesterday",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "xianzai",
+      "hanzi": "現在",
+      "zhuyin": "ㄒㄧㄢˋ ㄗㄞˋ",
+      "pinyin": "xiàn zài",
+      "gloss": "now",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "zaoshang",
+      "hanzi": "早上",
+      "zhuyin": "ㄗㄠˇ ㄕㄤˋ",
+      "pinyin": "zǎo shàng",
+      "gloss": "morning",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "zhongwu",
+      "hanzi": "中午",
+      "zhuyin": "ㄓㄨㄥ ㄨˇ",
+      "pinyin": "zhōng wǔ",
+      "gloss": "noon",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "xiawu",
+      "hanzi": "下午",
+      "zhuyin": "ㄒㄧㄚˋ ㄨˇ",
+      "pinyin": "xià wǔ",
+      "gloss": "afternoon",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "wanshang",
+      "hanzi": "晚上",
+      "zhuyin": "ㄨㄢˇ ㄕㄤˋ",
+      "pinyin": "wǎn shàng",
+      "gloss": "evening; night",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "xingqi",
+      "hanzi": "星期",
+      "zhuyin": "ㄒㄧㄥ ㄑㄧˊ",
+      "pinyin": "xīng qí",
+      "gloss": "week",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "zhoumo",
+      "hanzi": "週末",
+      "zhuyin": "ㄓㄡ ㄇㄛˋ",
+      "pinyin": "zhōu mò",
+      "gloss": "weekend",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "time"
+      ]
+    },
+    {
+      "id": "jinnian",
+      "hanzi": "今年",
+      "zhuyin": "ㄐㄧㄣ ㄋㄧㄢˊ",
+      "pinyin": "jīn nián",
+      "gloss": "this year",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "qunian",
+      "hanzi": "去年",
+      "zhuyin": "ㄑㄩˋ ㄋㄧㄢˊ",
+      "pinyin": "qù nián",
+      "gloss": "last year",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "time"
+      ]
+    },
+    {
+      "id": "mingnian",
+      "hanzi": "明年",
+      "zhuyin": "ㄇㄧㄥˊ ㄋㄧㄢˊ",
+      "pinyin": "míng nián",
+      "gloss": "next year",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "time"
+      ]
+    },
+    {
+      "id": "meitian",
+      "hanzi": "每天",
+      "zhuyin": "ㄇㄟˇ ㄊㄧㄢ",
+      "pinyin": "měi tiān",
+      "gloss": "every day",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "shengri",
+      "hanzi": "生日",
+      "zhuyin": "ㄕㄥ ㄖˋ",
+      "pinyin": "shēng rì",
+      "gloss": "birthday",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "time",
+        "people"
+      ]
+    },
+    {
+      "id": "shijian",
+      "hanzi": "時間",
+      "zhuyin": "ㄕˊ ㄐㄧㄢ",
+      "pinyin": "shí jiān",
+      "gloss": "time",
+      "pos": "noun",
+      "measureWords": [
+        "段"
+      ],
+      "tags": [
+        "abstract",
+        "level-1",
+        "time"
+      ]
+    },
+    {
+      "id": "xiaoshi",
+      "hanzi": "小時",
+      "zhuyin": "ㄒㄧㄠˇ ㄕˊ",
+      "pinyin": "xiǎo shí",
+      "gloss": "hour (length of time)",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "time"
+      ]
+    },
+    {
+      "id": "fenzhong",
+      "hanzi": "分鐘",
+      "zhuyin": "ㄈㄣ ㄓㄨㄥ",
+      "pinyin": "fēn zhōng",
+      "gloss": "minute (length of time)",
+      "pos": "measure",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "time"
+      ]
+    },
+    {
+      "id": "yiqian",
+      "hanzi": "以前",
+      "zhuyin": "ㄧˇ ㄑㄧㄢˊ",
+      "pinyin": "yǐ qián",
+      "gloss": "before; in the past",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "time"
+      ]
+    },
+    {
+      "id": "yihou",
+      "hanzi": "以後",
+      "zhuyin": "ㄧˇ ㄏㄡˋ",
+      "pinyin": "yǐ hòu",
+      "gloss": "after; from now on",
+      "pos": "time",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "time"
+      ]
+    },
+    {
+      "id": "si",
+      "hanzi": "四",
+      "zhuyin": "ㄙˋ",
+      "pinyin": "sì",
+      "gloss": "four",
+      "pos": "number",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "number"
+      ]
+    },
+    {
+      "id": "shi-ten",
+      "hanzi": "十",
+      "zhuyin": "ㄕˊ",
+      "pinyin": "shí",
+      "gloss": "ten",
+      "pos": "number",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "number"
+      ]
+    },
+    {
+      "id": "shi-matter",
+      "hanzi": "事",
+      "zhuyin": "ㄕˋ",
+      "pinyin": "shì",
+      "gloss": "matter; thing to do",
+      "pos": "noun",
+      "measureWords": [
+        "件"
+      ],
+      "tags": [
+        "abstract",
+        "level-1",
+        "work"
+      ]
+    },
+    {
+      "id": "yisi",
+      "hanzi": "意思",
+      "zhuyin": "ㄧˋ ˙ㄙ",
+      "pinyin": "yì si",
+      "gloss": "meaning",
+      "pos": "noun",
+      "measureWords": [
+        "個"
+      ],
+      "tags": [
+        "abstract",
+        "level-2",
+        "school"
+      ]
+    },
+    {
+      "id": "shi-be",
+      "hanzi": "是",
+      "zhuyin": "ㄕˋ",
+      "pinyin": "shì",
+      "gloss": "to be",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "grammar"
+      ]
+    },
+    {
+      "id": "you-have",
+      "hanzi": "有",
+      "zhuyin": "ㄧㄡˇ",
+      "pinyin": "yǒu",
+      "gloss": "to have; there is",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "grammar"
+      ]
+    },
+    {
+      "id": "zai-at",
+      "hanzi": "在",
+      "zhuyin": "ㄗㄞˋ",
+      "pinyin": "zài",
+      "gloss": "at, in; be doing",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "grammar",
+        "place"
+      ]
+    },
+    {
+      "id": "mai-buy",
+      "hanzi": "買",
+      "zhuyin": "ㄇㄞˇ",
+      "pinyin": "mǎi",
+      "gloss": "to buy",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "shopping"
+      ]
+    },
+    {
+      "id": "mai-sell",
+      "hanzi": "賣",
+      "zhuyin": "ㄇㄞˋ",
+      "pinyin": "mài",
+      "gloss": "to sell",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "shopping"
+      ]
+    },
+    {
+      "id": "zuo-do",
+      "hanzi": "做",
+      "zhuyin": "ㄗㄨㄛˋ",
+      "pinyin": "zuò",
+      "gloss": "to do; to make",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "work"
+      ]
+    },
+    {
+      "id": "zuo-sit",
+      "hanzi": "坐",
+      "zhuyin": "ㄗㄨㄛˋ",
+      "pinyin": "zuò",
+      "gloss": "to sit; ride (as passenger)",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "transport"
+      ]
+    },
+    {
+      "id": "shi-try",
+      "hanzi": "試",
+      "zhuyin": "ㄕˋ",
+      "pinyin": "shì",
+      "gloss": "to try",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "xiang-resemble",
+      "hanzi": "像",
+      "zhuyin": "ㄒㄧㄤˋ",
+      "pinyin": "xiàng",
+      "gloss": "to resemble",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "people"
+      ]
+    },
+    {
+      "id": "da-hit",
+      "hanzi": "打",
+      "zhuyin": "ㄉㄚˇ",
+      "pinyin": "dǎ",
+      "gloss": "to hit; play; make (calls)",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action"
+      ]
+    },
+    {
+      "id": "chi",
+      "hanzi": "吃",
+      "zhuyin": "ㄔ",
+      "pinyin": "chī",
+      "gloss": "to eat",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "food"
+      ]
+    },
+    {
+      "id": "he-drink",
+      "hanzi": "喝",
+      "zhuyin": "ㄏㄜ",
+      "pinyin": "hē",
+      "gloss": "to drink",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "food"
+      ]
+    },
+    {
+      "id": "kan",
+      "hanzi": "看",
+      "zhuyin": "ㄎㄢˋ",
+      "pinyin": "kàn",
+      "gloss": "to look; watch; read",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action"
+      ]
+    },
+    {
+      "id": "ting",
+      "hanzi": "聽",
+      "zhuyin": "ㄊㄧㄥ",
+      "pinyin": "tīng",
+      "gloss": "to listen",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action"
+      ]
+    },
+    {
+      "id": "shuo",
+      "hanzi": "說",
+      "zhuyin": "ㄕㄨㄛ",
+      "pinyin": "shuō",
+      "gloss": "to say; to speak",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action"
+      ]
+    },
+    {
+      "id": "xie",
+      "hanzi": "寫",
+      "zhuyin": "ㄒㄧㄝˇ",
+      "pinyin": "xiě",
+      "gloss": "to write",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "school"
+      ]
+    },
+    {
+      "id": "wen",
+      "hanzi": "問",
+      "zhuyin": "ㄨㄣˋ",
+      "pinyin": "wèn",
+      "gloss": "to ask (a question)",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "school"
+      ]
+    },
+    {
+      "id": "jiao-teach",
+      "hanzi": "教",
+      "zhuyin": "ㄐㄧㄠ",
+      "pinyin": "jiāo",
+      "gloss": "to teach",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "school"
+      ]
+    },
+    {
+      "id": "xue",
+      "hanzi": "學",
+      "zhuyin": "ㄒㄩㄝˊ",
+      "pinyin": "xué",
+      "gloss": "to learn",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "school"
+      ]
+    },
+    {
+      "id": "zou",
+      "hanzi": "走",
+      "zhuyin": "ㄗㄡˇ",
+      "pinyin": "zǒu",
+      "gloss": "to walk; to leave",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action"
+      ]
+    },
+    {
+      "id": "pao",
+      "hanzi": "跑",
+      "zhuyin": "ㄆㄠˇ",
+      "pinyin": "pǎo",
+      "gloss": "to run",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "lai",
+      "hanzi": "來",
+      "zhuyin": "ㄌㄞˊ",
+      "pinyin": "lái",
+      "gloss": "to come",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action"
+      ]
+    },
+    {
+      "id": "qu",
+      "hanzi": "去",
+      "zhuyin": "ㄑㄩˋ",
+      "pinyin": "qù",
+      "gloss": "to go",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action"
+      ]
+    },
+    {
+      "id": "zhu-live",
+      "hanzi": "住",
+      "zhuyin": "ㄓㄨˋ",
+      "pinyin": "zhù",
+      "gloss": "to live (somewhere); stay",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "home"
+      ]
+    },
+    {
+      "id": "zhao",
+      "hanzi": "找",
+      "zhuyin": "ㄓㄠˇ",
+      "pinyin": "zhǎo",
+      "gloss": "to look for",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action"
+      ]
+    },
+    {
+      "id": "deng-wait",
+      "hanzi": "等",
+      "zhuyin": "ㄉㄥˇ",
+      "pinyin": "děng",
+      "gloss": "to wait",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action"
+      ]
+    },
+    {
+      "id": "na",
+      "hanzi": "拿",
+      "zhuyin": "ㄋㄚˊ",
+      "pinyin": "ná",
+      "gloss": "to take in the hand",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "fang",
+      "hanzi": "放",
+      "zhuyin": "ㄈㄤˋ",
+      "pinyin": "fàng",
+      "gloss": "to put, to place",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "dai-bring",
+      "hanzi": "帶",
+      "zhuyin": "ㄉㄞˋ",
+      "pinyin": "dài",
+      "gloss": "to bring along",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "jie",
+      "hanzi": "借",
+      "zhuyin": "ㄐㄧㄝˋ",
+      "pinyin": "jiè",
+      "gloss": "to borrow; to lend",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "song",
+      "hanzi": "送",
+      "zhuyin": "ㄙㄨㄥˋ",
+      "pinyin": "sòng",
+      "gloss": "give as a gift; deliver",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "kai",
+      "hanzi": "開",
+      "zhuyin": "ㄎㄞ",
+      "pinyin": "kāi",
+      "gloss": "to open; turn on; drive",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action"
+      ]
+    },
+    {
+      "id": "guan",
+      "hanzi": "關",
+      "zhuyin": "ㄍㄨㄢ",
+      "pinyin": "guān",
+      "gloss": "to close; turn off",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "chuan",
+      "hanzi": "穿",
+      "zhuyin": "ㄔㄨㄢ",
+      "pinyin": "chuān",
+      "gloss": "to wear (clothes, shoes)",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "clothes"
+      ]
+    },
+    {
+      "id": "dai-wear",
+      "hanzi": "戴",
+      "zhuyin": "ㄉㄞˋ",
+      "pinyin": "dài",
+      "gloss": "to wear (hat, glasses, watch)",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "clothes"
+      ]
+    },
+    {
+      "id": "yong",
+      "hanzi": "用",
+      "zhuyin": "ㄩㄥˋ",
+      "pinyin": "yòng",
+      "gloss": "to use",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "bang",
+      "hanzi": "幫",
+      "zhuyin": "ㄅㄤ",
+      "pinyin": "bāng",
+      "gloss": "to help",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "wan-play",
+      "hanzi": "玩",
+      "zhuyin": "ㄨㄢˊ",
+      "pinyin": "wán",
+      "gloss": "to play, to have fun",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "leisure"
+      ]
+    },
+    {
+      "id": "qi",
+      "hanzi": "騎",
+      "zhuyin": "ㄑㄧˊ",
+      "pinyin": "qí",
+      "gloss": "to ride (bike, scooter)",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "transport"
+      ]
+    },
+    {
+      "id": "da",
+      "hanzi": "搭",
+      "zhuyin": "ㄉㄚ",
+      "pinyin": "dā",
+      "gloss": "to take (bus, train)",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "transport"
+      ]
+    },
+    {
+      "id": "diu",
+      "hanzi": "丟",
+      "zhuyin": "ㄉㄧㄡ",
+      "pinyin": "diū",
+      "gloss": "to throw away; to lose",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "zhu-boil",
+      "hanzi": "煮",
+      "zhuyin": "ㄓㄨˇ",
+      "pinyin": "zhǔ",
+      "gloss": "to cook in water, boil",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-3",
+        "action",
+        "food"
+      ]
+    },
+    {
+      "id": "xi",
+      "hanzi": "洗",
+      "zhuyin": "ㄒㄧˇ",
+      "pinyin": "xǐ",
+      "gloss": "to wash",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "home"
+      ]
+    },
+    {
+      "id": "qichuang",
+      "hanzi": "起床",
+      "zhuyin": "ㄑㄧˇ ㄔㄨㄤˊ",
+      "pinyin": "qǐ chuáng",
+      "gloss": "to get out of bed",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "time"
+      ]
+    },
+    {
+      "id": "shuijiao-sleep",
+      "hanzi": "睡覺",
+      "zhuyin": "ㄕㄨㄟˋ ㄐㄧㄠˋ",
+      "pinyin": "shuì jiào",
+      "gloss": "to sleep",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "home"
+      ]
+    },
+    {
+      "id": "chifan",
+      "hanzi": "吃飯",
+      "zhuyin": "ㄔ ㄈㄢˋ",
+      "pinyin": "chī fàn",
+      "gloss": "to have a meal",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "food"
+      ]
+    },
+    {
+      "id": "dadianhua",
+      "hanzi": "打電話",
+      "zhuyin": "ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ",
+      "pinyin": "dǎ diàn huà",
+      "gloss": "to make a phone call",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "kaiche",
+      "hanzi": "開車",
+      "zhuyin": "ㄎㄞ ㄔㄜ",
+      "pinyin": "kāi chē",
+      "gloss": "to drive a car",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "transport"
+      ]
+    },
+    {
+      "id": "kanshu",
+      "hanzi": "看書",
+      "zhuyin": "ㄎㄢˋ ㄕㄨ",
+      "pinyin": "kàn shū",
+      "gloss": "to read books",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "school"
+      ]
+    },
+    {
+      "id": "xiyifu",
+      "hanzi": "洗衣服",
+      "zhuyin": "ㄒㄧˇ ㄧ ㄈㄨˊ",
+      "pinyin": "xǐ yī fú",
+      "gloss": "to wash clothes",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "home"
+      ]
+    },
+    {
+      "id": "xishou",
+      "hanzi": "洗手",
+      "zhuyin": "ㄒㄧˇ ㄕㄡˇ",
+      "pinyin": "xǐ shǒu",
+      "gloss": "to wash one's hands",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "body"
+      ]
+    },
+    {
+      "id": "xizao",
+      "hanzi": "洗澡",
+      "zhuyin": "ㄒㄧˇ ㄗㄠˇ",
+      "pinyin": "xǐ zǎo",
+      "gloss": "to shower or bathe",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "body"
+      ]
+    },
+    {
+      "id": "zoulu",
+      "hanzi": "走路",
+      "zhuyin": "ㄗㄡˇ ㄌㄨˋ",
+      "pinyin": "zǒu lù",
+      "gloss": "to walk, go on foot",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "transport"
+      ]
+    },
+    {
+      "id": "paobu",
+      "hanzi": "跑步",
+      "zhuyin": "ㄆㄠˇ ㄅㄨˋ",
+      "pinyin": "pǎo bù",
+      "gloss": "to run for exercise",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "body"
+      ]
+    },
+    {
+      "id": "youyong",
+      "hanzi": "游泳",
+      "zhuyin": "ㄧㄡˊ ㄩㄥˇ",
+      "pinyin": "yóu yǒng",
+      "gloss": "to swim",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "body"
+      ]
+    },
+    {
+      "id": "pashan",
+      "hanzi": "爬山",
+      "zhuyin": "ㄆㄚˊ ㄕㄢ",
+      "pinyin": "pá shān",
+      "gloss": "to hike up a mountain",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "nature"
+      ]
+    },
+    {
+      "id": "changge",
+      "hanzi": "唱歌",
+      "zhuyin": "ㄔㄤˋ ㄍㄜ",
+      "pinyin": "chàng gē",
+      "gloss": "to sing",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "leisure"
+      ]
+    },
+    {
+      "id": "tiaowu",
+      "hanzi": "跳舞",
+      "zhuyin": "ㄊㄧㄠˋ ㄨˇ",
+      "pinyin": "tiào wǔ",
+      "gloss": "to dance",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "leisure"
+      ]
+    },
+    {
+      "id": "yundong",
+      "hanzi": "運動",
+      "zhuyin": "ㄩㄣˋ ㄉㄨㄥˋ",
+      "pinyin": "yùn dòng",
+      "gloss": "to exercise; sport",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "body"
+      ]
+    },
+    {
+      "id": "lvxing",
+      "hanzi": "旅行",
+      "zhuyin": "ㄌㄩˇ ㄒㄧㄥˊ",
+      "pinyin": "lǚ xíng",
+      "gloss": "to travel",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "leisure",
+        "transport"
+      ]
+    },
+    {
+      "id": "liaotian",
+      "hanzi": "聊天",
+      "zhuyin": "ㄌㄧㄠˊ ㄊㄧㄢ",
+      "pinyin": "liáo tiān",
+      "gloss": "to chat",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "leisure"
+      ]
+    },
+    {
+      "id": "xiuxi",
+      "hanzi": "休息",
+      "zhuyin": "ㄒㄧㄡ ㄒㄧˊ",
+      "pinyin": "xiū xí",
+      "gloss": "to rest",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "body"
+      ]
+    },
+    {
+      "id": "dasao",
+      "hanzi": "打掃",
+      "zhuyin": "ㄉㄚˇ ㄙㄠˇ",
+      "pinyin": "dǎ sǎo",
+      "gloss": "to clean (a room)",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "home"
+      ]
+    },
+    {
+      "id": "bangmang",
+      "hanzi": "幫忙",
+      "zhuyin": "ㄅㄤ ㄇㄤˊ",
+      "pinyin": "bāng máng",
+      "gloss": "to give help",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "people"
+      ]
+    },
+    {
+      "id": "shangban",
+      "hanzi": "上班",
+      "zhuyin": "ㄕㄤˋ ㄅㄢ",
+      "pinyin": "shàng bān",
+      "gloss": "to go to work",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "work"
+      ]
+    },
+    {
+      "id": "xiaban",
+      "hanzi": "下班",
+      "zhuyin": "ㄒㄧㄚˋ ㄅㄢ",
+      "pinyin": "xià bān",
+      "gloss": "to finish work for the day",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "work"
+      ]
+    },
+    {
+      "id": "shangke",
+      "hanzi": "上課",
+      "zhuyin": "ㄕㄤˋ ㄎㄜˋ",
+      "pinyin": "shàng kè",
+      "gloss": "to have class",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "school"
+      ]
+    },
+    {
+      "id": "xiake",
+      "hanzi": "下課",
+      "zhuyin": "ㄒㄧㄚˋ ㄎㄜˋ",
+      "pinyin": "xià kè",
+      "gloss": "to finish class",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "school"
+      ]
+    },
+    {
+      "id": "kaihui",
+      "hanzi": "開會",
+      "zhuyin": "ㄎㄞ ㄏㄨㄟˋ",
+      "pinyin": "kāi huì",
+      "gloss": "to have a meeting",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "work"
+      ]
+    },
+    {
+      "id": "huijia",
+      "hanzi": "回家",
+      "zhuyin": "ㄏㄨㄟˊ ㄐㄧㄚ",
+      "pinyin": "huí jiā",
+      "gloss": "to go home",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "action",
+        "home"
+      ]
+    },
+    {
+      "id": "zhunbei",
+      "hanzi": "準備",
+      "zhuyin": "ㄓㄨㄣˇ ㄅㄟˋ",
+      "pinyin": "zhǔn bèi",
+      "gloss": "to prepare",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action"
+      ]
+    },
+    {
+      "id": "kaishi",
+      "hanzi": "開始",
+      "zhuyin": "ㄎㄞ ㄕˇ",
+      "pinyin": "kāi shǐ",
+      "gloss": "to begin",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "time"
+      ]
+    },
+    {
+      "id": "jieshu",
+      "hanzi": "結束",
+      "zhuyin": "ㄐㄧㄝˊ ㄕㄨˋ",
+      "pinyin": "jié shù",
+      "gloss": "to end",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-3",
+        "action",
+        "time"
+      ]
+    },
+    {
+      "id": "lianxi",
+      "hanzi": "練習",
+      "zhuyin": "ㄌㄧㄢˋ ㄒㄧˊ",
+      "pinyin": "liàn xí",
+      "gloss": "to practice",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "action",
+        "school"
+      ]
+    },
+    {
+      "id": "yanjiu",
+      "hanzi": "研究",
+      "zhuyin": "ㄧㄢˊ ㄐㄧㄡˋ",
+      "pinyin": "yán jiù",
+      "gloss": "to study in depth",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-3",
+        "school",
+        "work"
+      ]
+    },
+    {
+      "id": "chidao",
+      "hanzi": "遲到",
+      "zhuyin": "ㄔˊ ㄉㄠˋ",
+      "pinyin": "chí dào",
+      "gloss": "to arrive late",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-3",
+        "action",
+        "time"
+      ]
+    },
+    {
+      "id": "paidui",
+      "hanzi": "排隊",
+      "zhuyin": "ㄆㄞˊ ㄉㄨㄟˋ",
+      "pinyin": "pái duì",
+      "gloss": "to stand in line",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-3",
+        "action",
+        "shopping"
+      ]
+    },
+    {
+      "id": "renshi",
+      "hanzi": "認識",
+      "zhuyin": "ㄖㄣˋ ㄕˋ",
+      "pinyin": "rèn shì",
+      "gloss": "to know (a person)",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "people"
+      ]
+    },
+    {
+      "id": "zhidao",
+      "hanzi": "知道",
+      "zhuyin": "ㄓ ㄉㄠˋ",
+      "pinyin": "zhī dào",
+      "gloss": "to know (a fact)",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "school"
+      ]
+    },
+    {
+      "id": "juede",
+      "hanzi": "覺得",
+      "zhuyin": "ㄐㄩㄝˊ ˙ㄉㄜ",
+      "pinyin": "jué de",
+      "gloss": "to feel; have an opinion",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "feeling"
+      ]
+    },
+    {
+      "id": "xihuan",
+      "hanzi": "喜歡",
+      "zhuyin": "ㄒㄧˇ ㄏㄨㄢ",
+      "pinyin": "xǐ huān",
+      "gloss": "to like",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "feeling"
+      ]
+    },
+    {
+      "id": "jide",
+      "hanzi": "記得",
+      "zhuyin": "ㄐㄧˋ ˙ㄉㄜ",
+      "pinyin": "jì de",
+      "gloss": "to remember",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "school"
+      ]
+    },
+    {
+      "id": "wangji",
+      "hanzi": "忘記",
+      "zhuyin": "ㄨㄤˋ ㄐㄧˋ",
+      "pinyin": "wàng jì",
+      "gloss": "to forget",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "school"
+      ]
+    },
+    {
+      "id": "danxin",
+      "hanzi": "擔心",
+      "zhuyin": "ㄉㄢ ㄒㄧㄣ",
+      "pinyin": "dān xīn",
+      "gloss": "to worry",
+      "pos": "verb",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-3",
+        "feeling"
+      ]
+    },
+    {
+      "id": "da-big",
+      "hanzi": "大",
+      "zhuyin": "ㄉㄚˋ",
+      "pinyin": "dà",
+      "gloss": "big",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "describe"
+      ]
+    },
+    {
+      "id": "xiao",
+      "hanzi": "小",
+      "zhuyin": "ㄒㄧㄠˇ",
+      "pinyin": "xiǎo",
+      "gloss": "small",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "describe"
+      ]
+    },
+    {
+      "id": "gao",
+      "hanzi": "高",
+      "zhuyin": "ㄍㄠ",
+      "pinyin": "gāo",
+      "gloss": "tall; high",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "describe"
+      ]
+    },
+    {
+      "id": "chang",
+      "hanzi": "長",
+      "zhuyin": "ㄔㄤˊ",
+      "pinyin": "cháng",
+      "gloss": "long",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "describe"
+      ]
+    },
+    {
+      "id": "duan",
+      "hanzi": "短",
+      "zhuyin": "ㄉㄨㄢˇ",
+      "pinyin": "duǎn",
+      "gloss": "short (not long)",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe"
+      ]
+    },
+    {
+      "id": "xin-new",
+      "hanzi": "新",
+      "zhuyin": "ㄒㄧㄣ",
+      "pinyin": "xīn",
+      "gloss": "new",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "describe"
+      ]
+    },
+    {
+      "id": "jiu-old",
+      "hanzi": "舊",
+      "zhuyin": "ㄐㄧㄡˋ",
+      "pinyin": "jiù",
+      "gloss": "old (used for things)",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe"
+      ]
+    },
+    {
+      "id": "hao",
+      "hanzi": "好",
+      "zhuyin": "ㄏㄠˇ",
+      "pinyin": "hǎo",
+      "gloss": "good; well",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "describe"
+      ]
+    },
+    {
+      "id": "leng",
+      "hanzi": "冷",
+      "zhuyin": "ㄌㄥˇ",
+      "pinyin": "lěng",
+      "gloss": "cold",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "weather"
+      ]
+    },
+    {
+      "id": "re",
+      "hanzi": "熱",
+      "zhuyin": "ㄖㄜˋ",
+      "pinyin": "rè",
+      "gloss": "hot",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "weather"
+      ]
+    },
+    {
+      "id": "kuai",
+      "hanzi": "快",
+      "zhuyin": "ㄎㄨㄞˋ",
+      "pinyin": "kuài",
+      "gloss": "fast; soon",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "describe"
+      ]
+    },
+    {
+      "id": "man",
+      "hanzi": "慢",
+      "zhuyin": "ㄇㄢˋ",
+      "pinyin": "màn",
+      "gloss": "slow",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe"
+      ]
+    },
+    {
+      "id": "duo",
+      "hanzi": "多",
+      "zhuyin": "ㄉㄨㄛ",
+      "pinyin": "duō",
+      "gloss": "many, much",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "describe",
+        "number"
+      ]
+    },
+    {
+      "id": "shao",
+      "hanzi": "少",
+      "zhuyin": "ㄕㄠˇ",
+      "pinyin": "shǎo",
+      "gloss": "few, little",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe",
+        "number"
+      ]
+    },
+    {
+      "id": "gui",
+      "hanzi": "貴",
+      "zhuyin": "ㄍㄨㄟˋ",
+      "pinyin": "guì",
+      "gloss": "expensive",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "shopping"
+      ]
+    },
+    {
+      "id": "pianyi",
+      "hanzi": "便宜",
+      "zhuyin": "ㄆㄧㄢˊ ㄧˊ",
+      "pinyin": "pián yí",
+      "gloss": "cheap",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "shopping"
+      ]
+    },
+    {
+      "id": "yuan",
+      "hanzi": "遠",
+      "zhuyin": "ㄩㄢˇ",
+      "pinyin": "yuǎn",
+      "gloss": "far",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "place"
+      ]
+    },
+    {
+      "id": "jin",
+      "hanzi": "近",
+      "zhuyin": "ㄐㄧㄣˋ",
+      "pinyin": "jìn",
+      "gloss": "near",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "place"
+      ]
+    },
+    {
+      "id": "mang",
+      "hanzi": "忙",
+      "zhuyin": "ㄇㄤˊ",
+      "pinyin": "máng",
+      "gloss": "busy",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "work"
+      ]
+    },
+    {
+      "id": "lei",
+      "hanzi": "累",
+      "zhuyin": "ㄌㄟˋ",
+      "pinyin": "lèi",
+      "gloss": "tired",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "body",
+        "feeling"
+      ]
+    },
+    {
+      "id": "e",
+      "hanzi": "餓",
+      "zhuyin": "ㄜˋ",
+      "pinyin": "è",
+      "gloss": "hungry",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "body",
+        "food"
+      ]
+    },
+    {
+      "id": "haochi",
+      "hanzi": "好吃",
+      "zhuyin": "ㄏㄠˇ ㄔ",
+      "pinyin": "hǎo chī",
+      "gloss": "tasty (food)",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "haohe",
+      "hanzi": "好喝",
+      "zhuyin": "ㄏㄠˇ ㄏㄜ",
+      "pinyin": "hǎo hē",
+      "gloss": "tasty (drink)",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "food"
+      ]
+    },
+    {
+      "id": "piaoliang",
+      "hanzi": "漂亮",
+      "zhuyin": "ㄆㄧㄠˋ ㄌㄧㄤˋ",
+      "pinyin": "piào liàng",
+      "gloss": "pretty",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "describe"
+      ]
+    },
+    {
+      "id": "ganjing",
+      "hanzi": "乾淨",
+      "zhuyin": "ㄍㄢ ㄐㄧㄥˋ",
+      "pinyin": "gān jìng",
+      "gloss": "clean",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe",
+        "home"
+      ]
+    },
+    {
+      "id": "zang",
+      "hanzi": "髒",
+      "zhuyin": "ㄗㄤ",
+      "pinyin": "zāng",
+      "gloss": "dirty",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-3",
+        "describe",
+        "home"
+      ]
+    },
+    {
+      "id": "anjing",
+      "hanzi": "安靜",
+      "zhuyin": "ㄢ ㄐㄧㄥˋ",
+      "pinyin": "ān jìng",
+      "gloss": "quiet",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe"
+      ]
+    },
+    {
+      "id": "fangbian",
+      "hanzi": "方便",
+      "zhuyin": "ㄈㄤ ㄅㄧㄢˋ",
+      "pinyin": "fāng biàn",
+      "gloss": "convenient",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe"
+      ]
+    },
+    {
+      "id": "weixian",
+      "hanzi": "危險",
+      "zhuyin": "ㄨㄟˊ ㄒㄧㄢˇ",
+      "pinyin": "wéi xiǎn",
+      "gloss": "dangerous",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-3",
+        "describe"
+      ]
+    },
+    {
+      "id": "zhongyao",
+      "hanzi": "重要",
+      "zhuyin": "ㄓㄨㄥˋ ㄧㄠˋ",
+      "pinyin": "zhòng yào",
+      "gloss": "important",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe"
+      ]
+    },
+    {
+      "id": "jiandan",
+      "hanzi": "簡單",
+      "zhuyin": "ㄐㄧㄢˇ ㄉㄢ",
+      "pinyin": "jiǎn dān",
+      "gloss": "simple",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe",
+        "school"
+      ]
+    },
+    {
+      "id": "rongyi",
+      "hanzi": "容易",
+      "zhuyin": "ㄖㄨㄥˊ ㄧˋ",
+      "pinyin": "róng yì",
+      "gloss": "easy",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe",
+        "school"
+      ]
+    },
+    {
+      "id": "nan",
+      "hanzi": "難",
+      "zhuyin": "ㄋㄢˊ",
+      "pinyin": "nán",
+      "gloss": "difficult",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "describe",
+        "school"
+      ]
+    },
+    {
+      "id": "shufu",
+      "hanzi": "舒服",
+      "zhuyin": "ㄕㄨ ㄈㄨˊ",
+      "pinyin": "shū fú",
+      "gloss": "comfortable; feeling well",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "body",
+        "feeling"
+      ]
+    },
+    {
+      "id": "gaoxing",
+      "hanzi": "高興",
+      "zhuyin": "ㄍㄠ ㄒㄧㄥˋ",
+      "pinyin": "gāo xìng",
+      "gloss": "happy, glad",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "feeling"
+      ]
+    },
+    {
+      "id": "nanguo",
+      "hanzi": "難過",
+      "zhuyin": "ㄋㄢˊ ㄍㄨㄛˋ",
+      "pinyin": "nán guò",
+      "gloss": "sad",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-3",
+        "feeling"
+      ]
+    },
+    {
+      "id": "shengqi",
+      "hanzi": "生氣",
+      "zhuyin": "ㄕㄥ ㄑㄧˋ",
+      "pinyin": "shēng qì",
+      "gloss": "angry",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-2",
+        "feeling"
+      ]
+    },
+    {
+      "id": "jinzhang",
+      "hanzi": "緊張",
+      "zhuyin": "ㄐㄧㄣˇ ㄓㄤ",
+      "pinyin": "jǐn zhāng",
+      "gloss": "nervous",
+      "pos": "adjective",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-3",
+        "feeling"
+      ]
+    },
+    {
+      "id": "nihao",
+      "hanzi": "你好",
+      "zhuyin": "ㄋㄧˇ ㄏㄠˇ",
+      "pinyin": "nǐ hǎo",
+      "gloss": "hello",
+      "pos": "phrase",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "xiexie",
+      "hanzi": "謝謝",
+      "zhuyin": "ㄒㄧㄝˋ ˙ㄒㄧㄝ",
+      "pinyin": "xiè xie",
+      "gloss": "thank you",
+      "pos": "phrase",
+      "measureWords": [],
+      "tags": [
+        "abstract",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "wo",
+      "hanzi": "我",
+      "zhuyin": "ㄨㄛˇ",
+      "pinyin": "wǒ",
+      "gloss": "I, me",
+      "pos": "pronoun",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "ni",
+      "hanzi": "你",
+      "zhuyin": "ㄋㄧˇ",
+      "pinyin": "nǐ",
+      "gloss": "you (one person)",
+      "pos": "pronoun",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "ta-he",
+      "hanzi": "他",
+      "zhuyin": "ㄊㄚ",
+      "pinyin": "tā",
+      "gloss": "he, him",
+      "pos": "pronoun",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "ta-she",
+      "hanzi": "她",
+      "zhuyin": "ㄊㄚ",
+      "pinyin": "tā",
+      "gloss": "she, her",
+      "pos": "pronoun",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "people"
+      ]
+    },
+    {
+      "id": "ta-it",
+      "hanzi": "它",
+      "zhuyin": "ㄊㄚ",
+      "pinyin": "tā",
+      "gloss": "it (a thing)",
+      "pos": "pronoun",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-2",
+        "grammar"
+      ]
+    },
+    {
+      "id": "shenme",
+      "hanzi": "什麼",
+      "zhuyin": "ㄕㄣˊ ˙ㄇㄜ",
+      "pinyin": "shén me",
+      "gloss": "what",
+      "pos": "question",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "grammar"
+      ]
+    },
+    {
+      "id": "keyi",
+      "hanzi": "可以",
+      "zhuyin": "ㄎㄜˇ ㄧˇ",
+      "pinyin": "kě yǐ",
+      "gloss": "may, be allowed to; can",
+      "pos": "auxiliary",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "grammar"
+      ]
+    },
+    {
+      "id": "hui",
+      "hanzi": "會",
+      "zhuyin": "ㄏㄨㄟˋ",
+      "pinyin": "huì",
+      "gloss": "know how to; will",
+      "pos": "auxiliary",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "grammar"
+      ]
+    },
+    {
+      "id": "yao",
+      "hanzi": "要",
+      "zhuyin": "ㄧㄠˋ",
+      "pinyin": "yào",
+      "gloss": "want; need to; going to",
+      "pos": "auxiliary",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "grammar"
+      ]
+    },
+    {
+      "id": "xiang-want",
+      "hanzi": "想",
+      "zhuyin": "ㄒㄧㄤˇ",
+      "pinyin": "xiǎng",
+      "gloss": "would like to; think; miss",
+      "pos": "auxiliary",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-1",
+        "grammar",
+        "feeling"
+      ]
+    },
+    {
+      "id": "zai-again",
+      "hanzi": "再",
+      "zhuyin": "ㄗㄞˋ",
+      "pinyin": "zài",
+      "gloss": "again (later); then",
+      "pos": "adverb",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-2",
+        "grammar",
+        "time"
+      ]
+    },
+    {
+      "id": "you-again",
+      "hanzi": "又",
+      "zhuyin": "ㄧㄡˋ",
+      "pinyin": "yòu",
+      "gloss": "again (already happened)",
+      "pos": "adverb",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-2",
+        "grammar",
+        "time"
+      ]
+    },
+    {
+      "id": "jiu-then",
+      "hanzi": "就",
+      "zhuyin": "ㄐㄧㄡˋ",
+      "pinyin": "jiù",
+      "gloss": "then; as early as",
+      "pos": "adverb",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-2",
+        "grammar",
+        "time"
+      ]
+    },
+    {
+      "id": "cai-only",
+      "hanzi": "才",
+      "zhuyin": "ㄘㄞˊ",
+      "pinyin": "cái",
+      "gloss": "not until; only",
+      "pos": "adverb",
+      "measureWords": [],
+      "tags": [
+        "function",
+        "level-2",
+        "grammar",
+        "time"
+      ]
+    }
+  ]
+}

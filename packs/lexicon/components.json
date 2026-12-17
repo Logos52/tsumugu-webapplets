@@ -1,0 +1,1514 @@
+[
+  {
+    "w": "早安",
+    "zy": "ㄗㄠˇ ㄢ",
+    "py": "zǎo ān",
+    "en": "good morning",
+    "pos": "phrase"
+  },
+  {
+    "w": "您好",
+    "zy": "ㄋㄧㄣˊ ㄏㄠˇ",
+    "py": "nín hǎo",
+    "en": "hello (polite)",
+    "pos": "phrase"
+  },
+  {
+    "w": "姓名",
+    "zy": "ㄒㄧㄥˋ ㄇㄧㄥˊ",
+    "py": "xìng míng",
+    "en": "full name",
+    "pos": "noun"
+  },
+  {
+    "w": "國家",
+    "zy": "ㄍㄨㄛˊ ㄐㄧㄚ",
+    "py": "guó jiā",
+    "en": "country",
+    "pos": "noun"
+  },
+  {
+    "w": "國語",
+    "zy": "ㄍㄨㄛˊ ㄩˇ",
+    "py": "guó yǔ",
+    "en": "Mandarin Chinese, as it is called in Taiwan",
+    "pos": "noun"
+  },
+  {
+    "w": "說話",
+    "zy": "ㄕㄨㄛ ㄏㄨㄚˋ",
+    "py": "shuō huà",
+    "en": "to speak, to talk",
+    "pos": "verb"
+  },
+  {
+    "w": "說明",
+    "zy": "ㄕㄨㄛ ㄇㄧㄥˊ",
+    "py": "shuō míng",
+    "en": "to explain",
+    "pos": "verb"
+  },
+  {
+    "w": "記住",
+    "zy": "ㄐㄧˋ ㄓㄨˋ",
+    "py": "jì zhù",
+    "en": "to remember, to keep in mind",
+    "pos": "verb"
+  },
+  {
+    "w": "空間",
+    "zy": "ㄎㄨㄥ ㄐㄧㄢ",
+    "py": "kōng jiān",
+    "en": "space, room",
+    "pos": "noun"
+  },
+  {
+    "w": "座位",
+    "zy": "ㄗㄨㄛˋ ㄨㄟˋ",
+    "py": "zuò wèi",
+    "en": "seat",
+    "pos": "noun"
+  },
+  {
+    "w": "花園",
+    "zy": "ㄏㄨㄚ ㄩㄢˊ",
+    "py": "huā yuán",
+    "en": "garden",
+    "pos": "noun"
+  },
+  {
+    "w": "茶園",
+    "zy": "ㄔㄚˊ ㄩㄢˊ",
+    "py": "chá yuán",
+    "en": "tea farm",
+    "pos": "noun"
+  },
+  {
+    "w": "校園",
+    "zy": "ㄒㄧㄠˋ ㄩㄢˊ",
+    "py": "xiào yuán",
+    "en": "school grounds, campus",
+    "pos": "noun"
+  },
+  {
+    "w": "請客",
+    "zy": "ㄑㄧㄥˇ ㄎㄜˋ",
+    "py": "qǐng kè",
+    "en": "to pay for other people's meal",
+    "pos": "verb"
+  },
+  {
+    "w": "買菜",
+    "zy": "ㄇㄞˇ ㄘㄞˋ",
+    "py": "mǎi cài",
+    "en": "to shop for groceries",
+    "pos": "verb"
+  },
+  {
+    "w": "香菜",
+    "zy": "ㄒㄧㄤ ㄘㄞˋ",
+    "py": "xiāng cài",
+    "en": "cilantro",
+    "pos": "noun"
+  },
+  {
+    "w": "紅茶",
+    "zy": "ㄏㄨㄥˊ ㄔㄚˊ",
+    "py": "hóng chá",
+    "en": "black tea",
+    "pos": "noun"
+  },
+  {
+    "w": "好玩",
+    "zy": "ㄏㄠˇ ㄨㄢˊ",
+    "py": "hǎo wán",
+    "en": "fun",
+    "pos": "adjective"
+  },
+  {
+    "w": "飯店",
+    "zy": "ㄈㄢˋ ㄉㄧㄢˋ",
+    "py": "fàn diàn",
+    "en": "hotel",
+    "pos": "noun"
+  },
+  {
+    "w": "花店",
+    "zy": "ㄏㄨㄚ ㄉㄧㄢˋ",
+    "py": "huā diàn",
+    "en": "flower shop",
+    "pos": "noun"
+  },
+  {
+    "w": "住院",
+    "zy": "ㄓㄨˋ ㄩㄢˋ",
+    "py": "zhù yuàn",
+    "en": "to stay in the hospital",
+    "pos": "verb"
+  },
+  {
+    "w": "道路",
+    "zy": "ㄉㄠˋ ㄌㄨˋ",
+    "py": "dào lù",
+    "en": "road",
+    "pos": "noun"
+  },
+  {
+    "w": "街道",
+    "zy": "ㄐㄧㄝ ㄉㄠˋ",
+    "py": "jiē dào",
+    "en": "street",
+    "pos": "noun"
+  },
+  {
+    "w": "跑道",
+    "zy": "ㄆㄠˇ ㄉㄠˋ",
+    "py": "pǎo dào",
+    "en": "running track; runway",
+    "pos": "noun"
+  },
+  {
+    "w": "問路",
+    "zy": "ㄨㄣˋ ㄌㄨˋ",
+    "py": "wèn lù",
+    "en": "to ask for directions",
+    "pos": "verb"
+  },
+  {
+    "w": "迷路",
+    "zy": "ㄇㄧˊ ㄌㄨˋ",
+    "py": "mí lù",
+    "en": "to lose one's way",
+    "pos": "verb"
+  },
+  {
+    "w": "花草",
+    "zy": "ㄏㄨㄚ ㄘㄠˇ",
+    "py": "huā cǎo",
+    "en": "flowers and other plants",
+    "pos": "noun"
+  },
+  {
+    "w": "草地",
+    "zy": "ㄘㄠˇ ㄉㄧˋ",
+    "py": "cǎo dì",
+    "en": "lawn, grassy ground",
+    "pos": "noun"
+  },
+  {
+    "w": "森林",
+    "zy": "ㄙㄣ ㄌㄧㄣˊ",
+    "py": "sēn lín",
+    "en": "forest",
+    "pos": "noun"
+  },
+  {
+    "w": "打球",
+    "zy": "ㄉㄚˇ ㄑㄧㄡˊ",
+    "py": "dǎ qiú",
+    "en": "to play a ball game",
+    "pos": "verb"
+  },
+  {
+    "w": "氣球",
+    "zy": "ㄑㄧˋ ㄑㄧㄡˊ",
+    "py": "qì qiú",
+    "en": "balloon",
+    "pos": "noun"
+  },
+  {
+    "w": "地球",
+    "zy": "ㄉㄧˋ ㄑㄧㄡˊ",
+    "py": "dì qiú",
+    "en": "the Earth",
+    "pos": "noun"
+  },
+  {
+    "w": "空氣",
+    "zy": "ㄎㄨㄥ ㄑㄧˋ",
+    "py": "kōng qì",
+    "en": "air",
+    "pos": "noun"
+  },
+  {
+    "w": "運氣",
+    "zy": "ㄩㄣˋ ㄑㄧˋ",
+    "py": "yùn qì",
+    "en": "luck",
+    "pos": "noun"
+  },
+  {
+    "w": "休",
+    "zy": "ㄒㄧㄡ",
+    "py": "xiū",
+    "en": "to rest",
+    "pos": "verb"
+  },
+  {
+    "w": "明",
+    "zy": "ㄇㄧㄥˊ",
+    "py": "míng",
+    "en": "bright",
+    "pos": "adjective"
+  },
+  {
+    "w": "林",
+    "zy": "ㄌㄧㄣˊ",
+    "py": "lín",
+    "en": "woods; a surname",
+    "pos": "noun"
+  },
+  {
+    "w": "樣",
+    "zy": "ㄧㄤˋ",
+    "py": "yàng",
+    "en": "kind; appearance",
+    "pos": "noun"
+  },
+  {
+    "w": "清",
+    "zy": "ㄑㄧㄥ",
+    "py": "qīng",
+    "en": "clear, clean",
+    "pos": "adjective"
+  },
+  {
+    "w": "晴",
+    "zy": "ㄑㄧㄥˊ",
+    "py": "qíng",
+    "en": "sunny, clear",
+    "pos": "adjective"
+  },
+  {
+    "w": "情",
+    "zy": "ㄑㄧㄥˊ",
+    "py": "qíng",
+    "en": "feeling",
+    "pos": "noun"
+  },
+  {
+    "w": "精",
+    "zy": "ㄐㄧㄥ",
+    "py": "jīng",
+    "en": "refined; energy",
+    "pos": "adjective"
+  },
+  {
+    "w": "睛",
+    "zy": "ㄐㄧㄥ",
+    "py": "jīng",
+    "en": "eyeball",
+    "pos": "noun"
+  },
+  {
+    "w": "猜",
+    "zy": "ㄘㄞ",
+    "py": "cāi",
+    "en": "to guess",
+    "pos": "verb"
+  },
+  {
+    "w": "媽",
+    "zy": "ㄇㄚ",
+    "py": "mā",
+    "en": "mom",
+    "pos": "noun"
+  },
+  {
+    "w": "碼",
+    "zy": "ㄇㄚˇ",
+    "py": "mǎ",
+    "en": "number, code",
+    "pos": "noun"
+  },
+  {
+    "w": "語",
+    "zy": "ㄩˇ",
+    "py": "yǔ",
+    "en": "language",
+    "pos": "noun"
+  },
+  {
+    "w": "詩",
+    "zy": "ㄕ",
+    "py": "shī",
+    "en": "poem",
+    "pos": "noun"
+  },
+  {
+    "w": "訪",
+    "zy": "ㄈㄤˇ",
+    "py": "fǎng",
+    "en": "to visit",
+    "pos": "verb"
+  },
+  {
+    "w": "記",
+    "zy": "ㄐㄧˋ",
+    "py": "jì",
+    "en": "to remember; to note",
+    "pos": "verb"
+  },
+  {
+    "w": "海",
+    "zy": "ㄏㄞˇ",
+    "py": "hǎi",
+    "en": "sea",
+    "pos": "noun"
+  },
+  {
+    "w": "泡",
+    "zy": "ㄆㄠˋ",
+    "py": "pào",
+    "en": "to soak; bubble",
+    "pos": "verb"
+  },
+  {
+    "w": "洞",
+    "zy": "ㄉㄨㄥˋ",
+    "py": "dòng",
+    "en": "hole, cave",
+    "pos": "noun"
+  },
+  {
+    "w": "提",
+    "zy": "ㄊㄧˊ",
+    "py": "tí",
+    "en": "to lift, to carry",
+    "pos": "verb"
+  },
+  {
+    "w": "抱",
+    "zy": "ㄅㄠˋ",
+    "py": "bào",
+    "en": "to hug, to hold",
+    "pos": "verb"
+  },
+  {
+    "w": "拍",
+    "zy": "ㄆㄞ",
+    "py": "pāi",
+    "en": "to pat; to take a photo",
+    "pos": "verb"
+  },
+  {
+    "w": "持",
+    "zy": "ㄔˊ",
+    "py": "chí",
+    "en": "to hold, to keep up",
+    "pos": "verb"
+  },
+  {
+    "w": "作",
+    "zy": "ㄗㄨㄛˋ",
+    "py": "zuò",
+    "en": "to do, to make",
+    "pos": "verb"
+  },
+  {
+    "w": "待",
+    "zy": "ㄉㄞˋ",
+    "py": "dài",
+    "en": "to wait; to treat",
+    "pos": "verb"
+  },
+  {
+    "w": "昨",
+    "zy": "ㄗㄨㄛˊ",
+    "py": "zuó",
+    "en": "yesterday",
+    "pos": "noun"
+  },
+  {
+    "w": "時",
+    "zy": "ㄕˊ",
+    "py": "shí",
+    "en": "time; when (after a verb phrase)",
+    "pos": "noun"
+  },
+  {
+    "w": "特",
+    "zy": "ㄊㄜˋ",
+    "py": "tè",
+    "en": "special",
+    "pos": "adjective"
+  },
+  {
+    "w": "飽",
+    "zy": "ㄅㄠˇ",
+    "py": "bǎo",
+    "en": "full (after eating)",
+    "pos": "adjective"
+  },
+  {
+    "w": "餃",
+    "zy": "ㄐㄧㄠˇ",
+    "py": "jiǎo",
+    "en": "dumpling",
+    "pos": "noun"
+  },
+  {
+    "w": "校",
+    "zy": "ㄒㄧㄠˋ",
+    "py": "xiào",
+    "en": "school",
+    "pos": "noun"
+  },
+  {
+    "w": "板",
+    "zy": "ㄅㄢˇ",
+    "py": "bǎn",
+    "en": "board",
+    "pos": "noun"
+  },
+  {
+    "w": "椅",
+    "zy": "ㄧˇ",
+    "py": "yǐ",
+    "en": "chair",
+    "pos": "noun"
+  },
+  {
+    "w": "橋",
+    "zy": "ㄑㄧㄠˊ",
+    "py": "qiáo",
+    "en": "bridge",
+    "pos": "noun"
+  },
+  {
+    "w": "較",
+    "zy": "ㄐㄧㄠˋ",
+    "py": "jiào",
+    "en": "to compare",
+    "pos": "verb"
+  },
+  {
+    "w": "紅",
+    "zy": "ㄏㄨㄥˊ",
+    "py": "hóng",
+    "en": "red",
+    "pos": "adjective"
+  },
+  {
+    "w": "銅",
+    "zy": "ㄊㄨㄥˊ",
+    "py": "tóng",
+    "en": "copper",
+    "pos": "noun"
+  },
+  {
+    "w": "功",
+    "zy": "ㄍㄨㄥ",
+    "py": "gōng",
+    "en": "effort; achievement",
+    "pos": "noun"
+  },
+  {
+    "w": "粉",
+    "zy": "ㄈㄣˇ",
+    "py": "fěn",
+    "en": "powder",
+    "pos": "noun"
+  },
+  {
+    "w": "肚",
+    "zy": "ㄉㄨˋ",
+    "py": "dù",
+    "en": "belly",
+    "pos": "noun"
+  },
+  {
+    "w": "姐",
+    "zy": "ㄐㄧㄝˇ",
+    "py": "jiě",
+    "en": "older sister",
+    "pos": "noun"
+  },
+  {
+    "w": "妹",
+    "zy": "ㄇㄟˋ",
+    "py": "mèi",
+    "en": "younger sister",
+    "pos": "noun"
+  },
+  {
+    "w": "唱",
+    "zy": "ㄔㄤˋ",
+    "py": "chàng",
+    "en": "to sing",
+    "pos": "verb"
+  },
+  {
+    "w": "怕",
+    "zy": "ㄆㄚˋ",
+    "py": "pà",
+    "en": "to be afraid",
+    "pos": "verb"
+  },
+  {
+    "w": "院",
+    "zy": "ㄩㄢˋ",
+    "py": "yuàn",
+    "en": "courtyard; institution",
+    "pos": "noun"
+  },
+  {
+    "w": "草",
+    "zy": "ㄘㄠˇ",
+    "py": "cǎo",
+    "en": "grass",
+    "pos": "noun"
+  },
+  {
+    "w": "苗",
+    "zy": "ㄇㄧㄠˊ",
+    "py": "miáo",
+    "en": "young plant",
+    "pos": "noun"
+  },
+  {
+    "w": "森",
+    "zy": "ㄙㄣ",
+    "py": "sēn",
+    "en": "forest",
+    "pos": "noun"
+  },
+  {
+    "w": "星",
+    "zy": "ㄒㄧㄥ",
+    "py": "xīng",
+    "en": "star",
+    "pos": "noun"
+  },
+  {
+    "w": "香",
+    "zy": "ㄒㄧㄤ",
+    "py": "xiāng",
+    "en": "fragrant",
+    "pos": "adjective"
+  },
+  {
+    "w": "美",
+    "zy": "ㄇㄟˇ",
+    "py": "měi",
+    "en": "beautiful",
+    "pos": "adjective"
+  },
+  {
+    "w": "思",
+    "zy": "ㄙ",
+    "py": "sī",
+    "en": "to think",
+    "pos": "verb"
+  },
+  {
+    "w": "忘",
+    "zy": "ㄨㄤˋ",
+    "py": "wàng",
+    "en": "to forget",
+    "pos": "verb"
+  },
+  {
+    "w": "意",
+    "zy": "ㄧˋ",
+    "py": "yì",
+    "en": "meaning; idea",
+    "pos": "noun"
+  },
+  {
+    "w": "怎",
+    "zy": "ㄗㄣˇ",
+    "py": "zěn",
+    "en": "how",
+    "pos": "question"
+  },
+  {
+    "w": "念",
+    "zy": "ㄋㄧㄢˋ",
+    "py": "niàn",
+    "en": "to read aloud, to study; to miss",
+    "pos": "verb"
+  },
+  {
+    "w": "男",
+    "zy": "ㄋㄢˊ",
+    "py": "nán",
+    "en": "male",
+    "pos": "adjective"
+  },
+  {
+    "w": "安",
+    "zy": "ㄢ",
+    "py": "ān",
+    "en": "peaceful, safe",
+    "pos": "adjective"
+  },
+  {
+    "w": "客",
+    "zy": "ㄎㄜˋ",
+    "py": "kè",
+    "en": "guest",
+    "pos": "noun"
+  },
+  {
+    "w": "空",
+    "zy": "ㄎㄨㄥ",
+    "py": "kōng",
+    "en": "empty; air",
+    "pos": "adjective"
+  },
+  {
+    "w": "爸",
+    "zy": "ㄅㄚˋ",
+    "py": "bà",
+    "en": "dad",
+    "pos": "noun"
+  },
+  {
+    "w": "筷",
+    "zy": "ㄎㄨㄞˋ",
+    "py": "kuài",
+    "en": "chopsticks",
+    "pos": "noun"
+  },
+  {
+    "w": "筒",
+    "zy": "ㄊㄨㄥˇ",
+    "py": "tǒng",
+    "en": "tube",
+    "pos": "noun"
+  },
+  {
+    "w": "答",
+    "zy": "ㄉㄚˊ",
+    "py": "dá",
+    "en": "to answer",
+    "pos": "verb"
+  },
+  {
+    "w": "箱",
+    "zy": "ㄒㄧㄤ",
+    "py": "xiāng",
+    "en": "box",
+    "pos": "noun"
+  },
+  {
+    "w": "雪",
+    "zy": "ㄒㄩㄝˇ",
+    "py": "xuě",
+    "en": "snow",
+    "pos": "noun"
+  },
+  {
+    "w": "雲",
+    "zy": "ㄩㄣˊ",
+    "py": "yún",
+    "en": "cloud",
+    "pos": "noun"
+  },
+  {
+    "w": "雷",
+    "zy": "ㄌㄟˊ",
+    "py": "léi",
+    "en": "thunder",
+    "pos": "noun"
+  },
+  {
+    "w": "盆",
+    "zy": "ㄆㄣˊ",
+    "py": "pén",
+    "en": "basin",
+    "pos": "noun"
+  },
+  {
+    "w": "貨",
+    "zy": "ㄏㄨㄛˋ",
+    "py": "huò",
+    "en": "goods",
+    "pos": "noun"
+  },
+  {
+    "w": "名",
+    "zy": "ㄇㄧㄥˊ",
+    "py": "míng",
+    "en": "name; measure word for people by job",
+    "pos": "noun"
+  },
+  {
+    "w": "照",
+    "zy": "ㄓㄠˋ",
+    "py": "zhào",
+    "en": "to shine on; photo",
+    "pos": "verb"
+  },
+  {
+    "w": "閃",
+    "zy": "ㄕㄢˇ",
+    "py": "shǎn",
+    "en": "to flash; to dodge",
+    "pos": "verb"
+  },
+  {
+    "w": "運",
+    "zy": "ㄩㄣˋ",
+    "py": "yùn",
+    "en": "to transport; luck",
+    "pos": "verb"
+  },
+  {
+    "w": "迷",
+    "zy": "ㄇㄧˊ",
+    "py": "mí",
+    "en": "lost; confused",
+    "pos": "adjective"
+  },
+  {
+    "w": "起",
+    "zy": "ㄑㄧˇ",
+    "py": "qǐ",
+    "en": "to get up, to rise",
+    "pos": "verb"
+  },
+  {
+    "w": "超",
+    "zy": "ㄔㄠ",
+    "py": "chāo",
+    "en": "to go beyond",
+    "pos": "verb"
+  },
+  {
+    "w": "房",
+    "zy": "ㄈㄤˊ",
+    "py": "fáng",
+    "en": "house, room",
+    "pos": "noun"
+  },
+  {
+    "w": "病",
+    "zy": "ㄅㄧㄥˋ",
+    "py": "bìng",
+    "en": "illness",
+    "pos": "noun"
+  },
+  {
+    "w": "疼",
+    "zy": "ㄊㄥˊ",
+    "py": "téng",
+    "en": "to hurt",
+    "pos": "adjective"
+  },
+  {
+    "w": "屋",
+    "zy": "ㄨ",
+    "py": "wū",
+    "en": "house",
+    "pos": "noun"
+  },
+  {
+    "w": "氣",
+    "zy": "ㄑㄧˋ",
+    "py": "qì",
+    "en": "air; gas; mood",
+    "pos": "noun"
+  },
+  {
+    "w": "國",
+    "zy": "ㄍㄨㄛˊ",
+    "py": "guó",
+    "en": "country",
+    "pos": "noun"
+  },
+  {
+    "w": "園",
+    "zy": "ㄩㄢˊ",
+    "py": "yuán",
+    "en": "garden, park",
+    "pos": "noun"
+  },
+  {
+    "w": "圓",
+    "zy": "ㄩㄢˊ",
+    "py": "yuán",
+    "en": "round",
+    "pos": "adjective"
+  },
+  {
+    "w": "圍",
+    "zy": "ㄨㄟˊ",
+    "py": "wéi",
+    "en": "to surround",
+    "pos": "verb"
+  },
+  {
+    "w": "固",
+    "zy": "ㄍㄨˋ",
+    "py": "gù",
+    "en": "firm, solid",
+    "pos": "adjective"
+  },
+  {
+    "w": "團",
+    "zy": "ㄊㄨㄢˊ",
+    "py": "tuán",
+    "en": "group; round",
+    "pos": "noun"
+  },
+  {
+    "w": "困",
+    "zy": "ㄎㄨㄣˋ",
+    "py": "kùn",
+    "en": "stuck, in difficulty",
+    "pos": "adjective"
+  },
+  {
+    "w": "因",
+    "zy": "ㄧㄣ",
+    "py": "yīn",
+    "en": "cause",
+    "pos": "noun"
+  },
+  {
+    "w": "湖",
+    "zy": "ㄏㄨˊ",
+    "py": "hú",
+    "en": "lake",
+    "pos": "noun"
+  },
+  {
+    "w": "街",
+    "zy": "ㄐㄧㄝ",
+    "py": "jiē",
+    "en": "street",
+    "pos": "noun"
+  },
+  {
+    "w": "術",
+    "zy": "ㄕㄨˋ",
+    "py": "shù",
+    "en": "skill, method",
+    "pos": "noun"
+  },
+  {
+    "w": "衝",
+    "zy": "ㄔㄨㄥ",
+    "py": "chōng",
+    "en": "to rush",
+    "pos": "verb"
+  },
+  {
+    "w": "辦",
+    "zy": "ㄅㄢˋ",
+    "py": "bàn",
+    "en": "to handle, to do",
+    "pos": "verb"
+  },
+  {
+    "w": "粥",
+    "zy": "ㄓㄡ",
+    "py": "zhōu",
+    "en": "rice porridge",
+    "pos": "noun"
+  },
+  {
+    "w": "衛",
+    "zy": "ㄨㄟˋ",
+    "py": "wèi",
+    "en": "to guard",
+    "pos": "verb"
+  },
+  {
+    "w": "斑",
+    "zy": "ㄅㄢ",
+    "py": "bān",
+    "en": "spot, patch of color",
+    "pos": "noun"
+  },
+  {
+    "w": "掰",
+    "zy": "ㄅㄞ",
+    "py": "bāi",
+    "en": "to break apart by hand",
+    "pos": "verb"
+  },
+  {
+    "w": "謝",
+    "zy": "ㄒㄧㄝˋ",
+    "py": "xiè",
+    "en": "to thank",
+    "pos": "verb"
+  },
+  {
+    "w": "倒",
+    "zy": "ㄉㄠˇ",
+    "py": "dǎo",
+    "en": "to fall over",
+    "pos": "verb"
+  },
+  {
+    "w": "青",
+    "zy": "ㄑㄧㄥ",
+    "py": "qīng",
+    "en": "blue-green",
+    "pos": "adjective"
+  },
+  {
+    "w": "馬",
+    "zy": "ㄇㄚˇ",
+    "py": "mǎ",
+    "en": "horse",
+    "pos": "noun"
+  },
+  {
+    "w": "罵",
+    "zy": "ㄇㄚˋ",
+    "py": "mà",
+    "en": "to scold",
+    "pos": "verb"
+  },
+  {
+    "w": "螞",
+    "zy": "ㄇㄚˇ",
+    "py": "mǎ",
+    "en": "ant (in 螞蟻)",
+    "pos": "noun"
+  },
+  {
+    "w": "巴",
+    "zy": "ㄅㄚ",
+    "py": "bā",
+    "en": "to hope for; sound part",
+    "pos": "verb"
+  },
+  {
+    "w": "疤",
+    "zy": "ㄅㄚ",
+    "py": "bā",
+    "en": "scar",
+    "pos": "noun"
+  },
+  {
+    "w": "靶",
+    "zy": "ㄅㄚˇ",
+    "py": "bǎ",
+    "en": "target",
+    "pos": "noun"
+  },
+  {
+    "w": "爬",
+    "zy": "ㄆㄚˊ",
+    "py": "pá",
+    "en": "to climb, to crawl",
+    "pos": "verb"
+  },
+  {
+    "w": "胞",
+    "zy": "ㄅㄠ",
+    "py": "bāo",
+    "en": "cell (in 細胞)",
+    "pos": "noun"
+  },
+  {
+    "w": "炮",
+    "zy": "ㄆㄠˋ",
+    "py": "pào",
+    "en": "cannon; firecracker (in 鞭炮)",
+    "pos": "noun"
+  },
+  {
+    "w": "袍",
+    "zy": "ㄆㄠˊ",
+    "py": "páo",
+    "en": "long robe",
+    "pos": "noun"
+  },
+  {
+    "w": "方",
+    "zy": "ㄈㄤ",
+    "py": "fāng",
+    "en": "square; direction",
+    "pos": "adjective"
+  },
+  {
+    "w": "防",
+    "zy": "ㄈㄤˊ",
+    "py": "fáng",
+    "en": "to prevent",
+    "pos": "verb"
+  },
+  {
+    "w": "芳",
+    "zy": "ㄈㄤ",
+    "py": "fāng",
+    "en": "fragrant",
+    "pos": "adjective"
+  },
+  {
+    "w": "仿",
+    "zy": "ㄈㄤˇ",
+    "py": "fǎng",
+    "en": "to imitate",
+    "pos": "verb"
+  },
+  {
+    "w": "紛",
+    "zy": "ㄈㄣ",
+    "py": "fēn",
+    "en": "many and mixed",
+    "pos": "adjective"
+  },
+  {
+    "w": "芬",
+    "zy": "ㄈㄣ",
+    "py": "fēn",
+    "en": "fragrance",
+    "pos": "noun"
+  },
+  {
+    "w": "盼",
+    "zy": "ㄆㄢˋ",
+    "py": "pàn",
+    "en": "to hope for",
+    "pos": "verb"
+  },
+  {
+    "w": "工",
+    "zy": "ㄍㄨㄥ",
+    "py": "gōng",
+    "en": "work",
+    "pos": "noun"
+  },
+  {
+    "w": "攻",
+    "zy": "ㄍㄨㄥ",
+    "py": "gōng",
+    "en": "to attack",
+    "pos": "verb"
+  },
+  {
+    "w": "貢",
+    "zy": "ㄍㄨㄥˋ",
+    "py": "gòng",
+    "en": "to contribute (in 貢獻)",
+    "pos": "verb"
+  },
+  {
+    "w": "江",
+    "zy": "ㄐㄧㄤ",
+    "py": "jiāng",
+    "en": "large river",
+    "pos": "noun"
+  },
+  {
+    "w": "項",
+    "zy": "ㄒㄧㄤˋ",
+    "py": "xiàng",
+    "en": "item",
+    "pos": "measure"
+  },
+  {
+    "w": "同",
+    "zy": "ㄊㄨㄥˊ",
+    "py": "tóng",
+    "en": "same",
+    "pos": "adjective"
+  },
+  {
+    "w": "桐",
+    "zy": "ㄊㄨㄥˊ",
+    "py": "tóng",
+    "en": "a kind of tree",
+    "pos": "noun"
+  },
+  {
+    "w": "茼",
+    "zy": "ㄊㄨㄥˊ",
+    "py": "tóng",
+    "en": "a leafy vegetable (in 茼蒿)",
+    "pos": "noun"
+  },
+  {
+    "w": "寺",
+    "zy": "ㄙˋ",
+    "py": "sì",
+    "en": "temple",
+    "pos": "noun"
+  },
+  {
+    "w": "侍",
+    "zy": "ㄕˋ",
+    "py": "shì",
+    "en": "to serve",
+    "pos": "verb"
+  },
+  {
+    "w": "交",
+    "zy": "ㄐㄧㄠ",
+    "py": "jiāo",
+    "en": "to cross; to hand over",
+    "pos": "verb"
+  },
+  {
+    "w": "郊",
+    "zy": "ㄐㄧㄠ",
+    "py": "jiāo",
+    "en": "outskirts",
+    "pos": "noun"
+  },
+  {
+    "w": "絞",
+    "zy": "ㄐㄧㄠˇ",
+    "py": "jiǎo",
+    "en": "to twist",
+    "pos": "verb"
+  },
+  {
+    "w": "效",
+    "zy": "ㄒㄧㄠˋ",
+    "py": "xiào",
+    "en": "effect",
+    "pos": "noun"
+  },
+  {
+    "w": "咬",
+    "zy": "ㄧㄠˇ",
+    "py": "yǎo",
+    "en": "to bite",
+    "pos": "verb"
+  },
+  {
+    "w": "游",
+    "zy": "ㄧㄡˊ",
+    "py": "yóu",
+    "en": "to swim",
+    "pos": "verb"
+  },
+  {
+    "w": "流",
+    "zy": "ㄌㄧㄡˊ",
+    "py": "liú",
+    "en": "to flow",
+    "pos": "verb"
+  },
+  {
+    "w": "汗",
+    "zy": "ㄏㄢˋ",
+    "py": "hàn",
+    "en": "sweat",
+    "pos": "noun"
+  },
+  {
+    "w": "讀",
+    "zy": "ㄉㄨˊ",
+    "py": "dú",
+    "en": "to read",
+    "pos": "verb"
+  },
+  {
+    "w": "談",
+    "zy": "ㄊㄢˊ",
+    "py": "tán",
+    "en": "to talk about",
+    "pos": "verb"
+  },
+  {
+    "w": "訴",
+    "zy": "ㄙㄨˋ",
+    "py": "sù",
+    "en": "to tell (in 告訴)",
+    "pos": "verb"
+  },
+  {
+    "w": "急",
+    "zy": "ㄐㄧˊ",
+    "py": "jí",
+    "en": "anxious, in a hurry",
+    "pos": "adjective"
+  },
+  {
+    "w": "感",
+    "zy": "ㄍㄢˇ",
+    "py": "gǎn",
+    "en": "to feel",
+    "pos": "verb"
+  },
+  {
+    "w": "推",
+    "zy": "ㄊㄨㄟ",
+    "py": "tuī",
+    "en": "to push",
+    "pos": "verb"
+  },
+  {
+    "w": "掃",
+    "zy": "ㄙㄠˇ",
+    "py": "sǎo",
+    "en": "to sweep",
+    "pos": "verb"
+  },
+  {
+    "w": "拉",
+    "zy": "ㄌㄚ",
+    "py": "lā",
+    "en": "to pull",
+    "pos": "verb"
+  },
+  {
+    "w": "桌",
+    "zy": "ㄓㄨㄛ",
+    "py": "zhuō",
+    "en": "table",
+    "pos": "noun"
+  },
+  {
+    "w": "芽",
+    "zy": "ㄧㄚˊ",
+    "py": "yá",
+    "en": "sprout",
+    "pos": "noun"
+  },
+  {
+    "w": "蒜",
+    "zy": "ㄙㄨㄢˋ",
+    "py": "suàn",
+    "en": "garlic",
+    "pos": "noun"
+  },
+  {
+    "w": "薑",
+    "zy": "ㄐㄧㄤ",
+    "py": "jiāng",
+    "en": "ginger",
+    "pos": "noun"
+  },
+  {
+    "w": "蕉",
+    "zy": "ㄐㄧㄠ",
+    "py": "jiāo",
+    "en": "banana (in 香蕉)",
+    "pos": "noun"
+  },
+  {
+    "w": "蘋",
+    "zy": "ㄆㄧㄥˊ",
+    "py": "píng",
+    "en": "apple (in 蘋果)",
+    "pos": "noun"
+  },
+  {
+    "w": "吹",
+    "zy": "ㄔㄨㄟ",
+    "py": "chuī",
+    "en": "to blow",
+    "pos": "verb"
+  },
+  {
+    "w": "味",
+    "zy": "ㄨㄟˋ",
+    "py": "wèi",
+    "en": "taste, smell",
+    "pos": "noun"
+  },
+  {
+    "w": "奶",
+    "zy": "ㄋㄞˇ",
+    "py": "nǎi",
+    "en": "milk; grandmother (in 奶奶)",
+    "pos": "noun"
+  },
+  {
+    "w": "姑",
+    "zy": "ㄍㄨ",
+    "py": "gū",
+    "en": "father's sister",
+    "pos": "noun"
+  },
+  {
+    "w": "姨",
+    "zy": "ㄧˊ",
+    "py": "yí",
+    "en": "mother's sister",
+    "pos": "noun"
+  },
+  {
+    "w": "婆",
+    "zy": "ㄆㄛˊ",
+    "py": "pó",
+    "en": "grandmother (in 外婆)",
+    "pos": "noun"
+  },
+  {
+    "w": "餅",
+    "zy": "ㄅㄧㄥˇ",
+    "py": "bǐng",
+    "en": "flat round cake",
+    "pos": "noun"
+  },
+  {
+    "w": "飲",
+    "zy": "ㄧㄣˇ",
+    "py": "yǐn",
+    "en": "to drink (in 飲料)",
+    "pos": "verb"
+  },
+  {
+    "w": "餐",
+    "zy": "ㄘㄢ",
+    "py": "cān",
+    "en": "meal",
+    "pos": "noun"
+  },
+  {
+    "w": "餵",
+    "zy": "ㄨㄟˋ",
+    "py": "wèi",
+    "en": "to feed",
+    "pos": "verb"
+  },
+  {
+    "w": "未",
+    "zy": "ㄨㄟˋ",
+    "py": "wèi",
+    "en": "not yet (written)",
+    "pos": "adverb"
+  },
+  {
+    "w": "末",
+    "zy": "ㄇㄛˋ",
+    "py": "mò",
+    "en": "end",
+    "pos": "noun"
+  },
+  {
+    "w": "己",
+    "zy": "ㄐㄧˇ",
+    "py": "jǐ",
+    "en": "self",
+    "pos": "pronoun"
+  },
+  {
+    "w": "已",
+    "zy": "ㄧˇ",
+    "py": "yǐ",
+    "en": "already",
+    "pos": "adverb"
+  },
+  {
+    "w": "巳",
+    "zy": "ㄙˋ",
+    "py": "sì",
+    "en": "sixth of the twelve Earthly Branches",
+    "pos": "noun"
+  },
+  {
+    "w": "土",
+    "zy": "ㄊㄨˇ",
+    "py": "tǔ",
+    "en": "earth, soil",
+    "pos": "noun"
+  },
+  {
+    "w": "士",
+    "zy": "ㄕˋ",
+    "py": "shì",
+    "en": "soldier; trained person",
+    "pos": "noun"
+  },
+  {
+    "w": "入",
+    "zy": "ㄖㄨˋ",
+    "py": "rù",
+    "en": "to enter (written)",
+    "pos": "verb"
+  },
+  {
+    "w": "日",
+    "zy": "ㄖˋ",
+    "py": "rì",
+    "en": "sun; day",
+    "pos": "noun"
+  },
+  {
+    "w": "曰",
+    "zy": "ㄩㄝ",
+    "py": "yuē",
+    "en": "to say (old written word)",
+    "pos": "verb"
+  },
+  {
+    "w": "犬",
+    "zy": "ㄑㄩㄢˇ",
+    "py": "quǎn",
+    "en": "dog (written)",
+    "pos": "noun"
+  },
+  {
+    "w": "午",
+    "zy": "ㄨˇ",
+    "py": "wǔ",
+    "en": "noon",
+    "pos": "noun"
+  },
+  {
+    "w": "干",
+    "zy": "ㄍㄢ",
+    "py": "gān",
+    "en": "to interfere (in 干擾)",
+    "pos": "verb"
+  },
+  {
+    "w": "處",
+    "zy": "ㄔㄨˋ",
+    "py": "chù",
+    "en": "place",
+    "pos": "noun"
+  },
+  {
+    "w": "虎",
+    "zy": "ㄏㄨˇ",
+    "py": "hǔ",
+    "en": "tiger",
+    "pos": "noun"
+  },
+  {
+    "w": "綠",
+    "zy": "ㄌㄩˋ",
+    "py": "lǜ",
+    "en": "green",
+    "pos": "adjective"
+  },
+  {
+    "w": "緣",
+    "zy": "ㄩㄢˊ",
+    "py": "yuán",
+    "en": "edge (in 邊緣)",
+    "pos": "noun"
+  },
+  {
+    "w": "王",
+    "zy": "ㄨㄤˊ",
+    "py": "wáng",
+    "en": "king; a surname",
+    "pos": "noun"
+  },
+  {
+    "w": "玉",
+    "zy": "ㄩˋ",
+    "py": "yù",
+    "en": "jade",
+    "pos": "noun"
+  },
+  {
+    "w": "主",
+    "zy": "ㄓㄨˇ",
+    "py": "zhǔ",
+    "en": "main; host",
+    "pos": "noun"
+  },
+  {
+    "w": "力",
+    "zy": "ㄌㄧˋ",
+    "py": "lì",
+    "en": "strength",
+    "pos": "noun"
+  }
+]

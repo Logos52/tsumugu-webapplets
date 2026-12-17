@@ -1,0 +1,168 @@
+[
+  {
+    "w": "慢慢",
+    "zy": "ㄇㄢˋ ㄇㄢˋ",
+    "py": "màn màn",
+    "en": "slowly",
+    "pos": "adverb"
+  },
+  {
+    "w": "毛衣",
+    "zy": "ㄇㄠˊ ㄧ",
+    "py": "máo yī",
+    "en": "sweater",
+    "pos": "noun",
+    "mw": [
+      "件"
+    ]
+  },
+  {
+    "w": "煮飯",
+    "zy": "ㄓㄨˇ ㄈㄢˋ",
+    "py": "zhǔ fàn",
+    "en": "to cook a meal",
+    "pos": "verb"
+  },
+  {
+    "w": "同事",
+    "zy": "ㄊㄨㄥˊ ㄕˋ",
+    "py": "tóng shì",
+    "en": "coworker",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "前天",
+    "zy": "ㄑㄧㄢˊ ㄊㄧㄢ",
+    "py": "qián tiān",
+    "en": "the day before yesterday",
+    "pos": "time"
+  },
+  {
+    "w": "故事",
+    "zy": "ㄍㄨˋ ㄕˋ",
+    "py": "gù shì",
+    "en": "story",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "數學",
+    "zy": "ㄕㄨˋ ㄒㄩㄝˊ",
+    "py": "shù xué",
+    "en": "mathematics",
+    "pos": "noun"
+  },
+  {
+    "w": "網球",
+    "zy": "ㄨㄤˇ ㄑㄧㄡˊ",
+    "py": "wǎng qiú",
+    "en": "tennis; tennis ball",
+    "pos": "noun",
+    "mw": [
+      "顆"
+    ]
+  },
+  {
+    "w": "羽球",
+    "zy": "ㄩˇ ㄑㄧㄡˊ",
+    "py": "yǔ qiú",
+    "en": "badminton; shuttlecock",
+    "pos": "noun",
+    "mw": [
+      "顆"
+    ]
+  },
+  {
+    "w": "馬路",
+    "zy": "ㄇㄚˇ ㄌㄨˋ",
+    "py": "mǎ lù",
+    "en": "street, road for cars",
+    "pos": "noun",
+    "mw": [
+      "條"
+    ]
+  },
+  {
+    "w": "在家",
+    "zy": "ㄗㄞˋ ㄐㄧㄚ",
+    "py": "zài jiā",
+    "en": "at home",
+    "pos": "phrase"
+  },
+  {
+    "w": "在公園",
+    "zy": "ㄗㄞˋ ㄍㄨㄥ ㄩㄢˊ",
+    "py": "zài gōng yuán",
+    "en": "in the park",
+    "pos": "phrase"
+  },
+  {
+    "w": "在圖書館",
+    "zy": "ㄗㄞˋ ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ",
+    "py": "zài tú shū guǎn",
+    "en": "at the library",
+    "pos": "phrase"
+  },
+  {
+    "w": "在教室",
+    "zy": "ㄗㄞˋ ㄐㄧㄠˋ ㄕˋ",
+    "py": "zài jiào shì",
+    "en": "in the classroom",
+    "pos": "phrase"
+  },
+  {
+    "w": "在學校",
+    "zy": "ㄗㄞˋ ㄒㄩㄝˊ ㄒㄧㄠˋ",
+    "py": "zài xué xiào",
+    "en": "at school",
+    "pos": "phrase"
+  },
+  {
+    "w": "跟朋友",
+    "zy": "ㄍㄣ ㄆㄥˊ ㄧㄡˇ",
+    "py": "gēn péng yǒu",
+    "en": "with friends",
+    "pos": "phrase"
+  },
+  {
+    "w": "跟同學",
+    "zy": "ㄍㄣ ㄊㄨㄥˊ ㄒㄩㄝˊ",
+    "py": "gēn tóng xué",
+    "en": "with classmates",
+    "pos": "phrase"
+  },
+  {
+    "w": "跟鄰居",
+    "zy": "ㄍㄣ ㄌㄧㄣˊ ㄐㄩ",
+    "py": "gēn lín jū",
+    "en": "with neighbors",
+    "pos": "phrase"
+  },
+  {
+    "w": "搭捷運",
+    "zy": "ㄉㄚ ㄐㄧㄝˊ ㄩㄣˋ",
+    "py": "dā jié yùn",
+    "en": "by metro",
+    "pos": "phrase"
+  },
+  {
+    "w": "搭公車",
+    "zy": "ㄉㄚ ㄍㄨㄥ ㄔㄜ",
+    "py": "dā gōng chē",
+    "en": "by bus",
+    "pos": "phrase"
+  },
+  {
+    "w": "騎機車",
+    "zy": "ㄑㄧˊ ㄐㄧ ㄔㄜ",
+    "py": "qí jī chē",
+    "en": "by motor scooter",
+    "pos": "phrase"
+  }
+]

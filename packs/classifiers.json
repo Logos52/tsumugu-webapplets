@@ -1,0 +1,1305 @@
+{
+  "version": 1,
+  "classifiers": [
+    {
+      "w": "張",
+      "shape": "flat",
+      "en": "for flat things, and for furniture with a flat top"
+    },
+    {
+      "w": "條",
+      "shape": "long and bending",
+      "en": "for long things that bend or curve"
+    },
+    {
+      "w": "本",
+      "shape": "bound",
+      "en": "for things with bound pages"
+    },
+    {
+      "w": "隻",
+      "shape": "animals",
+      "en": "for animals, and for one of a pair of body parts or shoes",
+      "taiwan": "In Taiwan 隻 is used for animals of every size, from mosquitoes to tigers. Dogs take it too."
+    },
+    {
+      "w": "台",
+      "shape": "machines",
+      "en": "for machines and vehicles",
+      "taiwan": "In Taiwan 台 is the everyday word for most machines. In speech it is also common for cars, scooters and bicycles, beside 輛."
+    },
+    {
+      "w": "輛",
+      "shape": "vehicles with wheels",
+      "en": "for cars, buses, bicycles and scooters",
+      "taiwan": "Taiwan news and forms often use 輛. In speech 台 is very common for the same vehicles."
+    },
+    {
+      "w": "架",
+      "shape": "aircraft",
+      "en": "for airplanes, and for some large instruments"
+    },
+    {
+      "w": "把",
+      "shape": "with a handle",
+      "en": "for things you hold by a handle"
+    },
+    {
+      "w": "枝",
+      "shape": "thin sticks",
+      "en": "for pens and other thin, stiff things",
+      "taiwan": "枝 and 支 are both read ㄓ. In Taiwan you see both for pens."
+    },
+    {
+      "w": "支",
+      "shape": "hand-held tools",
+      "en": "for phones, watches, and tools held in the hand",
+      "taiwan": "In Taiwan speech 支 is used for many things you hold in one hand, such as phones, umbrellas and spoons."
+    },
+    {
+      "w": "根",
+      "shape": "long, thin pieces",
+      "en": "for hairs, string, candles, bananas and other long pieces"
+    },
+    {
+      "w": "件",
+      "shape": "clothes and matters",
+      "en": "for clothes, pieces of luggage, and matters"
+    },
+    {
+      "w": "杯",
+      "shape": "by the cup",
+      "en": "for a drink in a cup or glass"
+    },
+    {
+      "w": "瓶",
+      "shape": "by the bottle",
+      "en": "for a drink in a bottle"
+    },
+    {
+      "w": "碗",
+      "shape": "by the bowl",
+      "en": "for food or soup in a bowl"
+    },
+    {
+      "w": "份",
+      "shape": "portions and copies",
+      "en": "for newspapers, jobs, and things given out as one set"
+    },
+    {
+      "w": "個",
+      "shape": "general",
+      "en": "for people, and for many things with no special measure word"
+    },
+    {
+      "w": "位",
+      "shape": "people, polite",
+      "en": "for people, when you want to be polite",
+      "taiwan": "Staff in shops and restaurants in Taiwan use 位 for customers."
+    },
+    {
+      "w": "雙",
+      "shape": "pairs",
+      "en": "for things that come as two that match"
+    },
+    {
+      "w": "間",
+      "shape": "rooms and shops",
+      "en": "for rooms, houses and shops",
+      "taiwan": "In Taiwan 間 is used for shops, restaurants and companies as well as rooms, beside 家."
+    },
+    {
+      "w": "家",
+      "shape": "businesses",
+      "en": "for shops, restaurants and companies"
+    },
+    {
+      "w": "棟",
+      "shape": "buildings",
+      "en": "for a whole building"
+    },
+    {
+      "w": "座",
+      "shape": "large and fixed",
+      "en": "for mountains, bridges and large structures that do not move"
+    },
+    {
+      "w": "棵",
+      "shape": "trees and plants",
+      "en": "for trees and other growing plants"
+    },
+    {
+      "w": "朵",
+      "shape": "flowers and clouds",
+      "en": "for flowers, clouds, and things with a similar shape"
+    },
+    {
+      "w": "封",
+      "shape": "letters",
+      "en": "for letters and messages sent like letters"
+    },
+    {
+      "w": "顆",
+      "shape": "small and round",
+      "en": "for round things, such as balls, eggs and apples",
+      "taiwan": "In Taiwan 顆 is used for round things that are not small too, such as watermelons, balls and cabbages."
+    },
+    {
+      "w": "塊",
+      "shape": "pieces and chunks",
+      "en": "for a thick piece of something"
+    },
+    {
+      "w": "片",
+      "shape": "thin slices",
+      "en": "for a thin, flat piece of something"
+    },
+    {
+      "w": "頂",
+      "shape": "hats",
+      "en": "for hats and caps"
+    },
+    {
+      "w": "部",
+      "shape": "films",
+      "en": "for films and videos, for some long books, and for some machines and vehicles"
+    }
+  ],
+  "nouns": [
+    {
+      "w": "桌子",
+      "en": "table; desk",
+      "accept": [
+        "張"
+      ],
+      "picture": "zhuozi"
+    },
+    {
+      "w": "椅子",
+      "en": "chair",
+      "accept": [
+        "張",
+        "把"
+      ],
+      "taiwan": "In Taiwan both 張 and 把 are used for chairs.",
+      "exception": "A chair is not a flat sheet. 張 also counts furniture with a flat top or seat.",
+      "picture": "yizi"
+    },
+    {
+      "w": "床",
+      "en": "bed",
+      "accept": [
+        "張"
+      ],
+      "picture": "chuang"
+    },
+    {
+      "w": "沙發",
+      "en": "sofa",
+      "accept": [
+        "張"
+      ],
+      "exception": "A sofa is thick and soft. It takes 張 because it has a flat seat, like a bed or a chair."
+    },
+    {
+      "w": "紙",
+      "en": "paper",
+      "accept": [
+        "張"
+      ]
+    },
+    {
+      "w": "地圖",
+      "en": "map",
+      "accept": [
+        "張",
+        "份"
+      ]
+    },
+    {
+      "w": "照片",
+      "en": "photograph",
+      "accept": [
+        "張"
+      ],
+      "picture": "zhaopian"
+    },
+    {
+      "w": "票",
+      "en": "ticket",
+      "accept": [
+        "張"
+      ]
+    },
+    {
+      "w": "郵票",
+      "en": "postage stamp",
+      "accept": [
+        "張"
+      ]
+    },
+    {
+      "w": "卡片",
+      "en": "card",
+      "accept": [
+        "張"
+      ]
+    },
+    {
+      "w": "嘴巴",
+      "en": "mouth",
+      "accept": [
+        "張",
+        "個"
+      ],
+      "exception": "A mouth is not a flat thing. 張 also means \"to open\", and it counts mouths and faces."
+    },
+    {
+      "w": "褲子",
+      "en": "pants, trousers",
+      "accept": [
+        "條",
+        "件"
+      ],
+      "taiwan": "In Taiwan both 條 and 件 are common for pants.",
+      "picture": "kuzi"
+    },
+    {
+      "w": "裙子",
+      "en": "skirt",
+      "accept": [
+        "條",
+        "件"
+      ],
+      "taiwan": "In Taiwan 件 is common for skirts, beside 條."
+    },
+    {
+      "w": "毛巾",
+      "en": "towel",
+      "accept": [
+        "條"
+      ]
+    },
+    {
+      "w": "圍巾",
+      "en": "scarf",
+      "accept": [
+        "條"
+      ]
+    },
+    {
+      "w": "繩子",
+      "en": "rope, string",
+      "accept": [
+        "條",
+        "根"
+      ]
+    },
+    {
+      "w": "路",
+      "en": "road",
+      "accept": [
+        "條"
+      ]
+    },
+    {
+      "w": "河",
+      "en": "river",
+      "accept": [
+        "條"
+      ]
+    },
+    {
+      "w": "魚",
+      "en": "fish",
+      "accept": [
+        "條",
+        "隻"
+      ],
+      "taiwan": "In Taiwan speech 隻 is also used for fish.",
+      "exception": "A fish is an animal, but its usual measure word is 條, because its body is long.",
+      "picture": "yu"
+    },
+    {
+      "w": "蛇",
+      "en": "snake",
+      "accept": [
+        "條",
+        "隻"
+      ],
+      "taiwan": "In Taiwan speech 隻 is also used for snakes.",
+      "exception": "A snake is an animal, but its usual measure word is 條, because its body is long and bends."
+    },
+    {
+      "w": "書",
+      "en": "book",
+      "accept": [
+        "本",
+        "部"
+      ],
+      "taiwan": "部 is for a long work or a set, mostly in writing. One ordinary book takes 本.",
+      "picture": "shu"
+    },
+    {
+      "w": "字典",
+      "en": "dictionary",
+      "accept": [
+        "本",
+        "部"
+      ],
+      "taiwan": "本 is the everyday choice. 部 is also used for a large dictionary, mostly in writing."
+    },
+    {
+      "w": "雜誌",
+      "en": "magazine",
+      "accept": [
+        "本",
+        "份"
+      ]
+    },
+    {
+      "w": "筆記本",
+      "en": "notebook",
+      "accept": [
+        "本"
+      ]
+    },
+    {
+      "w": "課本",
+      "en": "textbook",
+      "accept": [
+        "本"
+      ]
+    },
+    {
+      "w": "護照",
+      "en": "passport",
+      "accept": [
+        "本"
+      ]
+    },
+    {
+      "w": "貓",
+      "en": "cat",
+      "accept": [
+        "隻"
+      ],
+      "picture": "mao"
+    },
+    {
+      "w": "狗",
+      "en": "dog",
+      "accept": [
+        "隻"
+      ],
+      "taiwan": "In Taiwan the usual measure word for dogs is 隻, as for most other animals.",
+      "picture": "gou"
+    },
+    {
+      "w": "鳥",
+      "en": "bird",
+      "accept": [
+        "隻"
+      ],
+      "picture": "niao"
+    },
+    {
+      "w": "雞",
+      "en": "chicken",
+      "accept": [
+        "隻"
+      ]
+    },
+    {
+      "w": "兔子",
+      "en": "rabbit",
+      "accept": [
+        "隻"
+      ]
+    },
+    {
+      "w": "老虎",
+      "en": "tiger",
+      "accept": [
+        "隻"
+      ],
+      "taiwan": "隻 is used for large animals too."
+    },
+    {
+      "w": "猴子",
+      "en": "monkey",
+      "accept": [
+        "隻"
+      ]
+    },
+    {
+      "w": "蚊子",
+      "en": "mosquito",
+      "accept": [
+        "隻"
+      ],
+      "taiwan": "隻 is used for insects too."
+    },
+    {
+      "w": "手",
+      "en": "hand",
+      "accept": [
+        "隻",
+        "雙"
+      ],
+      "exception": "A hand is not an animal. 隻 also counts one of a pair, and 雙 counts the two together."
+    },
+    {
+      "w": "腳",
+      "en": "foot",
+      "accept": [
+        "隻",
+        "雙"
+      ],
+      "exception": "A foot is not an animal. 隻 also counts one of a pair, and 雙 counts the two together."
+    },
+    {
+      "w": "眼睛",
+      "en": "eye",
+      "accept": [
+        "隻",
+        "雙"
+      ],
+      "exception": "An eye is not an animal. 隻 also counts one of a pair, and 雙 counts the two together."
+    },
+    {
+      "w": "耳朵",
+      "en": "ear",
+      "accept": [
+        "隻",
+        "雙"
+      ],
+      "exception": "An ear is not an animal. 隻 also counts one of a pair, and 雙 counts the two together."
+    },
+    {
+      "w": "鞋子",
+      "en": "shoes",
+      "accept": [
+        "雙",
+        "隻"
+      ],
+      "taiwan": "隻 is for one shoe.",
+      "picture": "xiezi"
+    },
+    {
+      "w": "襪子",
+      "en": "socks",
+      "accept": [
+        "雙",
+        "隻"
+      ],
+      "taiwan": "隻 is for one sock."
+    },
+    {
+      "w": "筷子",
+      "en": "chopsticks",
+      "accept": [
+        "雙",
+        "枝",
+        "支",
+        "根",
+        "隻"
+      ],
+      "taiwan": "雙 is for the pair. The other measure words are for one chopstick.",
+      "picture": "kuaizi"
+    },
+    {
+      "w": "電腦",
+      "en": "computer",
+      "accept": [
+        "台",
+        "部"
+      ],
+      "picture": "dianNao"
+    },
+    {
+      "w": "電視",
+      "en": "television",
+      "accept": [
+        "台",
+        "部"
+      ],
+      "picture": "dianshi"
+    },
+    {
+      "w": "冰箱",
+      "en": "refrigerator",
+      "accept": [
+        "台",
+        "個",
+        "部"
+      ]
+    },
+    {
+      "w": "洗衣機",
+      "en": "washing machine",
+      "accept": [
+        "台",
+        "部"
+      ]
+    },
+    {
+      "w": "冷氣",
+      "en": "air conditioner",
+      "accept": [
+        "台",
+        "部"
+      ],
+      "taiwan": "In Taiwan an air conditioner is called 冷氣, and one unit is 一台冷氣."
+    },
+    {
+      "w": "鋼琴",
+      "en": "piano",
+      "accept": [
+        "台",
+        "架"
+      ],
+      "exception": "A piano has no motor. 台 also counts large instruments and equipment."
+    },
+    {
+      "w": "電梯",
+      "en": "elevator",
+      "accept": [
+        "台",
+        "部",
+        "座"
+      ]
+    },
+    {
+      "w": "車子",
+      "en": "car, vehicle",
+      "accept": [
+        "台",
+        "輛",
+        "部"
+      ],
+      "taiwan": "In Taiwan speech 台 is the most common. 輛 is usual in writing.",
+      "picture": "chezi"
+    },
+    {
+      "w": "公車",
+      "en": "city bus",
+      "accept": [
+        "輛",
+        "台",
+        "部"
+      ],
+      "taiwan": "In Taiwan both 輛 and 台 are common for buses. 班 is used when you count buses on a timetable."
+    },
+    {
+      "w": "計程車",
+      "en": "taxi",
+      "accept": [
+        "台",
+        "輛",
+        "部"
+      ],
+      "taiwan": "In Taiwan speech 台 is the most common. 輛 is usual in writing."
+    },
+    {
+      "w": "機車",
+      "en": "motor scooter, motorcycle",
+      "accept": [
+        "台",
+        "輛",
+        "部"
+      ],
+      "taiwan": "In Taiwan speech 台 is the most common. 輛 is usual in writing."
+    },
+    {
+      "w": "腳踏車",
+      "en": "bicycle",
+      "accept": [
+        "台",
+        "輛",
+        "部"
+      ],
+      "taiwan": "In Taiwan speech 台 is the most common. 輛 is usual in writing.",
+      "picture": "jiaotache"
+    },
+    {
+      "w": "飛機",
+      "en": "airplane",
+      "accept": [
+        "架",
+        "台"
+      ],
+      "taiwan": "In Taiwan speech 台 is also used for airplanes.",
+      "picture": "feiji"
+    },
+    {
+      "w": "手機",
+      "en": "mobile phone",
+      "accept": [
+        "支",
+        "台",
+        "部"
+      ],
+      "taiwan": "In Taiwan 支 is the usual measure word for phones.",
+      "picture": "shouji"
+    },
+    {
+      "w": "手錶",
+      "en": "wristwatch",
+      "accept": [
+        "支"
+      ]
+    },
+    {
+      "w": "傘",
+      "en": "umbrella",
+      "accept": [
+        "把",
+        "支"
+      ],
+      "taiwan": "In Taiwan speech 支 is also common for umbrellas.",
+      "picture": "san"
+    },
+    {
+      "w": "刀",
+      "en": "knife",
+      "accept": [
+        "把",
+        "支"
+      ],
+      "taiwan": "In Taiwan speech 支 is also used for knives.",
+      "picture": "dao"
+    },
+    {
+      "w": "剪刀",
+      "en": "scissors",
+      "accept": [
+        "把",
+        "支"
+      ]
+    },
+    {
+      "w": "梳子",
+      "en": "comb",
+      "accept": [
+        "把",
+        "支"
+      ]
+    },
+    {
+      "w": "鑰匙",
+      "en": "key (for a lock)",
+      "accept": [
+        "把",
+        "支"
+      ],
+      "taiwan": "In Taiwan speech 支 is also used for keys.",
+      "exception": "A key has no real handle. It takes 把 because you hold one end of it when you use it."
+    },
+    {
+      "w": "吉他",
+      "en": "guitar",
+      "accept": [
+        "把"
+      ]
+    },
+    {
+      "w": "湯匙",
+      "en": "spoon",
+      "accept": [
+        "支",
+        "枝",
+        "把"
+      ],
+      "taiwan": "In Taiwan 支 is the most common for spoons."
+    },
+    {
+      "w": "牙刷",
+      "en": "toothbrush",
+      "accept": [
+        "支",
+        "枝",
+        "把"
+      ]
+    },
+    {
+      "w": "筆",
+      "en": "pen; writing tool",
+      "accept": [
+        "枝",
+        "支"
+      ],
+      "taiwan": "In Taiwan you see both 枝 and 支 for pens. Both are read ㄓ.",
+      "picture": "bi"
+    },
+    {
+      "w": "鉛筆",
+      "en": "pencil",
+      "accept": [
+        "枝",
+        "支"
+      ]
+    },
+    {
+      "w": "蠟燭",
+      "en": "candle",
+      "accept": [
+        "根",
+        "支",
+        "枝"
+      ]
+    },
+    {
+      "w": "頭髮",
+      "en": "hair (on the head)",
+      "accept": [
+        "根"
+      ]
+    },
+    {
+      "w": "香蕉",
+      "en": "banana",
+      "accept": [
+        "根",
+        "條"
+      ],
+      "taiwan": "In Taiwan speech 條 is also used for bananas."
+    },
+    {
+      "w": "衣服",
+      "en": "clothes",
+      "accept": [
+        "件"
+      ],
+      "picture": "yifu"
+    },
+    {
+      "w": "外套",
+      "en": "jacket, coat",
+      "accept": [
+        "件"
+      ]
+    },
+    {
+      "w": "毛衣",
+      "en": "sweater",
+      "accept": [
+        "件"
+      ]
+    },
+    {
+      "w": "襯衫",
+      "en": "shirt with buttons",
+      "accept": [
+        "件"
+      ]
+    },
+    {
+      "w": "事",
+      "en": "matter; thing to do",
+      "accept": [
+        "件"
+      ],
+      "exception": "A matter is not clothing. 件 also counts things that happen and things to do."
+    },
+    {
+      "w": "行李",
+      "en": "luggage",
+      "accept": [
+        "件",
+        "個"
+      ],
+      "exception": "Luggage is not clothing. 件 also counts pieces of luggage."
+    },
+    {
+      "w": "禮物",
+      "en": "present, gift",
+      "accept": [
+        "個",
+        "份",
+        "件"
+      ]
+    },
+    {
+      "w": "報紙",
+      "en": "newspaper",
+      "accept": [
+        "份",
+        "張"
+      ],
+      "taiwan": "份 is for a whole newspaper. 張 is for one sheet of it."
+    },
+    {
+      "w": "工作",
+      "en": "job; task",
+      "accept": [
+        "份",
+        "個",
+        "件"
+      ],
+      "taiwan": "份 and 個 are for a job. 件 is for one task."
+    },
+    {
+      "w": "茶",
+      "en": "tea",
+      "accept": [
+        "杯",
+        "瓶"
+      ],
+      "picture": "cha"
+    },
+    {
+      "w": "咖啡",
+      "en": "coffee",
+      "accept": [
+        "杯",
+        "瓶"
+      ],
+      "picture": "kafei"
+    },
+    {
+      "w": "水",
+      "en": "water",
+      "accept": [
+        "杯",
+        "瓶",
+        "碗"
+      ]
+    },
+    {
+      "w": "牛奶",
+      "en": "milk",
+      "accept": [
+        "杯",
+        "瓶"
+      ]
+    },
+    {
+      "w": "果汁",
+      "en": "fruit juice",
+      "accept": [
+        "杯",
+        "瓶"
+      ]
+    },
+    {
+      "w": "豆漿",
+      "en": "soy milk",
+      "accept": [
+        "杯",
+        "碗",
+        "瓶"
+      ],
+      "taiwan": "Breakfast shops in Taiwan sell soy milk by the cup or by the bowl."
+    },
+    {
+      "w": "飯",
+      "en": "cooked rice",
+      "accept": [
+        "碗"
+      ]
+    },
+    {
+      "w": "麵",
+      "en": "noodles",
+      "accept": [
+        "碗",
+        "份",
+        "條",
+        "根"
+      ],
+      "taiwan": "份 is for one order of noodles in a shop. 條 and 根 are for one single noodle."
+    },
+    {
+      "w": "湯",
+      "en": "soup",
+      "accept": [
+        "碗"
+      ]
+    },
+    {
+      "w": "杯子",
+      "en": "cup; glass",
+      "accept": [
+        "個"
+      ],
+      "exception": "杯 counts the drink and not the cup. The cup itself takes 個.",
+      "picture": "beizi"
+    },
+    {
+      "w": "碗",
+      "en": "bowl",
+      "accept": [
+        "個"
+      ],
+      "exception": "As a measure word 碗 counts the food. The bowl itself takes 個."
+    },
+    {
+      "w": "書包",
+      "en": "school bag",
+      "accept": [
+        "個"
+      ]
+    },
+    {
+      "w": "問題",
+      "en": "question; problem",
+      "accept": [
+        "個"
+      ]
+    },
+    {
+      "w": "麵包",
+      "en": "bread",
+      "accept": [
+        "個",
+        "塊",
+        "片",
+        "條"
+      ],
+      "taiwan": "個 is for one bun, 塊 for a piece, 片 for a slice and 條 for a long loaf.",
+      "picture": "mianbao"
+    },
+    {
+      "w": "吐司",
+      "en": "sliced white bread",
+      "accept": [
+        "片",
+        "條"
+      ],
+      "taiwan": "片 is for one slice. 條 is for a whole loaf."
+    },
+    {
+      "w": "蛋糕",
+      "en": "cake",
+      "accept": [
+        "塊",
+        "個",
+        "片"
+      ]
+    },
+    {
+      "w": "餅乾",
+      "en": "cookie, cracker",
+      "accept": [
+        "片",
+        "塊"
+      ]
+    },
+    {
+      "w": "牛肉",
+      "en": "beef",
+      "accept": [
+        "塊",
+        "片",
+        "份"
+      ],
+      "taiwan": "份 is for one portion in a shop."
+    },
+    {
+      "w": "雞蛋",
+      "en": "chicken egg",
+      "accept": [
+        "顆",
+        "個"
+      ],
+      "taiwan": "In Taiwan 顆 is the usual measure word for eggs."
+    },
+    {
+      "w": "蘋果",
+      "en": "apple",
+      "accept": [
+        "顆",
+        "個",
+        "片",
+        "塊"
+      ],
+      "taiwan": "In Taiwan 顆 is the usual measure word for a whole apple. 片 and 塊 are for a cut piece."
+    },
+    {
+      "w": "西瓜",
+      "en": "watermelon",
+      "accept": [
+        "顆",
+        "個",
+        "片",
+        "塊"
+      ],
+      "taiwan": "顆 is for a whole watermelon, large as it is. 片 and 塊 are for a piece."
+    },
+    {
+      "w": "水餃",
+      "en": "boiled dumplings",
+      "accept": [
+        "顆",
+        "個",
+        "份"
+      ],
+      "taiwan": "In Taiwan 顆 is the usual measure word for boiled dumplings. 份 is for one order in a shop."
+    },
+    {
+      "w": "球",
+      "en": "ball",
+      "accept": [
+        "顆",
+        "個"
+      ],
+      "taiwan": "In Taiwan 顆 is the usual measure word for balls."
+    },
+    {
+      "w": "石頭",
+      "en": "stone, rock",
+      "accept": [
+        "顆",
+        "塊",
+        "個"
+      ]
+    },
+    {
+      "w": "牙齒",
+      "en": "tooth",
+      "accept": [
+        "顆"
+      ]
+    },
+    {
+      "w": "星星",
+      "en": "star in the sky",
+      "accept": [
+        "顆",
+        "個"
+      ],
+      "exception": "A star is not a small thing. It takes 顆 because it looks like a small dot in the sky."
+    },
+    {
+      "w": "高麗菜",
+      "en": "cabbage",
+      "accept": [
+        "顆",
+        "棵",
+        "片"
+      ],
+      "taiwan": "In Taiwan cabbage usually takes 顆, because it is round. 棵 is read the same way and is for the plant. 片 is for one leaf."
+    },
+    {
+      "w": "帽子",
+      "en": "hat, cap",
+      "accept": [
+        "頂",
+        "個"
+      ],
+      "picture": "maozi"
+    },
+    {
+      "w": "房間",
+      "en": "room",
+      "accept": [
+        "間",
+        "個"
+      ]
+    },
+    {
+      "w": "教室",
+      "en": "classroom",
+      "accept": [
+        "間",
+        "個"
+      ]
+    },
+    {
+      "w": "房子",
+      "en": "house (the building)",
+      "accept": [
+        "間",
+        "棟",
+        "座"
+      ],
+      "taiwan": "間 is common in Taiwan speech for a house. 棟 is for the whole building.",
+      "picture": "fangzi"
+    },
+    {
+      "w": "商店",
+      "en": "shop, store",
+      "accept": [
+        "家",
+        "間"
+      ]
+    },
+    {
+      "w": "便利商店",
+      "en": "convenience store",
+      "accept": [
+        "家",
+        "間"
+      ],
+      "taiwan": "In Taiwan speech 間 is as common as 家 for shops."
+    },
+    {
+      "w": "餐廳",
+      "en": "restaurant",
+      "accept": [
+        "家",
+        "間"
+      ]
+    },
+    {
+      "w": "醫院",
+      "en": "hospital",
+      "accept": [
+        "家",
+        "間"
+      ]
+    },
+    {
+      "w": "公司",
+      "en": "company, business",
+      "accept": [
+        "家",
+        "間"
+      ]
+    },
+    {
+      "w": "大樓",
+      "en": "tall building",
+      "accept": [
+        "棟",
+        "座"
+      ]
+    },
+    {
+      "w": "山",
+      "en": "mountain",
+      "accept": [
+        "座"
+      ]
+    },
+    {
+      "w": "橋",
+      "en": "bridge",
+      "accept": [
+        "座"
+      ]
+    },
+    {
+      "w": "樹",
+      "en": "tree",
+      "accept": [
+        "棵"
+      ],
+      "picture": "shu-tree"
+    },
+    {
+      "w": "花",
+      "en": "flower",
+      "accept": [
+        "朵",
+        "枝",
+        "支"
+      ],
+      "taiwan": "朵 is for the blossom. 枝 is for one flower on a cut stem, and 支 is also seen.",
+      "picture": "hua"
+    },
+    {
+      "w": "雲",
+      "en": "cloud",
+      "accept": [
+        "朵",
+        "片"
+      ]
+    },
+    {
+      "w": "香菇",
+      "en": "shiitake mushroom",
+      "accept": [
+        "朵",
+        "顆",
+        "個"
+      ],
+      "taiwan": "In Taiwan speech 顆 is also common for mushrooms.",
+      "exception": "A mushroom is not a flower. It takes 朵 because its cap is open and round like one."
+    },
+    {
+      "w": "信",
+      "en": "letter (mail)",
+      "accept": [
+        "封"
+      ],
+      "picture": "xin"
+    },
+    {
+      "w": "電子郵件",
+      "en": "email",
+      "accept": [
+        "封"
+      ],
+      "exception": "An email is not on paper. It takes 封 because it is sent and read like a letter."
+    },
+    {
+      "w": "電影",
+      "en": "movie",
+      "accept": [
+        "部"
+      ]
+    },
+    {
+      "w": "影片",
+      "en": "video",
+      "accept": [
+        "部",
+        "支",
+        "個"
+      ],
+      "taiwan": "In Taiwan 部 and 支 are both common for online videos."
+    },
+    {
+      "w": "老師",
+      "en": "teacher",
+      "accept": [
+        "位",
+        "個"
+      ],
+      "taiwan": "位 is more polite than 個."
+    },
+    {
+      "w": "醫生",
+      "en": "doctor",
+      "accept": [
+        "位",
+        "個"
+      ],
+      "taiwan": "位 is more polite than 個."
+    },
+    {
+      "w": "客人",
+      "en": "guest; customer",
+      "accept": [
+        "位",
+        "個"
+      ],
+      "taiwan": "位 is more polite than 個."
+    },
+    {
+      "w": "學生",
+      "en": "student",
+      "accept": [
+        "個",
+        "位"
+      ]
+    },
+    {
+      "w": "朋友",
+      "en": "friend",
+      "accept": [
+        "個",
+        "位"
+      ]
+    },
+    {
+      "w": "孩子",
+      "en": "child",
+      "accept": [
+        "個"
+      ]
+    }
+  ]
+}

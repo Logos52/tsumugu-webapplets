@@ -1,0 +1,24 @@
+CNS11643 中文標準交換碼全字庫
+
+中文
+  數位發展部 2026「CNS11643中文標準交換碼全字庫」，版本 20261028。
+  此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，
+  使用者於遵守本條款各項規定之前提下，得利用之。
+  政府資料開放授權條款－第1版：https://data.gov.tw/license
+  CNS11643中文標準交換碼全字庫網站：https://www.cns11643.gov.tw
+  本專案使用並整理其中的筆順、筆畫數、部首與注音資料；整理結果不代表數位發展部之立場。
+
+English
+  Ministry of Digital Affairs, 2026, "CNS11643中文標準交換碼全字庫" (CNS11643
+  Chinese Standard Interchange Code, Master Ideographs Seeker), version 20261028.
+  The Open Data is made available to the public under the Open Government Data
+  License, User can make use of it when complying to the condition and obligation
+  of its terms.
+  Open Government Data License, version 1.0: https://data.gov.tw/license
+  Website: https://www.cns11643.gov.tw
+
+Use in this repository
+  Stroke types, stroke counts, radicals and zhuyin of CNS11643 were used to check
+  packs/strokes.json and packs/strokes, and to make the stroke counts and the
+  character table in packs/radicals.json and the readings in packs/writing.json
+  and packs/lexicon/writing.json. This use is not endorsed by the ministry.

@@ -1,0 +1,1576 @@
+{
+  "version": 1,
+  "pictures": {
+    "cha": {
+      "w": "茶",
+      "alt": "A brown teapot beside a small cup of hot tea.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M83 60c-4 -5 4 -8 0 -13\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3\"/><g transform=\"translate(.5 0) scale(.92)\"><path d=\"M19 48C4 42 4 72 22 68\" fill=\"none\" stroke-width=\"9\"/><path d=\"M19 48C4 42 4 72 22 68\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"4\"/><path d=\"M58 56C66 54 66 42 74 36L80 41C74 50 74 64 58 70Z\" fill=\"#7A5C45\"/><path d=\"M14 58C14 40 26 34 39 34C52 34 64 40 64 58C64 74 54 82 39 82C24 82 14 74 14 58Z\" fill=\"#7A5C45\"/><path d=\"M24 38C26 28 52 28 54 38C48 43 30 43 24 38Z\" fill=\"#C9BBA6\"/><circle cx=\"39\" cy=\"26\" r=\"4.5\" fill=\"#C9BBA6\"/><path d=\"M22 56C23 50 26 47 30 46\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3\"/></g><path d=\"M60 67H90C90 80 84 88 75 88C66 88 60 80 60 67Z\" fill=\"#FFFFFF\"/><ellipse cx=\"75\" cy=\"67\" rx=\"15\" ry=\"4.5\" fill=\"#E9B44C\"/></g></svg>"
+    },
+    "kafei": {
+      "w": "咖啡",
+      "alt": "A cup of hot black coffee on a saucer.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M34 26c-4 -5 4 -8 0 -13\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3\"/><path d=\"M48 26c-4 -5 4 -8 0 -13\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3\"/><path d=\"M64 46C84 42 84 66 60 66\" fill=\"none\" stroke-width=\"9\"/><path d=\"M64 46C84 42 84 66 60 66\" fill=\"none\" stroke=\"#D9705B\" stroke-width=\"4\"/><ellipse cx=\"42\" cy=\"80\" rx=\"36\" ry=\"8\" fill=\"#F4EBDD\"/><path d=\"M16 38C16 66 24 80 42 80C60 80 68 66 68 38Z\" fill=\"#D9705B\"/><ellipse cx=\"42\" cy=\"38\" rx=\"26\" ry=\"8\" fill=\"#F4EBDD\"/><ellipse cx=\"42\" cy=\"39.5\" rx=\"20\" ry=\"5\" fill=\"#7A5C45\"/></g></svg>"
+    },
+    "shui": {
+      "w": "水",
+      "alt": "A glass of water with a drop of water above it.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M48 6C54 14 57 18 57 22C57 27 53 31 48 31C43 31 39 27 39 22C39 18 42 14 48 6Z\" fill=\"#43ADC6\"/><path d=\"M22 38H74L68 88H28Z\" fill=\"#FFFFFF\"/><path d=\"M25.2 54C34 50 42 58 50 54C58 50 64 56 70.8 54L67 86.6H29Z\" fill=\"#43ADC6\" stroke=\"none\"/><path d=\"M25.2 54C34 50 42 58 50 54C58 50 64 56 70.8 54\" fill=\"none\" stroke=\"#0C8DAF\"/><path d=\"M34 64L36 78\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><path d=\"M22 38H74L68 88H28Z\" fill=\"none\"/></g></svg>"
+    },
+    "niunai": {
+      "w": "牛奶",
+      "alt": "A white milk bottle with black cow patches, beside a glass of milk.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M14 34L22 18H46L54 34Z\" fill=\"#43ADC6\"/><rect x=\"20\" y=\"8\" width=\"28\" height=\"10\" rx=\"2\" fill=\"#FFFFFF\"/><rect x=\"14\" y=\"34\" width=\"40\" height=\"54\" fill=\"#FFFFFF\"/><path d=\"M15.2 44C24 40 28 50 22 56C19 59 17 58 15.2 57Z\" fill=\"#2B2F36\" stroke=\"none\"/><path d=\"M52.8 60C44 58 40 66 44 72C47 76 50 74 52.8 74Z\" fill=\"#2B2F36\" stroke=\"none\"/><path d=\"M28 72C34 68 40 74 36 80C32 84 24 80 28 72Z\" fill=\"#2B2F36\" stroke=\"none\"/><path d=\"M38 40C44 38 48 42 46 47C43 51 35 47 38 40Z\" fill=\"#2B2F36\" stroke=\"none\"/><path d=\"M60 50H88L85 88H63Z\" fill=\"#43ADC6\"/><path d=\"M62 60H86L84 86.8H64Z\" fill=\"#FFFFFF\" stroke=\"none\"/><path d=\"M61 60H87\" fill=\"none\"/><path d=\"M60 50H88L85 88H63Z\" fill=\"none\"/></g></svg>"
+    },
+    "guozhi": {
+      "w": "果汁",
+      "alt": "A glass of orange juice with a straw and a slice of orange.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M52 50L60 14L72 10\" fill=\"none\" stroke-width=\"8.5\"/><path d=\"M52 50L60 14L72 10\" fill=\"none\" stroke=\"#D9705B\" stroke-width=\"3.5\"/><path d=\"M20 34H70L64 88H26Z\" fill=\"#FFFFFF\"/><path d=\"M21.6 46H68.4L63 86.8H27Z\" fill=\"#E9B44C\" stroke=\"none\"/><path d=\"M21.4 46H68.6\" fill=\"none\"/><path d=\"M20 34H70L64 88H26Z\" fill=\"none\"/><path d=\"M31 56L33 76\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"3\"/><circle cx=\"24\" cy=\"32\" r=\"17\" fill=\"#E9B44C\"/><circle cx=\"24\" cy=\"32\" r=\"12.5\" fill=\"#F4EBDD\" stroke=\"none\"/><path d=\"M24 32L34.1 27.7A11 11 0 0 1 34.1 36.3Z\" fill=\"#E9B44C\" stroke=\"none\"/><path d=\"M24 32L32.8 38.6A11 11 0 0 1 25.4 42.9Z\" fill=\"#E9B44C\" stroke=\"none\"/><path d=\"M24 32L22.6 42.9A11 11 0 0 1 15.2 38.6Z\" fill=\"#E9B44C\" stroke=\"none\"/><path d=\"M24 32L13.9 36.3A11 11 0 0 1 13.9 27.7Z\" fill=\"#E9B44C\" stroke=\"none\"/><path d=\"M24 32L15.2 25.4A11 11 0 0 1 22.6 21.1Z\" fill=\"#E9B44C\" stroke=\"none\"/><path d=\"M24 32L25.4 21.1A11 11 0 0 1 32.8 25.4Z\" fill=\"#E9B44C\" stroke=\"none\"/></g></svg>"
+    },
+    "mianbao": {
+      "w": "麵包",
+      "alt": "Two slices of bread. The front slice is white with a golden crust.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M35.2 37.4C22.3 31.9 27.8 11.7 42.6 11.7H68.3C83.0 11.7 88.6 31.9 75.7 37.4V65.0Q75.7 68.7 72.0 68.7H38.9Q35.2 68.7 35.2 65.0Z\" fill=\"#7A5C45\"/><path d=\"M18 52C4 46 10 24 26 24H54C70 24 76 46 62 52V82Q62 86 58 86H22Q18 86 18 82Z\" fill=\"#E9B44C\"/><path d=\"M22 49C13 45 15 29 27 29H53C65 29 67 45 58 49V78Q58 81 55 81H25Q22 81 22 78Z\" fill=\"#F4EBDD\" stroke=\"none\"/><path d=\"M32 44h.1M46 40h.1M50 58h.1M30 66h.1M42 70h.1M39 54h.1\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3.5\"/></g></svg>"
+    },
+    "jidan": {
+      "w": "雞蛋",
+      "alt": "A whole egg behind a fried egg.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M56 8C70 8 80 30 80 46C80 60 70 68 56 68C42 68 32 60 32 46C32 30 42 8 56 8Z\" fill=\"#C9BBA6\"/><path d=\"M42 34C44 27 47 22 51 19\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><path d=\"M12 68C6 58 18 50 28 53C36 44 52 50 56 56C68 54 78 62 70 72C74 84 56 90 46 85C34 92 18 88 18 80C8 80 6 72 12 68Z\" fill=\"#FFFFFF\"/><circle cx=\"40\" cy=\"68\" r=\"11\" fill=\"#E9B44C\"/><path d=\"M34 65C35 62 37 61 39 61\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\"/></g></svg>"
+    },
+    "yu": {
+      "w": "魚",
+      "alt": "A blue fish seen from the side.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M66 48C76 38 80 30 90 28C86 40 86 56 90 68C80 66 76 58 66 48Z\" fill=\"#0C8DAF\"/><path d=\"M34 28C40 16 54 16 60 30Z\" fill=\"#0C8DAF\"/><path d=\"M40 68C44 80 54 80 58 66Z\" fill=\"#0C8DAF\"/><path d=\"M6 50C14 30 30 24 44 26C58 28 68 38 74 48C68 60 58 70 44 72C30 74 14 68 6 50Z\" fill=\"#43ADC6\"/><path d=\"M30 30C37 40 37 58 30 69\" fill=\"none\"/><circle cx=\"19\" cy=\"44\" r=\"4.5\" fill=\"#FFFFFF\"/><circle cx=\"18.5\" cy=\"44\" r=\"1.6\" fill=\"#2B2F36\" stroke=\"none\"/><path d=\"M8 54C12 56 15 56 18 54\" fill=\"none\"/><path d=\"M44 40c4 3 4 8 0 11M54 46c4 3 4 8 0 11M44 54c4 3 4 7 0 10M54 33c3 3 4 6 1 10\" fill=\"none\" stroke=\"#0C8DAF\"/></g></svg>"
+    },
+    "pingguo": {
+      "w": "蘋果",
+      "alt": "A red apple with a green leaf.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M48 30C40 22 14 22 12 48C11 68 26 88 38 88C43 88 45 86 48 86C51 86 53 88 58 88C70 88 85 68 84 48C82 22 56 22 48 30Z\" fill=\"#D9705B\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M54 22C58 8 72 6 82 10C78 22 66 28 54 22Z\" fill=\"#6C8F6B\"/><path d=\"M22 48C22 40 26 36 31 34\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"3.5\"/></g></svg>"
+    },
+    "xiangjiao": {
+      "w": "香蕉",
+      "alt": "Two yellow bananas joined at the stem.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M60 16C76 34 86 56 76 84C72 88 67 86 67 81C68 58 58 40 46 24Z\" fill=\"#E9B44C\"/><path d=\"M46 22C50 44 42 62 12 66C7 68 7 74 12 76C42 84 68 62 62 18Z\" fill=\"#E9B44C\"/><path d=\"M55 24C58 48 44 66 20 71\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2\"/><path d=\"M12 66C7 68 7 74 12 76L17 76.5L17 65Z\" fill=\"#7A5C45\"/><path d=\"M76 84C72 88 67 86 67 81L67 77L78 78Z\" fill=\"#7A5C45\"/><path d=\"M46 24L48 8H58L62 20C58 26 50 27 46 24Z\" fill=\"#7A5C45\"/></g></svg>"
+    },
+    "shu": {
+      "w": "書",
+      "alt": "A closed blue book with a bookmark.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M20 78C14 78 14 90 20 90H80V78Z\" fill=\"#F4EBDD\"/><path d=\"M22 84H78\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"2\"/><path d=\"M14 84V16C14 10 18 6 24 6H80V78H22C16 78 14 81 14 84Z\" fill=\"#0C8DAF\"/><path d=\"M26 7V77\" fill=\"none\"/><rect x=\"38\" y=\"20\" width=\"30\" height=\"18\" rx=\"2\" fill=\"#F4EBDD\"/><path d=\"M44 29H62\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3\"/><path d=\"M60 78H70V93L65 88L60 93Z\" fill=\"#D9705B\"/></g></svg>"
+    },
+    "bi": {
+      "w": "筆",
+      "alt": "A blue ballpoint pen drawing a line.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M18 86C30 92 38 78 48 85C58 92 68 80 86 86\" fill=\"none\" stroke=\"#0C8DAF\" stroke-width=\"3\"/><g transform=\"translate(2 6) scale(.92) rotate(40 48 48)\"><rect x=\"43\" y=\"-10\" width=\"10\" height=\"12\" rx=\"2\" fill=\"#D9705B\"/><rect x=\"39\" y=\"0\" width=\"18\" height=\"50\" rx=\"3\" fill=\"#0C8DAF\"/><path d=\"M39 50H57V58L51 72H45L39 58Z\" fill=\"#43ADC6\"/><path d=\"M41 55H55M42 60H54\" fill=\"none\" stroke=\"#0C8DAF\" stroke-width=\"2\"/><path d=\"M39 50H57V58L51 72H45L39 58Z\" fill=\"none\"/><path d=\"M45.5 72H50.5L48 81Z\" fill=\"#C9BBA6\" stroke-width=\"2\"/><path d=\"M54 6H62V32C62 35 58 35 58 32V12H54Z\" fill=\"#C9BBA6\"/></g></g></svg>"
+    },
+    "zhuozi": {
+      "w": "桌子",
+      "alt": "A wooden table with four legs.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"20\" y=\"46\" width=\"7\" height=\"28\" fill=\"#7A5C45\"/><rect x=\"69\" y=\"46\" width=\"7\" height=\"28\" fill=\"#7A5C45\"/><path d=\"M20 26H76L92 44H4Z\" fill=\"#E9B44C\"/><rect x=\"10\" y=\"52\" width=\"9\" height=\"36\" rx=\"1\" fill=\"#7A5C45\"/><rect x=\"77\" y=\"52\" width=\"9\" height=\"36\" rx=\"1\" fill=\"#7A5C45\"/><rect x=\"4\" y=\"44\" width=\"88\" height=\"10\" rx=\"2\" fill=\"#E9B44C\"/></g></svg>"
+    },
+    "yizi": {
+      "w": "椅子",
+      "alt": "A chair with a blue back and seat.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"29\" y=\"50\" width=\"6\" height=\"24\" fill=\"#7A5C45\"/><rect x=\"61\" y=\"50\" width=\"6\" height=\"24\" fill=\"#7A5C45\"/><rect x=\"29\" y=\"30\" width=\"6\" height=\"24\" fill=\"#7A5C45\"/><rect x=\"61\" y=\"30\" width=\"6\" height=\"24\" fill=\"#7A5C45\"/><rect x=\"24\" y=\"6\" width=\"48\" height=\"32\" rx=\"6\" fill=\"#0C8DAF\"/><path d=\"M26 50H70L78 62H18Z\" fill=\"#43ADC6\"/><rect x=\"19\" y=\"66\" width=\"7\" height=\"24\" rx=\"1\" fill=\"#7A5C45\"/><rect x=\"70\" y=\"66\" width=\"7\" height=\"24\" rx=\"1\" fill=\"#7A5C45\"/><rect x=\"17\" y=\"62\" width=\"62\" height=\"7\" rx=\"2\" fill=\"#0C8DAF\"/></g></svg>"
+    },
+    "chuang": {
+      "w": "床",
+      "alt": "A bed with a white pillow and a blue blanket.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"8\" y=\"74\" width=\"8\" height=\"14\" fill=\"#7A5C45\"/><rect x=\"80\" y=\"74\" width=\"8\" height=\"14\" fill=\"#7A5C45\"/><rect x=\"6\" y=\"20\" width=\"10\" height=\"58\" rx=\"3\" fill=\"#7A5C45\"/><rect x=\"80\" y=\"44\" width=\"10\" height=\"34\" rx=\"3\" fill=\"#7A5C45\"/><rect x=\"16\" y=\"53\" width=\"64\" height=\"15\" fill=\"#F4EBDD\"/><rect x=\"18\" y=\"38\" width=\"26\" height=\"16\" rx=\"7\" fill=\"#FFFFFF\"/><path d=\"M40 48C40 43 43 41 47 41H73C77 41 80 43 80 48V68H40Z\" fill=\"#0C8DAF\"/><path d=\"M40 48C40 43 43 41 47 41H53V68H40Z\" fill=\"#43ADC6\"/><rect x=\"14\" y=\"68\" width=\"68\" height=\"9\" rx=\"1\" fill=\"#7A5C45\"/></g></svg>"
+    },
+    "san": {
+      "w": "傘",
+      "alt": "An open umbrella with red and cream panels.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M48 46V80C48 91 32 91 32 80\" fill=\"none\" stroke-width=\"8.5\"/><path d=\"M48 46V80C48 91 32 91 32 80\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"3.5\"/><path d=\"M6 50C6 26 24 12 48 12C72 12 90 26 90 50C84 43 74 43 68 50C62 43 54 43 48 50C42 43 34 43 28 50C22 43 12 43 6 50Z\" fill=\"#D9705B\"/><path d=\"M48 12C36 18 28 32 28 50C34 43 42 43 48 50C54 43 62 43 68 50C68 32 60 18 48 12Z\" fill=\"#F4EBDD\"/><path d=\"M48 12V50M48 12C36 18 28 32 28 50M48 12C60 18 68 32 68 50\" fill=\"none\"/><path d=\"M48 12V6\" fill=\"none\" stroke-width=\"6\"/><path d=\"M48 12V6\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2\"/></g></svg>"
+    },
+    "yifu": {
+      "w": "衣服",
+      "alt": "A short-sleeved shirt with two stripes.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M34 12L10 26L18 46L28 41V86H68V41L78 46L86 26L62 12C58 22 38 22 34 12Z\" fill=\"#43ADC6\"/><path d=\"M29.2 50H66.8V58H29.2ZM29.2 64H66.8V72H29.2Z\" fill=\"#F4EBDD\" stroke=\"none\"/><path d=\"M34 12C38 22 58 22 62 12\" fill=\"none\"/><path d=\"M31 15C36 28 60 28 65 15\" fill=\"none\"/><path d=\"M28 41V33M68 41V33\" fill=\"none\"/></g></svg>"
+    },
+    "kuzi": {
+      "w": "褲子",
+      "alt": "A pair of long blue trousers.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M26 10H70L80 88H56L48 40L40 88H16Z\" fill=\"#0C8DAF\"/><path d=\"M26 10H70L71.2 19H24.8Z\" fill=\"#43ADC6\"/><path d=\"M48 19V40M29 19C30 28 26 32 23 33M67 19C66 28 70 32 73 33\" fill=\"none\"/><path d=\"M19.8 80H38.7M57.3 80H76.2\" fill=\"none\" stroke=\"#43ADC6\" stroke-width=\"2.5\"/><circle cx=\"48\" cy=\"14.5\" r=\"1.6\" fill=\"#E9B44C\" stroke=\"none\"/></g></svg>"
+    },
+    "xiezi": {
+      "w": "鞋子",
+      "alt": "A pair of red sports shoes.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(20 -6)\"><path d=\"M8 30C14 34 24 33 29 27C36 34 44 40 56 42C65 44 68 48 68 56H8Z\" fill=\"#D9705B\"/><path d=\"M6 54H70C71 60 69 63 64 63H12C7 63 6 60 6 54Z\" fill=\"#FFFFFF\"/><path d=\"M34 33L29 39M41 37L36 43M48 40L44 46\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><path d=\"M54 41.6C53 46 54 50 57 54H68C68 47 65 44 56 42Z\" fill=\"#F4EBDD\"/></g><g transform=\"translate(2 24)\"><path d=\"M8 30C14 34 24 33 29 27C36 34 44 40 56 42C65 44 68 48 68 56H8Z\" fill=\"#D9705B\"/><path d=\"M6 54H70C71 60 69 63 64 63H12C7 63 6 60 6 54Z\" fill=\"#FFFFFF\"/><path d=\"M34 33L29 39M41 37L36 43M48 40L44 46\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><path d=\"M54 41.6C53 46 54 50 57 54H68C68 47 65 44 56 42Z\" fill=\"#F4EBDD\"/></g></g></svg>"
+    },
+    "maozi": {
+      "w": "帽子",
+      "alt": "A green cap with a yellow brim.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M12 62C8 30 26 16 44 16C62 16 76 30 74 60Z\" fill=\"#6C8F6B\"/><path d=\"M44 16C36 28 34 46 36 61M44 16C56 24 62 40 62 60\" fill=\"none\"/><path d=\"M12 62C30 54 56 54 74 58C84 60 92 66 92 72C92 76 88 77 84 76C62 68 34 68 16 72C12 72 11 67 12 62Z\" fill=\"#E9B44C\"/><circle cx=\"44\" cy=\"15\" r=\"4\" fill=\"#E9B44C\"/></g></svg>"
+    },
+    "dianNao": {
+      "w": "電腦",
+      "alt": "An open laptop computer.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"16\" y=\"14\" width=\"64\" height=\"48\" rx=\"5\" fill=\"#C9BBA6\"/><rect x=\"22\" y=\"20\" width=\"52\" height=\"36\" rx=\"2\" fill=\"#43ADC6\"/><path d=\"M30 30H52M30 38H62M30 46H44\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><path d=\"M16 62H80L92 80H4Z\" fill=\"#F4EBDD\"/><path d=\"M4 80H92V83C92 85 90 86 88 86H8C6 86 4 85 4 83Z\" fill=\"#C9BBA6\"/><path d=\"M22 67H74M19 72H77\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M40 75H56L57 79H39Z\" fill=\"#C9BBA6\" stroke-width=\"1.5\"/></g></svg>"
+    },
+    "shouji": {
+      "w": "手機",
+      "alt": "A smartphone showing rows of app squares.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"26\" y=\"6\" width=\"44\" height=\"84\" rx=\"8\" fill=\"#C9BBA6\"/><rect x=\"31\" y=\"15\" width=\"34\" height=\"62\" rx=\"2\" fill=\"#43ADC6\"/><path d=\"M44 10.5H52\" fill=\"none\" stroke=\"#2B2F36\" stroke-width=\"2\"/><rect x=\"35\" y=\"20\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"none\"/><rect x=\"35\" y=\"31\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"none\"/><rect x=\"35\" y=\"42\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#D9705B\" stroke=\"none\"/><rect x=\"45\" y=\"20\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#E9B44C\" stroke=\"none\"/><rect x=\"45\" y=\"31\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#D9705B\" stroke=\"none\"/><rect x=\"45\" y=\"42\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#FFFFFF\" stroke=\"none\"/><rect x=\"55\" y=\"20\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#D9705B\" stroke=\"none\"/><rect x=\"55\" y=\"31\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#E9B44C\" stroke=\"none\"/><rect x=\"55\" y=\"42\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#E9B44C\" stroke=\"none\"/><rect x=\"35\" y=\"66\" width=\"26\" height=\"7\" rx=\"3\" fill=\"#FFFFFF\" stroke=\"none\"/><circle cx=\"48\" cy=\"83.5\" r=\"2.8\" fill=\"#FFFFFF\" stroke-width=\"1.5\"/></g></svg>"
+    },
+    "dianshi": {
+      "w": "電視",
+      "alt": "A wide television on two legs, showing hills and the sun.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M28 68L22 82M68 68L74 82\" fill=\"none\" stroke-width=\"8\"/><path d=\"M28 68L22 82M68 68L74 82\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3.5\"/><rect x=\"4\" y=\"14\" width=\"88\" height=\"56\" rx=\"4\" fill=\"#C9BBA6\"/><rect x=\"10\" y=\"20\" width=\"76\" height=\"42\" rx=\"1\" fill=\"#43ADC6\"/><path d=\"M11.2 60.8V50L30 36L46 50L60 42L84.8 56V60.8Z\" fill=\"#6C8F6B\" stroke=\"none\"/><circle cx=\"68\" cy=\"31\" r=\"6\" fill=\"#E9B44C\" stroke=\"none\"/><rect x=\"10\" y=\"20\" width=\"76\" height=\"42\" rx=\"1\" fill=\"none\"/><circle cx=\"82\" cy=\"66\" r=\"1.4\" fill=\"#D9705B\" stroke=\"none\"/></g></svg>"
+    },
+    "chezi": {
+      "w": "車子",
+      "alt": "A red car seen from the side.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M6 66V52C6 47 10 45 16 44L28 28C30 25 32 24 36 24H58C62 24 64 25 67 28L78 43C86 44 90 47 90 54V66C90 68 89 69 87 69H9C7 69 6 68 6 66Z\" fill=\"#D9705B\"/><path d=\"M25 43L34 31H46V43ZM51 31H60L70 43H51Z\" fill=\"#43ADC6\"/><path d=\"M48.5 44V66M53 51H58\" fill=\"none\"/><circle cx=\"26\" cy=\"69\" r=\"10\" fill=\"#2B2F36\"/><circle cx=\"26\" cy=\"69\" r=\"5.5\" fill=\"#C9BBA6\"/><circle cx=\"70\" cy=\"69\" r=\"10\" fill=\"#2B2F36\"/><circle cx=\"70\" cy=\"69\" r=\"5.5\" fill=\"#C9BBA6\"/><path d=\"M83 49H88.5C89.7 51 90 53 90 55H83Z\" fill=\"#E9B44C\" stroke-width=\"2\"/></g></svg>"
+    },
+    "jiaotache": {
+      "w": "腳踏車",
+      "alt": "A red bicycle seen from the side.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"23\" cy=\"63\" r=\"17\" fill=\"none\" stroke-width=\"7.5\"/><circle cx=\"23\" cy=\"63\" r=\"17\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3.5\"/><path d=\"M10 63H36M23 50V76\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"1.5\"/><circle cx=\"73\" cy=\"63\" r=\"17\" fill=\"none\" stroke-width=\"7.5\"/><circle cx=\"73\" cy=\"63\" r=\"17\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3.5\"/><path d=\"M60 63H86M73 50V76\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"1.5\"/><path d=\"M36 36L46 63L64 34H36L23 63H46M60 24L73 63\" fill=\"none\" stroke-width=\"7.5\"/><path d=\"M36 36L46 63L64 34H36L23 63H46M60 24L73 63\" fill=\"none\" stroke=\"#D9705B\" stroke-width=\"3.5\"/><path d=\"M36 36L33 27\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M36 36L33 27\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"2.5\"/><path d=\"M23 22H43C44 27 40 29 33 29C26 29 23 26 23 22Z\" fill=\"#7A5C45\"/><path d=\"M60 24L59 19H70\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M60 24L59 19H70\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"2.5\"/><circle cx=\"46\" cy=\"63\" r=\"5\" fill=\"#E9B44C\"/><path d=\"M46 63L51 72M47.5 73H55\" fill=\"none\" stroke-width=\"3\"/></g></svg>"
+    },
+    "huoche": {
+      "w": "火車",
+      "alt": "The front car of a train on rails.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M4 90H92\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"4\"/><path d=\"M10 86V94M25 86V94M40 86V94M55 86V94M70 86V94M85 86V94\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"4\"/><path d=\"M22 28L33 18L22 10M12 10H34\" fill=\"none\" stroke-width=\"5.6\"/><path d=\"M22 28L33 18L22 10M12 10H34\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"2\"/><path d=\"M5 31C5 28 7 26 10 26H56C74 26 91 48 91 66C91 73 87 76 81 76H10C7 76 5 74 5 71Z\" fill=\"#FFFFFF\"/><path d=\"M6.2 58H90C90.8 62 91 64 91 66C91 73 87 76 81 76H10C7 76 6.2 74 6.2 71Z\" fill=\"#E9B44C\" stroke=\"none\"/><path d=\"M5 58H90.3\" fill=\"none\"/><path d=\"M62 34H66C74 38 79 45 82 52H62Z\" fill=\"#43ADC6\"/><rect x=\"10\" y=\"35\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#43ADC6\"/><rect x=\"26\" y=\"35\" width=\"12\" height=\"14\" rx=\"2\" fill=\"#43ADC6\"/><rect x=\"43\" y=\"34\" width=\"13\" height=\"41\" rx=\"2\" fill=\"#FFFFFF\"/><rect x=\"46.5\" y=\"38\" width=\"6\" height=\"12\" rx=\"1\" fill=\"#43ADC6\" stroke-width=\"1.5\"/><path d=\"M5 31C5 28 7 26 10 26H56C74 26 91 48 91 66C91 73 87 76 81 76H10C7 76 5 74 5 71Z\" fill=\"none\"/><circle cx=\"19\" cy=\"79\" r=\"6\" fill=\"#C9BBA6\"/><circle cx=\"34\" cy=\"79\" r=\"6\" fill=\"#C9BBA6\"/><circle cx=\"64\" cy=\"79\" r=\"6\" fill=\"#C9BBA6\"/><circle cx=\"79\" cy=\"79\" r=\"6\" fill=\"#C9BBA6\"/></g></svg>"
+    },
+    "gongche": {
+      "w": "公車",
+      "alt": "A green city bus seen from the side.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"4\" y=\"20\" width=\"88\" height=\"54\" rx=\"6\" fill=\"#6C8F6B\"/><rect x=\"4\" y=\"54\" width=\"88\" height=\"8\" fill=\"#F4EBDD\"/><rect x=\"10\" y=\"28\" width=\"13\" height=\"19\" rx=\"2\" fill=\"#43ADC6\"/><rect x=\"26\" y=\"28\" width=\"13\" height=\"19\" rx=\"2\" fill=\"#43ADC6\"/><rect x=\"42\" y=\"28\" width=\"13\" height=\"19\" rx=\"2\" fill=\"#43ADC6\"/><rect x=\"58\" y=\"28\" width=\"13\" height=\"19\" rx=\"2\" fill=\"#43ADC6\"/><rect x=\"74\" y=\"28\" width=\"14\" height=\"44\" rx=\"2\" fill=\"#F4EBDD\"/><path d=\"M81 28V72\" fill=\"none\"/><rect x=\"76.5\" y=\"32\" width=\"9\" height=\"16\" rx=\"1\" fill=\"#43ADC6\" stroke=\"none\"/><path d=\"M81 28V72\" fill=\"none\"/><rect x=\"22\" y=\"14\" width=\"36\" height=\"9\" rx=\"2\" fill=\"#E9B44C\"/><rect x=\"5.5\" y=\"65\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#D9705B\" stroke-width=\"1.5\"/><rect x=\"89\" y=\"64\" width=\"5\" height=\"7\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><circle cx=\"22\" cy=\"75\" r=\"9.5\" fill=\"#2B2F36\"/><circle cx=\"22\" cy=\"75\" r=\"5\" fill=\"#F4EBDD\"/><circle cx=\"60\" cy=\"75\" r=\"9.5\" fill=\"#2B2F36\"/><circle cx=\"60\" cy=\"75\" r=\"5\" fill=\"#F4EBDD\"/></g></svg>"
+    },
+    "feiji": {
+      "w": "飛機",
+      "alt": "An airplane flying up to the right.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(6 4) scale(.9) rotate(-20 48 48)\"><path d=\"M46 42L30 14H40L64 42Z\" fill=\"#0C8DAF\"/><path d=\"M12 46L4 24H15L28 42Z\" fill=\"#0C8DAF\"/><path d=\"M4 46C10 40 20 38 30 38H74C86 38 93 44 93 49C93 55 86 59 74 59H26C14 59 6 54 4 46Z\" fill=\"#FFFFFF\"/><path d=\"M78 39C85 40 90 43 92 47H78Z\" fill=\"#43ADC6\"/><path d=\"M44 50H62L38 82H27Z\" fill=\"#0C8DAF\"/><path d=\"M8 50H22L14 60H5Z\" fill=\"#0C8DAF\"/><path d=\"M34 45h.1M42 45h.1M50 45h.1M58 45h.1M66 45h.1\" fill=\"none\" stroke=\"#0C8DAF\" stroke-width=\"4.5\"/></g></g></svg>"
+    },
+    "mao": {
+      "w": "貓",
+      "alt": "A sitting orange cat.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M66 80C86 82 90 64 80 56\" fill=\"none\" stroke-width=\"11\"/><path d=\"M66 80C86 82 90 64 80 56\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"6\"/><path d=\"M30 52C22 64 22 88 28 88H66C74 88 74 64 64 52Z\" fill=\"#E9B44C\"/><path d=\"M38 60C34 68 36 80 47 80C58 80 60 68 56 60Z\" fill=\"#F4EBDD\" stroke=\"none\"/><path d=\"M18 34L20 8L36 18H58L74 8L76 34C76 50 62 58 47 58C32 58 18 50 18 34Z\" fill=\"#E9B44C\"/><path d=\"M23 23L24 15L31 20ZM71 23L70 15L63 20Z\" fill=\"#D9705B\" stroke=\"none\"/><path d=\"M47 18V26M40 19V24M54 19V24\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><ellipse cx=\"36\" cy=\"36\" rx=\"3\" ry=\"4\" fill=\"#2B2F36\" stroke=\"none\"/><ellipse cx=\"58\" cy=\"36\" rx=\"3\" ry=\"4\" fill=\"#2B2F36\" stroke=\"none\"/><path d=\"M44 43H50L47 46Z\" fill=\"#D9705B\" stroke-width=\"1.5\"/><path d=\"M47 46C46 50 42 50 40 48M47 46C48 50 52 50 54 48\" fill=\"none\" stroke-width=\"2\"/><path d=\"M28 43L17 41M28 47L18 49M66 43L77 41M66 47L76 49\" fill=\"none\" stroke-width=\"1.8\"/><path d=\"M40 88V78M54 88V78\" fill=\"none\"/></g></svg>"
+    },
+    "gou": {
+      "w": "狗",
+      "alt": "A sitting brown and cream dog with a red collar and its tongue out.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M68 78C80 76 86 66 84 56\" fill=\"none\" stroke-width=\"11\"/><path d=\"M68 78C80 76 86 66 84 56\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"6\"/><path d=\"M32 50C24 66 24 88 30 88H66C74 88 74 66 62 50Z\" fill=\"#C9BBA6\"/><path d=\"M40 60C37 70 40 79 48 79C56 79 59 70 56 60Z\" fill=\"#F4EBDD\" stroke=\"none\"/><path d=\"M28 24C28 12 38 8 48 8C58 8 68 12 68 24V38C68 52 58 58 48 58C38 58 28 52 28 38Z\" fill=\"#C9BBA6\"/><path d=\"M30 14C18 10 10 20 12 38C13 48 22 50 26 42C30 34 30 24 34 14Z\" fill=\"#7A5C45\"/><path d=\"M66 14C78 10 86 20 84 38C83 48 74 50 70 42C66 34 66 24 62 14Z\" fill=\"#7A5C45\"/><ellipse cx=\"48\" cy=\"43\" rx=\"13\" ry=\"11\" fill=\"#F4EBDD\"/><path d=\"M44 49H52V55C52 61 44 61 44 55Z\" fill=\"#D9705B\" stroke-width=\"2\"/><path d=\"M42 36C42 33 54 33 54 36C54 40 50 42 48 42C46 42 42 40 42 36Z\" fill=\"#2B2F36\"/><path d=\"M48 42V47M48 47C45 51 40 50 39 47M48 47C51 51 56 50 57 47\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"39\" cy=\"27\" r=\"3\" fill=\"#2B2F36\" stroke=\"none\"/><circle cx=\"57\" cy=\"27\" r=\"3\" fill=\"#2B2F36\" stroke=\"none\"/><path d=\"M34 57C40 63 56 63 62 57L64 63C56 69 40 69 32 63Z\" fill=\"#D9705B\"/><circle cx=\"48\" cy=\"67\" r=\"3.5\" fill=\"#E9B44C\" stroke-width=\"2\"/><path d=\"M42 88V79M54 88V79\" fill=\"none\"/></g></svg>"
+    },
+    "niao": {
+      "w": "鳥",
+      "alt": "A small blue bird on a branch.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M6 82C30 78 60 84 90 78\" fill=\"none\" stroke-width=\"10\"/><path d=\"M6 82C30 78 60 84 90 78\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"5\"/><path d=\"M44 70V80M54 70V80\" fill=\"none\" stroke-width=\"5\"/><path d=\"M44 70V80M54 70V80\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"2\"/><path d=\"M70 50L92 58L86 66L60 64Z\" fill=\"#0C8DAF\"/><path d=\"M16 36C16 20 28 12 40 12C54 12 60 22 64 34C70 44 78 48 80 56C76 68 64 74 50 74C30 74 20 60 18 46Z\" fill=\"#43ADC6\"/><path d=\"M22 50C26 48 34 52 38 62C40 68 42 71 46 72.6C31 72 24 62 22 50Z\" fill=\"#F4EBDD\" stroke=\"none\"/><path d=\"M42 42C56 36 68 46 72 58C60 64 44 60 42 42Z\" fill=\"#0C8DAF\"/><path d=\"M17 28L4 36L17 41Z\" fill=\"#E9B44C\"/><circle cx=\"31\" cy=\"29\" r=\"3.5\" fill=\"#2B2F36\" stroke=\"none\"/><circle cx=\"30\" cy=\"28\" r=\"1.2\" fill=\"#F4EBDD\" stroke=\"none\"/></g></svg>"
+    },
+    "hua": {
+      "w": "花",
+      "alt": "A red flower with a yellow centre and two green leaves.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M48 46V90\" fill=\"none\" stroke-width=\"8.5\"/><path d=\"M48 46V90\" fill=\"none\" stroke=\"#6C8F6B\" stroke-width=\"3.5\"/><path d=\"M48 80C32 82 22 74 20 62C34 60 46 66 48 80Z\" fill=\"#6C8F6B\"/><path d=\"M48 74C50 60 62 56 76 58C74 70 64 78 48 74Z\" fill=\"#6C8F6B\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(0 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(60 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(120 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(180 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(240 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(300 48 34)\"/><circle cx=\"48\" cy=\"34\" r=\"9\" fill=\"#E9B44C\"/></g></svg>"
+    },
+    "shu-tree": {
+      "w": "樹",
+      "alt": "A tree with a brown trunk and round green leaves.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M40 58C40 74 38 82 30 90H66C58 82 56 74 56 58Z\" fill=\"#7A5C45\"/><path d=\"M22 62C8 62 4 46 14 38C10 24 24 14 34 18C40 4 60 4 64 18C78 14 88 26 82 38C92 46 88 62 74 62C68 70 56 68 48 64C40 70 28 70 22 62Z\" fill=\"#6C8F6B\"/><path d=\"M28 34C30 28 34 26 38 27M54 24C59 22 64 25 65 30M36 50C40 54 46 54 50 50M64 48C68 50 72 48 74 44\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"2.5\"/></g></svg>"
+    },
+    "fangzi": {
+      "w": "房子",
+      "alt": "A house with a red roof, a door and a window.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"66\" y=\"12\" width=\"11\" height=\"24\" fill=\"#C9BBA6\"/><rect x=\"16\" y=\"42\" width=\"64\" height=\"46\" fill=\"#F4EBDD\"/><path d=\"M4 46L48 8L92 46L86 52H10Z\" fill=\"#D9705B\"/><path d=\"M16 52H80\" fill=\"none\"/><rect x=\"26\" y=\"60\" width=\"18\" height=\"28\" rx=\"1\" fill=\"#0C8DAF\"/><circle cx=\"39.5\" cy=\"75\" r=\"1.6\" fill=\"#F4EBDD\" stroke=\"none\"/><rect x=\"54\" y=\"60\" width=\"18\" height=\"16\" rx=\"1\" fill=\"#43ADC6\"/><path d=\"M63 60V76M54 68H72\" fill=\"none\"/></g></svg>"
+    },
+    "beizi": {
+      "w": "杯子",
+      "alt": "An empty blue cup with a handle.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M66 38C90 34 90 68 64 68\" fill=\"none\" stroke-width=\"10\"/><path d=\"M66 38C90 34 90 68 64 68\" fill=\"none\" stroke=\"#43ADC6\" stroke-width=\"5\"/><path d=\"M14 22V72C14 82 22 88 40 88C58 88 66 82 66 72V22Z\" fill=\"#43ADC6\"/><ellipse cx=\"40\" cy=\"22\" rx=\"26\" ry=\"9\" fill=\"#FFFFFF\"/><path d=\"M14.5 22C18 10 62 10 65.5 22C60 18 50 17 40 17C30 17 20 18 14.5 22Z\" fill=\"#C9BBA6\" stroke=\"none\"/><path d=\"M15.2 48C22 55 58 55 64.8 48V58C58 65 22 65 15.2 58Z\" fill=\"#FFFFFF\" stroke=\"none\"/><ellipse cx=\"40\" cy=\"22\" rx=\"26\" ry=\"9\" fill=\"none\"/></g></svg>"
+    },
+    "wan": {
+      "w": "碗",
+      "alt": "An empty bowl with a blue pattern.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M34 78H62L65 88H31Z\" fill=\"#FFFFFF\"/><path d=\"M6 38C8 64 24 80 48 80C72 80 88 64 90 38Z\" fill=\"#FFFFFF\"/><path d=\"M9.5 52C14 68 28 78.8 48 78.8C68 78.8 82 68 86.5 52C70 62 26 62 9.5 52Z\" fill=\"#0C8DAF\" stroke=\"none\"/><ellipse cx=\"48\" cy=\"38\" rx=\"42\" ry=\"12\" fill=\"#FFFFFF\"/><path d=\"M6.5 38C10 22 86 22 89.5 38C82 32 66 30.5 48 30.5C30 30.5 14 32 6.5 38Z\" fill=\"#C9BBA6\" stroke=\"none\"/><ellipse cx=\"48\" cy=\"38\" rx=\"42\" ry=\"12\" fill=\"none\"/><path d=\"M30 68h.1M48 70h.1M66 68h.1\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.5\"/></g></svg>"
+    },
+    "kuaizi": {
+      "w": "筷子",
+      "alt": "A pair of red chopsticks on a blue chopstick rest.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(5.3 5.3) scale(.89) rotate(-42 48 48)\"><rect x=\"6\" y=\"28\" width=\"15\" height=\"40\" rx=\"7\" fill=\"#43ADC6\"/><path d=\"M-6 38L100 34V43L-6 42Z\" fill=\"#D9705B\"/><path d=\"M-6 54L100 53V62L-6 58Z\" fill=\"#D9705B\"/><path d=\"M78 34.8L86 34.5V42.8L78 42.7Z\" fill=\"#E9B44C\" stroke-width=\"2\"/><path d=\"M78 53.2L86 53.1V61.4L78 61.1Z\" fill=\"#E9B44C\" stroke-width=\"2\"/></g></g></svg>"
+    },
+    "dao": {
+      "w": "刀",
+      "alt": "A kitchen knife with a wooden handle.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"rotate(-35 48 48)\"><path d=\"M2 40H60V62H34C18 62 6 52 2 40Z\" fill=\"#FFFFFF\"/><path d=\"M5 46H58.8V60.8H34C20 60.8 10 54 5 46Z\" fill=\"#C9BBA6\" stroke=\"none\"/><path d=\"M4 46H60\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"2\"/><path d=\"M2 40H60V62H34C18 62 6 52 2 40Z\" fill=\"none\"/><rect x=\"60\" y=\"38\" width=\"32\" height=\"14\" rx=\"5\" fill=\"#7A5C45\"/><path d=\"M69 45h.1M76 45h.1M83 45h.1\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"3.5\"/></g></g></svg>"
+    },
+    "xin": {
+      "w": "信",
+      "alt": "A closed envelope with a red seal.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"6\" y=\"20\" width=\"84\" height=\"58\" rx=\"4\" fill=\"#F4EBDD\"/><path d=\"M8 76L38 48M88 76L58 48\" fill=\"none\"/><path d=\"M8 21.5H88L52 54C49 56 47 56 44 54Z\" fill=\"#FFFFFF\"/><circle cx=\"48\" cy=\"52\" r=\"8\" fill=\"#D9705B\"/></g></svg>"
+    },
+    "zhaopian": {
+      "w": "照片",
+      "alt": "Two printed photographs. The top one shows mountains and the sun.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"rotate(10 50 45)\"><rect x=\"22\" y=\"12\" width=\"58\" height=\"66\" rx=\"2\" fill=\"#C9BBA6\"/></g><g transform=\"rotate(-5 45 51)\"><rect x=\"14\" y=\"16\" width=\"62\" height=\"70\" rx=\"2\" fill=\"#FFFFFF\"/><rect x=\"20\" y=\"22\" width=\"50\" height=\"44\" fill=\"#43ADC6\"/><path d=\"M21.2 64.8V56L36 40L48 54L56 46L68.8 60V64.8Z\" fill=\"#6C8F6B\" stroke=\"none\"/><circle cx=\"58\" cy=\"33\" r=\"6\" fill=\"#E9B44C\" stroke=\"none\"/><rect x=\"20\" y=\"22\" width=\"50\" height=\"44\" fill=\"none\"/></g></g></svg>"
+    },
+    "shubao": {
+      "w": "書包",
+      "alt": "A purple school backpack.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M38 18C38 4 58 4 58 18\" fill=\"none\" stroke-width=\"8.5\"/><path d=\"M38 18C38 4 58 4 58 18\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"3.5\"/><rect x=\"8\" y=\"50\" width=\"14\" height=\"28\" rx=\"5\" fill=\"#8A6FB0\"/><rect x=\"74\" y=\"50\" width=\"14\" height=\"28\" rx=\"5\" fill=\"#8A6FB0\"/><path d=\"M16 40C16 22 28 14 48 14C68 14 80 22 80 40V80C80 85 77 88 72 88H24C19 88 16 85 16 80Z\" fill=\"#8A6FB0\"/><path d=\"M16 44C30 50 66 50 80 44\" fill=\"none\"/><rect x=\"26\" y=\"56\" width=\"44\" height=\"26\" rx=\"5\" fill=\"#E9B44C\"/><path d=\"M26 66H70\" fill=\"none\"/><rect x=\"44\" y=\"62\" width=\"8\" height=\"10\" rx=\"2\" fill=\"#F4EBDD\"/><path d=\"M30 24V38M66 24V38\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"4\"/></g></svg>"
+    },
+    "yaoshi": {
+      "w": "鑰匙",
+      "alt": "Two keys on a blue ring.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(52 32) rotate(-32)\"><path d=\"M-4.5 14V46L0 51L4.5 46V42H11V36H4.5V32H9V26H4.5V14Z\" fill=\"#C9BBA6\"/><circle cx=\"0\" cy=\"6\" r=\"11\" fill=\"#C9BBA6\"/><circle cx=\"0\" cy=\"2\" r=\"3\" fill=\"#2B2F36\" stroke=\"none\"/></g><g transform=\"translate(35 35) rotate(14)\"><path d=\"M-4.5 14V46L0 51L4.5 46V42H11V36H4.5V32H9V26H4.5V14Z\" fill=\"#E9B44C\"/><circle cx=\"0\" cy=\"6\" r=\"11\" fill=\"#E9B44C\"/><circle cx=\"0\" cy=\"2\" r=\"3\" fill=\"#2B2F36\" stroke=\"none\"/></g><circle cx=\"42\" cy=\"22\" r=\"13\" fill=\"none\" stroke-width=\"7\"/><circle cx=\"42\" cy=\"22\" r=\"13\" fill=\"none\" stroke=\"#43ADC6\" stroke-width=\"3\"/></g></svg>"
+    },
+    "shijian-clock": {
+      "w": "時鐘",
+      "alt": "A round wall clock that shows three o'clock.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"48\" cy=\"48\" r=\"42\" fill=\"#0C8DAF\"/><circle cx=\"48\" cy=\"48\" r=\"33\" fill=\"#FFFFFF\"/><path d=\"M48.0 19.0L48.0 25.0\" fill=\"none\" stroke-width=\"3\"/><path d=\"M62.5 22.9L61.0 25.5\" fill=\"none\" stroke-width=\"2\"/><path d=\"M73.1 33.5L70.5 35.0\" fill=\"none\" stroke-width=\"2\"/><path d=\"M77.0 48.0L71.0 48.0\" fill=\"none\" stroke-width=\"3\"/><path d=\"M73.1 62.5L70.5 61.0\" fill=\"none\" stroke-width=\"2\"/><path d=\"M62.5 73.1L61.0 70.5\" fill=\"none\" stroke-width=\"2\"/><path d=\"M48.0 77.0L48.0 71.0\" fill=\"none\" stroke-width=\"3\"/><path d=\"M33.5 73.1L35.0 70.5\" fill=\"none\" stroke-width=\"2\"/><path d=\"M22.9 62.5L25.5 61.0\" fill=\"none\" stroke-width=\"2\"/><path d=\"M19.0 48.0L25.0 48.0\" fill=\"none\" stroke-width=\"3\"/><path d=\"M22.9 33.5L25.5 35.0\" fill=\"none\" stroke-width=\"2\"/><path d=\"M33.5 22.9L35.0 25.5\" fill=\"none\" stroke-width=\"2\"/><path d=\"M48 48V27\" fill=\"none\" stroke-width=\"3.5\"/><path d=\"M48 48H64\" fill=\"none\" stroke-width=\"5\"/><circle cx=\"48\" cy=\"48\" r=\"3.5\" fill=\"#D9705B\" stroke-width=\"2\"/></g></svg>"
+    },
+    "men": {
+      "w": "門",
+      "alt": "A closed blue door in a door frame.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"18\" y=\"4\" width=\"60\" height=\"84\" rx=\"2\" fill=\"#F4EBDD\"/><rect x=\"25\" y=\"11\" width=\"46\" height=\"77\" fill=\"#0C8DAF\"/><rect x=\"32\" y=\"19\" width=\"32\" height=\"24\" rx=\"1\" fill=\"#43ADC6\"/><rect x=\"32\" y=\"51\" width=\"32\" height=\"28\" rx=\"1\" fill=\"#43ADC6\"/><circle cx=\"65\" cy=\"49\" r=\"3.5\" fill=\"#E9B44C\" stroke-width=\"2\"/><rect x=\"10\" y=\"86\" width=\"76\" height=\"7\" rx=\"2\" fill=\"#C9BBA6\"/></g></svg>"
+    },
+    "deng": {
+      "w": "燈",
+      "alt": "A lit table lamp with a yellow shade.",
+      "svg": "<svg viewBox=\"0 0 96 96\"><g stroke=\"#2B2F36\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M14 48L6 52M82 48L90 52M20 58L14 66M76 58L82 66\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"4\"/><path d=\"M48 46V80\" fill=\"none\" stroke-width=\"9\"/><path d=\"M48 46V80\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"4\"/><path d=\"M30 88C30 80 38 78 48 78C58 78 66 80 66 88Z\" fill=\"#7A5C45\"/><ellipse cx=\"48\" cy=\"47\" rx=\"9\" ry=\"7\" fill=\"#FFFFFF\"/><path d=\"M34 8H62L78 46H18Z\" fill=\"#E9B44C\"/><path d=\"M39 16L32 38\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"3.5\"/></g></svg>"
+    },
+    "scene-room": {
+      "alt": "A room. On the left, an orange cat sits on a chair. On the right, there is a table with one red book on it. The table is to the right of the chair. There is a window on the wall between them.",
+      "svg": "<svg viewBox=\"0 0 320 200\"><g stroke=\"#2B2F36\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"140\" fill=\"#F4EBDD\" stroke=\"none\"/><rect x=\"0\" y=\"140\" width=\"320\" height=\"60\" fill=\"#C9BBA6\" stroke=\"none\"/><path d=\"M0 140H320\" fill=\"none\"/><rect x=\"128\" y=\"18\" width=\"66\" height=\"62\" rx=\"2\" fill=\"#43ADC6\"/><path d=\"M161 18V80M128 49H194\" fill=\"none\"/><rect x=\"122\" y=\"80\" width=\"78\" height=\"7\" rx=\"2\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"118\" width=\"7\" height=\"42\" fill=\"#7A5C45\"/><rect x=\"92\" y=\"118\" width=\"7\" height=\"42\" fill=\"#7A5C45\"/><rect x=\"44\" y=\"66\" width=\"7\" height=\"52\" fill=\"#7A5C45\"/><rect x=\"92\" y=\"66\" width=\"7\" height=\"52\" fill=\"#7A5C45\"/><rect x=\"38\" y=\"38\" width=\"67\" height=\"42\" rx=\"8\" fill=\"#0C8DAF\"/><path d=\"M42 116H101L112 132H31Z\" fill=\"#43ADC6\"/><rect x=\"33\" y=\"140\" width=\"8\" height=\"44\" rx=\"1\" fill=\"#7A5C45\"/><rect x=\"102\" y=\"140\" width=\"8\" height=\"44\" rx=\"1\" fill=\"#7A5C45\"/><rect x=\"30\" y=\"132\" width=\"83\" height=\"9\" rx=\"2\" fill=\"#0C8DAF\"/><g transform=\"translate(42 62) scale(0.66)\" stroke-width=\"3.03\"><path d=\"M66 80C86 82 90 64 80 56\" fill=\"none\" stroke-width=\"11\"/><path d=\"M66 80C86 82 90 64 80 56\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"6\"/><path d=\"M30 52C22 64 22 88 28 88H66C74 88 74 64 64 52Z\" fill=\"#E9B44C\"/><path d=\"M38 60C34 68 36 80 47 80C58 80 60 68 56 60Z\" fill=\"#F4EBDD\" stroke=\"none\"/><path d=\"M18 34L20 8L36 18H58L74 8L76 34C76 50 62 58 47 58C32 58 18 50 18 34Z\" fill=\"#E9B44C\"/><path d=\"M23 23L24 15L31 20ZM71 23L70 15L63 20Z\" fill=\"#D9705B\" stroke=\"none\"/><path d=\"M47 18V26M40 19V24M54 19V24\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><ellipse cx=\"36\" cy=\"36\" rx=\"3\" ry=\"4\" fill=\"#2B2F36\" stroke=\"none\"/><ellipse cx=\"58\" cy=\"36\" rx=\"3\" ry=\"4\" fill=\"#2B2F36\" stroke=\"none\"/><path d=\"M44 43H50L47 46Z\" fill=\"#D9705B\" stroke-width=\"1.5\"/><path d=\"M47 46C46 50 42 50 40 48M47 46C48 50 52 50 54 48\" fill=\"none\" stroke-width=\"2\"/><path d=\"M28 43L17 41M28 47L18 49M66 43L77 41M66 47L76 49\" fill=\"none\" stroke-width=\"1.8\"/><path d=\"M40 88V78M54 88V78\" fill=\"none\"/></g><rect x=\"196\" y=\"112\" width=\"8\" height=\"48\" fill=\"#7A5C45\"/><rect x=\"276\" y=\"112\" width=\"8\" height=\"48\" fill=\"#7A5C45\"/><path d=\"M196 90H284L304 116H176Z\" fill=\"#E9B44C\"/><rect x=\"182\" y=\"124\" width=\"10\" height=\"62\" rx=\"1\" fill=\"#7A5C45\"/><rect x=\"288\" y=\"124\" width=\"10\" height=\"62\" rx=\"1\" fill=\"#7A5C45\"/><rect x=\"176\" y=\"116\" width=\"128\" height=\"10\" rx=\"2\" fill=\"#E9B44C\"/><path d=\"M224 95H262L258 107H216Z\" fill=\"#D9705B\"/><path d=\"M216 107H258V111.5H216Z\" fill=\"#FFFFFF\" stroke-width=\"1.5\"/><path d=\"M224 95L216 107\" fill=\"none\" stroke-width=\"3\"/></g></svg>"
+    },
+    "scene-street": {
+      "alt": "A street. A shop with a red and white awning stands on the far side of the road. A red bicycle is parked in front of the shop, to the left of the door. A green bus is on the road, on the right.",
+      "svg": "<svg viewBox=\"0 0 320 200\"><g stroke=\"#2B2F36\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"200\" fill=\"#43ADC6\" stroke=\"none\"/><rect x=\"0\" y=\"118\" width=\"320\" height=\"30\" fill=\"#F4EBDD\" stroke=\"none\"/><rect x=\"0\" y=\"148\" width=\"320\" height=\"52\" fill=\"#C9BBA6\" stroke=\"none\"/><circle cx=\"282\" cy=\"28\" r=\"13\" fill=\"#E9B44C\"/><rect x=\"26\" y=\"24\" width=\"150\" height=\"104\" fill=\"#F4EBDD\"/><rect x=\"26\" y=\"24\" width=\"150\" height=\"18\" fill=\"#7A5C45\"/><rect x=\"36\" y=\"66\" width=\"66\" height=\"42\" rx=\"2\" fill=\"#43ADC6\"/><path d=\"M36 86H102\" fill=\"none\"/><rect x=\"42\" y=\"74\" width=\"9\" height=\"12\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><rect x=\"53\" y=\"71\" width=\"7\" height=\"15\" rx=\"1\" fill=\"#D9705B\" stroke-width=\"1.5\"/><rect x=\"62\" y=\"76\" width=\"11\" height=\"10\" rx=\"1\" fill=\"#FFFFFF\" stroke-width=\"1.5\"/><rect x=\"76\" y=\"72\" width=\"7\" height=\"14\" rx=\"1\" fill=\"#6C8F6B\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"75\" width=\"10\" height=\"11\" rx=\"1\" fill=\"#8A6FB0\" stroke-width=\"1.5\"/><rect x=\"116\" y=\"66\" width=\"42\" height=\"62\" rx=\"1\" fill=\"#0C8DAF\"/><rect x=\"122\" y=\"72\" width=\"30\" height=\"30\" rx=\"1\" fill=\"#43ADC6\"/><circle cx=\"152\" cy=\"108\" r=\"2\" fill=\"#E9B44C\" stroke=\"none\"/><path d=\"M18.0 42h20.75v15a10.4 8 0 0 1 -20.75 0z\" fill=\"#D9705B\"/><path d=\"M38.8 42h20.75v15a10.4 8 0 0 1 -20.75 0z\" fill=\"#FFFFFF\"/><path d=\"M59.5 42h20.75v15a10.4 8 0 0 1 -20.75 0z\" fill=\"#D9705B\"/><path d=\"M80.2 42h20.75v15a10.4 8 0 0 1 -20.75 0z\" fill=\"#FFFFFF\"/><path d=\"M101.0 42h20.75v15a10.4 8 0 0 1 -20.75 0z\" fill=\"#D9705B\"/><path d=\"M121.8 42h20.75v15a10.4 8 0 0 1 -20.75 0z\" fill=\"#FFFFFF\"/><path d=\"M142.5 42h20.75v15a10.4 8 0 0 1 -20.75 0z\" fill=\"#D9705B\"/><path d=\"M163.2 42h20.75v15a10.4 8 0 0 1 -20.75 0z\" fill=\"#FFFFFF\"/><path d=\"M0 128H320M0 148H320\" fill=\"none\"/><path d=\"M8 164H40M64 164H96M120 164H152\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\"/><g transform=\"translate(38 86) scale(0.6)\" stroke-width=\"3.33\"><circle cx=\"23\" cy=\"63\" r=\"17\" fill=\"none\" stroke-width=\"7.5\"/><circle cx=\"23\" cy=\"63\" r=\"17\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3.5\"/><path d=\"M10 63H36M23 50V76\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"1.5\"/><circle cx=\"73\" cy=\"63\" r=\"17\" fill=\"none\" stroke-width=\"7.5\"/><circle cx=\"73\" cy=\"63\" r=\"17\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"3.5\"/><path d=\"M60 63H86M73 50V76\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"1.5\"/><path d=\"M36 36L46 63L64 34H36L23 63H46M60 24L73 63\" fill=\"none\" stroke-width=\"7.5\"/><path d=\"M36 36L46 63L64 34H36L23 63H46M60 24L73 63\" fill=\"none\" stroke=\"#D9705B\" stroke-width=\"3.5\"/><path d=\"M36 36L33 27\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M36 36L33 27\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"2.5\"/><path d=\"M23 22H43C44 27 40 29 33 29C26 29 23 26 23 22Z\" fill=\"#7A5C45\"/><path d=\"M60 24L59 19H70\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M60 24L59 19H70\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"2.5\"/><circle cx=\"46\" cy=\"63\" r=\"5\" fill=\"#E9B44C\"/><path d=\"M46 63L51 72M47.5 73H55\" fill=\"none\" stroke-width=\"3\"/></g><g transform=\"translate(187 74) scale(1.3)\" stroke-width=\"1.54\"><rect x=\"4\" y=\"20\" width=\"88\" height=\"54\" rx=\"6\" fill=\"#6C8F6B\"/><rect x=\"4\" y=\"54\" width=\"88\" height=\"8\" fill=\"#F4EBDD\"/><rect x=\"10\" y=\"28\" width=\"13\" height=\"19\" rx=\"2\" fill=\"#43ADC6\"/><rect x=\"26\" y=\"28\" width=\"13\" height=\"19\" rx=\"2\" fill=\"#43ADC6\"/><rect x=\"42\" y=\"28\" width=\"13\" height=\"19\" rx=\"2\" fill=\"#43ADC6\"/><rect x=\"58\" y=\"28\" width=\"13\" height=\"19\" rx=\"2\" fill=\"#43ADC6\"/><rect x=\"74\" y=\"28\" width=\"14\" height=\"44\" rx=\"2\" fill=\"#F4EBDD\"/><path d=\"M81 28V72\" fill=\"none\"/><rect x=\"76.5\" y=\"32\" width=\"9\" height=\"16\" rx=\"1\" fill=\"#43ADC6\" stroke=\"none\"/><path d=\"M81 28V72\" fill=\"none\"/><rect x=\"22\" y=\"14\" width=\"36\" height=\"9\" rx=\"2\" fill=\"#E9B44C\"/><rect x=\"5.5\" y=\"65\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#D9705B\" stroke-width=\"1.5\"/><rect x=\"89\" y=\"64\" width=\"5\" height=\"7\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><circle cx=\"22\" cy=\"75\" r=\"9.5\" fill=\"#2B2F36\"/><circle cx=\"22\" cy=\"75\" r=\"5\" fill=\"#F4EBDD\"/><circle cx=\"60\" cy=\"75\" r=\"9.5\" fill=\"#2B2F36\"/><circle cx=\"60\" cy=\"75\" r=\"5\" fill=\"#F4EBDD\"/></g></g></svg>"
+    },
+    "scene-kitchen": {
+      "alt": "A kitchen. On the table there are two blue and white bowls, a pair of red chopsticks beside the bowls, and a plate with three red apples and one banana. The bowls are on the left and the plate is on the right. A white refrigerator stands to the right of the table. There is a window on the wall, and a pan and a ladle hang beside it.",
+      "svg": "<svg viewBox=\"0 0 320 200\"><g stroke=\"#2B2F36\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"140\" fill=\"#F4EBDD\" stroke=\"none\"/><rect x=\"0\" y=\"140\" width=\"320\" height=\"60\" fill=\"#C9BBA6\" stroke=\"none\"/><path d=\"M0 140H320\" fill=\"none\"/><rect x=\"246\" y=\"34\" width=\"62\" height=\"146\" rx=\"5\" fill=\"#FFFFFF\"/><path d=\"M246 84H308M254 60V74M254 94V116\" fill=\"none\"/><rect x=\"252\" y=\"178\" width=\"8\" height=\"6\" fill=\"#2B2F36\"/><rect x=\"294\" y=\"178\" width=\"8\" height=\"6\" fill=\"#2B2F36\"/><rect x=\"26\" y=\"18\" width=\"84\" height=\"46\" rx=\"2\" fill=\"#43ADC6\"/><path d=\"M68 18V64\" fill=\"none\"/><rect x=\"20\" y=\"64\" width=\"96\" height=\"6\" rx=\"2\" fill=\"#FFFFFF\"/><path d=\"M140 14H222\" fill=\"none\" stroke-width=\"6.1\"/><path d=\"M140 14H222\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"2.5\"/><path d=\"M160 18V32\" fill=\"none\" stroke-width=\"6.6\"/><path d=\"M160 18V32\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"3\"/><circle cx=\"160\" cy=\"45\" r=\"14\" fill=\"#2B2F36\"/><circle cx=\"160\" cy=\"45\" r=\"9\" fill=\"#C9BBA6\"/><path d=\"M202 18V46\" fill=\"none\" stroke-width=\"5.6\"/><path d=\"M202 18V46\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"2\"/><path d=\"M193 46H211C211 58 193 58 193 46Z\" fill=\"#C9BBA6\"/><rect x=\"28\" y=\"126\" width=\"9\" height=\"40\" fill=\"#7A5C45\"/><rect x=\"204\" y=\"126\" width=\"9\" height=\"40\" fill=\"#7A5C45\"/><path d=\"M26 102H212L230 126H8Z\" fill=\"#E9B44C\"/><rect x=\"16\" y=\"134\" width=\"11\" height=\"54\" rx=\"1\" fill=\"#7A5C45\"/><rect x=\"211\" y=\"134\" width=\"11\" height=\"54\" rx=\"1\" fill=\"#7A5C45\"/><rect x=\"8\" y=\"126\" width=\"222\" height=\"11\" rx=\"2\" fill=\"#E9B44C\"/><g transform=\"translate(26 86) scale(0.34)\" stroke-width=\"5.88\"><path d=\"M34 78H62L65 88H31Z\" fill=\"#FFFFFF\"/><path d=\"M6 38C8 64 24 80 48 80C72 80 88 64 90 38Z\" fill=\"#FFFFFF\"/><path d=\"M9.5 52C14 68 28 78.8 48 78.8C68 78.8 82 68 86.5 52C70 62 26 62 9.5 52Z\" fill=\"#0C8DAF\" stroke=\"none\"/><ellipse cx=\"48\" cy=\"38\" rx=\"42\" ry=\"12\" fill=\"#FFFFFF\"/><path d=\"M6.5 38C10 22 86 22 89.5 38C82 32 66 30.5 48 30.5C30 30.5 14 32 6.5 38Z\" fill=\"#C9BBA6\" stroke=\"none\"/><ellipse cx=\"48\" cy=\"38\" rx=\"42\" ry=\"12\" fill=\"none\"/><path d=\"M30 68h.1M48 70h.1M66 68h.1\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.5\"/></g><g transform=\"translate(64 86) scale(0.34)\" stroke-width=\"5.88\"><path d=\"M34 78H62L65 88H31Z\" fill=\"#FFFFFF\"/><path d=\"M6 38C8 64 24 80 48 80C72 80 88 64 90 38Z\" fill=\"#FFFFFF\"/><path d=\"M9.5 52C14 68 28 78.8 48 78.8C68 78.8 82 68 86.5 52C70 62 26 62 9.5 52Z\" fill=\"#0C8DAF\" stroke=\"none\"/><ellipse cx=\"48\" cy=\"38\" rx=\"42\" ry=\"12\" fill=\"#FFFFFF\"/><path d=\"M6.5 38C10 22 86 22 89.5 38C82 32 66 30.5 48 30.5C30 30.5 14 32 6.5 38Z\" fill=\"#C9BBA6\" stroke=\"none\"/><ellipse cx=\"48\" cy=\"38\" rx=\"42\" ry=\"12\" fill=\"none\"/><path d=\"M30 68h.1M48 70h.1M66 68h.1\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4.5\"/></g><path d=\"M104 118L132 100L134 102L107 121Z\" fill=\"#D9705B\" stroke-width=\"1.5\"/><path d=\"M112 121L140 103L142 105L115 124Z\" fill=\"#D9705B\" stroke-width=\"1.5\"/><ellipse cx=\"178\" cy=\"115\" rx=\"36\" ry=\"7.5\" fill=\"#FFFFFF\"/><ellipse cx=\"178\" cy=\"114\" rx=\"26\" ry=\"4\" fill=\"#F4EBDD\" stroke-width=\"1\"/><g transform=\"translate(144 90) scale(0.28)\" stroke-width=\"7.14\"><path d=\"M48 30C40 22 14 22 12 48C11 68 26 88 38 88C43 88 45 86 48 86C51 86 53 88 58 88C70 88 85 68 84 48C82 22 56 22 48 30Z\" fill=\"#D9705B\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M54 22C58 8 72 6 82 10C78 22 66 28 54 22Z\" fill=\"#6C8F6B\"/><path d=\"M22 48C22 40 26 36 31 34\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"3.5\"/></g><g transform=\"translate(164 90) scale(0.28)\" stroke-width=\"7.14\"><path d=\"M48 30C40 22 14 22 12 48C11 68 26 88 38 88C43 88 45 86 48 86C51 86 53 88 58 88C70 88 85 68 84 48C82 22 56 22 48 30Z\" fill=\"#D9705B\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M54 22C58 8 72 6 82 10C78 22 66 28 54 22Z\" fill=\"#6C8F6B\"/><path d=\"M22 48C22 40 26 36 31 34\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"3.5\"/></g><g transform=\"translate(154 71) scale(0.28)\" stroke-width=\"7.14\"><path d=\"M48 30C40 22 14 22 12 48C11 68 26 88 38 88C43 88 45 86 48 86C51 86 53 88 58 88C70 88 85 68 84 48C82 22 56 22 48 30Z\" fill=\"#D9705B\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M54 22C58 8 72 6 82 10C78 22 66 28 54 22Z\" fill=\"#6C8F6B\"/><path d=\"M22 48C22 40 26 36 31 34\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"3.5\"/></g><path d=\"M203 83L199 85C201 98 196 108 183 110C180 111 180 116 184 117C203 118 213 101 205 87Z\" fill=\"#E9B44C\"/><path d=\"M199 85L198 79L203 78L205 87Z\" fill=\"#7A5C45\" stroke-width=\"1.5\"/><path d=\"M183 110C180 111 180 116 184 117L186.5 117V109.5Z\" fill=\"#7A5C45\" stroke-width=\"1.5\"/></g></svg>"
+    },
+    "scene-park": {
+      "alt": "A park. A large tree stands on the left, with three red flowers under it. An empty wooden bench is to the right of the tree. A brown and cream dog sits on the grass to the right of the bench.",
+      "svg": "<svg viewBox=\"0 0 320 200\"><g stroke=\"#2B2F36\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"112\" fill=\"#43ADC6\" stroke=\"none\"/><circle cx=\"286\" cy=\"28\" r=\"14\" fill=\"#E9B44C\"/><path d=\"M200 30c-8 0 -8 -12 2 -12c2 -10 20 -10 22 0c12 -2 14 12 4 12z\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"110\" width=\"320\" height=\"90\" fill=\"#6C8F6B\" stroke=\"none\"/><path d=\"M0 110H320\" fill=\"none\"/><path d=\"M0 168C80 156 240 156 320 168V190C240 178 80 178 0 190Z\" fill=\"#F4EBDD\" stroke=\"none\"/><g transform=\"translate(4 10) scale(1.5)\" stroke-width=\"1.33\"><path d=\"M40 58C40 74 38 82 30 90H66C58 82 56 74 56 58Z\" fill=\"#7A5C45\"/><path d=\"M22 62C8 62 4 46 14 38C10 24 24 14 34 18C40 4 60 4 64 18C78 14 88 26 82 38C92 46 88 62 74 62C68 70 56 68 48 64C40 70 28 70 22 62Z\" fill=\"#6C8F6B\"/><path d=\"M28 34C30 28 34 26 38 27M54 24C59 22 64 25 65 30M36 50C40 54 46 54 50 50M64 48C68 50 72 48 74 44\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"2.5\"/></g><g transform=\"translate(2 122) scale(0.42)\" stroke-width=\"4.76\"><path d=\"M48 46V90\" fill=\"none\" stroke-width=\"8.5\"/><path d=\"M48 46V90\" fill=\"none\" stroke=\"#6C8F6B\" stroke-width=\"3.5\"/><path d=\"M48 80C32 82 22 74 20 62C34 60 46 66 48 80Z\" fill=\"#6C8F6B\"/><path d=\"M48 74C50 60 62 56 76 58C74 70 64 78 48 74Z\" fill=\"#6C8F6B\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(0 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(60 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(120 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(180 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(240 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(300 48 34)\"/><circle cx=\"48\" cy=\"34\" r=\"9\" fill=\"#E9B44C\"/></g><g transform=\"translate(52 126) scale(0.42)\" stroke-width=\"4.76\"><path d=\"M48 46V90\" fill=\"none\" stroke-width=\"8.5\"/><path d=\"M48 46V90\" fill=\"none\" stroke=\"#6C8F6B\" stroke-width=\"3.5\"/><path d=\"M48 80C32 82 22 74 20 62C34 60 46 66 48 80Z\" fill=\"#6C8F6B\"/><path d=\"M48 74C50 60 62 56 76 58C74 70 64 78 48 74Z\" fill=\"#6C8F6B\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(0 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(60 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(120 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(180 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(240 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(300 48 34)\"/><circle cx=\"48\" cy=\"34\" r=\"9\" fill=\"#E9B44C\"/></g><g transform=\"translate(94 122) scale(0.42)\" stroke-width=\"4.76\"><path d=\"M48 46V90\" fill=\"none\" stroke-width=\"8.5\"/><path d=\"M48 46V90\" fill=\"none\" stroke=\"#6C8F6B\" stroke-width=\"3.5\"/><path d=\"M48 80C32 82 22 74 20 62C34 60 46 66 48 80Z\" fill=\"#6C8F6B\"/><path d=\"M48 74C50 60 62 56 76 58C74 70 64 78 48 74Z\" fill=\"#6C8F6B\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(0 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(60 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(120 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(180 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(240 48 34)\"/><ellipse cx=\"48\" cy=\"17\" rx=\"9.5\" ry=\"12\" fill=\"#D9705B\" transform=\"rotate(300 48 34)\"/><circle cx=\"48\" cy=\"34\" r=\"9\" fill=\"#E9B44C\"/></g><rect x=\"150\" y=\"88\" width=\"6\" height=\"64\" fill=\"#2B2F36\"/><rect x=\"222\" y=\"88\" width=\"6\" height=\"64\" fill=\"#2B2F36\"/><rect x=\"142\" y=\"86\" width=\"94\" height=\"11\" rx=\"2\" fill=\"#E9B44C\"/><rect x=\"142\" y=\"102\" width=\"94\" height=\"11\" rx=\"2\" fill=\"#E9B44C\"/><path d=\"M144 122H234L240 130H138Z\" fill=\"#E9B44C\"/><rect x=\"138\" y=\"130\" width=\"102\" height=\"7\" rx=\"2\" fill=\"#E9B44C\"/><rect x=\"146\" y=\"137\" width=\"7\" height=\"24\" fill=\"#2B2F36\"/><rect x=\"225\" y=\"137\" width=\"7\" height=\"24\" fill=\"#2B2F36\"/><g transform=\"translate(250 98) scale(0.66)\" stroke-width=\"3.03\"><path d=\"M68 78C80 76 86 66 84 56\" fill=\"none\" stroke-width=\"11\"/><path d=\"M68 78C80 76 86 66 84 56\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"6\"/><path d=\"M32 50C24 66 24 88 30 88H66C74 88 74 66 62 50Z\" fill=\"#C9BBA6\"/><path d=\"M40 60C37 70 40 79 48 79C56 79 59 70 56 60Z\" fill=\"#F4EBDD\" stroke=\"none\"/><path d=\"M28 24C28 12 38 8 48 8C58 8 68 12 68 24V38C68 52 58 58 48 58C38 58 28 52 28 38Z\" fill=\"#C9BBA6\"/><path d=\"M30 14C18 10 10 20 12 38C13 48 22 50 26 42C30 34 30 24 34 14Z\" fill=\"#7A5C45\"/><path d=\"M66 14C78 10 86 20 84 38C83 48 74 50 70 42C66 34 66 24 62 14Z\" fill=\"#7A5C45\"/><ellipse cx=\"48\" cy=\"43\" rx=\"13\" ry=\"11\" fill=\"#F4EBDD\"/><path d=\"M44 49H52V55C52 61 44 61 44 55Z\" fill=\"#D9705B\" stroke-width=\"2\"/><path d=\"M42 36C42 33 54 33 54 36C54 40 50 42 48 42C46 42 42 40 42 36Z\" fill=\"#2B2F36\"/><path d=\"M48 42V47M48 47C45 51 40 50 39 47M48 47C51 51 56 50 57 47\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"39\" cy=\"27\" r=\"3\" fill=\"#2B2F36\" stroke=\"none\"/><circle cx=\"57\" cy=\"27\" r=\"3\" fill=\"#2B2F36\" stroke=\"none\"/><path d=\"M34 57C40 63 56 63 62 57L64 63C56 69 40 69 32 63Z\" fill=\"#D9705B\"/><circle cx=\"48\" cy=\"67\" r=\"3.5\" fill=\"#E9B44C\" stroke-width=\"2\"/><path d=\"M42 88V79M54 88V79\" fill=\"none\"/></g></g></svg>"
+    },
+    "scene-classroom": {
+      "alt": "A classroom. There is a large green blackboard on the front wall and a clock above it. A teacher stands to the left of the blackboard. To the right of the blackboard there is a desk with three books on it. Two students, seen from behind, sit on chairs at two small desks and look at the blackboard.",
+      "svg": "<svg viewBox=\"0 0 320 200\"><g stroke=\"#2B2F36\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"126\" fill=\"#F4EBDD\" stroke=\"none\"/><rect x=\"0\" y=\"126\" width=\"320\" height=\"74\" fill=\"#C9BBA6\" stroke=\"none\"/><path d=\"M0 126H320\" fill=\"none\"/><rect x=\"78\" y=\"28\" width=\"134\" height=\"72\" rx=\"2\" fill=\"#7A5C45\"/><rect x=\"84\" y=\"34\" width=\"122\" height=\"60\" fill=\"#6C8F6B\"/><path d=\"M96 50H140M96 62H168M96 74H126\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><rect x=\"90\" y=\"94\" width=\"26\" height=\"4\" rx=\"1\" fill=\"#FFFFFF\" stroke-width=\"1.5\"/><circle cx=\"145\" cy=\"14\" r=\"10.5\" fill=\"#FFFFFF\"/><path d=\"M145 14V7.5M145 14H150\" fill=\"none\" stroke-width=\"1.8\"/><g transform=\"translate(44 142) scale(1.15)\"><path d=\"M-10 -24H10V-3H2V-18H-2V-3H-10Z\" fill=\"#0C8DAF\"/><path d=\"M-11 -3H-1V1H-13C-13 -1 -12 -3 -11 -3ZM1 -3H11C12 -3 13 -1 13 1H1Z\" fill=\"#2B2F36\"/><path d=\"M-13 -44C-13 -50 -8 -51 0 -51C8 -51 13 -50 13 -44V-20H-13Z\" fill=\"#D9705B\"/><circle cx=\"0\" cy=\"-63\" r=\"11.5\" fill=\"#F4EBDD\"/><path d=\"M-11.5 -63C-13 -80 13 -80 11.5 -63C8 -68 4 -70 -2 -70C-6 -70 -9 -67 -11.5 -63Z\" fill=\"#2B2F36\"/><path d=\"M-4 -62h.1M4 -62h.1\" fill=\"none\" stroke-width=\"2.6\"/><path d=\"M-3 -57C-1 -55.5 1 -55.5 3 -57\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M11 -46L27 -58\" fill=\"none\" stroke-width=\"9\"/><path d=\"M11 -46L27 -58\" fill=\"none\" stroke=\"#D9705B\" stroke-width=\"5\"/><circle cx=\"27\" cy=\"-58\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/><path d=\"M-12 -45L-15 -27\" fill=\"none\" stroke-width=\"9\"/><path d=\"M-12 -45L-15 -27\" fill=\"none\" stroke=\"#D9705B\" stroke-width=\"5\"/><circle cx=\"-15\" cy=\"-27\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/></g><rect x=\"241\" y=\"108\" width=\"7\" height=\"38\" fill=\"#7A5C45\"/><rect x=\"299\" y=\"108\" width=\"7\" height=\"38\" fill=\"#7A5C45\"/><rect x=\"234\" y=\"98\" width=\"80\" height=\"10\" rx=\"2\" fill=\"#E9B44C\"/><rect x=\"252\" y=\"89\" width=\"42\" height=\"9\" rx=\"1\" fill=\"#0C8DAF\"/><rect x=\"256\" y=\"80\" width=\"36\" height=\"9\" rx=\"1\" fill=\"#D9705B\"/><rect x=\"254\" y=\"71\" width=\"38\" height=\"9\" rx=\"1\" fill=\"#8A6FB0\"/><path d=\"M257 93.5H264M261 84.5H268M259 75.5H266\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\"/><rect x=\"58\" y=\"150\" width=\"80\" height=\"7\" rx=\"2\" fill=\"#E9B44C\"/><rect x=\"64\" y=\"157\" width=\"6\" height=\"43\" fill=\"#7A5C45\"/><rect x=\"126\" y=\"157\" width=\"6\" height=\"43\" fill=\"#7A5C45\"/><path d=\"M79 196V160C79 150 86 148 98 148C110 148 117 150 117 160V196Z\" fill=\"#43ADC6\"/><rect x=\"93\" y=\"140\" width=\"10\" height=\"12\" fill=\"#F4EBDD\"/><path d=\"M84 132C81 106 115 106 112 132C109 144 87 144 84 132Z\" fill=\"#2B2F36\"/><rect x=\"76\" y=\"170\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#0C8DAF\"/><rect x=\"80\" y=\"188\" width=\"6\" height=\"12\" fill=\"#7A5C45\"/><rect x=\"110\" y=\"188\" width=\"6\" height=\"12\" fill=\"#7A5C45\"/><rect x=\"148\" y=\"150\" width=\"80\" height=\"7\" rx=\"2\" fill=\"#E9B44C\"/><rect x=\"154\" y=\"157\" width=\"6\" height=\"43\" fill=\"#7A5C45\"/><rect x=\"216\" y=\"157\" width=\"6\" height=\"43\" fill=\"#7A5C45\"/><path d=\"M169 196V160C169 150 176 148 188 148C200 148 207 150 207 160V196Z\" fill=\"#E9B44C\"/><rect x=\"183\" y=\"140\" width=\"10\" height=\"12\" fill=\"#F4EBDD\"/><path d=\"M174 132C171 106 205 106 202 132V156H174Z\" fill=\"#7A5C45\"/><rect x=\"166\" y=\"170\" width=\"44\" height=\"18\" rx=\"4\" fill=\"#0C8DAF\"/><rect x=\"170\" y=\"188\" width=\"6\" height=\"12\" fill=\"#7A5C45\"/><rect x=\"200\" y=\"188\" width=\"6\" height=\"12\" fill=\"#7A5C45\"/></g></svg>"
+    },
+    "scene-bus-stop": {
+      "alt": "A bus stop in the rain. The bus stop sign is on the left. To the right of the sign, three people stand in a line and each holds an open umbrella. From left to right the umbrellas are red, yellow and purple. There is no bus on the road.",
+      "svg": "<svg viewBox=\"0 0 320 200\"><g stroke=\"#2B2F36\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"168\" fill=\"#C9BBA6\" stroke=\"none\"/><rect x=\"0\" y=\"0\" width=\"320\" height=\"150\" fill=\"#43ADC6\" stroke=\"none\"/><path d=\"M30 26c-12 0 -12 -16 3 -15c3 -10 24 -10 27 0c14 -2 14 15 2 15zM222 22c-12 0 -12 -14 3 -13c3 -8 24 -8 27 0c14 -2 14 13 2 13z\" fill=\"#FFFFFF\"/><rect x=\"0\" y=\"150\" width=\"320\" height=\"24\" fill=\"#F4EBDD\" stroke=\"none\"/><path d=\"M0 150H320M0 174H320\" fill=\"none\"/><rect x=\"0\" y=\"175\" width=\"320\" height=\"25\" fill=\"#C9BBA6\" stroke=\"none\"/><path d=\"M20 188H56M92 188H128M164 188H200M236 188H272\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\"/><path d=\"M20 20l-4 11M52 34l-4 11M84 14l-4 11M96 56l-4 11M120 30l-4 11M150 12l-4 11M176 30l-4 11M212 12l-4 11M236 32l-4 11M268 14l-4 11M296 30l-4 11M312 60l-4 11M18 70l-4 11M46 96l-4 11M96 100l-4 11M306 110l-4 11M14 120l-4 11M60 130l-4 11M184 88l-4 11M246 92l-4 11\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\"/><path d=\"M46 70V166\" fill=\"none\" stroke-width=\"7.5\"/><path d=\"M46 70V166\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.5\"/><rect x=\"30\" y=\"164\" width=\"32\" height=\"7\" rx=\"2\" fill=\"#7A5C45\"/><circle cx=\"46\" cy=\"56\" r=\"20\" fill=\"#0C8DAF\"/><rect x=\"34\" y=\"48\" width=\"24\" height=\"14\" rx=\"3\" fill=\"#FFFFFF\"/><path d=\"M34 56H58\" fill=\"none\" stroke-width=\"1.5\"/><circle cx=\"40\" cy=\"64\" r=\"2.5\" fill=\"#2B2F36\"/><circle cx=\"52\" cy=\"64\" r=\"2.5\" fill=\"#2B2F36\"/><rect x=\"34\" y=\"84\" width=\"24\" height=\"32\" rx=\"2\" fill=\"#FFFFFF\"/><path d=\"M39 92H53M39 99H53M39 106H48\" fill=\"none\" stroke=\"#C9BBA6\" stroke-width=\"2.5\"/><g transform=\"translate(112 168) scale(1)\"><path d=\"M-10 -24H10V-3H2V-18H-2V-3H-10Z\" fill=\"#0C8DAF\"/><path d=\"M-11 -3H-1V1H-13C-13 -1 -12 -3 -11 -3ZM1 -3H11C12 -3 13 -1 13 1H1Z\" fill=\"#2B2F36\"/><path d=\"M-13 -44C-13 -50 -8 -51 0 -51C8 -51 13 -50 13 -44V-20H-13Z\" fill=\"#E9B44C\"/><circle cx=\"0\" cy=\"-63\" r=\"11.5\" fill=\"#F4EBDD\"/><path d=\"M-11.5 -63C-13 -80 13 -80 11.5 -63C8 -68 4 -70 -2 -70C-6 -70 -9 -67 -11.5 -63Z\" fill=\"#2B2F36\"/><path d=\"M-4 -62h.1M4 -62h.1\" fill=\"none\" stroke-width=\"2.6\"/><path d=\"M-3 -57C-1 -55.5 1 -55.5 3 -57\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M-12 -45L-14 -28\" fill=\"none\" stroke-width=\"9\"/><path d=\"M-12 -45L-14 -28\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"5\"/><circle cx=\"-14\" cy=\"-28\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/></g><g transform=\"translate(126 76) scale(1)\"><path d=\"M0 0V48\" fill=\"none\" stroke-width=\"6.1\"/><path d=\"M0 0V48\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M-34 4C-34 -18 -18 -30 0 -30C18 -30 34 -18 34 4C29 -1 16 -1 11 4C8 -1 -8 -1 -11 4C-16 -1 -29 -1 -34 4Z\" fill=\"#D9705B\"/><path d=\"M0 -30C-7 -20 -11 -8 -11 4M0 -30C7 -20 11 -8 11 4\" fill=\"none\"/><path d=\"M0 -30V-35\" fill=\"none\"/></g><path d=\"M123 124L126 116\" fill=\"none\" stroke-width=\"9\"/><path d=\"M123 124L126 116\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"5\"/><circle cx=\"126\" cy=\"113\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/><g transform=\"translate(192 168) scale(1)\"><path d=\"M-13 -64C-13 -80 13 -80 13 -64V-46H-13Z\" fill=\"#7A5C45\"/><path d=\"M-10 -24H10V-3H2V-18H-2V-3H-10Z\" fill=\"#8A6FB0\"/><path d=\"M-11 -3H-1V1H-13C-13 -1 -12 -3 -11 -3ZM1 -3H11C12 -3 13 -1 13 1H1Z\" fill=\"#2B2F36\"/><path d=\"M-13 -44C-13 -50 -8 -51 0 -51C8 -51 13 -50 13 -44V-20H-13Z\" fill=\"#FFFFFF\"/><circle cx=\"0\" cy=\"-63\" r=\"11.5\" fill=\"#F4EBDD\"/><path d=\"M-11.5 -63C-13 -80 13 -80 11.5 -63C8 -68 4 -70 -2 -70C-6 -70 -9 -67 -11.5 -63Z\" fill=\"#7A5C45\"/><path d=\"M-4 -62h.1M4 -62h.1\" fill=\"none\" stroke-width=\"2.6\"/><path d=\"M-3 -57C-1 -55.5 1 -55.5 3 -57\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M-12 -45L-14 -28\" fill=\"none\" stroke-width=\"9\"/><path d=\"M-12 -45L-14 -28\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"5\"/><circle cx=\"-14\" cy=\"-28\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/></g><g transform=\"translate(206 76) scale(1)\"><path d=\"M0 0V48\" fill=\"none\" stroke-width=\"6.1\"/><path d=\"M0 0V48\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M-34 4C-34 -18 -18 -30 0 -30C18 -30 34 -18 34 4C29 -1 16 -1 11 4C8 -1 -8 -1 -11 4C-16 -1 -29 -1 -34 4Z\" fill=\"#E9B44C\"/><path d=\"M0 -30C-7 -20 -11 -8 -11 4M0 -30C7 -20 11 -8 11 4\" fill=\"none\"/><path d=\"M0 -30V-35\" fill=\"none\"/></g><path d=\"M203 124L206 116\" fill=\"none\" stroke-width=\"9\"/><path d=\"M203 124L206 116\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"5\"/><circle cx=\"206\" cy=\"113\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/><g transform=\"translate(268 168) scale(1)\"><path d=\"M-10 -24H10V-3H2V-18H-2V-3H-10Z\" fill=\"#7A5C45\"/><path d=\"M-11 -3H-1V1H-13C-13 -1 -12 -3 -11 -3ZM1 -3H11C12 -3 13 -1 13 1H1Z\" fill=\"#2B2F36\"/><path d=\"M-13 -44C-13 -50 -8 -51 0 -51C8 -51 13 -50 13 -44V-20H-13Z\" fill=\"#6C8F6B\"/><circle cx=\"0\" cy=\"-63\" r=\"11.5\" fill=\"#F4EBDD\"/><path d=\"M-11.5 -63C-13 -80 13 -80 11.5 -63C8 -68 4 -70 -2 -70C-6 -70 -9 -67 -11.5 -63Z\" fill=\"#C9BBA6\"/><path d=\"M-4 -62h.1M4 -62h.1\" fill=\"none\" stroke-width=\"2.6\"/><path d=\"M-3 -57C-1 -55.5 1 -55.5 3 -57\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M-12 -45L-14 -28\" fill=\"none\" stroke-width=\"9\"/><path d=\"M-12 -45L-14 -28\" fill=\"none\" stroke=\"#6C8F6B\" stroke-width=\"5\"/><circle cx=\"-14\" cy=\"-28\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/></g><g transform=\"translate(282 76) scale(1)\"><path d=\"M0 0V48\" fill=\"none\" stroke-width=\"6.1\"/><path d=\"M0 0V48\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M-34 4C-34 -18 -18 -30 0 -30C18 -30 34 -18 34 4C29 -1 16 -1 11 4C8 -1 -8 -1 -11 4C-16 -1 -29 -1 -34 4Z\" fill=\"#8A6FB0\"/><path d=\"M0 -30C-7 -20 -11 -8 -11 4M0 -30C7 -20 11 -8 11 4\" fill=\"none\"/><path d=\"M0 -30V-35\" fill=\"none\"/></g><path d=\"M279 124L282 116\" fill=\"none\" stroke-width=\"9\"/><path d=\"M279 124L282 116\" fill=\"none\" stroke=\"#6C8F6B\" stroke-width=\"5\"/><circle cx=\"282\" cy=\"113\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/></g></svg>"
+    },
+    "scene-night-market": {
+      "alt": "A night market stall at night, with the moon in the sky. Five red lanterns hang in a row under the awning. The stall owner stands behind the table. On the table there are four cups of fruit juice on the left and a plate of three apples on the right. Two customers wait in line to the right of the stall.",
+      "svg": "<svg viewBox=\"0 0 320 200\"><g stroke=\"#2B2F36\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"0\" y=\"0\" width=\"320\" height=\"160\" fill=\"#2B2F36\" stroke=\"none\"/><rect x=\"0\" y=\"158\" width=\"320\" height=\"42\" fill=\"#7A5C45\" stroke=\"none\"/><path d=\"M296 12a15 15 0 1 0 12 24a13 13 0 0 1 -12 -24z\" fill=\"#E9B44C\" stroke=\"none\"/><path d=\"M222 16h.1M250 34h.1M270 14h.1M312 64h.1M8 70h.1\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.5\"/><rect x=\"22\" y=\"32\" width=\"172\" height=\"130\" fill=\"#F4EBDD\"/><rect x=\"22\" y=\"30\" width=\"7\" height=\"142\" fill=\"#C9BBA6\"/><rect x=\"187\" y=\"30\" width=\"7\" height=\"142\" fill=\"#C9BBA6\"/><path d=\"M10.0 10h24.5v20a12.2 8 0 0 1 -24.5 0z\" fill=\"#0C8DAF\"/><path d=\"M34.5 10h24.5v20a12.2 8 0 0 1 -24.5 0z\" fill=\"#FFFFFF\"/><path d=\"M59.0 10h24.5v20a12.2 8 0 0 1 -24.5 0z\" fill=\"#0C8DAF\"/><path d=\"M83.5 10h24.5v20a12.2 8 0 0 1 -24.5 0z\" fill=\"#FFFFFF\"/><path d=\"M108.0 10h24.5v20a12.2 8 0 0 1 -24.5 0z\" fill=\"#0C8DAF\"/><path d=\"M132.5 10h24.5v20a12.2 8 0 0 1 -24.5 0z\" fill=\"#FFFFFF\"/><path d=\"M157.0 10h24.5v20a12.2 8 0 0 1 -24.5 0z\" fill=\"#0C8DAF\"/><path d=\"M181.5 10h24.5v20a12.2 8 0 0 1 -24.5 0z\" fill=\"#FFFFFF\"/><path d=\"M44 45V40\" fill=\"none\"/><ellipse cx=\"44\" cy=\"56\" rx=\"10\" ry=\"10.5\" fill=\"#D9705B\"/><path d=\"M44 46V66\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"2\"/><rect x=\"39\" y=\"44\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><rect x=\"39\" y=\"64.5\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><path d=\"M76 45V40\" fill=\"none\"/><ellipse cx=\"76\" cy=\"56\" rx=\"10\" ry=\"10.5\" fill=\"#D9705B\"/><path d=\"M76 46V66\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"2\"/><rect x=\"71\" y=\"44\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><rect x=\"71\" y=\"64.5\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><path d=\"M108 45V40\" fill=\"none\"/><ellipse cx=\"108\" cy=\"56\" rx=\"10\" ry=\"10.5\" fill=\"#D9705B\"/><path d=\"M108 46V66\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"2\"/><rect x=\"103\" y=\"44\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><rect x=\"103\" y=\"64.5\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><path d=\"M140 45V40\" fill=\"none\"/><ellipse cx=\"140\" cy=\"56\" rx=\"10\" ry=\"10.5\" fill=\"#D9705B\"/><path d=\"M140 46V66\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"2\"/><rect x=\"135\" y=\"44\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><rect x=\"135\" y=\"64.5\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><path d=\"M172 45V40\" fill=\"none\"/><ellipse cx=\"172\" cy=\"56\" rx=\"10\" ry=\"10.5\" fill=\"#D9705B\"/><path d=\"M172 46V66\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"2\"/><rect x=\"167\" y=\"44\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><rect x=\"167\" y=\"64.5\" width=\"10\" height=\"4\" rx=\"1\" fill=\"#E9B44C\" stroke-width=\"1.5\"/><g transform=\"translate(123 168) scale(1.12)\"><path d=\"M-10 -24H10V-3H2V-18H-2V-3H-10Z\" fill=\"#0C8DAF\"/><path d=\"M-11 -3H-1V1H-13C-13 -1 -12 -3 -11 -3ZM1 -3H11C12 -3 13 -1 13 1H1Z\" fill=\"#2B2F36\"/><path d=\"M-13 -44C-13 -50 -8 -51 0 -51C8 -51 13 -50 13 -44V-20H-13Z\" fill=\"#E9B44C\"/><circle cx=\"0\" cy=\"-63\" r=\"11.5\" fill=\"#F4EBDD\"/><path d=\"M-11.5 -63C-13 -80 13 -80 11.5 -63C8 -68 4 -70 -2 -70C-6 -70 -9 -67 -11.5 -63Z\" fill=\"#2B2F36\"/><path d=\"M-4 -62h.1M4 -62h.1\" fill=\"none\" stroke-width=\"2.6\"/><path d=\"M-3 -57C-1 -55.5 1 -55.5 3 -57\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M-12 -44L-18 -32\" fill=\"none\" stroke-width=\"9\"/><path d=\"M-12 -44L-18 -32\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"5\"/><circle cx=\"-18\" cy=\"-32\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/><path d=\"M12 -44L18 -32\" fill=\"none\" stroke-width=\"9\"/><path d=\"M12 -44L18 -32\" fill=\"none\" stroke=\"#E9B44C\" stroke-width=\"5\"/><circle cx=\"18\" cy=\"-32\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/></g><rect x=\"14\" y=\"124\" width=\"188\" height=\"10\" rx=\"2\" fill=\"#E9B44C\"/><rect x=\"20\" y=\"134\" width=\"176\" height=\"44\" rx=\"1\" fill=\"#D9705B\"/><path d=\"M20 146H196\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"3\"/><path d=\"M40 112L44 96\" fill=\"none\" stroke=\"#D9705B\" stroke-width=\"3\"/><path d=\"M29 104H45L43 124H31Z\" fill=\"#FFFFFF\"/><path d=\"M30.2 109H43.8L42.2 123H31.8Z\" fill=\"#E9B44C\" stroke=\"none\"/><path d=\"M29 104H45L43 124H31Z\" fill=\"none\"/><path d=\"M59 112L63 96\" fill=\"none\" stroke=\"#D9705B\" stroke-width=\"3\"/><path d=\"M48 104H64L62 124H50Z\" fill=\"#FFFFFF\"/><path d=\"M49.2 109H62.8L61.2 123H50.8Z\" fill=\"#D9705B\" stroke=\"none\"/><path d=\"M48 104H64L62 124H50Z\" fill=\"none\"/><path d=\"M78 112L82 96\" fill=\"none\" stroke=\"#D9705B\" stroke-width=\"3\"/><path d=\"M67 104H83L81 124H69Z\" fill=\"#FFFFFF\"/><path d=\"M68.2 109H81.8L80.2 123H69.8Z\" fill=\"#6C8F6B\" stroke=\"none\"/><path d=\"M67 104H83L81 124H69Z\" fill=\"none\"/><path d=\"M97 112L101 96\" fill=\"none\" stroke=\"#D9705B\" stroke-width=\"3\"/><path d=\"M86 104H102L100 124H88Z\" fill=\"#FFFFFF\"/><path d=\"M87.2 109H100.8L99.2 123H88.8Z\" fill=\"#8A6FB0\" stroke=\"none\"/><path d=\"M86 104H102L100 124H88Z\" fill=\"none\"/><ellipse cx=\"168\" cy=\"121.5\" rx=\"25\" ry=\"4.5\" fill=\"#FFFFFF\"/><g transform=\"translate(144 96) scale(0.26)\" stroke-width=\"7.69\"><path d=\"M48 30C40 22 14 22 12 48C11 68 26 88 38 88C43 88 45 86 48 86C51 86 53 88 58 88C70 88 85 68 84 48C82 22 56 22 48 30Z\" fill=\"#D9705B\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M54 22C58 8 72 6 82 10C78 22 66 28 54 22Z\" fill=\"#6C8F6B\"/><path d=\"M22 48C22 40 26 36 31 34\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"3.5\"/></g><g transform=\"translate(167 96) scale(0.26)\" stroke-width=\"7.69\"><path d=\"M48 30C40 22 14 22 12 48C11 68 26 88 38 88C43 88 45 86 48 86C51 86 53 88 58 88C70 88 85 68 84 48C82 22 56 22 48 30Z\" fill=\"#D9705B\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M54 22C58 8 72 6 82 10C78 22 66 28 54 22Z\" fill=\"#6C8F6B\"/><path d=\"M22 48C22 40 26 36 31 34\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"3.5\"/></g><g transform=\"translate(155.5 78) scale(0.26)\" stroke-width=\"7.69\"><path d=\"M48 30C40 22 14 22 12 48C11 68 26 88 38 88C43 88 45 86 48 86C51 86 53 88 58 88C70 88 85 68 84 48C82 22 56 22 48 30Z\" fill=\"#D9705B\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke-width=\"6.5\"/><path d=\"M48 30C47 22 49 15 53 9\" fill=\"none\" stroke=\"#7A5C45\" stroke-width=\"2.5\"/><path d=\"M54 22C58 8 72 6 82 10C78 22 66 28 54 22Z\" fill=\"#6C8F6B\"/><path d=\"M22 48C22 40 26 36 31 34\" fill=\"none\" stroke=\"#F4EBDD\" stroke-width=\"3.5\"/></g><g transform=\"translate(236 184) scale(1.1)\"><path d=\"M-13 -64C-13 -80 13 -80 13 -64V-46H-13Z\" fill=\"#7A5C45\"/><path d=\"M-10 -24H10V-3H2V-18H-2V-3H-10Z\" fill=\"#C9BBA6\"/><path d=\"M-11 -3H-1V1H-13C-13 -1 -12 -3 -11 -3ZM1 -3H11C12 -3 13 -1 13 1H1Z\" fill=\"#2B2F36\"/><path d=\"M-13 -44C-13 -50 -8 -51 0 -51C8 -51 13 -50 13 -44V-20H-13Z\" fill=\"#43ADC6\"/><circle cx=\"0\" cy=\"-63\" r=\"11.5\" fill=\"#F4EBDD\"/><path d=\"M-11.5 -63C-13 -80 13 -80 11.5 -63C8 -68 4 -70 -2 -70C-6 -70 -9 -67 -11.5 -63Z\" fill=\"#7A5C45\"/><path d=\"M-8 -62h.1M0 -62h.1\" fill=\"none\" stroke-width=\"2.6\"/><path d=\"M-7 -57C-5 -55.5 -3 -55.5 -1 -57\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M-12 -45L-15 -27\" fill=\"none\" stroke-width=\"9\"/><path d=\"M-12 -45L-15 -27\" fill=\"none\" stroke=\"#43ADC6\" stroke-width=\"5\"/><circle cx=\"-15\" cy=\"-27\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/><path d=\"M12 -45L15 -27\" fill=\"none\" stroke-width=\"9\"/><path d=\"M12 -45L15 -27\" fill=\"none\" stroke=\"#43ADC6\" stroke-width=\"5\"/><circle cx=\"15\" cy=\"-27\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/></g><g transform=\"translate(282 184) scale(1.1)\"><path d=\"M-10 -24H10V-3H2V-18H-2V-3H-10Z\" fill=\"#0C8DAF\"/><path d=\"M-11 -3H-1V1H-13C-13 -1 -12 -3 -11 -3ZM1 -3H11C12 -3 13 -1 13 1H1Z\" fill=\"#2B2F36\"/><path d=\"M-13 -44C-13 -50 -8 -51 0 -51C8 -51 13 -50 13 -44V-20H-13Z\" fill=\"#6C8F6B\"/><circle cx=\"0\" cy=\"-63\" r=\"11.5\" fill=\"#F4EBDD\"/><path d=\"M-11.5 -63C-13 -80 13 -80 11.5 -63C8 -68 4 -70 -2 -70C-6 -70 -9 -67 -11.5 -63Z\" fill=\"#C9BBA6\"/><path d=\"M-8 -62h.1M0 -62h.1\" fill=\"none\" stroke-width=\"2.6\"/><path d=\"M-7 -57C-5 -55.5 -3 -55.5 -1 -57\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M-12 -45L-15 -27\" fill=\"none\" stroke-width=\"9\"/><path d=\"M-12 -45L-15 -27\" fill=\"none\" stroke=\"#6C8F6B\" stroke-width=\"5\"/><circle cx=\"-15\" cy=\"-27\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/><path d=\"M12 -45L15 -27\" fill=\"none\" stroke-width=\"9\"/><path d=\"M12 -45L15 -27\" fill=\"none\" stroke=\"#6C8F6B\" stroke-width=\"5\"/><circle cx=\"15\" cy=\"-27\" r=\"3.2\" fill=\"#F4EBDD\" stroke-width=\"1.6\"/></g></g></svg>"
+    }
+  },
+  "prompts": [
+    {
+      "id": "describe-room",
+      "picture": "scene-room",
+      "ask": "What is in the room, and where is each thing?",
+      "targets": [
+        "張",
+        "隻",
+        "本",
+        "扇",
+        "在",
+        "上面"
+      ],
+      "model": [
+        {
+          "t": [
+            {
+              "w": "房間",
+              "r": "place"
+            },
+            {
+              "w": "裡",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "張",
+              "r": "measure"
+            },
+            {
+              "w": "桌子",
+              "r": "object"
+            },
+            {
+              "w": "和",
+              "r": "connector"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "張",
+              "r": "measure"
+            },
+            {
+              "w": "椅子",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a table and a chair in the room."
+        },
+        {
+          "t": [
+            {
+              "w": "桌子",
+              "r": "subject"
+            },
+            {
+              "w": "在",
+              "r": "verb"
+            },
+            {
+              "w": "椅子",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "右邊",
+              "r": "place"
+            },
+            "。"
+          ],
+          "en": "The table is to the right of the chair."
+        },
+        {
+          "t": [
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "隻",
+              "r": "measure"
+            },
+            {
+              "w": "貓",
+              "r": "subject"
+            },
+            {
+              "w": "坐",
+              "r": "verb"
+            },
+            {
+              "w": "在",
+              "r": "marker"
+            },
+            {
+              "w": "椅子",
+              "r": "place"
+            },
+            {
+              "w": "上面",
+              "r": "place"
+            },
+            "。"
+          ],
+          "en": "There is a cat sitting on the chair."
+        },
+        {
+          "t": [
+            {
+              "w": "桌子",
+              "r": "place"
+            },
+            {
+              "w": "上面",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "本",
+              "r": "measure"
+            },
+            {
+              "w": "書",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a book on the table."
+        },
+        {
+          "t": [
+            {
+              "w": "牆",
+              "r": "place"
+            },
+            {
+              "w": "上",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "扇",
+              "r": "measure"
+            },
+            {
+              "w": "窗戶",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a window on the wall."
+        }
+      ]
+    },
+    {
+      "id": "describe-street",
+      "picture": "scene-street",
+      "ask": "What do you see on this street, and where is it?",
+      "targets": [
+        "間",
+        "輛",
+        "在",
+        "前面",
+        "左邊"
+      ],
+      "model": [
+        {
+          "t": [
+            {
+              "w": "路邊",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "間",
+              "r": "measure"
+            },
+            {
+              "w": "商店",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a shop by the road."
+        },
+        {
+          "t": [
+            {
+              "w": "商店",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "前面",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "輛",
+              "r": "measure"
+            },
+            {
+              "w": "紅色",
+              "r": "adjective"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "腳踏車",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a red bicycle in front of the shop."
+        },
+        {
+          "t": [
+            {
+              "w": "腳踏車",
+              "r": "subject"
+            },
+            {
+              "w": "在",
+              "r": "verb"
+            },
+            {
+              "w": "門",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "左邊",
+              "r": "place"
+            },
+            "。"
+          ],
+          "en": "The bicycle is to the left of the door."
+        },
+        {
+          "t": [
+            {
+              "w": "路",
+              "r": "place"
+            },
+            {
+              "w": "上",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "輛",
+              "r": "measure"
+            },
+            {
+              "w": "綠色",
+              "r": "adjective"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "公車",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a green bus on the road."
+        }
+      ]
+    },
+    {
+      "id": "describe-kitchen",
+      "picture": "scene-kitchen",
+      "ask": "What is in the kitchen? Say how many there are of each thing and where it is.",
+      "targets": [
+        "個",
+        "雙",
+        "顆",
+        "根",
+        "在",
+        "旁邊"
+      ],
+      "model": [
+        {
+          "t": [
+            {
+              "w": "廚房",
+              "r": "place"
+            },
+            {
+              "w": "裡",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "張",
+              "r": "measure"
+            },
+            {
+              "w": "桌子",
+              "r": "object"
+            },
+            {
+              "w": "和",
+              "r": "connector"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "台",
+              "r": "measure"
+            },
+            {
+              "w": "冰箱",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a table and a refrigerator in the kitchen."
+        },
+        {
+          "t": [
+            {
+              "w": "冰箱",
+              "r": "subject"
+            },
+            {
+              "w": "在",
+              "r": "verb"
+            },
+            {
+              "w": "桌子",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "右邊",
+              "r": "place"
+            },
+            "。"
+          ],
+          "en": "The refrigerator is to the right of the table."
+        },
+        {
+          "t": [
+            {
+              "w": "桌子",
+              "r": "place"
+            },
+            {
+              "w": "上面",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "兩",
+              "r": "number"
+            },
+            {
+              "w": "個",
+              "r": "measure"
+            },
+            {
+              "w": "碗",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There are two bowls on the table."
+        },
+        {
+          "t": [
+            {
+              "w": "碗",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "旁邊",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "雙",
+              "r": "measure"
+            },
+            {
+              "w": "筷子",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a pair of chopsticks next to the bowls."
+        },
+        {
+          "t": [
+            {
+              "w": "桌子",
+              "r": "place"
+            },
+            {
+              "w": "上面",
+              "r": "place"
+            },
+            {
+              "w": "還",
+              "r": "adverb"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "個",
+              "r": "measure"
+            },
+            {
+              "w": "盤子",
+              "r": "object"
+            },
+            "，",
+            {
+              "w": "盤子",
+              "r": "place"
+            },
+            {
+              "w": "上",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "三",
+              "r": "number"
+            },
+            {
+              "w": "顆",
+              "r": "measure"
+            },
+            {
+              "w": "蘋果",
+              "r": "object"
+            },
+            {
+              "w": "和",
+              "r": "connector"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "根",
+              "r": "measure"
+            },
+            {
+              "w": "香蕉",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is also a plate on the table, with three apples and a banana on it."
+        }
+      ]
+    },
+    {
+      "id": "describe-park",
+      "picture": "scene-park",
+      "ask": "What is in the park? Say where the bench, the flowers and the dog are.",
+      "targets": [
+        "棵",
+        "朵",
+        "張",
+        "隻",
+        "在",
+        "旁邊"
+      ],
+      "model": [
+        {
+          "t": [
+            {
+              "w": "公園",
+              "r": "place"
+            },
+            {
+              "w": "裡",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "棵",
+              "r": "measure"
+            },
+            {
+              "w": "大",
+              "r": "adjective"
+            },
+            {
+              "w": "樹",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a big tree in the park."
+        },
+        {
+          "t": [
+            {
+              "w": "樹",
+              "r": "place"
+            },
+            {
+              "w": "下",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "三",
+              "r": "number"
+            },
+            {
+              "w": "朵",
+              "r": "measure"
+            },
+            {
+              "w": "紅色",
+              "r": "adjective"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "花",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There are three red flowers under the tree."
+        },
+        {
+          "t": [
+            {
+              "w": "樹",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "右邊",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "張",
+              "r": "measure"
+            },
+            {
+              "w": "長椅",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a bench to the right of the tree."
+        },
+        {
+          "t": [
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "隻",
+              "r": "measure"
+            },
+            {
+              "w": "狗",
+              "r": "subject"
+            },
+            {
+              "w": "坐",
+              "r": "verb"
+            },
+            {
+              "w": "在",
+              "r": "marker"
+            },
+            {
+              "w": "長椅",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "旁邊",
+              "r": "place"
+            },
+            "。"
+          ],
+          "en": "There is a dog sitting next to the bench."
+        },
+        {
+          "t": [
+            {
+              "w": "長椅",
+              "r": "place"
+            },
+            {
+              "w": "上",
+              "r": "place"
+            },
+            {
+              "w": "沒有",
+              "r": "verb",
+              "en": "there is no"
+            },
+            {
+              "w": "人",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is no one on the bench."
+        }
+      ]
+    },
+    {
+      "id": "describe-classroom",
+      "picture": "scene-classroom",
+      "ask": "Who and what do you see in the classroom? Say where each one is.",
+      "targets": [
+        "塊",
+        "張",
+        "本",
+        "個",
+        "在",
+        "左邊"
+      ],
+      "model": [
+        {
+          "t": [
+            {
+              "w": "教室",
+              "r": "place"
+            },
+            {
+              "w": "裡",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "塊",
+              "r": "measure",
+              "en": "for flat, solid pieces"
+            },
+            {
+              "w": "黑板",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a blackboard in the classroom."
+        },
+        {
+          "t": [
+            {
+              "w": "老師",
+              "r": "subject"
+            },
+            {
+              "w": "站",
+              "r": "verb"
+            },
+            {
+              "w": "在",
+              "r": "marker"
+            },
+            {
+              "w": "黑板",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "左邊",
+              "r": "place"
+            },
+            "。"
+          ],
+          "en": "The teacher is standing to the left of the blackboard."
+        },
+        {
+          "t": [
+            {
+              "w": "黑板",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "右邊",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "張",
+              "r": "measure"
+            },
+            {
+              "w": "桌子",
+              "r": "object"
+            },
+            "，",
+            {
+              "w": "桌子",
+              "r": "place"
+            },
+            {
+              "w": "上面",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "三",
+              "r": "number"
+            },
+            {
+              "w": "本",
+              "r": "measure"
+            },
+            {
+              "w": "書",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "To the right of the blackboard there is a desk, and there are three books on it."
+        },
+        {
+          "t": [
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "兩",
+              "r": "number"
+            },
+            {
+              "w": "個",
+              "r": "measure"
+            },
+            {
+              "w": "學生",
+              "r": "subject"
+            },
+            {
+              "w": "坐",
+              "r": "verb"
+            },
+            {
+              "w": "在",
+              "r": "marker"
+            },
+            {
+              "w": "椅子",
+              "r": "place"
+            },
+            {
+              "w": "上",
+              "r": "place"
+            },
+            {
+              "w": "看",
+              "r": "verb"
+            },
+            {
+              "w": "黑板",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There are two students sitting on chairs and looking at the blackboard."
+        }
+      ]
+    },
+    {
+      "id": "describe-bus-stop",
+      "picture": "scene-bus-stop",
+      "ask": "What is the weather like? What are the people at the bus stop doing, and where are they?",
+      "targets": [
+        "個",
+        "把",
+        "在",
+        "右邊",
+        "中間"
+      ],
+      "model": [
+        {
+          "t": [
+            {
+              "w": "今天",
+              "r": "time"
+            },
+            {
+              "w": "下雨",
+              "r": "verb"
+            },
+            "。"
+          ],
+          "en": "It is raining today."
+        },
+        {
+          "t": [
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "三",
+              "r": "number"
+            },
+            {
+              "w": "個",
+              "r": "measure"
+            },
+            {
+              "w": "人",
+              "r": "subject"
+            },
+            {
+              "w": "在",
+              "r": "marker"
+            },
+            {
+              "w": "公車站",
+              "r": "place"
+            },
+            {
+              "w": "等",
+              "r": "verb"
+            },
+            {
+              "w": "公車",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There are three people waiting for the bus at the bus stop."
+        },
+        {
+          "t": [
+            {
+              "w": "他們",
+              "r": "subject"
+            },
+            {
+              "w": "站",
+              "r": "verb"
+            },
+            {
+              "w": "在",
+              "r": "marker"
+            },
+            {
+              "w": "站牌",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "右邊",
+              "r": "place"
+            },
+            "。"
+          ],
+          "en": "They are standing to the right of the bus stop sign."
+        },
+        {
+          "t": [
+            {
+              "w": "每",
+              "r": "number"
+            },
+            {
+              "w": "個",
+              "r": "measure"
+            },
+            {
+              "w": "人",
+              "r": "subject"
+            },
+            {
+              "w": "都",
+              "r": "adverb"
+            },
+            {
+              "w": "撐",
+              "r": "verb"
+            },
+            {
+              "w": "著",
+              "r": "particle"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "把",
+              "r": "measure",
+              "en": "for umbrellas and things with a handle"
+            },
+            {
+              "w": "雨傘",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "Each person is holding up an umbrella."
+        },
+        {
+          "t": [
+            {
+              "w": "紅色",
+              "r": "adjective"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "雨傘",
+              "r": "subject"
+            },
+            {
+              "w": "在",
+              "r": "verb"
+            },
+            {
+              "w": "左邊",
+              "r": "place"
+            },
+            "，",
+            {
+              "w": "黃色",
+              "r": "adjective"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "雨傘",
+              "r": "subject"
+            },
+            {
+              "w": "在",
+              "r": "verb"
+            },
+            {
+              "w": "中間",
+              "r": "place"
+            },
+            "。"
+          ],
+          "en": "The red umbrella is on the left, and the yellow umbrella is in the middle."
+        }
+      ]
+    },
+    {
+      "id": "describe-night-market",
+      "picture": "scene-night-market",
+      "ask": "What is at this night market stall, and where are the people?",
+      "targets": [
+        "個",
+        "杯",
+        "盤",
+        "在",
+        "後面",
+        "右邊"
+      ],
+      "model": [
+        {
+          "t": [
+            {
+              "w": "夜市",
+              "r": "place"
+            },
+            {
+              "w": "裡",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "個",
+              "r": "measure"
+            },
+            {
+              "w": "攤位",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There is a stall in the night market."
+        },
+        {
+          "t": [
+            {
+              "w": "攤位",
+              "r": "place"
+            },
+            {
+              "w": "上",
+              "r": "place"
+            },
+            {
+              "w": "掛",
+              "r": "verb"
+            },
+            {
+              "w": "著",
+              "r": "particle"
+            },
+            {
+              "w": "五",
+              "r": "number"
+            },
+            {
+              "w": "個",
+              "r": "measure"
+            },
+            {
+              "w": "紅色",
+              "r": "adjective"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "燈籠",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "Five red lanterns are hanging on the stall."
+        },
+        {
+          "t": [
+            {
+              "w": "老闆",
+              "r": "subject",
+              "en": "owner of the stall"
+            },
+            {
+              "w": "站",
+              "r": "verb"
+            },
+            {
+              "w": "在",
+              "r": "marker"
+            },
+            {
+              "w": "桌子",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "後面",
+              "r": "place"
+            },
+            "。"
+          ],
+          "en": "The owner is standing behind the table."
+        },
+        {
+          "t": [
+            {
+              "w": "桌子",
+              "r": "place"
+            },
+            {
+              "w": "上面",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "四",
+              "r": "number"
+            },
+            {
+              "w": "杯",
+              "r": "measure"
+            },
+            {
+              "w": "果汁",
+              "r": "object"
+            },
+            {
+              "w": "和",
+              "r": "connector"
+            },
+            {
+              "w": "一",
+              "r": "number"
+            },
+            {
+              "w": "盤",
+              "r": "measure"
+            },
+            {
+              "w": "蘋果",
+              "r": "object"
+            },
+            "。"
+          ],
+          "en": "There are four cups of fruit juice and a plate of apples on the table."
+        },
+        {
+          "t": [
+            {
+              "w": "攤位",
+              "r": "place"
+            },
+            {
+              "w": "的",
+              "r": "particle"
+            },
+            {
+              "w": "右邊",
+              "r": "place"
+            },
+            {
+              "w": "有",
+              "r": "verb"
+            },
+            {
+              "w": "兩",
+              "r": "number"
+            },
+            {
+              "w": "個",
+              "r": "measure"
+            },
+            {
+              "w": "客人",
+              "r": "subject"
+            },
+            {
+              "w": "在",
+              "r": "adverb"
+            },
+            {
+              "w": "排隊",
+              "r": "verb"
+            },
+            "。"
+          ],
+          "en": "To the right of the stall, two customers are standing in line."
+        }
+      ]
+    }
+  ]
+}

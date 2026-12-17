@@ -1,0 +1,36 @@
+Stroke outlines and centre lines
+
+Files in this repository that hold this data:
+  packs/strokes.json
+  packs/strokes/*.json
+  packs/writing.json, only the fields "model" (outline and centre line of single strokes)
+
+Origin
+  AnimCJK, https://github.com/parsimonhi/animCJK
+  file graphicsZhHant.txt, commit 5bcfadee2ecdea8f87bea22fef6985017b116191
+  Copyright 2016-2026 FM&SH
+  AnimCJK is derived from the fonts AR PL KaitiM GB and AR PL KaitiM Big5,
+  Copyright (C) 1999 Arphic Technology Co., Ltd., and from Make Me a Hanzi.
+
+Licence
+  Arphic Public License. The unaltered text is in ARPHICPL.TXT in this folder.
+  COPYING.txt in this folder is the licence notice of AnimCJK, also unaltered.
+  The files listed above stay under the Arphic Public License, changes included.
+  The rest of this repository is under its own licence. The data is kept in
+  separate files and is not compiled into any program.
+  There is no warranty for this data.
+
+Changes, all made on 2026-12-17
+  1. The single source file was split. The practice set is in packs/strokes.json.
+     Every other character has a file of its own in packs/strokes.
+  2. Characters whose number or types of strokes do not match Taiwan's CNS11643
+     data were left out. So were four characters that Taiwan writes in another
+     form, and everything outside the Unicode block U+4E00 to U+9FFF, such as
+     kana, single strokes and rare characters.
+  3. The strokes of some characters were put into the order used in Taiwan.
+  4. The character 巳 was made from 已 by raising the head of the last stroke.
+  5. In packs/writing.json, the outlines of the second and third strokes of 永
+     were cut into parts, to show the eight strokes one at a time.
+  The characters concerned in 2 and 3 are listed in packs/strokes/README.md.
+  The command that makes the changes is "cargo xtask strokes"; its source is
+  xtask/src/strokes.rs.

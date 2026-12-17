@@ -1,0 +1,198 @@
+{
+"sequences": [
+{"name":"good every time, on the due date","config":{},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767615000000,"rating":3,"state":"review","due":1767787800000,"stability":2.3065,"difficulty":2.11121424,"reps":2,"lapses":0,"step":0,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767787800000,"rating":3,"state":"review","due":1768738200000,"stability":10.97104786,"difficulty":2.1043314,"reps":3,"lapses":0,"step":0,"recall":[0.98688901,0.94463833,0.8179618,0.58157744]},
+{"now":1768738200000,"rating":3,"state":"review","due":1772712600000,"stability":46.31685657,"difficulty":2.09745544,"reps":4,"lapses":0,"step":0,"recall":[0.99677546,0.9846077,0.92699262,0.71602668]},
+{"now":1772712600000,"rating":3,"state":"review","due":1786795800000,"stability":162.99981459,"difficulty":2.09058635,"reps":5,"lapses":0,"step":0,"recall":[0.99907578,0.99544167,0.97474559,0.83599794]},
+{"now":1786795800000,"rating":3,"state":"review","due":1829823000000,"stability":497.87655983,"difficulty":2.08372413,"reps":6,"lapses":0,"step":0,"recall":[0.99969672,0.99849042,0.99118909,0.91988163]},
+{"now":1829823000000,"rating":3,"state":"review","due":1946290200000,"stability":1347.91860929,"difficulty":2.07686878,"reps":7,"lapses":0,"step":0,"recall":[0.9998879,0.99944042,0.9966772,0.96434621]},
+{"now":1946290200000,"rating":3,"state":"review","due":2231323800000,"stability":3298.64562651,"difficulty":2.07002028,"reps":8,"lapses":0,"step":0,"recall":[0.99995418,0.99977106,0.9986322,0.98424487]}
+]},
+{"name":"easy at first sight, then good","config":{},"reviews":[
+{"now":1767614400000,"rating":4,"state":"review","due":1768305600000,"stability":8.2956,"difficulty":1,"reps":1,"lapses":0,"step":0,"recall":[0.98292344,0.93090929,0.79177876,0.55766735]},
+{"now":1768305600000,"rating":3,"state":"review","due":1771675200000,"stability":38.90515015,"difficulty":1,"reps":2,"lapses":0,"step":0,"recall":[0.99616991,0.98186836,0.91684555,0.69902207]},
+{"now":1771675200000,"rating":3,"state":"review","due":1784894400000,"stability":153.00007099,"difficulty":1,"reps":3,"lapses":0,"step":0,"recall":[0.9990156,0.99514911,0.97325261,0.83035477]},
+{"now":1784894400000,"rating":3,"state":"review","due":1828958400000,"stability":509.55023336,"difficulty":1,"reps":4,"lapses":0,"step":0,"recall":[0.99970366,0.99852482,0.99138454,0.92124809]},
+{"now":1828958400000,"rating":3,"state":"review","due":1957003200000,"stability":1481.94423104,"difficulty":1,"reps":5,"lapses":0,"step":0,"recall":[0.99989803,0.99949093,0.99697433,0.96719871]}
+]},
+{"name":"again at first sight, then good","config":{},"reviews":[
+{"now":1767614400000,"rating":1,"state":"learning","due":1767614460000,"stability":0.212,"difficulty":6.4133,"reps":1,"lapses":0,"step":0,"recall":[0.76619573,0.6121158,0.46687128,0.31791062]},
+{"now":1767614460000,"rating":3,"state":"learning","due":1767615060000,"stability":0.24668919,"difficulty":6.40211507,"reps":2,"lapses":0,"step":1,"recall":[0.78085028,0.62593524,0.47782332,0.32542214]},
+{"now":1767615060000,"rating":3,"state":"review","due":1767701460000,"stability":0.28420636,"difficulty":6.39094132,"reps":3,"lapses":0,"step":0,"recall":[0.79438612,0.63903397,0.48827384,0.33259895]},
+{"now":1767701460000,"rating":3,"state":"review","due":1767874260000,"stability":2.15207825,"difficulty":6.37977875,"reps":4,"lapses":0,"step":0,"recall":[0.94376076,0.83272147,0.66092859,0.45409724]},
+{"now":1767874260000,"rating":3,"state":"review","due":1768479060000,"stability":6.62432103,"difficulty":6.36862734,"reps":5,"lapses":0,"step":0,"recall":[0.97894305,0.91813987,0.77014696,0.53903291]},
+{"now":1768479060000,"rating":3,"state":"review","due":1770120660000,"stability":19.16902324,"difficulty":6.35748708,"reps":6,"lapses":0,"step":0,"recall":[0.9923384,0.96549761,0.86641502,0.63169273]}
+]},
+{"name":"hard every time","config":{},"reviews":[
+{"now":1767614400000,"rating":2,"state":"learning","due":1767614730000,"stability":1.2931,"difficulty":5.11217071,"reps":1,"lapses":0,"step":0,"recall":[0.91666972,0.7853852,0.6136056,0.41994828]},
+{"now":1767614730000,"rating":2,"state":"learning","due":1767615060000,"stability":1.2931,"difficulty":6.74045952,"reps":2,"lapses":0,"step":0,"recall":[0.91666972,0.7853852,0.6136056,0.41994828]},
+{"now":1767615060000,"rating":2,"state":"learning","due":1767615390000,"stability":1.2931,"difficulty":7.8213935,"reps":3,"lapses":0,"step":0,"recall":[0.91666972,0.7853852,0.6136056,0.41994828]},
+{"now":1767615390000,"rating":3,"state":"learning","due":1767615990000,"stability":1.33589976,"difficulty":7.80880048,"reps":4,"lapses":0,"step":1,"recall":[0.91863825,0.78850106,0.6165619,0.42205445]},
+{"now":1767615990000,"rating":2,"state":"learning","due":1767616320000,"stability":1.33589976,"difficulty":8.53060802,"reps":5,"lapses":0,"step":1,"recall":[0.91863825,0.78850106,0.6165619,0.42205445]},
+{"now":1767616320000,"rating":2,"state":"learning","due":1767616650000,"stability":1.33589976,"difficulty":9.0097775,"reps":6,"lapses":0,"step":1,"recall":[0.91863825,0.78850106,0.6165619,0.42205445]},
+{"now":1767616650000,"rating":2,"state":"learning","due":1767616980000,"stability":1.33589976,"difficulty":9.32787253,"reps":7,"lapses":0,"step":1,"recall":[0.91863825,0.78850106,0.6165619,0.42205445]}
+]},
+{"name":"easy every time","config":{},"reviews":[
+{"now":1767614400000,"rating":4,"state":"review","due":1768305600000,"stability":8.2956,"difficulty":1,"reps":1,"lapses":0,"step":0,"recall":[0.98292344,0.93090929,0.79177876,0.55766735]},
+{"now":1768305600000,"rating":4,"state":"review","due":1774008000000,"stability":65.62422648,"difficulty":1,"reps":2,"lapses":0,"step":0,"recall":[0.99771609,0.98895353,0.9444999,0.75013305]},
+{"now":1774008000000,"rating":4,"state":"review","due":1808308800000,"stability":396.77501923,"difficulty":1,"reps":3,"lapses":0,"step":0,"recall":[0.99961955,0.99810849,0.98903448,0.9056314]},
+{"now":1808308800000,"rating":4,"state":"review","due":1970308800000,"stability":1874.91696522,"difficulty":1,"reps":4,"lapses":0,"step":0,"recall":[0.9999194,0.99959747,0.99760283,0.97342587]},
+{"now":1970308800000,"rating":4,"state":"review","due":2598004800000,"stability":7265.43276492,"difficulty":1,"reps":5,"lapses":0,"step":0,"recall":[0.99997919,0.99989601,0.99937725,0.99261407]}
+]},
+{"name":"lapse after several successes","config":{},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767615000000,"rating":3,"state":"review","due":1767787800000,"stability":2.3065,"difficulty":2.11121424,"reps":2,"lapses":0,"step":0,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767787800000,"rating":3,"state":"review","due":1768738200000,"stability":10.97104786,"difficulty":2.1043314,"reps":3,"lapses":0,"step":0,"recall":[0.98688901,0.94463833,0.8179618,0.58157744]},
+{"now":1768738200000,"rating":3,"state":"review","due":1772712600000,"stability":46.31685657,"difficulty":2.09745544,"reps":4,"lapses":0,"step":0,"recall":[0.99677546,0.9846077,0.92699262,0.71602668]},
+{"now":1772712600000,"rating":1,"state":"relearning","due":1772713200000,"stability":2.93384526,"difficulty":7.38771571,"reps":5,"lapses":1,"step":0,"recall":[0.95651857,0.85943506,0.69066608,0.47616304]},
+{"now":1772713200000,"rating":3,"state":"review","due":1772972400000,"stability":2.93384526,"difficulty":7.37555636,"reps":6,"lapses":1,"step":0,"recall":[0.95651857,0.85943506,0.69066608,0.47616304]},
+{"now":1772972400000,"rating":3,"state":"review","due":1773663600000,"stability":7.79910198,"difficulty":7.36340917,"reps":7,"lapses":1,"step":0,"recall":[0.98190762,0.92756071,0.78588403,0.55250096]},
+{"now":1773663600000,"rating":3,"state":"review","due":1775305200000,"stability":18.84991557,"difficulty":7.35127413,"reps":8,"lapses":1,"step":0,"recall":[0.99221243,0.96498538,0.8650538,0.63014194]}
+]},
+{"name":"two lapses","config":{},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767615000000,"rating":3,"state":"review","due":1767787800000,"stability":2.3065,"difficulty":2.11121424,"reps":2,"lapses":0,"step":0,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767787800000,"rating":3,"state":"review","due":1768738200000,"stability":10.97104786,"difficulty":2.1043314,"reps":3,"lapses":0,"step":0,"recall":[0.98688901,0.94463833,0.8179618,0.58157744]},
+{"now":1768738200000,"rating":1,"state":"relearning","due":1768738800000,"stability":1.5390125,"difficulty":7.38997579,"reps":4,"lapses":1,"step":0,"recall":[0.92681662,0.80192692,0.62952669,0.43132937]},
+{"now":1768738800000,"rating":1,"state":"relearning","due":1768739400000,"stability":0.53112807,"difficulty":9.12733116,"reps":5,"lapses":1,"step":0,"recall":[0.85106379,0.69868967,0.53701237,0.36622678]},
+{"now":1768739400000,"rating":3,"state":"review","due":1768825800000,"stability":0.58179274,"difficulty":9.1134322,"reps":6,"lapses":1,"step":0,"recall":[0.85872813,0.70756158,0.54446832,0.37140024]},
+{"now":1768825800000,"rating":3,"state":"review","due":1768998600000,"stability":1.51147114,"difficulty":9.09954714,"reps":7,"lapses":1,"step":0,"recall":[0.92580741,0.80022569,0.62786242,0.4301351]},
+{"now":1768998600000,"rating":1,"state":"relearning","due":1768999200000,"stability":0.4326982,"difficulty":9.68925564,"reps":8,"lapses":2,"step":0,"recall":[0.83319317,0.67886397,0.52056962,0.35484813]},
+{"now":1768999200000,"rating":3,"state":"review","due":1769085600000,"stability":0.48040914,"difficulty":9.67479475,"reps":9,"lapses":2,"step":0,"recall":[0.84241598,0.68895551,0.52890364,0.36061045]},
+{"now":1769085600000,"rating":3,"state":"review","due":1769258400000,"stability":1.10554196,"difficulty":9.66034832,"reps":10,"lapses":2,"step":0,"recall":[0.90674384,0.77027754,0.59952222,0.40995522]}
+]},
+{"name":"lapse, then hard and easy while relearning","config":{},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767615000000,"rating":3,"state":"review","due":1767787800000,"stability":2.3065,"difficulty":2.11121424,"reps":2,"lapses":0,"step":0,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767787800000,"rating":3,"state":"review","due":1768738200000,"stability":10.97104786,"difficulty":2.1043314,"reps":3,"lapses":0,"step":0,"recall":[0.98688901,0.94463833,0.8179618,0.58157744]},
+{"now":1768738200000,"rating":1,"state":"relearning","due":1768738800000,"stability":1.5390125,"difficulty":7.38997579,"reps":4,"lapses":1,"step":0,"recall":[0.92681662,0.80192692,0.62952669,0.43132937]},
+{"now":1768738800000,"rating":2,"state":"relearning","due":1768739700000,"stability":1.5390125,"difficulty":8.25257267,"reps":5,"lapses":1,"step":0,"recall":[0.92681662,0.80192692,0.62952669,0.43132937]},
+{"now":1768739700000,"rating":4,"state":"review","due":1768998900000,"stability":2.70404257,"difficulty":7.65389226,"reps":6,"lapses":1,"step":0,"recall":[0.95341708,0.85259771,0.68278394,0.47025782]},
+{"now":1768998900000,"rating":3,"state":"review","due":1769603700000,"stability":7.14859623,"difficulty":7.64146674,"reps":7,"lapses":1,"step":0,"recall":[0.98037807,0.92263689,0.77751206,0.54528036]}
+]},
+{"name":"all four ratings in turn","config":{},"reviews":[
+{"now":1767614400000,"rating":1,"state":"learning","due":1767614460000,"stability":0.212,"difficulty":6.4133,"reps":1,"lapses":0,"step":0,"recall":[0.76619573,0.6121158,0.46687128,0.31791062]},
+{"now":1767614460000,"rating":2,"state":"learning","due":1767614790000,"stability":0.212,"difficulty":7.60420977,"reps":2,"lapses":0,"step":0,"recall":[0.76619573,0.6121158,0.46687128,0.31791062]},
+{"now":1767614790000,"rating":3,"state":"learning","due":1767615390000,"stability":0.24668919,"difficulty":7.59183393,"reps":3,"lapses":0,"step":1,"recall":[0.78085028,0.62593524,0.47782332,0.32542214]},
+{"now":1767615390000,"rating":4,"state":"review","due":1767701790000,"stability":0.48892084,"difficulty":6.77236542,"reps":4,"lapses":0,"step":0,"recall":[0.84394401,0.69065551,0.53031464,0.36158704]},
+{"now":1767701790000,"rating":1,"state":"relearning","due":1767702390000,"stability":0.18821077,"difficulty":8.92432683,"reps":5,"lapses":1,"step":0,"recall":[0.75460304,0.60141609,0.45843752,0.31213227]},
+{"now":1767702390000,"rating":2,"state":"relearning","due":1767703290000,"stability":0.18821077,"difficulty":9.2711464,"reps":6,"lapses":1,"step":0,"recall":[0.75460304,0.60141609,0.45843752,0.31213227]},
+{"now":1767703290000,"rating":3,"state":"review","due":1767789690000,"stability":0.22072932,"difficulty":9.25710362,"reps":7,"lapses":1,"step":0,"recall":[0.77011123,0.61577435,0.46976392,0.31989365]},
+{"now":1767789690000,"rating":4,"state":"review","due":1768048890000,"stability":1.43082002,"difficulty":8.99409064,"reps":8,"lapses":1,"step":0,"recall":[0.92268142,0.79503776,0.62282657,0.42652812]},
+{"now":1768048890000,"rating":1,"state":"relearning","due":1768049490000,"stability":0.44257028,"difficulty":9.65459281,"reps":9,"lapses":2,"step":0,"recall":[0.83519942,0.68103536,0.52235697,0.35608312]},
+{"now":1768049490000,"rating":2,"state":"relearning","due":1768050390000,"stability":0.44257028,"difficulty":9.75593098,"reps":10,"lapses":2,"step":0,"recall":[0.83519942,0.68103536,0.52235697,0.35608312]},
+{"now":1768050390000,"rating":3,"state":"review","due":1768136790000,"stability":0.49064092,"difficulty":9.74140342,"reps":11,"lapses":2,"step":0,"recall":[0.84424884,0.69099563,0.5305972,0.36178263]},
+{"now":1768136790000,"rating":4,"state":"review","due":1768395990000,"stability":1.60831123,"difficulty":9.64022086,"reps":12,"lapses":2,"step":0,"recall":[0.92923629,0.80606048,0.63359815,0.43425582]}
+]},
+{"name":"reviewed late","config":{},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767615000000,"rating":3,"state":"review","due":1767787800000,"stability":2.3065,"difficulty":2.11121424,"reps":2,"lapses":0,"step":0,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1768392600000,"rating":3,"state":"review","due":1770466200000,"stability":24.00986456,"difficulty":2.1043314,"reps":3,"lapses":0,"step":0,"recall":[0.99384801,0.97175946,0.88398283,0.65272556]},
+{"now":1773576600000,"rating":3,"state":"review","due":1786104600000,"stability":145.37778168,"difficulty":2.09745544,"reps":4,"lapses":0,"step":0,"recall":[0.99896419,0.99489959,0.97199009,0.82574932]},
+{"now":1790856600000,"rating":2,"state":"review","due":1823083800000,"stability":373.198501,"difficulty":4.73915103,"reps":5,"lapses":0,"step":0,"recall":[0.99959555,0.99798989,0.98837128,0.90151879]},
+{"now":1793448600000,"rating":4,"state":"review","due":1834229400000,"stability":471.85942938,"difficulty":2.96644882,"reps":6,"lapses":0,"step":0,"recall":[0.99968001,0.99840768,0.99071987,0.91665395]}
+]},
+{"name":"reviewed early","config":{},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767615000000,"rating":3,"state":"review","due":1767787800000,"stability":2.3065,"difficulty":2.11121424,"reps":2,"lapses":0,"step":0,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767701400000,"rating":3,"state":"review","due":1768306200000,"stability":7.31918604,"difficulty":2.1043314,"reps":3,"lapses":0,"step":0,"recall":[0.98080369,0.92399314,0.77978468,0.54722746]},
+{"now":1767787800000,"rating":3,"state":"review","due":1768824600000,"stability":11.99827309,"difficulty":2.09745544,"reps":4,"lapses":0,"step":0,"recall":[0.98796208,0.94854941,0.82612286,0.58940679]},
+{"now":1767960600000,"rating":3,"state":"review","due":1769775000000,"stability":20.50729617,"difficulty":2.09058635,"reps":5,"lapses":0,"step":0,"recall":[0.99282514,0.96749141,0.8718172,0.6379519]},
+{"now":1768219800000,"rating":2,"state":"review","due":1770639000000,"stability":27.59762829,"difficulty":4.73459101,"reps":6,"lapses":0,"step":0,"recall":[0.99463188,0.97510488,0.89416383,0.66593318]}
+]},
+{"name":"several reviews on one day","config":{},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767614700000,"rating":4,"state":"review","due":1767960300000,"stability":3.94605407,"difficulty":1,"reps":2,"lapses":0,"step":0,"recall":[0.96636292,0.88293034,0.71953846,0.49821589]},
+{"now":1767615900000,"rating":3,"state":"review","due":1768047900000,"stability":3.94605407,"difficulty":1,"reps":3,"lapses":0,"step":0,"recall":[0.96636292,0.88293034,0.71953846,0.49821589]},
+{"now":1767617700000,"rating":2,"state":"review","due":1767963300000,"stability":3.94605407,"difficulty":4.01060897,"reps":4,"lapses":0,"step":0,"recall":[0.96636292,0.88293034,0.71953846,0.49821589]},
+{"now":1767620100000,"rating":1,"state":"relearning","due":1767620700000,"stability":1.28000936,"difficulty":8.01655626,"reps":5,"lapses":1,"step":0,"recall":[0.91604794,0.78440973,0.6126839,0.41929226]},
+{"now":1767620700000,"rating":3,"state":"review","due":1767707100000,"stability":1.32326149,"difficulty":8.00376807,"reps":6,"lapses":1,"step":0,"recall":[0.91806697,0.78759244,0.61569787,0.42143856]},
+{"now":1767621600000,"rating":4,"state":"review","due":1767880800000,"stability":2.34819035,"difficulty":7.32194875,"reps":7,"lapses":1,"step":0,"recall":[0.94762303,0.8404341,0.66923722,0.4602065]},
+{"now":1767628800000,"rating":3,"state":"review","due":1767888000000,"stability":2.34819035,"difficulty":7.30985517,"reps":8,"lapses":1,"step":0,"recall":[0.94762303,0.8404341,0.66923722,0.4602065]}
+]},
+{"name":"learning card left for days","config":{},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767960000000,"rating":3,"state":"review","due":1769342400000,"stability":16.17726312,"difficulty":2.11121424,"reps":2,"lapses":0,"step":0,"recall":[0.99096867,0.96000944,0.85235185,0.61613473]},
+{"now":1768046400000,"rating":1,"state":"relearning","due":1768047000000,"stability":1.59913286,"difficulty":7.39223814,"reps":3,"lapses":1,"step":0,"recall":[0.92892522,0.80552467,0.63306812,0.43387446]},
+{"now":1768564800000,"rating":1,"state":"relearning","due":1768565400000,"stability":0.53095642,"difficulty":9.12807478,"reps":4,"lapses":1,"step":0,"recall":[0.85103628,0.69865825,0.53698608,0.36620856]},
+{"now":1768824000000,"rating":3,"state":"review","due":1768996800000,"stability":2.12208684,"difficulty":9.11417507,"reps":5,"lapses":1,"step":0,"recall":[0.94311871,0.83146749,0.65959654,0.45312143]},
+{"now":1769860800000,"rating":3,"state":"review","due":1770465600000,"stability":7.20990563,"difficulty":9.10028926,"reps":6,"lapses":1,"step":0,"recall":[0.9805332,0.92312998,0.77833547,0.54598474]}
+]},
+{"name":"review across midnight UTC","config":{},"reviews":[
+{"now":1767614400000,"rating":4,"state":"review","due":1768305600000,"stability":8.2956,"difficulty":1,"reps":1,"lapses":0,"step":0,"recall":[0.98292344,0.93090929,0.79177876,0.55766735]},
+{"now":1767657540000,"rating":3,"state":"review","due":1768435140000,"stability":8.2956,"difficulty":1,"reps":2,"lapses":0,"step":0,"recall":[0.98292344,0.93090929,0.79177876,0.55766735]},
+{"now":1767657660000,"rating":3,"state":"review","due":1768780860000,"stability":13.48506225,"difficulty":1,"reps":3,"lapses":0,"step":0,"recall":[0.98923695,0.95331515,0.8365762,0.59974917]},
+{"now":1767700860000,"rating":1,"state":"relearning","due":1767701460000,"stability":4.03446797,"difficulty":7.02698957,"reps":4,"lapses":1,"step":0,"recall":[0.9670144,0.88459497,0.72170655,0.49990227]},
+{"now":1767772860000,"rating":3,"state":"review","due":1768291260000,"stability":6.23242693,"difficulty":7.01519095,"reps":5,"lapses":1,"step":0,"recall":[0.9777251,0.91441126,0.76422642,0.5340765]}
+]},
+{"name":"retention 0.8 with a 100 day limit","config":{"retention":0.8,"max_days":100},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767615000000,"rating":3,"state":"review","due":1768306200000,"stability":2.3065,"difficulty":2.11121424,"reps":2,"lapses":0,"step":0,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1768306200000,"rating":3,"state":"review","due":1774872600000,"stability":22.78405258,"difficulty":2.1043314,"reps":3,"lapses":0,"step":0,"recall":[0.99352495,0.97039978,0.88001288,0.64779346]},
+{"now":1774872600000,"rating":3,"state":"review","due":1783512600000,"stability":158.3022468,"difficulty":2.09745544,"reps":4,"lapses":0,"step":0,"recall":[0.99904846,0.99530876,0.9740656,0.83340024]},
+{"now":1783512600000,"rating":3,"state":"review","due":1792152600000,"stability":389.55435131,"difficulty":2.09058635,"reps":5,"lapses":0,"step":0,"recall":[0.99961251,0.99807368,0.98883955,0.90441015]},
+{"now":1792152600000,"rating":2,"state":"review","due":1800792600000,"stability":527.47586435,"difficulty":4.73459101,"reps":6,"lapses":0,"step":0,"recall":[0.99971372,0.99857468,0.99166833,0.92325595]},
+{"now":1800792600000,"rating":4,"state":"review","due":1809432600000,"stability":823.04781697,"difficulty":2.96036506,"reps":7,"lapses":0,"step":0,"recall":[0.99981646,0.99908479,0.99460068,0.94585538]}
+]},
+{"name":"retention 0.95","config":{"retention":0.95},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767615000000,"rating":3,"state":"review","due":1767701400000,"stability":2.3065,"difficulty":2.11121424,"reps":2,"lapses":0,"step":0,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767701400000,"rating":3,"state":"review","due":1767960600000,"stability":7.31918604,"difficulty":2.1043314,"reps":3,"lapses":0,"step":0,"recall":[0.98080369,0.92399314,0.77978468,0.54722746]},
+{"now":1767960600000,"rating":2,"state":"review","due":1768479000000,"stability":14.85340355,"difficulty":4.74371562,"reps":4,"lapses":0,"step":0,"recall":[0.99019276,0.95697745,0.84503532,0.60840891]},
+{"now":1768479000000,"rating":4,"state":"review","due":1770034200000,"stability":44.25263694,"difficulty":2.97253869,"reps":5,"lapses":0,"step":0,"recall":[0.99662694,0.98393167,0.92442979,0.71157222]},
+{"now":1770034200000,"rating":1,"state":"relearning","due":1770034800000,"stability":2.60000055,"difficulty":7.67534962,"reps":6,"lapses":1,"step":0,"recall":[0.95186126,0.84925671,0.67900508,0.46744204]},
+{"now":1770034800000,"rating":3,"state":"review","due":1770121200000,"stability":2.60000055,"difficulty":7.66290264,"reps":7,"lapses":1,"step":0,"recall":[0.95186126,0.84925671,0.67900508,0.46744204]},
+{"now":1770121200000,"rating":3,"state":"review","due":1770380400000,"stability":4.47952929,"difficulty":7.65046811,"reps":8,"lapses":1,"step":0,"recall":[0.96994353,0.89227217,0.73195292,0.50793786]}
+]},
+{"name":"no learning or relearning steps","config":{"learning_steps_min":[],"relearning_steps_min":[]},"reviews":[
+{"now":1767614400000,"rating":1,"state":"review","due":1767700800000,"stability":0.212,"difficulty":6.4133,"reps":1,"lapses":0,"step":0,"recall":[0.76619573,0.6121158,0.46687128,0.31791062]},
+{"now":1767700800000,"rating":3,"state":"review","due":1767873600000,"stability":1.88678762,"difficulty":6.40211507,"reps":2,"lapses":0,"step":0,"recall":[0.93751453,0.8208367,0.6484994,0.44502869]},
+{"now":1767873600000,"rating":3,"state":"review","due":1768392000000,"stability":6.26916146,"difficulty":6.39094132,"reps":3,"lapses":0,"step":0,"recall":[0.97784523,0.91477553,0.76479778,0.53455239]},
+{"now":1768392000000,"rating":1,"state":"review","due":1768478400000,"stability":1.06335628,"difficulty":8.79895532,"reps":4,"lapses":1,"step":0,"recall":[0.90416451,0.7665028,0.59606345,0.40751056]},
+{"now":1768478400000,"rating":3,"state":"review","due":1768737600000,"stability":2.25750639,"difficulty":8.78538473,"reps":5,"lapses":1,"step":0,"recall":[0.94590592,0.83696852,0.6654786,0.45743788]},
+{"now":1768737600000,"rating":4,"state":"review","due":1769428800000,"stability":7.6183938,"difficulty":8.36474527,"reps":6,"lapses":1,"step":0,"recall":[0.9815072,0.92625822,0.7836363,0.55054929]}
+]},
+{"name":"one learning step, three relearning steps","config":{"learning_steps_min":[5],"relearning_steps_min":[5,20,60]},"reviews":[
+{"now":1767614400000,"rating":2,"state":"learning","due":1767614850000,"stability":1.2931,"difficulty":5.11217071,"reps":1,"lapses":0,"step":0,"recall":[0.91666972,0.7853852,0.6136056,0.41994828]},
+{"now":1767614850000,"rating":3,"state":"review","due":1767701250000,"stability":1.32955187,"difficulty":5.10228691,"reps":2,"lapses":0,"step":0,"recall":[0.91835233,0.78804586,0.61612884,0.42174573]},
+{"now":1767701250000,"rating":3,"state":"review","due":1768133250000,"stability":4.59476688,"difficulty":5.09241299,"reps":3,"lapses":0,"step":0,"recall":[0.97061882,0.89408896,0.73444083,0.50990619]},
+{"now":1768133250000,"rating":1,"state":"relearning","due":1768133550000,"stability":0.91511881,"difficulty":8.37213789,"reps":4,"lapses":1,"step":0,"recall":[0.89379114,0.75187379,0.58286102,0.3982103]},
+{"now":1768133550000,"rating":3,"state":"relearning","due":1768134750000,"stability":0.96256669,"difficulty":8.35899412,"reps":5,"lapses":1,"step":1,"recall":[0.89735755,0.75680869,0.58728041,0.40131818]},
+{"now":1768134750000,"rating":2,"state":"relearning","due":1768135500000,"stability":0.96256669,"difficulty":8.8958522,"reps":6,"lapses":1,"step":1,"recall":[0.89735755,0.75680869,0.58728041,0.40131818]},
+{"now":1768135500000,"rating":3,"state":"relearning","due":1768139100000,"stability":1.00911264,"difficulty":8.88218472,"reps":7,"lapses":1,"step":2,"recall":[0.900622,0.76141097,0.59143283,0.40424309]},
+{"now":1768139100000,"rating":3,"state":"review","due":1768225500000,"stability":1.05462724,"difficulty":8.8685309,"reps":8,"lapses":1,"step":0,"recall":[0.90361222,0.76570204,0.59533261,0.40699445]},
+{"now":1768225500000,"rating":3,"state":"review","due":1768484700000,"stability":2.20998897,"difficulty":8.85489074,"reps":9,"lapses":1,"step":0,"recall":[0.94495992,0.83508455,0.66345279,0.45594906]}
+]},
+{"name":"other weights","config":{"weights":[0.4,1.8,3.1,12.5,7,0.6,2.5,0.02,1.6,0.2,0.9,1.8,0.1,0.3,1.4,0.4,2.2,0.6,0.15,0.1,0.3]},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":3.1,"difficulty":4.67988308,"reps":1,"lapses":0,"step":1,"recall":[0.96253619,0.85607259,0.61439276,0.3082495]},
+{"now":1767615000000,"rating":3,"state":"review","due":1767874200000,"stability":3.1,"difficulty":4.62529247,"reps":2,"lapses":0,"step":0,"recall":[0.96253619,0.85607259,0.61439276,0.3082495]},
+{"now":1767874200000,"rating":3,"state":"review","due":1768738200000,"stability":10.25182717,"difficulty":4.57179367,"reps":3,"lapses":0,"step":0,"recall":[0.98800536,0.94554067,0.78601675,0.43543059]},
+{"now":1768738200000,"rating":1,"state":"relearning","due":1768738800000,"stability":1.89269554,"difficulty":7.47472162,"reps":4,"lapses":1,"step":0,"recall":[0.94155371,0.79913134,0.54271388,0.26645625]},
+{"now":1768738800000,"rating":3,"state":"review","due":1768911600000,"stability":1.94293909,"difficulty":7.36423424,"reps":5,"lapses":1,"step":0,"recall":[0.94288632,0.80242409,0.54642967,0.26853281]},
+{"now":1768911600000,"rating":3,"state":"review","due":1769343600000,"stability":4.89860262,"difficulty":7.25595661,"reps":6,"lapses":1,"step":0,"recall":[0.97558125,0.8983514,0.68225685,0.35239395]},
+{"now":1769343600000,"rating":2,"state":"review","due":1769948400000,"stability":7.43192578,"difficulty":7.89683412,"reps":7,"lapses":1,"step":0,"recall":[0.98361403,0.92794735,0.74244226,0.39743947]},
+{"now":1769948400000,"rating":4,"state":"review","due":1771935600000,"stability":22.50054673,"difficulty":7.205376,"reps":8,"lapses":1,"step":0,"recall":[0.99445705,0.97354045,0.87493866,0.53943942]}
+]},
+{"name":"weights outside the allowed range","config":{"weights":[0.4,1.8,3.1,120,7,0.6,2.5,0.02,1.6,0.2,0.9,1.8,0.1,0.3,1.4,0.4,2.2,1.9,1.5,0,0.05],"relearning_steps_min":[10,30]},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":3.1,"difficulty":4.67988308,"reps":1,"lapses":0,"step":1,"recall":[0.95393384,0.87027122,0.74464393,0.58287152]},
+{"now":1767615000000,"rating":3,"state":"review","due":1767960600000,"stability":3.8518404,"difficulty":4.62529247,"reps":2,"lapses":0,"step":0,"recall":[0.96123295,0.88417199,0.76002989,0.59560158]},
+{"now":1767960600000,"rating":3,"state":"review","due":1769083800000,"stability":12.80123114,"difficulty":4.57179367,"reps":3,"lapses":0,"step":0,"recall":[0.98647145,0.94668451,0.84516371,0.67073506]},
+{"now":1769083800000,"rating":1,"state":"relearning","due":1769084400000,"stability":2.13292807,"difficulty":7.47472162,"reps":4,"lapses":1,"step":0,"recall":[0.93903515,0.84514402,0.71849898,0.56155933]},
+{"now":1769084400000,"rating":3,"state":"relearning","due":1769086200000,"stability":2.66015323,"difficulty":7.36423424,"reps":5,"lapses":1,"step":1,"recall":[0.94819754,0.86014663,0.73388391,0.57405728]},
+{"now":1769086200000,"rating":3,"state":"review","due":1769345400000,"stability":3.31037957,"difficulty":7.25595661,"reps":6,"lapses":1,"step":0,"recall":[0.95624379,0.87453643,0.74928328,0.58669327]},
+{"now":1769345400000,"rating":2,"state":"review","due":1769777400000,"stability":5.02252666,"difficulty":7.89683412,"reps":7,"lapses":1,"step":0,"recall":[0.96887368,0.90026334,0.77896034,0.61151506]},
+{"now":1769777400000,"rating":4,"state":"review","due":1771246200000,"stability":16.57224927,"difficulty":7.205376,"reps":8,"lapses":1,"step":0,"recall":[0.98937637,0.95628616,0.86265602,0.68790559]}
+]},
+{"name":"retention 0.8","config":{"retention":0.8},"reviews":[
+{"now":1767614400000,"rating":3,"state":"learning","due":1767615000000,"stability":2.3065,"difficulty":2.11810397,"reps":1,"lapses":0,"step":1,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1767615000000,"rating":3,"state":"review","due":1768306200000,"stability":2.3065,"difficulty":2.11121424,"reps":2,"lapses":0,"step":0,"recall":[0.9468475,0.83886143,0.66752633,0.45894522]},
+{"now":1768306200000,"rating":3,"state":"review","due":1774872600000,"stability":22.78405258,"difficulty":2.1043314,"reps":3,"lapses":0,"step":0,"recall":[0.99352495,0.97039978,0.88001288,0.64779346]},
+{"now":1774872600000,"rating":3,"state":"review","due":1820232600000,"stability":158.3022468,"difficulty":2.09745544,"reps":4,"lapses":0,"step":0,"recall":[0.99904846,0.99530876,0.9740656,0.83340024]},
+{"now":1820232600000,"rating":3,"state":"review","due":2060511000000,"stability":838.53318817,"difficulty":2.09058635,"reps":5,"lapses":0,"step":0,"recall":[0.99981984,0.99910164,0.99469844,0.9466742]},
+{"now":2060511000000,"rating":1,"state":"relearning","due":2060511600000,"stability":9.6037958,"difficulty":7.38545788,"reps":6,"lapses":1,"step":0,"recall":[0.98512376,0.93839184,0.80561246,0.57008908]},
+{"now":2060511600000,"rating":3,"state":"review","due":2063276400000,"stability":9.6037958,"difficulty":7.37330079,"reps":7,"lapses":1,"step":0,"recall":[0.98512376,0.93839184,0.80561246,0.57008908]}
+]}
+]
+}

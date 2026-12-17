@@ -1,0 +1,4965 @@
+[
+  {
+    "w": "爸爸",
+    "zy": "ㄅㄚˋ ˙ㄅㄚ",
+    "py": "bà ba",
+    "en": "dad, father",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "媽媽",
+    "zy": "ㄇㄚ ˙ㄇㄚ",
+    "py": "mā ma",
+    "en": "mom, mother",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "哥哥",
+    "zy": "ㄍㄜ ˙ㄍㄜ",
+    "py": "gē ge",
+    "en": "older brother",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "姐姐",
+    "zy": "ㄐㄧㄝˇ ˙ㄐㄧㄝ",
+    "py": "jiě jie",
+    "en": "older sister",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "弟弟",
+    "zy": "ㄉㄧˋ ˙ㄉㄧ",
+    "py": "dì di",
+    "en": "younger brother",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "妹妹",
+    "zy": "ㄇㄟˋ ˙ㄇㄟ",
+    "py": "mèi mei",
+    "en": "younger sister",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "爺爺",
+    "zy": "ㄧㄝˊ ˙ㄧㄝ",
+    "py": "yé ye",
+    "en": "grandfather (father's father)",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "奶奶",
+    "zy": "ㄋㄞˇ ˙ㄋㄞ",
+    "py": "nǎi nai",
+    "en": "grandmother (father's mother)",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "孩子",
+    "zy": "ㄏㄞˊ ˙ㄗ",
+    "py": "hái zi",
+    "en": "child",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "老師",
+    "zy": "ㄌㄠˇ ㄕ",
+    "py": "lǎo shī",
+    "en": "teacher",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "學生",
+    "zy": "ㄒㄩㄝˊ ㄕㄥ",
+    "py": "xué shēng",
+    "en": "student",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "同學",
+    "zy": "ㄊㄨㄥˊ ㄒㄩㄝˊ",
+    "py": "tóng xué",
+    "en": "classmate",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "朋友",
+    "zy": "ㄆㄥˊ ㄧㄡˇ",
+    "py": "péng yǒu",
+    "en": "friend",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "醫生",
+    "zy": "ㄧ ㄕㄥ",
+    "py": "yī shēng",
+    "en": "doctor",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "老闆",
+    "zy": "ㄌㄠˇ ㄅㄢˇ",
+    "py": "lǎo bǎn",
+    "en": "boss; shop owner",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "司機",
+    "zy": "ㄙ ㄐㄧ",
+    "py": "sī jī",
+    "en": "driver (as a job)",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "先生",
+    "zy": "ㄒㄧㄢ ㄕㄥ",
+    "py": "xiān shēng",
+    "en": "Mr.; husband",
+    "pos": "noun",
+    "mw": [
+      "位",
+      "個"
+    ]
+  },
+  {
+    "w": "桌子",
+    "zy": "ㄓㄨㄛ ˙ㄗ",
+    "py": "zhuō zi",
+    "en": "table; desk",
+    "pos": "noun",
+    "mw": [
+      "張"
+    ]
+  },
+  {
+    "w": "椅子",
+    "zy": "ㄧˇ ˙ㄗ",
+    "py": "yǐ zi",
+    "en": "chair",
+    "pos": "noun",
+    "mw": [
+      "把",
+      "張"
+    ]
+  },
+  {
+    "w": "床",
+    "zy": "ㄔㄨㄤˊ",
+    "py": "chuáng",
+    "en": "bed",
+    "pos": "noun",
+    "mw": [
+      "張"
+    ]
+  },
+  {
+    "w": "門",
+    "zy": "ㄇㄣˊ",
+    "py": "mén",
+    "en": "door",
+    "pos": "noun",
+    "mw": [
+      "扇",
+      "個"
+    ]
+  },
+  {
+    "w": "窗戶",
+    "zy": "ㄔㄨㄤ ㄏㄨˋ",
+    "py": "chuāng hù",
+    "en": "window",
+    "pos": "noun",
+    "mw": [
+      "扇",
+      "個"
+    ]
+  },
+  {
+    "w": "冰箱",
+    "zy": "ㄅㄧㄥ ㄒㄧㄤ",
+    "py": "bīng xiāng",
+    "en": "refrigerator",
+    "pos": "noun",
+    "mw": [
+      "台",
+      "個"
+    ]
+  },
+  {
+    "w": "電視",
+    "zy": "ㄉㄧㄢˋ ㄕˋ",
+    "py": "diàn shì",
+    "en": "television",
+    "pos": "noun",
+    "mw": [
+      "台"
+    ]
+  },
+  {
+    "w": "沙發",
+    "zy": "ㄕㄚ ㄈㄚ",
+    "py": "shā fā",
+    "en": "sofa",
+    "pos": "noun",
+    "mw": [
+      "張",
+      "組"
+    ]
+  },
+  {
+    "w": "房間",
+    "zy": "ㄈㄤˊ ㄐㄧㄢ",
+    "py": "fáng jiān",
+    "en": "room",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "間"
+    ]
+  },
+  {
+    "w": "廚房",
+    "zy": "ㄔㄨˊ ㄈㄤˊ",
+    "py": "chú fáng",
+    "en": "kitchen",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "間"
+    ]
+  },
+  {
+    "w": "客廳",
+    "zy": "ㄎㄜˋ ㄊㄧㄥ",
+    "py": "kè tīng",
+    "en": "living room",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "間"
+    ]
+  },
+  {
+    "w": "浴室",
+    "zy": "ㄩˋ ㄕˋ",
+    "py": "yù shì",
+    "en": "bathroom (for washing)",
+    "pos": "noun",
+    "mw": [
+      "間",
+      "個"
+    ]
+  },
+  {
+    "w": "家",
+    "zy": "ㄐㄧㄚ",
+    "py": "jiā",
+    "en": "home; family",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "房子",
+    "zy": "ㄈㄤˊ ˙ㄗ",
+    "py": "fáng zi",
+    "en": "house (the building)",
+    "pos": "noun",
+    "mw": [
+      "間",
+      "棟"
+    ]
+  },
+  {
+    "w": "杯子",
+    "zy": "ㄅㄟ ˙ㄗ",
+    "py": "bēi zi",
+    "en": "cup; glass",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "碗",
+    "zy": "ㄨㄢˇ",
+    "py": "wǎn",
+    "en": "bowl",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "盤子",
+    "zy": "ㄆㄢˊ ˙ㄗ",
+    "py": "pán zi",
+    "en": "plate",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "筷子",
+    "zy": "ㄎㄨㄞˋ ˙ㄗ",
+    "py": "kuài zi",
+    "en": "chopsticks",
+    "pos": "noun",
+    "mw": [
+      "雙",
+      "枝"
+    ]
+  },
+  {
+    "w": "刀",
+    "zy": "ㄉㄠ",
+    "py": "dāo",
+    "en": "knife",
+    "pos": "noun",
+    "mw": [
+      "把"
+    ]
+  },
+  {
+    "w": "毛巾",
+    "zy": "ㄇㄠˊ ㄐㄧㄣ",
+    "py": "máo jīn",
+    "en": "towel",
+    "pos": "noun",
+    "mw": [
+      "條"
+    ]
+  },
+  {
+    "w": "鑰匙",
+    "zy": "ㄧㄠˋ ˙ㄕ",
+    "py": "yào shi",
+    "en": "key (for a lock)",
+    "pos": "noun",
+    "mw": [
+      "把"
+    ]
+  },
+  {
+    "w": "燈",
+    "zy": "ㄉㄥ",
+    "py": "dēng",
+    "en": "lamp; light",
+    "pos": "noun",
+    "mw": [
+      "盞"
+    ]
+  },
+  {
+    "w": "冷氣",
+    "zy": "ㄌㄥˇ ㄑㄧˋ",
+    "py": "lěng qì",
+    "en": "air conditioner",
+    "pos": "noun",
+    "mw": [
+      "台"
+    ]
+  },
+  {
+    "w": "洗衣機",
+    "zy": "ㄒㄧˇ ㄧ ㄐㄧ",
+    "py": "xǐ yī jī",
+    "en": "washing machine",
+    "pos": "noun",
+    "mw": [
+      "台"
+    ]
+  },
+  {
+    "w": "垃圾桶",
+    "zy": "ㄌㄜˋ ㄙㄜˋ ㄊㄨㄥˇ",
+    "py": "lè sè tǒng",
+    "en": "trash can",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "電梯",
+    "zy": "ㄉㄧㄢˋ ㄊㄧ",
+    "py": "diàn tī",
+    "en": "elevator",
+    "pos": "noun",
+    "mw": [
+      "部",
+      "台"
+    ]
+  },
+  {
+    "w": "傘",
+    "zy": "ㄙㄢˇ",
+    "py": "sǎn",
+    "en": "umbrella",
+    "pos": "noun",
+    "mw": [
+      "把",
+      "支"
+    ]
+  },
+  {
+    "w": "雨傘",
+    "zy": "ㄩˇ ㄙㄢˇ",
+    "py": "yǔ sǎn",
+    "en": "umbrella for rain",
+    "pos": "noun",
+    "mw": [
+      "把"
+    ]
+  },
+  {
+    "w": "東西",
+    "zy": "ㄉㄨㄥ ˙ㄒㄧ",
+    "py": "dōng xi",
+    "en": "thing, object",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "件"
+    ]
+  },
+  {
+    "w": "飯",
+    "zy": "ㄈㄢˋ",
+    "py": "fàn",
+    "en": "cooked rice; meal",
+    "pos": "noun",
+    "mw": [
+      "碗",
+      "頓"
+    ]
+  },
+  {
+    "w": "麵",
+    "zy": "ㄇㄧㄢˋ",
+    "py": "miàn",
+    "en": "noodles",
+    "pos": "noun",
+    "mw": [
+      "碗"
+    ]
+  },
+  {
+    "w": "麵包",
+    "zy": "ㄇㄧㄢˋ ㄅㄠ",
+    "py": "miàn bāo",
+    "en": "bread",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "片"
+    ]
+  },
+  {
+    "w": "雞蛋",
+    "zy": "ㄐㄧ ㄉㄢˋ",
+    "py": "jī dàn",
+    "en": "chicken egg",
+    "pos": "noun",
+    "mw": [
+      "顆",
+      "個"
+    ]
+  },
+  {
+    "w": "牛奶",
+    "zy": "ㄋㄧㄡˊ ㄋㄞˇ",
+    "py": "niú nǎi",
+    "en": "milk",
+    "pos": "noun",
+    "mw": [
+      "杯",
+      "瓶"
+    ]
+  },
+  {
+    "w": "水",
+    "zy": "ㄕㄨㄟˇ",
+    "py": "shuǐ",
+    "en": "water",
+    "pos": "noun",
+    "mw": [
+      "杯",
+      "瓶"
+    ]
+  },
+  {
+    "w": "茶",
+    "zy": "ㄔㄚˊ",
+    "py": "chá",
+    "en": "tea",
+    "pos": "noun",
+    "mw": [
+      "杯",
+      "壺"
+    ]
+  },
+  {
+    "w": "咖啡",
+    "zy": "ㄎㄚ ㄈㄟ",
+    "py": "kā fēi",
+    "en": "coffee",
+    "pos": "noun",
+    "mw": [
+      "杯"
+    ]
+  },
+  {
+    "w": "豆漿",
+    "zy": "ㄉㄡˋ ㄐㄧㄤ",
+    "py": "dòu jiāng",
+    "en": "soy milk",
+    "pos": "noun",
+    "mw": [
+      "杯",
+      "碗"
+    ]
+  },
+  {
+    "w": "水果",
+    "zy": "ㄕㄨㄟˇ ㄍㄨㄛˇ",
+    "py": "shuǐ guǒ",
+    "en": "fruit",
+    "pos": "noun",
+    "mw": [
+      "種",
+      "顆"
+    ]
+  },
+  {
+    "w": "蘋果",
+    "zy": "ㄆㄧㄥˊ ㄍㄨㄛˇ",
+    "py": "píng guǒ",
+    "en": "apple",
+    "pos": "noun",
+    "mw": [
+      "顆",
+      "個"
+    ]
+  },
+  {
+    "w": "西瓜",
+    "zy": "ㄒㄧ ㄍㄨㄚ",
+    "py": "xī guā",
+    "en": "watermelon",
+    "pos": "noun",
+    "mw": [
+      "顆",
+      "片"
+    ]
+  },
+  {
+    "w": "菜",
+    "zy": "ㄘㄞˋ",
+    "py": "cài",
+    "en": "vegetables; dish of food",
+    "pos": "noun",
+    "mw": [
+      "道",
+      "盤"
+    ]
+  },
+  {
+    "w": "牛肉",
+    "zy": "ㄋㄧㄡˊ ㄖㄡˋ",
+    "py": "niú ròu",
+    "en": "beef",
+    "pos": "noun",
+    "mw": [
+      "塊",
+      "片"
+    ]
+  },
+  {
+    "w": "湯",
+    "zy": "ㄊㄤ",
+    "py": "tāng",
+    "en": "soup",
+    "pos": "noun",
+    "mw": [
+      "碗"
+    ]
+  },
+  {
+    "w": "水餃",
+    "zy": "ㄕㄨㄟˇ ㄐㄧㄠˇ",
+    "py": "shuǐ jiǎo",
+    "en": "boiled dumplings",
+    "pos": "noun",
+    "mw": [
+      "顆",
+      "盤"
+    ]
+  },
+  {
+    "w": "便當",
+    "zy": "ㄅㄧㄢˋ ㄉㄤ",
+    "py": "biàn dāng",
+    "en": "boxed meal",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "蛋糕",
+    "zy": "ㄉㄢˋ ㄍㄠ",
+    "py": "dàn gāo",
+    "en": "cake",
+    "pos": "noun",
+    "mw": [
+      "塊",
+      "個"
+    ]
+  },
+  {
+    "w": "糖",
+    "zy": "ㄊㄤˊ",
+    "py": "táng",
+    "en": "sugar; candy",
+    "pos": "noun",
+    "mw": [
+      "顆",
+      "包"
+    ]
+  },
+  {
+    "w": "早餐",
+    "zy": "ㄗㄠˇ ㄘㄢ",
+    "py": "zǎo cān",
+    "en": "breakfast",
+    "pos": "noun",
+    "mw": [
+      "頓",
+      "份"
+    ]
+  },
+  {
+    "w": "午餐",
+    "zy": "ㄨˇ ㄘㄢ",
+    "py": "wǔ cān",
+    "en": "lunch",
+    "pos": "noun",
+    "mw": [
+      "頓",
+      "份"
+    ]
+  },
+  {
+    "w": "晚餐",
+    "zy": "ㄨㄢˇ ㄘㄢ",
+    "py": "wǎn cān",
+    "en": "dinner, evening meal",
+    "pos": "noun",
+    "mw": [
+      "頓",
+      "份"
+    ]
+  },
+  {
+    "w": "書",
+    "zy": "ㄕㄨ",
+    "py": "shū",
+    "en": "book",
+    "pos": "noun",
+    "mw": [
+      "本"
+    ]
+  },
+  {
+    "w": "雜誌",
+    "zy": "ㄗㄚˊ ㄓˋ",
+    "py": "zá zhì",
+    "en": "magazine",
+    "pos": "noun",
+    "mw": [
+      "本"
+    ]
+  },
+  {
+    "w": "字典",
+    "zy": "ㄗˋ ㄉㄧㄢˇ",
+    "py": "zì diǎn",
+    "en": "dictionary",
+    "pos": "noun",
+    "mw": [
+      "本"
+    ]
+  },
+  {
+    "w": "筆",
+    "zy": "ㄅㄧˇ",
+    "py": "bǐ",
+    "en": "pen; writing tool",
+    "pos": "noun",
+    "mw": [
+      "枝",
+      "支"
+    ]
+  },
+  {
+    "w": "鉛筆",
+    "zy": "ㄑㄧㄢ ㄅㄧˇ",
+    "py": "qiān bǐ",
+    "en": "pencil",
+    "pos": "noun",
+    "mw": [
+      "枝",
+      "支"
+    ]
+  },
+  {
+    "w": "紙",
+    "zy": "ㄓˇ",
+    "py": "zhǐ",
+    "en": "paper",
+    "pos": "noun",
+    "mw": [
+      "張"
+    ]
+  },
+  {
+    "w": "書包",
+    "zy": "ㄕㄨ ㄅㄠ",
+    "py": "shū bāo",
+    "en": "school bag",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "地圖",
+    "zy": "ㄉㄧˋ ㄊㄨˊ",
+    "py": "dì tú",
+    "en": "map",
+    "pos": "noun",
+    "mw": [
+      "張"
+    ]
+  },
+  {
+    "w": "學校",
+    "zy": "ㄒㄩㄝˊ ㄒㄧㄠˋ",
+    "py": "xué xiào",
+    "en": "school",
+    "pos": "noun",
+    "mw": [
+      "所",
+      "間"
+    ]
+  },
+  {
+    "w": "教室",
+    "zy": "ㄐㄧㄠˋ ㄕˋ",
+    "py": "jiào shì",
+    "en": "classroom",
+    "pos": "noun",
+    "mw": [
+      "間"
+    ]
+  },
+  {
+    "w": "圖書館",
+    "zy": "ㄊㄨˊ ㄕㄨ ㄍㄨㄢˇ",
+    "py": "tú shū guǎn",
+    "en": "library",
+    "pos": "noun",
+    "mw": [
+      "間",
+      "座"
+    ]
+  },
+  {
+    "w": "大學",
+    "zy": "ㄉㄚˋ ㄒㄩㄝˊ",
+    "py": "dà xué",
+    "en": "university, college",
+    "pos": "noun",
+    "mw": [
+      "所",
+      "間"
+    ]
+  },
+  {
+    "w": "課",
+    "zy": "ㄎㄜˋ",
+    "py": "kè",
+    "en": "class; lesson",
+    "pos": "noun",
+    "mw": [
+      "堂",
+      "節"
+    ]
+  },
+  {
+    "w": "考試",
+    "zy": "ㄎㄠˇ ㄕˋ",
+    "py": "kǎo shì",
+    "en": "test; to take a test",
+    "pos": "noun",
+    "mw": [
+      "次"
+    ]
+  },
+  {
+    "w": "功課",
+    "zy": "ㄍㄨㄥ ㄎㄜˋ",
+    "py": "gōng kè",
+    "en": "homework",
+    "pos": "noun",
+    "mw": [
+      "份"
+    ]
+  },
+  {
+    "w": "中文",
+    "zy": "ㄓㄨㄥ ㄨㄣˊ",
+    "py": "zhōng wén",
+    "en": "Chinese language",
+    "pos": "noun"
+  },
+  {
+    "w": "英文",
+    "zy": "ㄧㄥ ㄨㄣˊ",
+    "py": "yīng wén",
+    "en": "English language",
+    "pos": "noun"
+  },
+  {
+    "w": "字",
+    "zy": "ㄗˋ",
+    "py": "zì",
+    "en": "written character",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "名字",
+    "zy": "ㄇㄧㄥˊ ˙ㄗ",
+    "py": "míng zi",
+    "en": "name",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "問題",
+    "zy": "ㄨㄣˋ ㄊㄧˊ",
+    "py": "wèn tí",
+    "en": "question; problem",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "電腦",
+    "zy": "ㄉㄧㄢˋ ㄋㄠˇ",
+    "py": "diàn nǎo",
+    "en": "computer",
+    "pos": "noun",
+    "mw": [
+      "台"
+    ]
+  },
+  {
+    "w": "手機",
+    "zy": "ㄕㄡˇ ㄐㄧ",
+    "py": "shǒu jī",
+    "en": "mobile phone",
+    "pos": "noun",
+    "mw": [
+      "支"
+    ]
+  },
+  {
+    "w": "電話",
+    "zy": "ㄉㄧㄢˋ ㄏㄨㄚˋ",
+    "py": "diàn huà",
+    "en": "telephone; phone call",
+    "pos": "noun",
+    "mw": [
+      "支",
+      "通"
+    ]
+  },
+  {
+    "w": "信",
+    "zy": "ㄒㄧㄣˋ",
+    "py": "xìn",
+    "en": "letter (mail)",
+    "pos": "noun",
+    "mw": [
+      "封"
+    ]
+  },
+  {
+    "w": "照片",
+    "zy": "ㄓㄠˋ ㄆㄧㄢˋ",
+    "py": "zhào piàn",
+    "en": "photograph",
+    "pos": "noun",
+    "mw": [
+      "張"
+    ]
+  },
+  {
+    "w": "影片",
+    "zy": "ㄧㄥˇ ㄆㄧㄢˋ",
+    "py": "yǐng piàn",
+    "en": "video",
+    "pos": "noun",
+    "mw": [
+      "部",
+      "支"
+    ]
+  },
+  {
+    "w": "電影",
+    "zy": "ㄉㄧㄢˋ ㄧㄥˇ",
+    "py": "diàn yǐng",
+    "en": "movie",
+    "pos": "noun",
+    "mw": [
+      "部",
+      "場"
+    ]
+  },
+  {
+    "w": "音樂",
+    "zy": "ㄧㄣ ㄩㄝˋ",
+    "py": "yīn yuè",
+    "en": "music",
+    "pos": "noun",
+    "mw": [
+      "首",
+      "段"
+    ]
+  },
+  {
+    "w": "公司",
+    "zy": "ㄍㄨㄥ ㄙ",
+    "py": "gōng sī",
+    "en": "company, business",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "辦公室",
+    "zy": "ㄅㄢˋ ㄍㄨㄥ ㄕˋ",
+    "py": "bàn gōng shì",
+    "en": "office",
+    "pos": "noun",
+    "mw": [
+      "間"
+    ]
+  },
+  {
+    "w": "工作",
+    "zy": "ㄍㄨㄥ ㄗㄨㄛˋ",
+    "py": "gōng zuò",
+    "en": "job; to work",
+    "pos": "noun",
+    "mw": [
+      "份",
+      "個"
+    ]
+  },
+  {
+    "w": "錢",
+    "zy": "ㄑㄧㄢˊ",
+    "py": "qián",
+    "en": "money",
+    "pos": "noun",
+    "mw": [
+      "筆"
+    ]
+  },
+  {
+    "w": "公車",
+    "zy": "ㄍㄨㄥ ㄔㄜ",
+    "py": "gōng chē",
+    "en": "city bus",
+    "pos": "noun",
+    "mw": [
+      "輛",
+      "班"
+    ]
+  },
+  {
+    "w": "捷運",
+    "zy": "ㄐㄧㄝˊ ㄩㄣˋ",
+    "py": "jié yùn",
+    "en": "metro, city rail",
+    "pos": "noun",
+    "mw": [
+      "班"
+    ]
+  },
+  {
+    "w": "火車",
+    "zy": "ㄏㄨㄛˇ ㄔㄜ",
+    "py": "huǒ chē",
+    "en": "train",
+    "pos": "noun",
+    "mw": [
+      "班",
+      "列"
+    ]
+  },
+  {
+    "w": "計程車",
+    "zy": "ㄐㄧˋ ㄔㄥˊ ㄔㄜ",
+    "py": "jì chéng chē",
+    "en": "taxi",
+    "pos": "noun",
+    "mw": [
+      "輛",
+      "台"
+    ]
+  },
+  {
+    "w": "腳踏車",
+    "zy": "ㄐㄧㄠˇ ㄊㄚˋ ㄔㄜ",
+    "py": "jiǎo tà chē",
+    "en": "bicycle",
+    "pos": "noun",
+    "mw": [
+      "輛",
+      "台"
+    ]
+  },
+  {
+    "w": "機車",
+    "zy": "ㄐㄧ ㄔㄜ",
+    "py": "jī chē",
+    "en": "motor scooter, motorcycle",
+    "pos": "noun",
+    "mw": [
+      "輛",
+      "台"
+    ]
+  },
+  {
+    "w": "飛機",
+    "zy": "ㄈㄟ ㄐㄧ",
+    "py": "fēi jī",
+    "en": "airplane",
+    "pos": "noun",
+    "mw": [
+      "架",
+      "班"
+    ]
+  },
+  {
+    "w": "車子",
+    "zy": "ㄔㄜ ˙ㄗ",
+    "py": "chē zi",
+    "en": "car, vehicle",
+    "pos": "noun",
+    "mw": [
+      "輛",
+      "台"
+    ]
+  },
+  {
+    "w": "車站",
+    "zy": "ㄔㄜ ㄓㄢˋ",
+    "py": "chē zhàn",
+    "en": "station (bus or train)",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "座"
+    ]
+  },
+  {
+    "w": "火車站",
+    "zy": "ㄏㄨㄛˇ ㄔㄜ ㄓㄢˋ",
+    "py": "huǒ chē zhàn",
+    "en": "train station",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "座"
+    ]
+  },
+  {
+    "w": "票",
+    "zy": "ㄆㄧㄠˋ",
+    "py": "piào",
+    "en": "ticket",
+    "pos": "noun",
+    "mw": [
+      "張"
+    ]
+  },
+  {
+    "w": "路",
+    "zy": "ㄌㄨˋ",
+    "py": "lù",
+    "en": "road",
+    "pos": "noun",
+    "mw": [
+      "條"
+    ]
+  },
+  {
+    "w": "紅綠燈",
+    "zy": "ㄏㄨㄥˊ ㄌㄩˋ ㄉㄥ",
+    "py": "hóng lǜ dēng",
+    "en": "traffic light",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "便利商店",
+    "zy": "ㄅㄧㄢˋ ㄌㄧˋ ㄕㄤ ㄉㄧㄢˋ",
+    "py": "biàn lì shāng diàn",
+    "en": "convenience store",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "早餐店",
+    "zy": "ㄗㄠˇ ㄘㄢ ㄉㄧㄢˋ",
+    "py": "zǎo cān diàn",
+    "en": "breakfast shop",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "夜市",
+    "zy": "ㄧㄝˋ ㄕˋ",
+    "py": "yè shì",
+    "en": "night market",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "市場",
+    "zy": "ㄕˋ ㄔㄤˇ",
+    "py": "shì chǎng",
+    "en": "market",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "商店",
+    "zy": "ㄕㄤ ㄉㄧㄢˋ",
+    "py": "shāng diàn",
+    "en": "shop, store",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "書店",
+    "zy": "ㄕㄨ ㄉㄧㄢˋ",
+    "py": "shū diàn",
+    "en": "bookstore",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "餐廳",
+    "zy": "ㄘㄢ ㄊㄧㄥ",
+    "py": "cān tīng",
+    "en": "restaurant",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "醫院",
+    "zy": "ㄧ ㄩㄢˋ",
+    "py": "yī yuàn",
+    "en": "hospital",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "銀行",
+    "zy": "ㄧㄣˊ ㄏㄤˊ",
+    "py": "yín háng",
+    "en": "bank (for money)",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "郵局",
+    "zy": "ㄧㄡˊ ㄐㄩˊ",
+    "py": "yóu jú",
+    "en": "post office",
+    "pos": "noun",
+    "mw": [
+      "間",
+      "家"
+    ]
+  },
+  {
+    "w": "公園",
+    "zy": "ㄍㄨㄥ ㄩㄢˊ",
+    "py": "gōng yuán",
+    "en": "park",
+    "pos": "noun",
+    "mw": [
+      "座",
+      "個"
+    ]
+  },
+  {
+    "w": "電影院",
+    "zy": "ㄉㄧㄢˋ ㄧㄥˇ ㄩㄢˋ",
+    "py": "diàn yǐng yuàn",
+    "en": "movie theater",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "廁所",
+    "zy": "ㄘㄜˋ ㄙㄨㄛˇ",
+    "py": "cè suǒ",
+    "en": "toilet, restroom",
+    "pos": "noun",
+    "mw": [
+      "間"
+    ]
+  },
+  {
+    "w": "游泳池",
+    "zy": "ㄧㄡˊ ㄩㄥˇ ㄔˊ",
+    "py": "yóu yǒng chí",
+    "en": "swimming pool",
+    "pos": "noun",
+    "mw": [
+      "座",
+      "個"
+    ]
+  },
+  {
+    "w": "台灣",
+    "zy": "ㄊㄞˊ ㄨㄢ",
+    "py": "tái wān",
+    "en": "Taiwan",
+    "pos": "noun"
+  },
+  {
+    "w": "河",
+    "zy": "ㄏㄜˊ",
+    "py": "hé",
+    "en": "river",
+    "pos": "noun",
+    "mw": [
+      "條"
+    ]
+  },
+  {
+    "w": "山",
+    "zy": "ㄕㄢ",
+    "py": "shān",
+    "en": "mountain",
+    "pos": "noun",
+    "mw": [
+      "座"
+    ]
+  },
+  {
+    "w": "海邊",
+    "zy": "ㄏㄞˇ ㄅㄧㄢ",
+    "py": "hǎi biān",
+    "en": "seaside",
+    "pos": "noun"
+  },
+  {
+    "w": "地方",
+    "zy": "ㄉㄧˋ ㄈㄤ",
+    "py": "dì fāng",
+    "en": "place",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "衣服",
+    "zy": "ㄧ ㄈㄨˊ",
+    "py": "yī fú",
+    "en": "clothes",
+    "pos": "noun",
+    "mw": [
+      "件"
+    ]
+  },
+  {
+    "w": "褲子",
+    "zy": "ㄎㄨˋ ˙ㄗ",
+    "py": "kù zi",
+    "en": "pants, trousers",
+    "pos": "noun",
+    "mw": [
+      "條",
+      "件"
+    ]
+  },
+  {
+    "w": "裙子",
+    "zy": "ㄑㄩㄣˊ ˙ㄗ",
+    "py": "qún zi",
+    "en": "skirt",
+    "pos": "noun",
+    "mw": [
+      "條",
+      "件"
+    ]
+  },
+  {
+    "w": "鞋子",
+    "zy": "ㄒㄧㄝˊ ˙ㄗ",
+    "py": "xié zi",
+    "en": "shoes",
+    "pos": "noun",
+    "mw": [
+      "雙",
+      "隻"
+    ]
+  },
+  {
+    "w": "襪子",
+    "zy": "ㄨㄚˋ ˙ㄗ",
+    "py": "wà zi",
+    "en": "socks",
+    "pos": "noun",
+    "mw": [
+      "雙",
+      "隻"
+    ]
+  },
+  {
+    "w": "帽子",
+    "zy": "ㄇㄠˋ ˙ㄗ",
+    "py": "mào zi",
+    "en": "hat, cap",
+    "pos": "noun",
+    "mw": [
+      "頂",
+      "個"
+    ]
+  },
+  {
+    "w": "外套",
+    "zy": "ㄨㄞˋ ㄊㄠˋ",
+    "py": "wài tào",
+    "en": "jacket, coat",
+    "pos": "noun",
+    "mw": [
+      "件"
+    ]
+  },
+  {
+    "w": "眼鏡",
+    "zy": "ㄧㄢˇ ㄐㄧㄥˋ",
+    "py": "yǎn jìng",
+    "en": "eyeglasses",
+    "pos": "noun",
+    "mw": [
+      "副"
+    ]
+  },
+  {
+    "w": "手錶",
+    "zy": "ㄕㄡˇ ㄅㄧㄠˇ",
+    "py": "shǒu biǎo",
+    "en": "wristwatch",
+    "pos": "noun",
+    "mw": [
+      "支"
+    ]
+  },
+  {
+    "w": "手",
+    "zy": "ㄕㄡˇ",
+    "py": "shǒu",
+    "en": "hand",
+    "pos": "noun",
+    "mw": [
+      "隻",
+      "雙"
+    ]
+  },
+  {
+    "w": "頭",
+    "zy": "ㄊㄡˊ",
+    "py": "tóu",
+    "en": "head",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "顆"
+    ]
+  },
+  {
+    "w": "頭髮",
+    "zy": "ㄊㄡˊ ㄈㄚˇ",
+    "py": "tóu fǎ",
+    "en": "hair (on the head)",
+    "pos": "noun",
+    "mw": [
+      "根"
+    ]
+  },
+  {
+    "w": "眼睛",
+    "zy": "ㄧㄢˇ ㄐㄧㄥ",
+    "py": "yǎn jīng",
+    "en": "eye",
+    "pos": "noun",
+    "mw": [
+      "隻",
+      "雙"
+    ]
+  },
+  {
+    "w": "耳朵",
+    "zy": "ㄦˇ ㄉㄨㄛˇ",
+    "py": "ěr duǒ",
+    "en": "ear",
+    "pos": "noun",
+    "mw": [
+      "隻",
+      "雙"
+    ]
+  },
+  {
+    "w": "鼻子",
+    "zy": "ㄅㄧˊ ˙ㄗ",
+    "py": "bí zi",
+    "en": "nose",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "嘴巴",
+    "zy": "ㄗㄨㄟˇ ㄅㄚ",
+    "py": "zuǐ bā",
+    "en": "mouth",
+    "pos": "noun",
+    "mw": [
+      "張",
+      "個"
+    ]
+  },
+  {
+    "w": "腳",
+    "zy": "ㄐㄧㄠˇ",
+    "py": "jiǎo",
+    "en": "foot",
+    "pos": "noun",
+    "mw": [
+      "隻",
+      "雙"
+    ]
+  },
+  {
+    "w": "肚子",
+    "zy": "ㄉㄨˋ ˙ㄗ",
+    "py": "dù zi",
+    "en": "belly, stomach",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "身體",
+    "zy": "ㄕㄣ ㄊㄧˇ",
+    "py": "shēn tǐ",
+    "en": "body; health",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "貓",
+    "zy": "ㄇㄠ",
+    "py": "māo",
+    "en": "cat",
+    "pos": "noun",
+    "mw": [
+      "隻"
+    ]
+  },
+  {
+    "w": "狗",
+    "zy": "ㄍㄡˇ",
+    "py": "gǒu",
+    "en": "dog",
+    "pos": "noun",
+    "mw": [
+      "隻"
+    ]
+  },
+  {
+    "w": "鳥",
+    "zy": "ㄋㄧㄠˇ",
+    "py": "niǎo",
+    "en": "bird",
+    "pos": "noun",
+    "mw": [
+      "隻"
+    ]
+  },
+  {
+    "w": "雞",
+    "zy": "ㄐㄧ",
+    "py": "jī",
+    "en": "chicken",
+    "pos": "noun",
+    "mw": [
+      "隻"
+    ]
+  },
+  {
+    "w": "魚",
+    "zy": "ㄩˊ",
+    "py": "yú",
+    "en": "fish",
+    "pos": "noun",
+    "mw": [
+      "條",
+      "隻"
+    ]
+  },
+  {
+    "w": "花",
+    "zy": "ㄏㄨㄚ",
+    "py": "huā",
+    "en": "flower",
+    "pos": "noun",
+    "mw": [
+      "朵",
+      "束"
+    ]
+  },
+  {
+    "w": "樹",
+    "zy": "ㄕㄨˋ",
+    "py": "shù",
+    "en": "tree",
+    "pos": "noun",
+    "mw": [
+      "棵"
+    ]
+  },
+  {
+    "w": "太陽",
+    "zy": "ㄊㄞˋ ㄧㄤˊ",
+    "py": "tài yáng",
+    "en": "sun",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "月亮",
+    "zy": "ㄩㄝˋ ㄌㄧㄤˋ",
+    "py": "yuè liàng",
+    "en": "moon",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "雨",
+    "zy": "ㄩˇ",
+    "py": "yǔ",
+    "en": "rain",
+    "pos": "noun",
+    "mw": [
+      "場"
+    ]
+  },
+  {
+    "w": "天氣",
+    "zy": "ㄊㄧㄢ ㄑㄧˋ",
+    "py": "tiān qì",
+    "en": "weather",
+    "pos": "noun"
+  },
+  {
+    "w": "颱風",
+    "zy": "ㄊㄞˊ ㄈㄥ",
+    "py": "tái fēng",
+    "en": "typhoon",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "下雨",
+    "zy": "ㄒㄧㄚˋ ㄩˇ",
+    "py": "xià yǔ",
+    "en": "to rain",
+    "pos": "verb"
+  },
+  {
+    "w": "今天",
+    "zy": "ㄐㄧㄣ ㄊㄧㄢ",
+    "py": "jīn tiān",
+    "en": "today",
+    "pos": "time"
+  },
+  {
+    "w": "明天",
+    "zy": "ㄇㄧㄥˊ ㄊㄧㄢ",
+    "py": "míng tiān",
+    "en": "tomorrow",
+    "pos": "time"
+  },
+  {
+    "w": "昨天",
+    "zy": "ㄗㄨㄛˊ ㄊㄧㄢ",
+    "py": "zuó tiān",
+    "en": "yesterday",
+    "pos": "time"
+  },
+  {
+    "w": "現在",
+    "zy": "ㄒㄧㄢˋ ㄗㄞˋ",
+    "py": "xiàn zài",
+    "en": "now",
+    "pos": "time"
+  },
+  {
+    "w": "早上",
+    "zy": "ㄗㄠˇ ㄕㄤˋ",
+    "py": "zǎo shàng",
+    "en": "morning",
+    "pos": "time"
+  },
+  {
+    "w": "中午",
+    "zy": "ㄓㄨㄥ ㄨˇ",
+    "py": "zhōng wǔ",
+    "en": "noon",
+    "pos": "time"
+  },
+  {
+    "w": "下午",
+    "zy": "ㄒㄧㄚˋ ㄨˇ",
+    "py": "xià wǔ",
+    "en": "afternoon",
+    "pos": "time"
+  },
+  {
+    "w": "晚上",
+    "zy": "ㄨㄢˇ ㄕㄤˋ",
+    "py": "wǎn shàng",
+    "en": "evening; night",
+    "pos": "time"
+  },
+  {
+    "w": "星期",
+    "zy": "ㄒㄧㄥ ㄑㄧˊ",
+    "py": "xīng qí",
+    "en": "week",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "週末",
+    "zy": "ㄓㄡ ㄇㄛˋ",
+    "py": "zhōu mò",
+    "en": "weekend",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "今年",
+    "zy": "ㄐㄧㄣ ㄋㄧㄢˊ",
+    "py": "jīn nián",
+    "en": "this year",
+    "pos": "time"
+  },
+  {
+    "w": "去年",
+    "zy": "ㄑㄩˋ ㄋㄧㄢˊ",
+    "py": "qù nián",
+    "en": "last year",
+    "pos": "time"
+  },
+  {
+    "w": "明年",
+    "zy": "ㄇㄧㄥˊ ㄋㄧㄢˊ",
+    "py": "míng nián",
+    "en": "next year",
+    "pos": "time"
+  },
+  {
+    "w": "每天",
+    "zy": "ㄇㄟˇ ㄊㄧㄢ",
+    "py": "měi tiān",
+    "en": "every day",
+    "pos": "time"
+  },
+  {
+    "w": "生日",
+    "zy": "ㄕㄥ ㄖˋ",
+    "py": "shēng rì",
+    "en": "birthday",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "時間",
+    "zy": "ㄕˊ ㄐㄧㄢ",
+    "py": "shí jiān",
+    "en": "time",
+    "pos": "noun",
+    "mw": [
+      "段"
+    ]
+  },
+  {
+    "w": "小時",
+    "zy": "ㄒㄧㄠˇ ㄕˊ",
+    "py": "xiǎo shí",
+    "en": "hour (length of time)",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "分鐘",
+    "zy": "ㄈㄣ ㄓㄨㄥ",
+    "py": "fēn zhōng",
+    "en": "minute (length of time)",
+    "pos": "measure"
+  },
+  {
+    "w": "以前",
+    "zy": "ㄧˇ ㄑㄧㄢˊ",
+    "py": "yǐ qián",
+    "en": "before; in the past",
+    "pos": "time"
+  },
+  {
+    "w": "以後",
+    "zy": "ㄧˇ ㄏㄡˋ",
+    "py": "yǐ hòu",
+    "en": "after; from now on",
+    "pos": "time"
+  },
+  {
+    "w": "四",
+    "zy": "ㄙˋ",
+    "py": "sì",
+    "en": "four",
+    "pos": "number"
+  },
+  {
+    "w": "十",
+    "zy": "ㄕˊ",
+    "py": "shí",
+    "en": "ten",
+    "pos": "number"
+  },
+  {
+    "w": "事",
+    "zy": "ㄕˋ",
+    "py": "shì",
+    "en": "matter; thing to do",
+    "pos": "noun",
+    "mw": [
+      "件"
+    ]
+  },
+  {
+    "w": "意思",
+    "zy": "ㄧˋ ˙ㄙ",
+    "py": "yì si",
+    "en": "meaning",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "是",
+    "zy": "ㄕˋ",
+    "py": "shì",
+    "en": "to be",
+    "pos": "verb"
+  },
+  {
+    "w": "有",
+    "zy": "ㄧㄡˇ",
+    "py": "yǒu",
+    "en": "to have; there is",
+    "pos": "verb"
+  },
+  {
+    "w": "在",
+    "zy": "ㄗㄞˋ",
+    "py": "zài",
+    "en": "at, in; be doing",
+    "pos": "verb"
+  },
+  {
+    "w": "買",
+    "zy": "ㄇㄞˇ",
+    "py": "mǎi",
+    "en": "to buy",
+    "pos": "verb"
+  },
+  {
+    "w": "賣",
+    "zy": "ㄇㄞˋ",
+    "py": "mài",
+    "en": "to sell",
+    "pos": "verb"
+  },
+  {
+    "w": "做",
+    "zy": "ㄗㄨㄛˋ",
+    "py": "zuò",
+    "en": "to do; to make",
+    "pos": "verb"
+  },
+  {
+    "w": "坐",
+    "zy": "ㄗㄨㄛˋ",
+    "py": "zuò",
+    "en": "to sit; ride (as passenger)",
+    "pos": "verb"
+  },
+  {
+    "w": "試",
+    "zy": "ㄕˋ",
+    "py": "shì",
+    "en": "to try",
+    "pos": "verb"
+  },
+  {
+    "w": "像",
+    "zy": "ㄒㄧㄤˋ",
+    "py": "xiàng",
+    "en": "to resemble",
+    "pos": "verb"
+  },
+  {
+    "w": "打",
+    "zy": "ㄉㄚˇ",
+    "py": "dǎ",
+    "en": "to hit; play; make (calls)",
+    "pos": "verb"
+  },
+  {
+    "w": "吃",
+    "zy": "ㄔ",
+    "py": "chī",
+    "en": "to eat",
+    "pos": "verb"
+  },
+  {
+    "w": "喝",
+    "zy": "ㄏㄜ",
+    "py": "hē",
+    "en": "to drink",
+    "pos": "verb"
+  },
+  {
+    "w": "看",
+    "zy": "ㄎㄢˋ",
+    "py": "kàn",
+    "en": "to look; watch; read",
+    "pos": "verb"
+  },
+  {
+    "w": "聽",
+    "zy": "ㄊㄧㄥ",
+    "py": "tīng",
+    "en": "to listen",
+    "pos": "verb"
+  },
+  {
+    "w": "說",
+    "zy": "ㄕㄨㄛ",
+    "py": "shuō",
+    "en": "to say; to speak",
+    "pos": "verb"
+  },
+  {
+    "w": "寫",
+    "zy": "ㄒㄧㄝˇ",
+    "py": "xiě",
+    "en": "to write",
+    "pos": "verb"
+  },
+  {
+    "w": "問",
+    "zy": "ㄨㄣˋ",
+    "py": "wèn",
+    "en": "to ask (a question)",
+    "pos": "verb"
+  },
+  {
+    "w": "教",
+    "zy": "ㄐㄧㄠ",
+    "py": "jiāo",
+    "en": "to teach",
+    "pos": "verb"
+  },
+  {
+    "w": "學",
+    "zy": "ㄒㄩㄝˊ",
+    "py": "xué",
+    "en": "to learn",
+    "pos": "verb"
+  },
+  {
+    "w": "走",
+    "zy": "ㄗㄡˇ",
+    "py": "zǒu",
+    "en": "to walk; to leave",
+    "pos": "verb"
+  },
+  {
+    "w": "跑",
+    "zy": "ㄆㄠˇ",
+    "py": "pǎo",
+    "en": "to run",
+    "pos": "verb"
+  },
+  {
+    "w": "來",
+    "zy": "ㄌㄞˊ",
+    "py": "lái",
+    "en": "to come",
+    "pos": "verb"
+  },
+  {
+    "w": "去",
+    "zy": "ㄑㄩˋ",
+    "py": "qù",
+    "en": "to go",
+    "pos": "verb"
+  },
+  {
+    "w": "住",
+    "zy": "ㄓㄨˋ",
+    "py": "zhù",
+    "en": "to live (somewhere); stay",
+    "pos": "verb"
+  },
+  {
+    "w": "找",
+    "zy": "ㄓㄠˇ",
+    "py": "zhǎo",
+    "en": "to look for",
+    "pos": "verb"
+  },
+  {
+    "w": "等",
+    "zy": "ㄉㄥˇ",
+    "py": "děng",
+    "en": "to wait",
+    "pos": "verb"
+  },
+  {
+    "w": "拿",
+    "zy": "ㄋㄚˊ",
+    "py": "ná",
+    "en": "to take in the hand",
+    "pos": "verb"
+  },
+  {
+    "w": "放",
+    "zy": "ㄈㄤˋ",
+    "py": "fàng",
+    "en": "to put, to place",
+    "pos": "verb"
+  },
+  {
+    "w": "帶",
+    "zy": "ㄉㄞˋ",
+    "py": "dài",
+    "en": "to bring along",
+    "pos": "verb"
+  },
+  {
+    "w": "借",
+    "zy": "ㄐㄧㄝˋ",
+    "py": "jiè",
+    "en": "to borrow; to lend",
+    "pos": "verb"
+  },
+  {
+    "w": "送",
+    "zy": "ㄙㄨㄥˋ",
+    "py": "sòng",
+    "en": "give as a gift; deliver",
+    "pos": "verb"
+  },
+  {
+    "w": "開",
+    "zy": "ㄎㄞ",
+    "py": "kāi",
+    "en": "to open; turn on; drive",
+    "pos": "verb"
+  },
+  {
+    "w": "關",
+    "zy": "ㄍㄨㄢ",
+    "py": "guān",
+    "en": "to close; turn off",
+    "pos": "verb"
+  },
+  {
+    "w": "穿",
+    "zy": "ㄔㄨㄢ",
+    "py": "chuān",
+    "en": "to wear (clothes, shoes)",
+    "pos": "verb"
+  },
+  {
+    "w": "戴",
+    "zy": "ㄉㄞˋ",
+    "py": "dài",
+    "en": "to wear (hat, glasses, watch)",
+    "pos": "verb"
+  },
+  {
+    "w": "用",
+    "zy": "ㄩㄥˋ",
+    "py": "yòng",
+    "en": "to use",
+    "pos": "verb"
+  },
+  {
+    "w": "幫",
+    "zy": "ㄅㄤ",
+    "py": "bāng",
+    "en": "to help",
+    "pos": "verb"
+  },
+  {
+    "w": "玩",
+    "zy": "ㄨㄢˊ",
+    "py": "wán",
+    "en": "to play, to have fun",
+    "pos": "verb"
+  },
+  {
+    "w": "騎",
+    "zy": "ㄑㄧˊ",
+    "py": "qí",
+    "en": "to ride (bike, scooter)",
+    "pos": "verb"
+  },
+  {
+    "w": "搭",
+    "zy": "ㄉㄚ",
+    "py": "dā",
+    "en": "to take (bus, train)",
+    "pos": "verb"
+  },
+  {
+    "w": "丟",
+    "zy": "ㄉㄧㄡ",
+    "py": "diū",
+    "en": "to throw away; to lose",
+    "pos": "verb"
+  },
+  {
+    "w": "煮",
+    "zy": "ㄓㄨˇ",
+    "py": "zhǔ",
+    "en": "to cook in water, boil",
+    "pos": "verb"
+  },
+  {
+    "w": "洗",
+    "zy": "ㄒㄧˇ",
+    "py": "xǐ",
+    "en": "to wash",
+    "pos": "verb"
+  },
+  {
+    "w": "起床",
+    "zy": "ㄑㄧˇ ㄔㄨㄤˊ",
+    "py": "qǐ chuáng",
+    "en": "to get out of bed",
+    "pos": "verb"
+  },
+  {
+    "w": "睡覺",
+    "zy": "ㄕㄨㄟˋ ㄐㄧㄠˋ",
+    "py": "shuì jiào",
+    "en": "to sleep",
+    "pos": "verb"
+  },
+  {
+    "w": "吃飯",
+    "zy": "ㄔ ㄈㄢˋ",
+    "py": "chī fàn",
+    "en": "to have a meal",
+    "pos": "verb"
+  },
+  {
+    "w": "打電話",
+    "zy": "ㄉㄚˇ ㄉㄧㄢˋ ㄏㄨㄚˋ",
+    "py": "dǎ diàn huà",
+    "en": "to make a phone call",
+    "pos": "verb"
+  },
+  {
+    "w": "開車",
+    "zy": "ㄎㄞ ㄔㄜ",
+    "py": "kāi chē",
+    "en": "to drive a car",
+    "pos": "verb"
+  },
+  {
+    "w": "看書",
+    "zy": "ㄎㄢˋ ㄕㄨ",
+    "py": "kàn shū",
+    "en": "to read books",
+    "pos": "verb"
+  },
+  {
+    "w": "洗衣服",
+    "zy": "ㄒㄧˇ ㄧ ㄈㄨˊ",
+    "py": "xǐ yī fú",
+    "en": "to wash clothes",
+    "pos": "verb"
+  },
+  {
+    "w": "洗手",
+    "zy": "ㄒㄧˇ ㄕㄡˇ",
+    "py": "xǐ shǒu",
+    "en": "to wash one's hands",
+    "pos": "verb"
+  },
+  {
+    "w": "洗澡",
+    "zy": "ㄒㄧˇ ㄗㄠˇ",
+    "py": "xǐ zǎo",
+    "en": "to shower or bathe",
+    "pos": "verb"
+  },
+  {
+    "w": "走路",
+    "zy": "ㄗㄡˇ ㄌㄨˋ",
+    "py": "zǒu lù",
+    "en": "to walk, go on foot",
+    "pos": "verb"
+  },
+  {
+    "w": "跑步",
+    "zy": "ㄆㄠˇ ㄅㄨˋ",
+    "py": "pǎo bù",
+    "en": "to run for exercise",
+    "pos": "verb"
+  },
+  {
+    "w": "游泳",
+    "zy": "ㄧㄡˊ ㄩㄥˇ",
+    "py": "yóu yǒng",
+    "en": "to swim",
+    "pos": "verb"
+  },
+  {
+    "w": "爬山",
+    "zy": "ㄆㄚˊ ㄕㄢ",
+    "py": "pá shān",
+    "en": "to hike up a mountain",
+    "pos": "verb"
+  },
+  {
+    "w": "唱歌",
+    "zy": "ㄔㄤˋ ㄍㄜ",
+    "py": "chàng gē",
+    "en": "to sing",
+    "pos": "verb"
+  },
+  {
+    "w": "跳舞",
+    "zy": "ㄊㄧㄠˋ ㄨˇ",
+    "py": "tiào wǔ",
+    "en": "to dance",
+    "pos": "verb"
+  },
+  {
+    "w": "運動",
+    "zy": "ㄩㄣˋ ㄉㄨㄥˋ",
+    "py": "yùn dòng",
+    "en": "to exercise; sport",
+    "pos": "verb"
+  },
+  {
+    "w": "旅行",
+    "zy": "ㄌㄩˇ ㄒㄧㄥˊ",
+    "py": "lǚ xíng",
+    "en": "to travel",
+    "pos": "verb"
+  },
+  {
+    "w": "聊天",
+    "zy": "ㄌㄧㄠˊ ㄊㄧㄢ",
+    "py": "liáo tiān",
+    "en": "to chat",
+    "pos": "verb"
+  },
+  {
+    "w": "休息",
+    "zy": "ㄒㄧㄡ ㄒㄧˊ",
+    "py": "xiū xí",
+    "en": "to rest",
+    "pos": "verb"
+  },
+  {
+    "w": "打掃",
+    "zy": "ㄉㄚˇ ㄙㄠˇ",
+    "py": "dǎ sǎo",
+    "en": "to clean (a room)",
+    "pos": "verb"
+  },
+  {
+    "w": "幫忙",
+    "zy": "ㄅㄤ ㄇㄤˊ",
+    "py": "bāng máng",
+    "en": "to give help",
+    "pos": "verb"
+  },
+  {
+    "w": "上班",
+    "zy": "ㄕㄤˋ ㄅㄢ",
+    "py": "shàng bān",
+    "en": "to go to work",
+    "pos": "verb"
+  },
+  {
+    "w": "下班",
+    "zy": "ㄒㄧㄚˋ ㄅㄢ",
+    "py": "xià bān",
+    "en": "to finish work for the day",
+    "pos": "verb"
+  },
+  {
+    "w": "上課",
+    "zy": "ㄕㄤˋ ㄎㄜˋ",
+    "py": "shàng kè",
+    "en": "to have class",
+    "pos": "verb"
+  },
+  {
+    "w": "下課",
+    "zy": "ㄒㄧㄚˋ ㄎㄜˋ",
+    "py": "xià kè",
+    "en": "to finish class",
+    "pos": "verb"
+  },
+  {
+    "w": "開會",
+    "zy": "ㄎㄞ ㄏㄨㄟˋ",
+    "py": "kāi huì",
+    "en": "to have a meeting",
+    "pos": "verb"
+  },
+  {
+    "w": "回家",
+    "zy": "ㄏㄨㄟˊ ㄐㄧㄚ",
+    "py": "huí jiā",
+    "en": "to go home",
+    "pos": "verb"
+  },
+  {
+    "w": "準備",
+    "zy": "ㄓㄨㄣˇ ㄅㄟˋ",
+    "py": "zhǔn bèi",
+    "en": "to prepare",
+    "pos": "verb"
+  },
+  {
+    "w": "開始",
+    "zy": "ㄎㄞ ㄕˇ",
+    "py": "kāi shǐ",
+    "en": "to begin",
+    "pos": "verb"
+  },
+  {
+    "w": "結束",
+    "zy": "ㄐㄧㄝˊ ㄕㄨˋ",
+    "py": "jié shù",
+    "en": "to end",
+    "pos": "verb"
+  },
+  {
+    "w": "練習",
+    "zy": "ㄌㄧㄢˋ ㄒㄧˊ",
+    "py": "liàn xí",
+    "en": "to practice",
+    "pos": "verb"
+  },
+  {
+    "w": "研究",
+    "zy": "ㄧㄢˊ ㄐㄧㄡˋ",
+    "py": "yán jiù",
+    "en": "to study in depth",
+    "pos": "verb"
+  },
+  {
+    "w": "遲到",
+    "zy": "ㄔˊ ㄉㄠˋ",
+    "py": "chí dào",
+    "en": "to arrive late",
+    "pos": "verb"
+  },
+  {
+    "w": "排隊",
+    "zy": "ㄆㄞˊ ㄉㄨㄟˋ",
+    "py": "pái duì",
+    "en": "to stand in line",
+    "pos": "verb"
+  },
+  {
+    "w": "認識",
+    "zy": "ㄖㄣˋ ㄕˋ",
+    "py": "rèn shì",
+    "en": "to know (a person)",
+    "pos": "verb"
+  },
+  {
+    "w": "知道",
+    "zy": "ㄓ ㄉㄠˋ",
+    "py": "zhī dào",
+    "en": "to know (a fact)",
+    "pos": "verb"
+  },
+  {
+    "w": "覺得",
+    "zy": "ㄐㄩㄝˊ ˙ㄉㄜ",
+    "py": "jué de",
+    "en": "to feel; have an opinion",
+    "pos": "verb"
+  },
+  {
+    "w": "喜歡",
+    "zy": "ㄒㄧˇ ㄏㄨㄢ",
+    "py": "xǐ huān",
+    "en": "to like",
+    "pos": "verb"
+  },
+  {
+    "w": "記得",
+    "zy": "ㄐㄧˋ ˙ㄉㄜ",
+    "py": "jì de",
+    "en": "to remember",
+    "pos": "verb"
+  },
+  {
+    "w": "忘記",
+    "zy": "ㄨㄤˋ ㄐㄧˋ",
+    "py": "wàng jì",
+    "en": "to forget",
+    "pos": "verb"
+  },
+  {
+    "w": "擔心",
+    "zy": "ㄉㄢ ㄒㄧㄣ",
+    "py": "dān xīn",
+    "en": "to worry",
+    "pos": "verb"
+  },
+  {
+    "w": "大",
+    "zy": "ㄉㄚˋ",
+    "py": "dà",
+    "en": "big",
+    "pos": "adjective"
+  },
+  {
+    "w": "小",
+    "zy": "ㄒㄧㄠˇ",
+    "py": "xiǎo",
+    "en": "small",
+    "pos": "adjective"
+  },
+  {
+    "w": "高",
+    "zy": "ㄍㄠ",
+    "py": "gāo",
+    "en": "tall; high",
+    "pos": "adjective"
+  },
+  {
+    "w": "長",
+    "zy": "ㄔㄤˊ",
+    "py": "cháng",
+    "en": "long",
+    "pos": "adjective"
+  },
+  {
+    "w": "短",
+    "zy": "ㄉㄨㄢˇ",
+    "py": "duǎn",
+    "en": "short (not long)",
+    "pos": "adjective"
+  },
+  {
+    "w": "新",
+    "zy": "ㄒㄧㄣ",
+    "py": "xīn",
+    "en": "new",
+    "pos": "adjective"
+  },
+  {
+    "w": "舊",
+    "zy": "ㄐㄧㄡˋ",
+    "py": "jiù",
+    "en": "old (used for things)",
+    "pos": "adjective"
+  },
+  {
+    "w": "好",
+    "zy": "ㄏㄠˇ",
+    "py": "hǎo",
+    "en": "good; well",
+    "pos": "adjective"
+  },
+  {
+    "w": "冷",
+    "zy": "ㄌㄥˇ",
+    "py": "lěng",
+    "en": "cold",
+    "pos": "adjective"
+  },
+  {
+    "w": "熱",
+    "zy": "ㄖㄜˋ",
+    "py": "rè",
+    "en": "hot",
+    "pos": "adjective"
+  },
+  {
+    "w": "快",
+    "zy": "ㄎㄨㄞˋ",
+    "py": "kuài",
+    "en": "fast; soon",
+    "pos": "adjective"
+  },
+  {
+    "w": "慢",
+    "zy": "ㄇㄢˋ",
+    "py": "màn",
+    "en": "slow",
+    "pos": "adjective"
+  },
+  {
+    "w": "多",
+    "zy": "ㄉㄨㄛ",
+    "py": "duō",
+    "en": "many, much",
+    "pos": "adjective"
+  },
+  {
+    "w": "少",
+    "zy": "ㄕㄠˇ",
+    "py": "shǎo",
+    "en": "few, little",
+    "pos": "adjective"
+  },
+  {
+    "w": "貴",
+    "zy": "ㄍㄨㄟˋ",
+    "py": "guì",
+    "en": "expensive",
+    "pos": "adjective"
+  },
+  {
+    "w": "便宜",
+    "zy": "ㄆㄧㄢˊ ㄧˊ",
+    "py": "pián yí",
+    "en": "cheap",
+    "pos": "adjective"
+  },
+  {
+    "w": "遠",
+    "zy": "ㄩㄢˇ",
+    "py": "yuǎn",
+    "en": "far",
+    "pos": "adjective"
+  },
+  {
+    "w": "近",
+    "zy": "ㄐㄧㄣˋ",
+    "py": "jìn",
+    "en": "near",
+    "pos": "adjective"
+  },
+  {
+    "w": "忙",
+    "zy": "ㄇㄤˊ",
+    "py": "máng",
+    "en": "busy",
+    "pos": "adjective"
+  },
+  {
+    "w": "累",
+    "zy": "ㄌㄟˋ",
+    "py": "lèi",
+    "en": "tired",
+    "pos": "adjective"
+  },
+  {
+    "w": "餓",
+    "zy": "ㄜˋ",
+    "py": "è",
+    "en": "hungry",
+    "pos": "adjective"
+  },
+  {
+    "w": "好吃",
+    "zy": "ㄏㄠˇ ㄔ",
+    "py": "hǎo chī",
+    "en": "tasty (food)",
+    "pos": "adjective"
+  },
+  {
+    "w": "好喝",
+    "zy": "ㄏㄠˇ ㄏㄜ",
+    "py": "hǎo hē",
+    "en": "tasty (drink)",
+    "pos": "adjective"
+  },
+  {
+    "w": "漂亮",
+    "zy": "ㄆㄧㄠˋ ㄌㄧㄤˋ",
+    "py": "piào liàng",
+    "en": "pretty",
+    "pos": "adjective"
+  },
+  {
+    "w": "乾淨",
+    "zy": "ㄍㄢ ㄐㄧㄥˋ",
+    "py": "gān jìng",
+    "en": "clean",
+    "pos": "adjective"
+  },
+  {
+    "w": "髒",
+    "zy": "ㄗㄤ",
+    "py": "zāng",
+    "en": "dirty",
+    "pos": "adjective"
+  },
+  {
+    "w": "安靜",
+    "zy": "ㄢ ㄐㄧㄥˋ",
+    "py": "ān jìng",
+    "en": "quiet",
+    "pos": "adjective"
+  },
+  {
+    "w": "方便",
+    "zy": "ㄈㄤ ㄅㄧㄢˋ",
+    "py": "fāng biàn",
+    "en": "convenient",
+    "pos": "adjective"
+  },
+  {
+    "w": "危險",
+    "zy": "ㄨㄟˊ ㄒㄧㄢˇ",
+    "py": "wéi xiǎn",
+    "en": "dangerous",
+    "pos": "adjective"
+  },
+  {
+    "w": "重要",
+    "zy": "ㄓㄨㄥˋ ㄧㄠˋ",
+    "py": "zhòng yào",
+    "en": "important",
+    "pos": "adjective"
+  },
+  {
+    "w": "簡單",
+    "zy": "ㄐㄧㄢˇ ㄉㄢ",
+    "py": "jiǎn dān",
+    "en": "simple",
+    "pos": "adjective"
+  },
+  {
+    "w": "容易",
+    "zy": "ㄖㄨㄥˊ ㄧˋ",
+    "py": "róng yì",
+    "en": "easy",
+    "pos": "adjective"
+  },
+  {
+    "w": "難",
+    "zy": "ㄋㄢˊ",
+    "py": "nán",
+    "en": "difficult",
+    "pos": "adjective"
+  },
+  {
+    "w": "舒服",
+    "zy": "ㄕㄨ ㄈㄨˊ",
+    "py": "shū fú",
+    "en": "comfortable; feeling well",
+    "pos": "adjective"
+  },
+  {
+    "w": "高興",
+    "zy": "ㄍㄠ ㄒㄧㄥˋ",
+    "py": "gāo xìng",
+    "en": "happy, glad",
+    "pos": "adjective"
+  },
+  {
+    "w": "難過",
+    "zy": "ㄋㄢˊ ㄍㄨㄛˋ",
+    "py": "nán guò",
+    "en": "sad",
+    "pos": "adjective"
+  },
+  {
+    "w": "生氣",
+    "zy": "ㄕㄥ ㄑㄧˋ",
+    "py": "shēng qì",
+    "en": "angry",
+    "pos": "adjective"
+  },
+  {
+    "w": "緊張",
+    "zy": "ㄐㄧㄣˇ ㄓㄤ",
+    "py": "jǐn zhāng",
+    "en": "nervous",
+    "pos": "adjective"
+  },
+  {
+    "w": "你好",
+    "zy": "ㄋㄧˇ ㄏㄠˇ",
+    "py": "nǐ hǎo",
+    "en": "hello",
+    "pos": "phrase"
+  },
+  {
+    "w": "謝謝",
+    "zy": "ㄒㄧㄝˋ ˙ㄒㄧㄝ",
+    "py": "xiè xie",
+    "en": "thank you",
+    "pos": "phrase"
+  },
+  {
+    "w": "我",
+    "zy": "ㄨㄛˇ",
+    "py": "wǒ",
+    "en": "I, me",
+    "pos": "pronoun"
+  },
+  {
+    "w": "你",
+    "zy": "ㄋㄧˇ",
+    "py": "nǐ",
+    "en": "you (one person)",
+    "pos": "pronoun"
+  },
+  {
+    "w": "他",
+    "zy": "ㄊㄚ",
+    "py": "tā",
+    "en": "he, him",
+    "pos": "pronoun"
+  },
+  {
+    "w": "她",
+    "zy": "ㄊㄚ",
+    "py": "tā",
+    "en": "she, her",
+    "pos": "pronoun"
+  },
+  {
+    "w": "它",
+    "zy": "ㄊㄚ",
+    "py": "tā",
+    "en": "it (a thing)",
+    "pos": "pronoun"
+  },
+  {
+    "w": "什麼",
+    "zy": "ㄕㄣˊ ˙ㄇㄜ",
+    "py": "shén me",
+    "en": "what",
+    "pos": "question"
+  },
+  {
+    "w": "可以",
+    "zy": "ㄎㄜˇ ㄧˇ",
+    "py": "kě yǐ",
+    "en": "may, be allowed to; can",
+    "pos": "auxiliary"
+  },
+  {
+    "w": "會",
+    "zy": "ㄏㄨㄟˋ",
+    "py": "huì",
+    "en": "know how to; will",
+    "pos": "auxiliary"
+  },
+  {
+    "w": "要",
+    "zy": "ㄧㄠˋ",
+    "py": "yào",
+    "en": "want; need to; going to",
+    "pos": "auxiliary"
+  },
+  {
+    "w": "想",
+    "zy": "ㄒㄧㄤˇ",
+    "py": "xiǎng",
+    "en": "would like to; think; miss",
+    "pos": "auxiliary"
+  },
+  {
+    "w": "再",
+    "zy": "ㄗㄞˋ",
+    "py": "zài",
+    "en": "again (later); then",
+    "pos": "adverb"
+  },
+  {
+    "w": "又",
+    "zy": "ㄧㄡˋ",
+    "py": "yòu",
+    "en": "again (already happened)",
+    "pos": "adverb"
+  },
+  {
+    "w": "就",
+    "zy": "ㄐㄧㄡˋ",
+    "py": "jiù",
+    "en": "then; as early as",
+    "pos": "adverb"
+  },
+  {
+    "w": "才",
+    "zy": "ㄘㄞˊ",
+    "py": "cái",
+    "en": "not until; only",
+    "pos": "adverb"
+  },
+  {
+    "w": "您",
+    "zy": "ㄋㄧㄣˊ",
+    "py": "nín",
+    "en": "you (polite)",
+    "pos": "pronoun"
+  },
+  {
+    "w": "我們",
+    "zy": "ㄨㄛˇ ˙ㄇㄣ",
+    "py": "wǒ men",
+    "en": "we, us",
+    "pos": "pronoun"
+  },
+  {
+    "w": "你們",
+    "zy": "ㄋㄧˇ ˙ㄇㄣ",
+    "py": "nǐ men",
+    "en": "you (several people)",
+    "pos": "pronoun"
+  },
+  {
+    "w": "他們",
+    "zy": "ㄊㄚ ˙ㄇㄣ",
+    "py": "tā men",
+    "en": "they, them",
+    "pos": "pronoun"
+  },
+  {
+    "w": "她們",
+    "zy": "ㄊㄚ ˙ㄇㄣ",
+    "py": "tā men",
+    "en": "they (all female)",
+    "pos": "pronoun"
+  },
+  {
+    "w": "大家",
+    "zy": "ㄉㄚˋ ㄐㄧㄚ",
+    "py": "dà jiā",
+    "en": "everyone",
+    "pos": "pronoun"
+  },
+  {
+    "w": "自己",
+    "zy": "ㄗˋ ㄐㄧˇ",
+    "py": "zì jǐ",
+    "en": "oneself",
+    "pos": "pronoun"
+  },
+  {
+    "w": "別人",
+    "zy": "ㄅㄧㄝˊ ㄖㄣˊ",
+    "py": "bié rén",
+    "en": "other people",
+    "pos": "pronoun"
+  },
+  {
+    "w": "人",
+    "zy": "ㄖㄣˊ",
+    "py": "rén",
+    "en": "person",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "家人",
+    "zy": "ㄐㄧㄚ ㄖㄣˊ",
+    "py": "jiā rén",
+    "en": "family members",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "太太",
+    "zy": "ㄊㄞˋ ˙ㄊㄞ",
+    "py": "tài tai",
+    "en": "Mrs.; wife",
+    "pos": "noun",
+    "mw": [
+      "位",
+      "個"
+    ]
+  },
+  {
+    "w": "小姐",
+    "zy": "ㄒㄧㄠˇ ㄐㄧㄝˇ",
+    "py": "xiǎo jiě",
+    "en": "Miss; young lady",
+    "pos": "noun",
+    "mw": [
+      "位",
+      "個"
+    ]
+  },
+  {
+    "w": "這",
+    "zy": "ㄓㄜˋ",
+    "py": "zhè",
+    "en": "this",
+    "pos": "pronoun"
+  },
+  {
+    "w": "那",
+    "zy": "ㄋㄚˋ",
+    "py": "nà",
+    "en": "that",
+    "pos": "pronoun"
+  },
+  {
+    "w": "這個",
+    "zy": "ㄓㄜˋ ˙ㄍㄜ",
+    "py": "zhè ge",
+    "en": "this one",
+    "pos": "pronoun"
+  },
+  {
+    "w": "那個",
+    "zy": "ㄋㄚˋ ˙ㄍㄜ",
+    "py": "nà ge",
+    "en": "that one",
+    "pos": "pronoun"
+  },
+  {
+    "w": "這裡",
+    "zy": "ㄓㄜˋ ㄌㄧˇ",
+    "py": "zhè lǐ",
+    "en": "here",
+    "pos": "place"
+  },
+  {
+    "w": "那裡",
+    "zy": "ㄋㄚˋ ㄌㄧˇ",
+    "py": "nà lǐ",
+    "en": "there",
+    "pos": "place"
+  },
+  {
+    "w": "每",
+    "zy": "ㄇㄟˇ",
+    "py": "měi",
+    "en": "every",
+    "pos": "pronoun"
+  },
+  {
+    "w": "誰",
+    "zy": "ㄕㄟˊ",
+    "py": "shéi",
+    "en": "who",
+    "pos": "question"
+  },
+  {
+    "w": "哪裡",
+    "zy": "ㄋㄚˇ ㄌㄧˇ",
+    "py": "nǎ lǐ",
+    "en": "where",
+    "pos": "question"
+  },
+  {
+    "w": "哪",
+    "zy": "ㄋㄚˇ",
+    "py": "nǎ",
+    "en": "which",
+    "pos": "question"
+  },
+  {
+    "w": "幾",
+    "zy": "ㄐㄧˇ",
+    "py": "jǐ",
+    "en": "how many (small number)",
+    "pos": "question"
+  },
+  {
+    "w": "多少",
+    "zy": "ㄉㄨㄛ ㄕㄠˇ",
+    "py": "duō shǎo",
+    "en": "how much; how many",
+    "pos": "question"
+  },
+  {
+    "w": "怎麼",
+    "zy": "ㄗㄣˇ ˙ㄇㄜ",
+    "py": "zěn me",
+    "en": "how; how come",
+    "pos": "question"
+  },
+  {
+    "w": "怎麼樣",
+    "zy": "ㄗㄣˇ ˙ㄇㄜ ㄧㄤˋ",
+    "py": "zěn me yàng",
+    "en": "how is it",
+    "pos": "question"
+  },
+  {
+    "w": "為什麼",
+    "zy": "ㄨㄟˋ ㄕㄣˊ ˙ㄇㄜ",
+    "py": "wèi shén me",
+    "en": "why",
+    "pos": "question"
+  },
+  {
+    "w": "什麼時候",
+    "zy": "ㄕㄣˊ ˙ㄇㄜ ㄕˊ ㄏㄡˋ",
+    "py": "shén me shí hòu",
+    "en": "when",
+    "pos": "question"
+  },
+  {
+    "w": "多久",
+    "zy": "ㄉㄨㄛ ㄐㄧㄡˇ",
+    "py": "duō jiǔ",
+    "en": "how long (time)",
+    "pos": "question"
+  },
+  {
+    "w": "的",
+    "zy": "˙ㄉㄜ",
+    "py": "de",
+    "en": "links a description or an owner to a noun",
+    "pos": "particle"
+  },
+  {
+    "w": "地",
+    "zy": "˙ㄉㄜ",
+    "py": "de",
+    "en": "-ly (before a verb)",
+    "pos": "particle"
+  },
+  {
+    "w": "得",
+    "zy": "˙ㄉㄜ",
+    "py": "de",
+    "en": "links a verb to its manner or result",
+    "pos": "particle"
+  },
+  {
+    "w": "了",
+    "zy": "˙ㄌㄜ",
+    "py": "le",
+    "en": "completed action; new situation",
+    "pos": "particle"
+  },
+  {
+    "w": "過",
+    "zy": "ㄍㄨㄛˋ",
+    "py": "guò",
+    "en": "have done before; to pass",
+    "pos": "particle"
+  },
+  {
+    "w": "著",
+    "zy": "˙ㄓㄜ",
+    "py": "zhe",
+    "en": "-ing (a state that continues)",
+    "pos": "particle"
+  },
+  {
+    "w": "嗎",
+    "zy": "˙ㄇㄚ",
+    "py": "ma",
+    "en": "yes-no question ending",
+    "pos": "particle"
+  },
+  {
+    "w": "呢",
+    "zy": "˙ㄋㄜ",
+    "py": "ne",
+    "en": "and what about; question ending",
+    "pos": "particle"
+  },
+  {
+    "w": "吧",
+    "zy": "˙ㄅㄚ",
+    "py": "ba",
+    "en": "suggestion or guess ending",
+    "pos": "particle"
+  },
+  {
+    "w": "啊",
+    "zy": "˙ㄚ",
+    "py": "a",
+    "en": "softens the sentence",
+    "pos": "particle"
+  },
+  {
+    "w": "把",
+    "zy": "ㄅㄚˇ",
+    "py": "bǎ",
+    "en": "marks the object acted on; for things with handles",
+    "pos": "marker"
+  },
+  {
+    "w": "被",
+    "zy": "ㄅㄟˋ",
+    "py": "bèi",
+    "en": "by (passive)",
+    "pos": "marker"
+  },
+  {
+    "w": "比",
+    "zy": "ㄅㄧˇ",
+    "py": "bǐ",
+    "en": "compared with, than",
+    "pos": "marker"
+  },
+  {
+    "w": "跟",
+    "zy": "ㄍㄣ",
+    "py": "gēn",
+    "en": "with; and",
+    "pos": "marker"
+  },
+  {
+    "w": "給",
+    "zy": "ㄍㄟˇ",
+    "py": "gěi",
+    "en": "to give; to, for",
+    "pos": "verb"
+  },
+  {
+    "w": "從",
+    "zy": "ㄘㄨㄥˊ",
+    "py": "cóng",
+    "en": "from",
+    "pos": "marker"
+  },
+  {
+    "w": "到",
+    "zy": "ㄉㄠˋ",
+    "py": "dào",
+    "en": "to arrive; to, until",
+    "pos": "verb"
+  },
+  {
+    "w": "對",
+    "zy": "ㄉㄨㄟˋ",
+    "py": "duì",
+    "en": "correct; to, toward",
+    "pos": "adjective"
+  },
+  {
+    "w": "往",
+    "zy": "ㄨㄤˇ",
+    "py": "wǎng",
+    "en": "toward (a direction)",
+    "pos": "marker"
+  },
+  {
+    "w": "離",
+    "zy": "ㄌㄧˊ",
+    "py": "lí",
+    "en": "away from (distance)",
+    "pos": "marker"
+  },
+  {
+    "w": "讓",
+    "zy": "ㄖㄤˋ",
+    "py": "ràng",
+    "en": "to let; to make",
+    "pos": "verb"
+  },
+  {
+    "w": "和",
+    "zy": "ㄏㄢˋ",
+    "py": "hàn",
+    "en": "and (between nouns)",
+    "pos": "connector"
+  },
+  {
+    "w": "或是",
+    "zy": "ㄏㄨㄛˋ ㄕˋ",
+    "py": "huò shì",
+    "en": "or (in statements)",
+    "pos": "connector"
+  },
+  {
+    "w": "還是",
+    "zy": "ㄏㄞˊ ㄕˋ",
+    "py": "hái shì",
+    "en": "or (in questions); still",
+    "pos": "connector"
+  },
+  {
+    "w": "因為",
+    "zy": "ㄧㄣ ㄨㄟˋ",
+    "py": "yīn wèi",
+    "en": "because",
+    "pos": "connector"
+  },
+  {
+    "w": "所以",
+    "zy": "ㄙㄨㄛˇ ㄧˇ",
+    "py": "suǒ yǐ",
+    "en": "so, therefore",
+    "pos": "connector"
+  },
+  {
+    "w": "雖然",
+    "zy": "ㄙㄨㄟ ㄖㄢˊ",
+    "py": "suī rán",
+    "en": "although",
+    "pos": "connector"
+  },
+  {
+    "w": "但是",
+    "zy": "ㄉㄢˋ ㄕˋ",
+    "py": "dàn shì",
+    "en": "but",
+    "pos": "connector"
+  },
+  {
+    "w": "可是",
+    "zy": "ㄎㄜˇ ㄕˋ",
+    "py": "kě shì",
+    "en": "but (common in speech)",
+    "pos": "connector"
+  },
+  {
+    "w": "如果",
+    "zy": "ㄖㄨˊ ㄍㄨㄛˇ",
+    "py": "rú guǒ",
+    "en": "if",
+    "pos": "connector"
+  },
+  {
+    "w": "的話",
+    "zy": "˙ㄉㄜ ㄏㄨㄚˋ",
+    "py": "de huà",
+    "en": "if (ends the condition)",
+    "pos": "particle"
+  },
+  {
+    "w": "首先",
+    "zy": "ㄕㄡˇ ㄒㄧㄢ",
+    "py": "shǒu xiān",
+    "en": "first of all",
+    "pos": "connector"
+  },
+  {
+    "w": "然後",
+    "zy": "ㄖㄢˊ ㄏㄡˋ",
+    "py": "rán hòu",
+    "en": "then, after that",
+    "pos": "connector"
+  },
+  {
+    "w": "最後",
+    "zy": "ㄗㄨㄟˋ ㄏㄡˋ",
+    "py": "zuì hòu",
+    "en": "finally; last",
+    "pos": "connector"
+  },
+  {
+    "w": "不但",
+    "zy": "ㄅㄨˋ ㄉㄢˋ",
+    "py": "bù dàn",
+    "en": "not only",
+    "pos": "connector"
+  },
+  {
+    "w": "而且",
+    "zy": "ㄦˊ ㄑㄧㄝˇ",
+    "py": "ér qiě",
+    "en": "and also, moreover",
+    "pos": "connector"
+  },
+  {
+    "w": "也",
+    "zy": "ㄧㄝˇ",
+    "py": "yě",
+    "en": "also",
+    "pos": "adverb"
+  },
+  {
+    "w": "都",
+    "zy": "ㄉㄡ",
+    "py": "dōu",
+    "en": "all, both",
+    "pos": "adverb"
+  },
+  {
+    "w": "還",
+    "zy": "ㄏㄞˊ",
+    "py": "hái",
+    "en": "still; also",
+    "pos": "adverb"
+  },
+  {
+    "w": "很",
+    "zy": "ㄏㄣˇ",
+    "py": "hěn",
+    "en": "very",
+    "pos": "adverb"
+  },
+  {
+    "w": "太",
+    "zy": "ㄊㄞˋ",
+    "py": "tài",
+    "en": "too, excessively",
+    "pos": "adverb"
+  },
+  {
+    "w": "最",
+    "zy": "ㄗㄨㄟˋ",
+    "py": "zuì",
+    "en": "most",
+    "pos": "adverb"
+  },
+  {
+    "w": "更",
+    "zy": "ㄍㄥˋ",
+    "py": "gèng",
+    "en": "even more",
+    "pos": "adverb"
+  },
+  {
+    "w": "真",
+    "zy": "ㄓㄣ",
+    "py": "zhēn",
+    "en": "really",
+    "pos": "adverb"
+  },
+  {
+    "w": "非常",
+    "zy": "ㄈㄟ ㄔㄤˊ",
+    "py": "fēi cháng",
+    "en": "extremely",
+    "pos": "adverb"
+  },
+  {
+    "w": "比較",
+    "zy": "ㄅㄧˇ ㄐㄧㄠˋ",
+    "py": "bǐ jiào",
+    "en": "relatively; more",
+    "pos": "adverb"
+  },
+  {
+    "w": "只",
+    "zy": "ㄓˇ",
+    "py": "zhǐ",
+    "en": "only",
+    "pos": "adverb"
+  },
+  {
+    "w": "不",
+    "zy": "ㄅㄨˋ",
+    "py": "bù",
+    "en": "not",
+    "pos": "adverb"
+  },
+  {
+    "w": "沒",
+    "zy": "ㄇㄟˊ",
+    "py": "méi",
+    "en": "did not; have not",
+    "pos": "adverb"
+  },
+  {
+    "w": "沒有",
+    "zy": "ㄇㄟˊ ㄧㄡˇ",
+    "py": "méi yǒu",
+    "en": "not have; did not",
+    "pos": "adverb"
+  },
+  {
+    "w": "別",
+    "zy": "ㄅㄧㄝˊ",
+    "py": "bié",
+    "en": "do not (a request)",
+    "pos": "adverb"
+  },
+  {
+    "w": "能",
+    "zy": "ㄋㄥˊ",
+    "py": "néng",
+    "en": "be able to",
+    "pos": "auxiliary"
+  },
+  {
+    "w": "可能",
+    "zy": "ㄎㄜˇ ㄋㄥˊ",
+    "py": "kě néng",
+    "en": "maybe; possible",
+    "pos": "adverb"
+  },
+  {
+    "w": "應該",
+    "zy": "ㄧㄥ ㄍㄞ",
+    "py": "yīng gāi",
+    "en": "should",
+    "pos": "auxiliary"
+  },
+  {
+    "w": "需要",
+    "zy": "ㄒㄩ ㄧㄠˋ",
+    "py": "xū yào",
+    "en": "to need",
+    "pos": "verb"
+  },
+  {
+    "w": "一定",
+    "zy": "ㄧ ㄉㄧㄥˋ",
+    "py": "yī dìng",
+    "en": "definitely",
+    "pos": "adverb"
+  },
+  {
+    "w": "已經",
+    "zy": "ㄧˇ ㄐㄧㄥ",
+    "py": "yǐ jīng",
+    "en": "already",
+    "pos": "adverb"
+  },
+  {
+    "w": "正在",
+    "zy": "ㄓㄥˋ ㄗㄞˋ",
+    "py": "zhèng zài",
+    "en": "in the middle of doing",
+    "pos": "adverb"
+  },
+  {
+    "w": "常常",
+    "zy": "ㄔㄤˊ ㄔㄤˊ",
+    "py": "cháng cháng",
+    "en": "often",
+    "pos": "adverb"
+  },
+  {
+    "w": "有時候",
+    "zy": "ㄧㄡˇ ㄕˊ ㄏㄡˋ",
+    "py": "yǒu shí hòu",
+    "en": "sometimes",
+    "pos": "adverb"
+  },
+  {
+    "w": "一直",
+    "zy": "ㄧ ㄓˊ",
+    "py": "yī zhí",
+    "en": "all along; straight",
+    "pos": "adverb"
+  },
+  {
+    "w": "一起",
+    "zy": "ㄧ ㄑㄧˇ",
+    "py": "yī qǐ",
+    "en": "together",
+    "pos": "adverb"
+  },
+  {
+    "w": "一樣",
+    "zy": "ㄧ ㄧㄤˋ",
+    "py": "yī yàng",
+    "en": "the same",
+    "pos": "adjective"
+  },
+  {
+    "w": "越來越",
+    "zy": "ㄩㄝˋ ㄌㄞˊ ㄩㄝˋ",
+    "py": "yuè lái yuè",
+    "en": "more and more",
+    "pos": "adverb"
+  },
+  {
+    "w": "先",
+    "zy": "ㄒㄧㄢ",
+    "py": "xiān",
+    "en": "first, before other things",
+    "pos": "adverb"
+  },
+  {
+    "w": "剛",
+    "zy": "ㄍㄤ",
+    "py": "gāng",
+    "en": "just, a moment ago",
+    "pos": "adverb"
+  },
+  {
+    "w": "剛才",
+    "zy": "ㄍㄤ ㄘㄞˊ",
+    "py": "gāng cái",
+    "en": "a short while ago",
+    "pos": "time"
+  },
+  {
+    "w": "馬上",
+    "zy": "ㄇㄚˇ ㄕㄤˋ",
+    "py": "mǎ shàng",
+    "en": "immediately",
+    "pos": "adverb"
+  },
+  {
+    "w": "好像",
+    "zy": "ㄏㄠˇ ㄒㄧㄤˋ",
+    "py": "hǎo xiàng",
+    "en": "to seem",
+    "pos": "adverb"
+  },
+  {
+    "w": "時候",
+    "zy": "ㄕˊ ㄏㄡˋ",
+    "py": "shí hòu",
+    "en": "time when; moment",
+    "pos": "noun"
+  },
+  {
+    "w": "一下",
+    "zy": "ㄧ ㄒㄧㄚˋ",
+    "py": "yī xià",
+    "en": "for a moment",
+    "pos": "complement"
+  },
+  {
+    "w": "一點",
+    "zy": "ㄧ ㄉㄧㄢˇ",
+    "py": "yī diǎn",
+    "en": "a little",
+    "pos": "measure"
+  },
+  {
+    "w": "有一點",
+    "zy": "ㄧㄡˇ ㄧ ㄉㄧㄢˇ",
+    "py": "yǒu yī diǎn",
+    "en": "somewhat, rather",
+    "pos": "adverb"
+  },
+  {
+    "w": "一些",
+    "zy": "ㄧ ㄒㄧㄝ",
+    "py": "yī xiē",
+    "en": "some",
+    "pos": "measure"
+  },
+  {
+    "w": "零",
+    "zy": "ㄌㄧㄥˊ",
+    "py": "líng",
+    "en": "zero",
+    "pos": "number"
+  },
+  {
+    "w": "一",
+    "zy": "ㄧ",
+    "py": "yī",
+    "en": "one",
+    "pos": "number"
+  },
+  {
+    "w": "二",
+    "zy": "ㄦˋ",
+    "py": "èr",
+    "en": "two (in counting)",
+    "pos": "number"
+  },
+  {
+    "w": "兩",
+    "zy": "ㄌㄧㄤˇ",
+    "py": "liǎng",
+    "en": "two (of something)",
+    "pos": "number"
+  },
+  {
+    "w": "三",
+    "zy": "ㄙㄢ",
+    "py": "sān",
+    "en": "three",
+    "pos": "number"
+  },
+  {
+    "w": "五",
+    "zy": "ㄨˇ",
+    "py": "wǔ",
+    "en": "five",
+    "pos": "number"
+  },
+  {
+    "w": "六",
+    "zy": "ㄌㄧㄡˋ",
+    "py": "liù",
+    "en": "six",
+    "pos": "number"
+  },
+  {
+    "w": "七",
+    "zy": "ㄑㄧ",
+    "py": "qī",
+    "en": "seven",
+    "pos": "number"
+  },
+  {
+    "w": "八",
+    "zy": "ㄅㄚ",
+    "py": "bā",
+    "en": "eight",
+    "pos": "number"
+  },
+  {
+    "w": "九",
+    "zy": "ㄐㄧㄡˇ",
+    "py": "jiǔ",
+    "en": "nine",
+    "pos": "number"
+  },
+  {
+    "w": "百",
+    "zy": "ㄅㄞˇ",
+    "py": "bǎi",
+    "en": "hundred",
+    "pos": "number"
+  },
+  {
+    "w": "千",
+    "zy": "ㄑㄧㄢ",
+    "py": "qiān",
+    "en": "thousand",
+    "pos": "number"
+  },
+  {
+    "w": "萬",
+    "zy": "ㄨㄢˋ",
+    "py": "wàn",
+    "en": "ten thousand",
+    "pos": "number"
+  },
+  {
+    "w": "半",
+    "zy": "ㄅㄢˋ",
+    "py": "bàn",
+    "en": "half",
+    "pos": "number"
+  },
+  {
+    "w": "第一",
+    "zy": "ㄉㄧˋ ㄧ",
+    "py": "dì yī",
+    "en": "first (in order)",
+    "pos": "number"
+  },
+  {
+    "w": "個",
+    "zy": "ㄍㄜˋ",
+    "py": "gè",
+    "en": "for people and many things",
+    "pos": "measure"
+  },
+  {
+    "w": "位",
+    "zy": "ㄨㄟˋ",
+    "py": "wèi",
+    "en": "for people (polite)",
+    "pos": "measure"
+  },
+  {
+    "w": "張",
+    "zy": "ㄓㄤ",
+    "py": "zhāng",
+    "en": "for flat things",
+    "pos": "measure"
+  },
+  {
+    "w": "本",
+    "zy": "ㄅㄣˇ",
+    "py": "běn",
+    "en": "for books",
+    "pos": "measure"
+  },
+  {
+    "w": "枝",
+    "zy": "ㄓ",
+    "py": "zhī",
+    "en": "for pens and thin sticks",
+    "pos": "measure"
+  },
+  {
+    "w": "支",
+    "zy": "ㄓ",
+    "py": "zhī",
+    "en": "for phones, watches, pens, videos",
+    "pos": "measure"
+  },
+  {
+    "w": "條",
+    "zy": "ㄊㄧㄠˊ",
+    "py": "tiáo",
+    "en": "for long, flexible things",
+    "pos": "measure"
+  },
+  {
+    "w": "件",
+    "zy": "ㄐㄧㄢˋ",
+    "py": "jiàn",
+    "en": "for clothes and matters",
+    "pos": "measure"
+  },
+  {
+    "w": "隻",
+    "zy": "ㄓ",
+    "py": "zhī",
+    "en": "for animals; one of two",
+    "pos": "measure"
+  },
+  {
+    "w": "台",
+    "zy": "ㄊㄞˊ",
+    "py": "tái",
+    "en": "for machines and vehicles",
+    "pos": "measure"
+  },
+  {
+    "w": "輛",
+    "zy": "ㄌㄧㄤˋ",
+    "py": "liàng",
+    "en": "for vehicles with wheels",
+    "pos": "measure"
+  },
+  {
+    "w": "架",
+    "zy": "ㄐㄧㄚˋ",
+    "py": "jià",
+    "en": "for aircraft",
+    "pos": "measure"
+  },
+  {
+    "w": "列",
+    "zy": "ㄌㄧㄝˋ",
+    "py": "liè",
+    "en": "for trains (whole train)",
+    "pos": "measure"
+  },
+  {
+    "w": "班",
+    "zy": "ㄅㄢ",
+    "py": "bān",
+    "en": "for scheduled buses, trains, flights",
+    "pos": "measure"
+  },
+  {
+    "w": "雙",
+    "zy": "ㄕㄨㄤ",
+    "py": "shuāng",
+    "en": "pair (shoes, chopsticks)",
+    "pos": "measure"
+  },
+  {
+    "w": "副",
+    "zy": "ㄈㄨˋ",
+    "py": "fù",
+    "en": "set, pair (glasses)",
+    "pos": "measure"
+  },
+  {
+    "w": "杯",
+    "zy": "ㄅㄟ",
+    "py": "bēi",
+    "en": "cup of, glass of",
+    "pos": "measure"
+  },
+  {
+    "w": "瓶",
+    "zy": "ㄆㄧㄥˊ",
+    "py": "píng",
+    "en": "bottle of",
+    "pos": "measure"
+  },
+  {
+    "w": "壺",
+    "zy": "ㄏㄨˊ",
+    "py": "hú",
+    "en": "pot of (tea)",
+    "pos": "measure"
+  },
+  {
+    "w": "盤",
+    "zy": "ㄆㄢˊ",
+    "py": "pán",
+    "en": "plate of",
+    "pos": "measure"
+  },
+  {
+    "w": "包",
+    "zy": "ㄅㄠ",
+    "py": "bāo",
+    "en": "bag of, pack of",
+    "pos": "measure"
+  },
+  {
+    "w": "封",
+    "zy": "ㄈㄥ",
+    "py": "fēng",
+    "en": "for letters",
+    "pos": "measure"
+  },
+  {
+    "w": "朵",
+    "zy": "ㄉㄨㄛˇ",
+    "py": "duǒ",
+    "en": "for flowers and clouds",
+    "pos": "measure"
+  },
+  {
+    "w": "束",
+    "zy": "ㄕㄨˋ",
+    "py": "shù",
+    "en": "bunch of (flowers)",
+    "pos": "measure"
+  },
+  {
+    "w": "棵",
+    "zy": "ㄎㄜ",
+    "py": "kē",
+    "en": "for trees and plants",
+    "pos": "measure"
+  },
+  {
+    "w": "顆",
+    "zy": "ㄎㄜ",
+    "py": "kē",
+    "en": "for small round things",
+    "pos": "measure"
+  },
+  {
+    "w": "根",
+    "zy": "ㄍㄣ",
+    "py": "gēn",
+    "en": "for long, thin things",
+    "pos": "measure"
+  },
+  {
+    "w": "塊",
+    "zy": "ㄎㄨㄞˋ",
+    "py": "kuài",
+    "en": "piece of; dollar (spoken)",
+    "pos": "measure"
+  },
+  {
+    "w": "片",
+    "zy": "ㄆㄧㄢˋ",
+    "py": "piàn",
+    "en": "slice of",
+    "pos": "measure"
+  },
+  {
+    "w": "間",
+    "zy": "ㄐㄧㄢ",
+    "py": "jiān",
+    "en": "for rooms and shops",
+    "pos": "measure"
+  },
+  {
+    "w": "棟",
+    "zy": "ㄉㄨㄥˋ",
+    "py": "dòng",
+    "en": "for buildings",
+    "pos": "measure"
+  },
+  {
+    "w": "座",
+    "zy": "ㄗㄨㄛˋ",
+    "py": "zuò",
+    "en": "for mountains, large structures",
+    "pos": "measure"
+  },
+  {
+    "w": "所",
+    "zy": "ㄙㄨㄛˇ",
+    "py": "suǒ",
+    "en": "for schools, institutions",
+    "pos": "measure"
+  },
+  {
+    "w": "扇",
+    "zy": "ㄕㄢˋ",
+    "py": "shàn",
+    "en": "for doors and windows",
+    "pos": "measure"
+  },
+  {
+    "w": "面",
+    "zy": "ㄇㄧㄢˋ",
+    "py": "miàn",
+    "en": "for mirrors and flags",
+    "pos": "measure"
+  },
+  {
+    "w": "盞",
+    "zy": "ㄓㄢˇ",
+    "py": "zhǎn",
+    "en": "for lamps",
+    "pos": "measure"
+  },
+  {
+    "w": "組",
+    "zy": "ㄗㄨˇ",
+    "py": "zǔ",
+    "en": "set of; group of",
+    "pos": "measure"
+  },
+  {
+    "w": "部",
+    "zy": "ㄅㄨˋ",
+    "py": "bù",
+    "en": "for films and machines",
+    "pos": "measure"
+  },
+  {
+    "w": "場",
+    "zy": "ㄔㄤˇ",
+    "py": "chǎng",
+    "en": "for shows, games, rainfall",
+    "pos": "measure"
+  },
+  {
+    "w": "首",
+    "zy": "ㄕㄡˇ",
+    "py": "shǒu",
+    "en": "for songs",
+    "pos": "measure"
+  },
+  {
+    "w": "段",
+    "zy": "ㄉㄨㄢˋ",
+    "py": "duàn",
+    "en": "section of, stretch of",
+    "pos": "measure"
+  },
+  {
+    "w": "通",
+    "zy": "ㄊㄨㄥ",
+    "py": "tōng",
+    "en": "for phone calls",
+    "pos": "measure"
+  },
+  {
+    "w": "道",
+    "zy": "ㄉㄠˋ",
+    "py": "dào",
+    "en": "for dishes of food",
+    "pos": "measure"
+  },
+  {
+    "w": "頓",
+    "zy": "ㄉㄨㄣˋ",
+    "py": "dùn",
+    "en": "for meals",
+    "pos": "measure"
+  },
+  {
+    "w": "份",
+    "zy": "ㄈㄣˋ",
+    "py": "fèn",
+    "en": "portion of; for jobs",
+    "pos": "measure"
+  },
+  {
+    "w": "種",
+    "zy": "ㄓㄨㄥˇ",
+    "py": "zhǒng",
+    "en": "kind of, type of",
+    "pos": "measure"
+  },
+  {
+    "w": "頂",
+    "zy": "ㄉㄧㄥˇ",
+    "py": "dǐng",
+    "en": "for hats",
+    "pos": "measure"
+  },
+  {
+    "w": "堂",
+    "zy": "ㄊㄤˊ",
+    "py": "táng",
+    "en": "for class periods",
+    "pos": "measure"
+  },
+  {
+    "w": "節",
+    "zy": "ㄐㄧㄝˊ",
+    "py": "jié",
+    "en": "for class sections",
+    "pos": "measure"
+  },
+  {
+    "w": "次",
+    "zy": "ㄘˋ",
+    "py": "cì",
+    "en": "time (how often)",
+    "pos": "measure"
+  },
+  {
+    "w": "公斤",
+    "zy": "ㄍㄨㄥ ㄐㄧㄣ",
+    "py": "gōng jīn",
+    "en": "kilogram",
+    "pos": "measure"
+  },
+  {
+    "w": "元",
+    "zy": "ㄩㄢˊ",
+    "py": "yuán",
+    "en": "dollar (written)",
+    "pos": "measure"
+  },
+  {
+    "w": "點",
+    "zy": "ㄉㄧㄢˇ",
+    "py": "diǎn",
+    "en": "o'clock; to order (food)",
+    "pos": "measure"
+  },
+  {
+    "w": "分",
+    "zy": "ㄈㄣ",
+    "py": "fēn",
+    "en": "minute (clock); point",
+    "pos": "measure"
+  },
+  {
+    "w": "天",
+    "zy": "ㄊㄧㄢ",
+    "py": "tiān",
+    "en": "day; sky",
+    "pos": "measure"
+  },
+  {
+    "w": "年",
+    "zy": "ㄋㄧㄢˊ",
+    "py": "nián",
+    "en": "year",
+    "pos": "measure"
+  },
+  {
+    "w": "月",
+    "zy": "ㄩㄝˋ",
+    "py": "yuè",
+    "en": "month; moon",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "號",
+    "zy": "ㄏㄠˋ",
+    "py": "hào",
+    "en": "day of the month; number",
+    "pos": "measure"
+  },
+  {
+    "w": "歲",
+    "zy": "ㄙㄨㄟˋ",
+    "py": "suì",
+    "en": "years old",
+    "pos": "measure"
+  },
+  {
+    "w": "星期一",
+    "zy": "ㄒㄧㄥ ㄑㄧˊ ㄧ",
+    "py": "xīng qí yī",
+    "en": "Monday",
+    "pos": "time"
+  },
+  {
+    "w": "星期二",
+    "zy": "ㄒㄧㄥ ㄑㄧˊ ㄦˋ",
+    "py": "xīng qí èr",
+    "en": "Tuesday",
+    "pos": "time"
+  },
+  {
+    "w": "星期三",
+    "zy": "ㄒㄧㄥ ㄑㄧˊ ㄙㄢ",
+    "py": "xīng qí sān",
+    "en": "Wednesday",
+    "pos": "time"
+  },
+  {
+    "w": "星期四",
+    "zy": "ㄒㄧㄥ ㄑㄧˊ ㄙˋ",
+    "py": "xīng qí sì",
+    "en": "Thursday",
+    "pos": "time"
+  },
+  {
+    "w": "星期五",
+    "zy": "ㄒㄧㄥ ㄑㄧˊ ㄨˇ",
+    "py": "xīng qí wǔ",
+    "en": "Friday",
+    "pos": "time"
+  },
+  {
+    "w": "星期六",
+    "zy": "ㄒㄧㄥ ㄑㄧˊ ㄌㄧㄡˋ",
+    "py": "xīng qí liù",
+    "en": "Saturday",
+    "pos": "time"
+  },
+  {
+    "w": "星期天",
+    "zy": "ㄒㄧㄥ ㄑㄧˊ ㄊㄧㄢ",
+    "py": "xīng qí tiān",
+    "en": "Sunday",
+    "pos": "time"
+  },
+  {
+    "w": "上午",
+    "zy": "ㄕㄤˋ ㄨˇ",
+    "py": "shàng wǔ",
+    "en": "morning, before noon",
+    "pos": "time"
+  },
+  {
+    "w": "後天",
+    "zy": "ㄏㄡˋ ㄊㄧㄢ",
+    "py": "hòu tiān",
+    "en": "the day after tomorrow",
+    "pos": "time"
+  },
+  {
+    "w": "上個",
+    "zy": "ㄕㄤˋ ˙ㄍㄜ",
+    "py": "shàng ge",
+    "en": "last, previous (week, month)",
+    "pos": "pronoun"
+  },
+  {
+    "w": "下個",
+    "zy": "ㄒㄧㄚˋ ˙ㄍㄜ",
+    "py": "xià ge",
+    "en": "next (week, month)",
+    "pos": "pronoun"
+  },
+  {
+    "w": "上面",
+    "zy": "ㄕㄤˋ ㄇㄧㄢˋ",
+    "py": "shàng miàn",
+    "en": "on top, above",
+    "pos": "place"
+  },
+  {
+    "w": "下面",
+    "zy": "ㄒㄧㄚˋ ㄇㄧㄢˋ",
+    "py": "xià miàn",
+    "en": "below, under",
+    "pos": "place"
+  },
+  {
+    "w": "裡面",
+    "zy": "ㄌㄧˇ ㄇㄧㄢˋ",
+    "py": "lǐ miàn",
+    "en": "inside",
+    "pos": "place"
+  },
+  {
+    "w": "外面",
+    "zy": "ㄨㄞˋ ㄇㄧㄢˋ",
+    "py": "wài miàn",
+    "en": "outside",
+    "pos": "place"
+  },
+  {
+    "w": "前面",
+    "zy": "ㄑㄧㄢˊ ㄇㄧㄢˋ",
+    "py": "qián miàn",
+    "en": "in front",
+    "pos": "place"
+  },
+  {
+    "w": "後面",
+    "zy": "ㄏㄡˋ ㄇㄧㄢˋ",
+    "py": "hòu miàn",
+    "en": "behind",
+    "pos": "place"
+  },
+  {
+    "w": "旁邊",
+    "zy": "ㄆㄤˊ ㄅㄧㄢ",
+    "py": "páng biān",
+    "en": "beside, next to",
+    "pos": "place"
+  },
+  {
+    "w": "左邊",
+    "zy": "ㄗㄨㄛˇ ㄅㄧㄢ",
+    "py": "zuǒ biān",
+    "en": "left side",
+    "pos": "place"
+  },
+  {
+    "w": "右邊",
+    "zy": "ㄧㄡˋ ㄅㄧㄢ",
+    "py": "yòu biān",
+    "en": "right side",
+    "pos": "place"
+  },
+  {
+    "w": "附近",
+    "zy": "ㄈㄨˋ ㄐㄧㄣˋ",
+    "py": "fù jìn",
+    "en": "nearby area",
+    "pos": "place"
+  },
+  {
+    "w": "對面",
+    "zy": "ㄉㄨㄟˋ ㄇㄧㄢˋ",
+    "py": "duì miàn",
+    "en": "across from, opposite",
+    "pos": "place"
+  },
+  {
+    "w": "門口",
+    "zy": "ㄇㄣˊ ㄎㄡˇ",
+    "py": "mén kǒu",
+    "en": "doorway, entrance",
+    "pos": "place"
+  },
+  {
+    "w": "裡",
+    "zy": "ㄌㄧˇ",
+    "py": "lǐ",
+    "en": "in, inside (after a noun)",
+    "pos": "place"
+  },
+  {
+    "w": "上",
+    "zy": "ㄕㄤˋ",
+    "py": "shàng",
+    "en": "on; go up; get on",
+    "pos": "place"
+  },
+  {
+    "w": "下",
+    "zy": "ㄒㄧㄚˋ",
+    "py": "xià",
+    "en": "under; go down; get off",
+    "pos": "place"
+  },
+  {
+    "w": "進",
+    "zy": "ㄐㄧㄣˋ",
+    "py": "jìn",
+    "en": "to enter",
+    "pos": "verb"
+  },
+  {
+    "w": "出",
+    "zy": "ㄔㄨ",
+    "py": "chū",
+    "en": "to go out",
+    "pos": "verb"
+  },
+  {
+    "w": "回",
+    "zy": "ㄏㄨㄟˊ",
+    "py": "huí",
+    "en": "to return (to a place)",
+    "pos": "verb"
+  },
+  {
+    "w": "出去",
+    "zy": "ㄔㄨ ㄑㄩˋ",
+    "py": "chū qù",
+    "en": "to go outside",
+    "pos": "verb"
+  },
+  {
+    "w": "進來",
+    "zy": "ㄐㄧㄣˋ ㄌㄞˊ",
+    "py": "jìn lái",
+    "en": "to come in",
+    "pos": "verb"
+  },
+  {
+    "w": "進去",
+    "zy": "ㄐㄧㄣˋ ㄑㄩˋ",
+    "py": "jìn qù",
+    "en": "to go in",
+    "pos": "verb"
+  },
+  {
+    "w": "起來",
+    "zy": "ㄑㄧˇ ㄌㄞˊ",
+    "py": "qǐ lái",
+    "en": "up; to get up",
+    "pos": "verb"
+  },
+  {
+    "w": "完",
+    "zy": "ㄨㄢˊ",
+    "py": "wán",
+    "en": "finished (after a verb)",
+    "pos": "complement"
+  },
+  {
+    "w": "見",
+    "zy": "ㄐㄧㄢˋ",
+    "py": "jiàn",
+    "en": "to see, meet; perceive (after 看, 聽)",
+    "pos": "complement"
+  },
+  {
+    "w": "懂",
+    "zy": "ㄉㄨㄥˇ",
+    "py": "dǒng",
+    "en": "to understand",
+    "pos": "verb"
+  },
+  {
+    "w": "錯",
+    "zy": "ㄘㄨㄛˋ",
+    "py": "cuò",
+    "en": "wrong",
+    "pos": "adjective"
+  },
+  {
+    "w": "看到",
+    "zy": "ㄎㄢˋ ㄉㄠˋ",
+    "py": "kàn dào",
+    "en": "to see",
+    "pos": "verb"
+  },
+  {
+    "w": "聽到",
+    "zy": "ㄊㄧㄥ ㄉㄠˋ",
+    "py": "tīng dào",
+    "en": "to hear",
+    "pos": "verb"
+  },
+  {
+    "w": "找到",
+    "zy": "ㄓㄠˇ ㄉㄠˋ",
+    "py": "zhǎo dào",
+    "en": "to find",
+    "pos": "verb"
+  },
+  {
+    "w": "告訴",
+    "zy": "ㄍㄠˋ ㄙㄨˋ",
+    "py": "gào sù",
+    "en": "to tell (someone)",
+    "pos": "verb"
+  },
+  {
+    "w": "回答",
+    "zy": "ㄏㄨㄟˊ ㄉㄚˊ",
+    "py": "huí dá",
+    "en": "to answer",
+    "pos": "verb"
+  },
+  {
+    "w": "叫",
+    "zy": "ㄐㄧㄠˋ",
+    "py": "jiào",
+    "en": "to be called; to call",
+    "pos": "verb"
+  },
+  {
+    "w": "學習",
+    "zy": "ㄒㄩㄝˊ ㄒㄧˊ",
+    "py": "xué xí",
+    "en": "to study, learn (formal)",
+    "pos": "verb"
+  },
+  {
+    "w": "停",
+    "zy": "ㄊㄧㄥˊ",
+    "py": "tíng",
+    "en": "to stop; to park",
+    "pos": "verb"
+  },
+  {
+    "w": "修",
+    "zy": "ㄒㄧㄡ",
+    "py": "xiū",
+    "en": "to repair",
+    "pos": "verb"
+  },
+  {
+    "w": "付",
+    "zy": "ㄈㄨˋ",
+    "py": "fù",
+    "en": "to pay",
+    "pos": "verb"
+  },
+  {
+    "w": "睡",
+    "zy": "ㄕㄨㄟˋ",
+    "py": "shuì",
+    "en": "to sleep (short form)",
+    "pos": "verb"
+  },
+  {
+    "w": "站",
+    "zy": "ㄓㄢˋ",
+    "py": "zhàn",
+    "en": "to stand; station, stop",
+    "pos": "verb"
+  },
+  {
+    "w": "掉",
+    "zy": "ㄉㄧㄠˋ",
+    "py": "diào",
+    "en": "to fall, drop; away",
+    "pos": "verb"
+  },
+  {
+    "w": "破",
+    "zy": "ㄆㄛˋ",
+    "py": "pò",
+    "en": "torn; broken",
+    "pos": "adjective"
+  },
+  {
+    "w": "壞",
+    "zy": "ㄏㄨㄞˋ",
+    "py": "huài",
+    "en": "broken; bad",
+    "pos": "adjective"
+  },
+  {
+    "w": "請",
+    "zy": "ㄑㄧㄥˇ",
+    "py": "qǐng",
+    "en": "please; to invite",
+    "pos": "verb"
+  },
+  {
+    "w": "請問",
+    "zy": "ㄑㄧㄥˇ ㄨㄣˋ",
+    "py": "qǐng wèn",
+    "en": "excuse me (before a question)",
+    "pos": "phrase"
+  },
+  {
+    "w": "對不起",
+    "zy": "ㄉㄨㄟˋ ㄅㄨˋ ㄑㄧˇ",
+    "py": "duì bù qǐ",
+    "en": "sorry",
+    "pos": "phrase"
+  },
+  {
+    "w": "沒關係",
+    "zy": "ㄇㄟˊ ㄍㄨㄢ ㄒㄧˋ",
+    "py": "méi guān xì",
+    "en": "it does not matter",
+    "pos": "phrase"
+  },
+  {
+    "w": "不客氣",
+    "zy": "ㄅㄨˋ ㄎㄜˋ ㄑㄧˋ",
+    "py": "bù kè qì",
+    "en": "you're welcome",
+    "pos": "phrase"
+  },
+  {
+    "w": "再見",
+    "zy": "ㄗㄞˋ ㄐㄧㄢˋ",
+    "py": "zài jiàn",
+    "en": "goodbye",
+    "pos": "phrase"
+  },
+  {
+    "w": "早",
+    "zy": "ㄗㄠˇ",
+    "py": "zǎo",
+    "en": "early",
+    "pos": "adjective"
+  },
+  {
+    "w": "晚",
+    "zy": "ㄨㄢˇ",
+    "py": "wǎn",
+    "en": "late",
+    "pos": "adjective"
+  },
+  {
+    "w": "矮",
+    "zy": "ㄞˇ",
+    "py": "ǎi",
+    "en": "short (not tall)",
+    "pos": "adjective"
+  },
+  {
+    "w": "輕",
+    "zy": "ㄑㄧㄥ",
+    "py": "qīng",
+    "en": "light (not heavy)",
+    "pos": "adjective"
+  },
+  {
+    "w": "重",
+    "zy": "ㄓㄨㄥˋ",
+    "py": "zhòng",
+    "en": "heavy",
+    "pos": "adjective"
+  },
+  {
+    "w": "渴",
+    "zy": "ㄎㄜˇ",
+    "py": "kě",
+    "en": "thirsty",
+    "pos": "adjective"
+  },
+  {
+    "w": "久",
+    "zy": "ㄐㄧㄡˇ",
+    "py": "jiǔ",
+    "en": "for a long time",
+    "pos": "adjective"
+  },
+  {
+    "w": "甜",
+    "zy": "ㄊㄧㄢˊ",
+    "py": "tián",
+    "en": "sweet",
+    "pos": "adjective"
+  },
+  {
+    "w": "有名",
+    "zy": "ㄧㄡˇ ㄇㄧㄥˊ",
+    "py": "yǒu míng",
+    "en": "famous",
+    "pos": "adjective"
+  },
+  {
+    "w": "有意思",
+    "zy": "ㄧㄡˇ ㄧˋ ˙ㄙ",
+    "py": "yǒu yì si",
+    "en": "interesting",
+    "pos": "adjective"
+  },
+  {
+    "w": "認真",
+    "zy": "ㄖㄣˋ ㄓㄣ",
+    "py": "rèn zhēn",
+    "en": "serious, careful about work",
+    "pos": "adjective"
+  },
+  {
+    "w": "年輕",
+    "zy": "ㄋㄧㄢˊ ㄑㄧㄥ",
+    "py": "nián qīng",
+    "en": "young",
+    "pos": "adjective"
+  },
+  {
+    "w": "紅色",
+    "zy": "ㄏㄨㄥˊ ㄙㄜˋ",
+    "py": "hóng sè",
+    "en": "red",
+    "pos": "adjective"
+  },
+  {
+    "w": "白色",
+    "zy": "ㄅㄞˊ ㄙㄜˋ",
+    "py": "bái sè",
+    "en": "white",
+    "pos": "adjective"
+  },
+  {
+    "w": "黑色",
+    "zy": "ㄏㄟ ㄙㄜˋ",
+    "py": "hēi sè",
+    "en": "black",
+    "pos": "adjective"
+  },
+  {
+    "w": "藍色",
+    "zy": "ㄌㄢˊ ㄙㄜˋ",
+    "py": "lán sè",
+    "en": "blue",
+    "pos": "adjective"
+  },
+  {
+    "w": "綠色",
+    "zy": "ㄌㄩˋ ㄙㄜˋ",
+    "py": "lǜ sè",
+    "en": "green",
+    "pos": "adjective"
+  },
+  {
+    "w": "黃色",
+    "zy": "ㄏㄨㄤˊ ㄙㄜˋ",
+    "py": "huáng sè",
+    "en": "yellow",
+    "pos": "adjective"
+  },
+  {
+    "w": "店",
+    "zy": "ㄉㄧㄢˋ",
+    "py": "diàn",
+    "en": "shop",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "網路",
+    "zy": "ㄨㄤˇ ㄌㄨˋ",
+    "py": "wǎng lù",
+    "en": "internet",
+    "pos": "noun"
+  },
+  {
+    "w": "垃圾",
+    "zy": "ㄌㄜˋ ㄙㄜˋ",
+    "py": "lè sè",
+    "en": "garbage",
+    "pos": "noun",
+    "mw": [
+      "包"
+    ]
+  },
+  {
+    "w": "歌",
+    "zy": "ㄍㄜ",
+    "py": "gē",
+    "en": "song",
+    "pos": "noun",
+    "mw": [
+      "首"
+    ]
+  },
+  {
+    "w": "話",
+    "zy": "ㄏㄨㄚˋ",
+    "py": "huà",
+    "en": "spoken words",
+    "pos": "noun",
+    "mw": [
+      "句"
+    ]
+  },
+  {
+    "w": "句",
+    "zy": "ㄐㄩˋ",
+    "py": "jù",
+    "en": "for sentences, spoken lines",
+    "pos": "measure"
+  },
+  {
+    "w": "球",
+    "zy": "ㄑㄧㄡˊ",
+    "py": "qiú",
+    "en": "ball",
+    "pos": "noun",
+    "mw": [
+      "顆"
+    ]
+  },
+  {
+    "w": "籃球",
+    "zy": "ㄌㄢˊ ㄑㄧㄡˊ",
+    "py": "lán qiú",
+    "en": "basketball",
+    "pos": "noun",
+    "mw": [
+      "顆"
+    ]
+  },
+  {
+    "w": "飲料",
+    "zy": "ㄧㄣˇ ㄌㄧㄠˋ",
+    "py": "yǐn liào",
+    "en": "drink (cold or sweet)",
+    "pos": "noun",
+    "mw": [
+      "杯",
+      "瓶"
+    ]
+  },
+  {
+    "w": "肉",
+    "zy": "ㄖㄡˋ",
+    "py": "ròu",
+    "en": "meat",
+    "pos": "noun",
+    "mw": [
+      "塊",
+      "片"
+    ]
+  },
+  {
+    "w": "品質",
+    "zy": "ㄆㄧㄣˇ ㄓˊ",
+    "py": "pǐn zhí",
+    "en": "quality",
+    "pos": "noun"
+  },
+  {
+    "w": "店員",
+    "zy": "ㄉㄧㄢˋ ㄩㄢˊ",
+    "py": "diàn yuán",
+    "en": "shop clerk",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "鄰居",
+    "zy": "ㄌㄧㄣˊ ㄐㄩ",
+    "py": "lín jū",
+    "en": "neighbor",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "客人",
+    "zy": "ㄎㄜˋ ㄖㄣˊ",
+    "py": "kè rén",
+    "en": "guest; customer",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "位"
+    ]
+  },
+  {
+    "w": "湯匙",
+    "zy": "ㄊㄤ ㄔˊ",
+    "py": "tāng chí",
+    "en": "spoon",
+    "pos": "noun",
+    "mw": [
+      "支",
+      "把"
+    ]
+  },
+  {
+    "w": "牙刷",
+    "zy": "ㄧㄚˊ ㄕㄨㄚ",
+    "py": "yá shuā",
+    "en": "toothbrush",
+    "pos": "noun",
+    "mw": [
+      "支",
+      "把"
+    ]
+  },
+  {
+    "w": "鏡子",
+    "zy": "ㄐㄧㄥˋ ˙ㄗ",
+    "py": "jìng zi",
+    "en": "mirror",
+    "pos": "noun",
+    "mw": [
+      "面"
+    ]
+  },
+  {
+    "w": "盒子",
+    "zy": "ㄏㄜˊ ˙ㄗ",
+    "py": "hé zi",
+    "en": "box (small)",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "袋子",
+    "zy": "ㄉㄞˋ ˙ㄗ",
+    "py": "dài zi",
+    "en": "bag (for carrying things)",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "果汁",
+    "zy": "ㄍㄨㄛˇ ㄓ",
+    "py": "guǒ zhī",
+    "en": "fruit juice",
+    "pos": "noun",
+    "mw": [
+      "杯",
+      "瓶"
+    ]
+  },
+  {
+    "w": "香蕉",
+    "zy": "ㄒㄧㄤ ㄐㄧㄠ",
+    "py": "xiāng jiāo",
+    "en": "banana",
+    "pos": "noun",
+    "mw": [
+      "根"
+    ]
+  },
+  {
+    "w": "捷運站",
+    "zy": "ㄐㄧㄝˊ ㄩㄣˋ ㄓㄢˋ",
+    "py": "jié yùn zhàn",
+    "en": "metro station",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "座"
+    ]
+  },
+  {
+    "w": "機場",
+    "zy": "ㄐㄧ ㄔㄤˇ",
+    "py": "jī chǎng",
+    "en": "airport",
+    "pos": "noun",
+    "mw": [
+      "座",
+      "個"
+    ]
+  },
+  {
+    "w": "路口",
+    "zy": "ㄌㄨˋ ㄎㄡˇ",
+    "py": "lù kǒu",
+    "en": "intersection",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "超市",
+    "zy": "ㄔㄠ ㄕˋ",
+    "py": "chāo shì",
+    "en": "supermarket",
+    "pos": "noun",
+    "mw": [
+      "家",
+      "間"
+    ]
+  },
+  {
+    "w": "刮風",
+    "zy": "ㄍㄨㄚ ㄈㄥ",
+    "py": "guā fēng",
+    "en": "to be windy",
+    "pos": "verb"
+  },
+  {
+    "w": "搬",
+    "zy": "ㄅㄢ",
+    "py": "bān",
+    "en": "to move (something heavy)",
+    "pos": "verb"
+  },
+  {
+    "w": "拍照",
+    "zy": "ㄆㄞ ㄓㄠˋ",
+    "py": "pāi zhào",
+    "en": "to take photos",
+    "pos": "verb"
+  },
+  {
+    "w": "上學",
+    "zy": "ㄕㄤˋ ㄒㄩㄝˊ",
+    "py": "shàng xué",
+    "en": "to go to school",
+    "pos": "verb"
+  },
+  {
+    "w": "上網",
+    "zy": "ㄕㄤˋ ㄨㄤˇ",
+    "py": "shàng wǎng",
+    "en": "to go online",
+    "pos": "verb"
+  },
+  {
+    "w": "回來",
+    "zy": "ㄏㄨㄟˊ ㄌㄞˊ",
+    "py": "huí lái",
+    "en": "to come back",
+    "pos": "verb"
+  },
+  {
+    "w": "感冒",
+    "zy": "ㄍㄢˇ ㄇㄠˋ",
+    "py": "gǎn mào",
+    "en": "to have a cold",
+    "pos": "verb"
+  },
+  {
+    "w": "希望",
+    "zy": "ㄒㄧ ㄨㄤˋ",
+    "py": "xī wàng",
+    "en": "to hope; a hope",
+    "pos": "verb"
+  }
+]

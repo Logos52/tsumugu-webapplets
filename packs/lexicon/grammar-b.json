@@ -1,0 +1,135 @@
+[
+  {
+    "w": "慢慢",
+    "zy": "ㄇㄢˋ ㄇㄢˋ",
+    "py": "màn màn",
+    "en": "slowly",
+    "pos": "adverb"
+  },
+  {
+    "w": "一邊",
+    "zy": "ㄧ ㄅㄧㄢ",
+    "py": "yī biān",
+    "en": "at the same time (before each verb)",
+    "pos": "adverb"
+  },
+  {
+    "w": "唱",
+    "zy": "ㄔㄤˋ",
+    "py": "chàng",
+    "en": "to sing",
+    "pos": "verb"
+  },
+  {
+    "w": "清楚",
+    "zy": "ㄑㄧㄥ ㄔㄨˇ",
+    "py": "qīng chǔ",
+    "en": "clear, easy to see or hear",
+    "pos": "adjective"
+  },
+  {
+    "w": "動",
+    "zy": "ㄉㄨㄥˋ",
+    "py": "dòng",
+    "en": "to move",
+    "pos": "verb"
+  },
+  {
+    "w": "出來",
+    "zy": "ㄔㄨ ㄌㄞˊ",
+    "py": "chū lái",
+    "en": "to come out",
+    "pos": "verb"
+  },
+  {
+    "w": "過來",
+    "zy": "ㄍㄨㄛˋ ㄌㄞˊ",
+    "py": "guò lái",
+    "en": "to come over here",
+    "pos": "verb"
+  },
+  {
+    "w": "上去",
+    "zy": "ㄕㄤˋ ㄑㄩˋ",
+    "py": "shàng qù",
+    "en": "to go up",
+    "pos": "verb"
+  },
+  {
+    "w": "下來",
+    "zy": "ㄒㄧㄚˋ ㄌㄞˊ",
+    "py": "xià lái",
+    "en": "to come down",
+    "pos": "verb"
+  },
+  {
+    "w": "牠",
+    "zy": "ㄊㄚ",
+    "py": "tā",
+    "en": "it (an animal)",
+    "pos": "pronoun"
+  },
+  {
+    "w": "鍋",
+    "zy": "ㄍㄨㄛ",
+    "py": "guō",
+    "en": "pot of",
+    "pos": "measure"
+  },
+  {
+    "w": "還有",
+    "zy": "ㄏㄞˊ ㄧㄡˇ",
+    "py": "hái yǒu",
+    "en": "and also; there is still",
+    "pos": "connector"
+  },
+  {
+    "w": "不過",
+    "zy": "ㄅㄨˋ ㄍㄨㄛˋ",
+    "py": "bù guò",
+    "en": "but, however",
+    "pos": "connector"
+  },
+  {
+    "w": "些",
+    "zy": "ㄒㄧㄝ",
+    "py": "xiē",
+    "en": "some, a few",
+    "pos": "measure"
+  },
+  {
+    "w": "盒",
+    "zy": "ㄏㄜˊ",
+    "py": "hé",
+    "en": "box of",
+    "pos": "measure"
+  },
+  {
+    "w": "但",
+    "zy": "ㄉㄢˋ",
+    "py": "dàn",
+    "en": "but",
+    "pos": "connector"
+  },
+  {
+    "w": "以及",
+    "zy": "ㄧˇ ㄐㄧˊ",
+    "py": "yǐ jí",
+    "en": "and, as well as",
+    "pos": "connector"
+  },
+  {
+    "w": "蠻",
+    "zy": "ㄇㄢˊ",
+    "py": "mán",
+    "en": "quite, rather",
+    "pos": "adverb"
+  },
+  {
+    "w": "邊",
+    "zy": "ㄅㄧㄢ",
+    "py": "biān",
+    "en": "side; while (before each verb)",
+    "pos": "adverb"
+  }
+]

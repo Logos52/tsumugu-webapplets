@@ -1,0 +1,70 @@
+//! Times as milliseconds since 1970, and as ISO text.
+
+/// `2026-12-17T08:30:00.000Z`
+pub fn iso(ms: f64) -> String {
+    let ms = ms.max(0.0) as i64;
+    let (days, rest) = (ms.div_euclid(86_400_000), ms.rem_euclid(86_400_000));
+    let (y, m, d) = civil(days);
+    let s = rest / 1000;
+    format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}.{:03}Z", s / 3600, s / 60 % 60, s % 60, rest % 1000)
+}
+
+/// Reads what [`iso`] writes. `None` for anything else.
+pub fn from_iso(s: &str) -> Option<f64> {
+    let n = |a: usize, b: usize| s.get(a..b)?.parse::<i64>().ok();
+    let b = s.as_bytes();
+    if b.len() < 20 || b[4] != b'-' || b[10] != b'T' || !s.ends_with('Z') {
+        return None;
+    }
+    let ms = if b[19] == b'.' { n(20, 23)? } else { 0 };
+    let days = days(n(0, 4)?, n(5, 7)?, n(8, 10)?);
+    Some((((days * 24 + n(11, 13)?) * 60 + n(14, 16)?) * 60 + n(17, 19)?) as f64 * 1000.0 + ms as f64)
+}
+
+/// Whole days since 1970 at the given offset from UTC in minutes. Two times on the same
+/// local day give the same number.
+pub fn day(ms: f64, offset_min: f64) -> i64 {
+    ((ms + offset_min * 60_000.0) / 86_400_000.0).floor() as i64
+}
+
+/// Days to year, month, day. Howard Hinnant's public-domain `civil_from_days`.
+fn civil(z: i64) -> (i64, i64, i64) {
+    let z = z + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    (yoe + era * 400 + i64::from(m <= 2), m, d)
+}
+
+fn days(y: i64, m: i64, d: i64) -> i64 {
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = y.div_euclid(400);
+    let yoe = y.rem_euclid(400);
+    let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + d - 1;
+    era * 146_097 + yoe * 365 + yoe / 4 - yoe / 100 + doy - 719_468
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn iso_round_trip() {
+        assert_eq!(iso(0.0), "1970-01-01T00:00:00.000Z");
+        assert_eq!(iso(951_782_400_000.0), "2000-02-29T00:00:00.000Z");
+        for ms in [1.0, 1_797_494_400_123.0, 4_102_444_799_999.0] {
+            assert_eq!(from_iso(&iso(ms)), Some(ms));
+        }
+        assert_eq!(from_iso("yesterday"), None);
+    }
+
+    #[test]
+    fn local_day() {
+        let t = from_iso("2026-12-17T17:30:00.000Z").unwrap();
+        assert_eq!(day(t, 0.0) + 1, day(t, 480.0));
+    }
+}

@@ -1,0 +1,97 @@
+[
+  {
+    "w": "那麼",
+    "zy": "ㄋㄚˋ ˙ㄇㄜ",
+    "py": "nà me",
+    "en": "so, to that degree; in that case",
+    "pos": "adverb"
+  },
+  {
+    "w": "公分",
+    "zy": "ㄍㄨㄥ ㄈㄣ",
+    "py": "gōng fēn",
+    "en": "centimeter",
+    "pos": "measure"
+  },
+  {
+    "w": "咬",
+    "zy": "ㄧㄠˇ",
+    "py": "yǎo",
+    "en": "to bite",
+    "pos": "verb"
+  },
+  {
+    "w": "偷",
+    "zy": "ㄊㄡ",
+    "py": "tōu",
+    "en": "to steal",
+    "pos": "verb"
+  },
+  {
+    "w": "夏天",
+    "zy": "ㄒㄧㄚˋ ㄊㄧㄢ",
+    "py": "xià tiān",
+    "en": "summer",
+    "pos": "time"
+  },
+  {
+    "w": "上次",
+    "zy": "ㄕㄤˋ ㄘˋ",
+    "py": "shàng cì",
+    "en": "last time",
+    "pos": "time"
+  },
+  {
+    "w": "高高興興",
+    "zy": "ㄍㄠ ㄍㄠ ㄒㄧㄥˋ ㄒㄧㄥˋ",
+    "py": "gāo gāo xìng xìng",
+    "en": "in a happy way",
+    "pos": "adverb"
+  },
+  {
+    "w": "慢慢",
+    "zy": "ㄇㄢˋ ㄇㄢˋ",
+    "py": "màn màn",
+    "en": "slowly",
+    "pos": "adverb"
+  },
+  {
+    "w": "樓",
+    "zy": "ㄌㄡˊ",
+    "py": "lóu",
+    "en": "floor, story; tall building",
+    "pos": "noun"
+  },
+  {
+    "w": "菜單",
+    "zy": "ㄘㄞˋ ㄉㄢ",
+    "py": "cài dān",
+    "en": "menu",
+    "pos": "noun",
+    "mw": [
+      "份",
+      "張"
+    ]
+  },
+  {
+    "w": "關門",
+    "zy": "ㄍㄨㄢ ㄇㄣˊ",
+    "py": "guān mén",
+    "en": "to close the door; to close for the day",
+    "pos": "verb"
+  },
+  {
+    "w": "小聲",
+    "zy": "ㄒㄧㄠˇ ㄕㄥ",
+    "py": "xiǎo shēng",
+    "en": "quiet, in a low voice",
+    "pos": "adjective"
+  },
+  {
+    "w": "十一",
+    "zy": "ㄕˊ ㄧ",
+    "py": "shí yī",
+    "en": "eleven",
+    "pos": "number"
+  }
+]

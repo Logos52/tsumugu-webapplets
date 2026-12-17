@@ -1,0 +1,1794 @@
+{
+  "version": 1,
+  "minimal": [
+    {
+      "id": "mai3-mai4",
+      "contrast": "tone",
+      "a": {
+        "w": "買",
+        "zy": "ㄇㄞˇ",
+        "py": "mǎi",
+        "en": "to buy",
+        "pos": "verb"
+      },
+      "b": {
+        "w": "賣",
+        "zy": "ㄇㄞˋ",
+        "py": "mài",
+        "en": "to sell",
+        "pos": "verb"
+      }
+    },
+    {
+      "id": "tang1-tang2",
+      "contrast": "tone",
+      "a": {
+        "w": "湯",
+        "zy": "ㄊㄤ",
+        "py": "tāng",
+        "en": "soup",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "糖",
+        "zy": "ㄊㄤˊ",
+        "py": "táng",
+        "en": "sugar; candy",
+        "pos": "noun"
+      }
+    },
+    {
+      "id": "shu1-shu4",
+      "contrast": "tone",
+      "a": {
+        "w": "書",
+        "zy": "ㄕㄨ",
+        "py": "shū",
+        "en": "book",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "樹",
+        "zy": "ㄕㄨˋ",
+        "py": "shù",
+        "en": "tree",
+        "pos": "noun"
+      }
+    },
+    {
+      "id": "hua1-hua4",
+      "contrast": "tone",
+      "a": {
+        "w": "花",
+        "zy": "ㄏㄨㄚ",
+        "py": "huā",
+        "en": "flower",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "話",
+        "zy": "ㄏㄨㄚˋ",
+        "py": "huà",
+        "en": "spoken words",
+        "pos": "noun"
+      }
+    },
+    {
+      "id": "yu2-yu3",
+      "contrast": "tone",
+      "a": {
+        "w": "魚",
+        "zy": "ㄩˊ",
+        "py": "yú",
+        "en": "fish",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "雨",
+        "zy": "ㄩˇ",
+        "py": "yǔ",
+        "en": "rain",
+        "pos": "noun"
+      }
+    },
+    {
+      "id": "beizi15-beizi45",
+      "contrast": "tone",
+      "a": {
+        "w": "杯子",
+        "zy": "ㄅㄟ ˙ㄗ",
+        "py": "bēi zi",
+        "en": "cup; glass",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "被子",
+        "zy": "ㄅㄟˋ ˙ㄗ",
+        "py": "bèi zi",
+        "en": "quilt, bed cover",
+        "pos": "noun"
+      }
+    },
+    {
+      "id": "yanjing31-yanjing34",
+      "contrast": "tone",
+      "a": {
+        "w": "眼睛",
+        "zy": "ㄧㄢˇ ㄐㄧㄥ",
+        "py": "yǎn jīng",
+        "en": "eye",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "眼鏡",
+        "zy": "ㄧㄢˇ ㄐㄧㄥˋ",
+        "py": "yǎn jìng",
+        "en": "eyeglasses",
+        "pos": "noun"
+      }
+    },
+    {
+      "id": "shuijiao33-shuijiao44",
+      "contrast": "tone",
+      "a": {
+        "w": "水餃",
+        "zy": "ㄕㄨㄟˇ ㄐㄧㄠˇ",
+        "py": "shuǐ jiǎo",
+        "en": "boiled dumplings",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "睡覺",
+        "zy": "ㄕㄨㄟˋ ㄐㄧㄠˋ",
+        "py": "shuì jiào",
+        "en": "to sleep",
+        "pos": "verb"
+      },
+      "note": "Both syllables of 水餃 have tone 3, so the first one is spoken as tone 2. Both syllables of 睡覺 have tone 4."
+    },
+    {
+      "id": "wen2-wen4",
+      "contrast": "tone",
+      "a": {
+        "w": "聞",
+        "zy": "ㄨㄣˊ",
+        "py": "wén",
+        "en": "to smell (something)",
+        "pos": "verb"
+      },
+      "b": {
+        "w": "問",
+        "zy": "ㄨㄣˋ",
+        "py": "wèn",
+        "en": "to ask (a question)",
+        "pos": "verb"
+      }
+    },
+    {
+      "id": "nali33-nali43",
+      "contrast": "tone",
+      "a": {
+        "w": "哪裡",
+        "zy": "ㄋㄚˇ ㄌㄧˇ",
+        "py": "nǎ lǐ",
+        "en": "where",
+        "pos": "question"
+      },
+      "b": {
+        "w": "那裡",
+        "zy": "ㄋㄚˋ ㄌㄧˇ",
+        "py": "nà lǐ",
+        "en": "there",
+        "pos": "place"
+      },
+      "note": "Both syllables of 哪裡 have tone 3, so the first one is spoken as tone 2. The first syllable of 那裡 is tone 4."
+    },
+    {
+      "id": "jiaoshi41-jiaoshi44",
+      "contrast": "tone",
+      "a": {
+        "w": "教師",
+        "zy": "ㄐㄧㄠˋ ㄕ",
+        "py": "jiào shī",
+        "en": "teacher (formal)",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "教室",
+        "zy": "ㄐㄧㄠˋ ㄕˋ",
+        "py": "jiào shì",
+        "en": "classroom",
+        "pos": "noun"
+      }
+    },
+    {
+      "id": "deng1-deng3",
+      "contrast": "tone",
+      "a": {
+        "w": "燈",
+        "zy": "ㄉㄥ",
+        "py": "dēng",
+        "en": "lamp; light",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "等",
+        "zy": "ㄉㄥˇ",
+        "py": "děng",
+        "en": "to wait",
+        "pos": "verb"
+      }
+    },
+    {
+      "id": "zhao3-zao3",
+      "contrast": "zh / z",
+      "a": {
+        "w": "找",
+        "zy": "ㄓㄠˇ",
+        "py": "zhǎo",
+        "en": "to look for",
+        "pos": "verb"
+      },
+      "b": {
+        "w": "早",
+        "zy": "ㄗㄠˇ",
+        "py": "zǎo",
+        "en": "early",
+        "pos": "adjective"
+      },
+      "note": "Many speakers in Taiwan merge zh and z in everyday speech, so 找 and 早 can sound the same."
+    },
+    {
+      "id": "zhan4-zan4",
+      "contrast": "zh / z",
+      "a": {
+        "w": "站",
+        "zy": "ㄓㄢˋ",
+        "py": "zhàn",
+        "en": "to stand; station, stop",
+        "pos": "verb"
+      },
+      "b": {
+        "w": "讚",
+        "zy": "ㄗㄢˋ",
+        "py": "zàn",
+        "en": "great; a like (online)",
+        "pos": "adjective"
+      },
+      "note": "Many speakers in Taiwan merge zh and z in everyday speech, so 站 and 讚 can sound the same."
+    },
+    {
+      "id": "zhu1-zu1",
+      "contrast": "zh / z",
+      "a": {
+        "w": "豬",
+        "zy": "ㄓㄨ",
+        "py": "zhū",
+        "en": "pig",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "租",
+        "zy": "ㄗㄨ",
+        "py": "zū",
+        "en": "to rent",
+        "pos": "verb"
+      },
+      "note": "Many speakers in Taiwan merge zh and z in everyday speech, so 豬 and 租 can sound the same."
+    },
+    {
+      "id": "zhang1-zang1",
+      "contrast": "zh / z",
+      "a": {
+        "w": "張",
+        "zy": "ㄓㄤ",
+        "py": "zhāng",
+        "en": "for flat things",
+        "pos": "measure"
+      },
+      "b": {
+        "w": "髒",
+        "zy": "ㄗㄤ",
+        "py": "zāng",
+        "en": "dirty",
+        "pos": "adjective"
+      },
+      "note": "Many speakers in Taiwan merge zh and z in everyday speech, so 張 and 髒 can sound the same."
+    },
+    {
+      "id": "zhu3-zu3",
+      "contrast": "zh / z",
+      "a": {
+        "w": "煮",
+        "zy": "ㄓㄨˇ",
+        "py": "zhǔ",
+        "en": "to cook in water, boil",
+        "pos": "verb"
+      },
+      "b": {
+        "w": "組",
+        "zy": "ㄗㄨˇ",
+        "py": "zǔ",
+        "en": "set of; group of",
+        "pos": "measure"
+      },
+      "note": "Many speakers in Taiwan merge zh and z in everyday speech, so 煮 and 組 can sound the same."
+    },
+    {
+      "id": "chu1-cu1",
+      "contrast": "ch / c",
+      "a": {
+        "w": "出",
+        "zy": "ㄔㄨ",
+        "py": "chū",
+        "en": "to go out",
+        "pos": "verb"
+      },
+      "b": {
+        "w": "粗",
+        "zy": "ㄘㄨ",
+        "py": "cū",
+        "en": "thick (around); rough",
+        "pos": "adjective"
+      },
+      "note": "Many speakers in Taiwan merge ch and c in everyday speech, so 出 and 粗 can sound the same."
+    },
+    {
+      "id": "chao3-cao3",
+      "contrast": "ch / c",
+      "a": {
+        "w": "炒",
+        "zy": "ㄔㄠˇ",
+        "py": "chǎo",
+        "en": "to stir-fry",
+        "pos": "verb"
+      },
+      "b": {
+        "w": "草",
+        "zy": "ㄘㄠˇ",
+        "py": "cǎo",
+        "en": "grass",
+        "pos": "noun"
+      },
+      "note": "Many speakers in Taiwan merge ch and c in everyday speech, so 炒 and 草 can sound the same."
+    },
+    {
+      "id": "cha1-ca1",
+      "contrast": "ch / c",
+      "a": {
+        "w": "插",
+        "zy": "ㄔㄚ",
+        "py": "chā",
+        "en": "to stick in, insert",
+        "pos": "verb"
+      },
+      "b": {
+        "w": "擦",
+        "zy": "ㄘㄚ",
+        "py": "cā",
+        "en": "to wipe",
+        "pos": "verb"
+      },
+      "note": "Many speakers in Taiwan merge ch and c in everyday speech, so 插 and 擦 can sound the same."
+    },
+    {
+      "id": "chong2-cong2",
+      "contrast": "ch / c",
+      "a": {
+        "w": "蟲",
+        "zy": "ㄔㄨㄥˊ",
+        "py": "chóng",
+        "en": "insect, worm",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "從",
+        "zy": "ㄘㄨㄥˊ",
+        "py": "cóng",
+        "en": "from",
+        "pos": "marker"
+      },
+      "note": "Many speakers in Taiwan merge ch and c in everyday speech, so 蟲 and 從 can sound the same."
+    },
+    {
+      "id": "shi2-si4",
+      "contrast": "sh / s",
+      "a": {
+        "w": "十",
+        "zy": "ㄕˊ",
+        "py": "shí",
+        "en": "ten",
+        "pos": "number"
+      },
+      "b": {
+        "w": "四",
+        "zy": "ㄙˋ",
+        "py": "sì",
+        "en": "four",
+        "pos": "number"
+      },
+      "note": "Many speakers in Taiwan merge sh and s in everyday speech. 十 and 四 also differ in tone: 十 has tone 2 and 四 has tone 4. The tone still tells them apart."
+    },
+    {
+      "id": "shan1-san1",
+      "contrast": "sh / s",
+      "a": {
+        "w": "山",
+        "zy": "ㄕㄢ",
+        "py": "shān",
+        "en": "mountain",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "三",
+        "zy": "ㄙㄢ",
+        "py": "sān",
+        "en": "three",
+        "pos": "number"
+      },
+      "note": "Many speakers in Taiwan merge sh and s in everyday speech, so 山 and 三 can sound the same."
+    },
+    {
+      "id": "shao3-sao3",
+      "contrast": "sh / s",
+      "a": {
+        "w": "少",
+        "zy": "ㄕㄠˇ",
+        "py": "shǎo",
+        "en": "few, little",
+        "pos": "adjective"
+      },
+      "b": {
+        "w": "掃",
+        "zy": "ㄙㄠˇ",
+        "py": "sǎo",
+        "en": "to sweep",
+        "pos": "verb"
+      },
+      "note": "Many speakers in Taiwan merge sh and s in everyday speech, so 少 and 掃 can sound the same."
+    },
+    {
+      "id": "shui4-sui4",
+      "contrast": "sh / s",
+      "a": {
+        "w": "睡",
+        "zy": "ㄕㄨㄟˋ",
+        "py": "shuì",
+        "en": "to sleep (short form)",
+        "pos": "verb"
+      },
+      "b": {
+        "w": "歲",
+        "zy": "ㄙㄨㄟˋ",
+        "py": "suì",
+        "en": "years old",
+        "pos": "measure"
+      },
+      "note": "Many speakers in Taiwan merge sh and s in everyday speech, so 睡 and 歲 can sound the same."
+    },
+    {
+      "id": "shi4-si4",
+      "contrast": "sh / s",
+      "a": {
+        "w": "事",
+        "zy": "ㄕˋ",
+        "py": "shì",
+        "en": "matter; thing to do",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "四",
+        "zy": "ㄙˋ",
+        "py": "sì",
+        "en": "four",
+        "pos": "number"
+      },
+      "note": "Many speakers in Taiwan merge sh and s in everyday speech, so 事 and 四 can sound the same."
+    },
+    {
+      "id": "shu4-su4",
+      "contrast": "sh / s",
+      "a": {
+        "w": "樹",
+        "zy": "ㄕㄨˋ",
+        "py": "shù",
+        "en": "tree",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "素",
+        "zy": "ㄙㄨˋ",
+        "py": "sù",
+        "en": "without meat (food)",
+        "pos": "adjective"
+      },
+      "note": "Many speakers in Taiwan merge sh and s in everyday speech, so 樹 and 素 can sound the same."
+    },
+    {
+      "id": "nan2-lan2",
+      "contrast": "n / l",
+      "a": {
+        "w": "男",
+        "zy": "ㄋㄢˊ",
+        "py": "nán",
+        "en": "male",
+        "pos": "adjective"
+      },
+      "b": {
+        "w": "藍",
+        "zy": "ㄌㄢˊ",
+        "py": "lán",
+        "en": "blue (short form)",
+        "pos": "adjective"
+      }
+    },
+    {
+      "id": "niu2-liu2",
+      "contrast": "n / l",
+      "a": {
+        "w": "牛",
+        "zy": "ㄋㄧㄡˊ",
+        "py": "niú",
+        "en": "cow, cattle",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "流",
+        "zy": "ㄌㄧㄡˊ",
+        "py": "liú",
+        "en": "to flow",
+        "pos": "verb"
+      }
+    },
+    {
+      "id": "na4-la4",
+      "contrast": "n / l",
+      "a": {
+        "w": "那",
+        "zy": "ㄋㄚˋ",
+        "py": "nà",
+        "en": "that",
+        "pos": "pronoun"
+      },
+      "b": {
+        "w": "辣",
+        "zy": "ㄌㄚˋ",
+        "py": "là",
+        "en": "spicy hot",
+        "pos": "adjective"
+      }
+    },
+    {
+      "id": "fan4-han4",
+      "contrast": "f / h",
+      "a": {
+        "w": "飯",
+        "zy": "ㄈㄢˋ",
+        "py": "fàn",
+        "en": "cooked rice; meal",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "汗",
+        "zy": "ㄏㄢˋ",
+        "py": "hàn",
+        "en": "sweat",
+        "pos": "noun"
+      }
+    },
+    {
+      "id": "fu2-hu2",
+      "contrast": "f / h",
+      "a": {
+        "w": "扶",
+        "zy": "ㄈㄨˊ",
+        "py": "fú",
+        "en": "to hold up, steady by hand",
+        "pos": "verb"
+      },
+      "b": {
+        "w": "湖",
+        "zy": "ㄏㄨˊ",
+        "py": "hú",
+        "en": "lake",
+        "pos": "noun"
+      }
+    },
+    {
+      "id": "fan4-fang4",
+      "contrast": "-n / -ng",
+      "a": {
+        "w": "飯",
+        "zy": "ㄈㄢˋ",
+        "py": "fàn",
+        "en": "cooked rice; meal",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "放",
+        "zy": "ㄈㄤˋ",
+        "py": "fàng",
+        "en": "to put, to place",
+        "pos": "verb"
+      }
+    },
+    {
+      "id": "chuan2-chuang2",
+      "contrast": "-n / -ng",
+      "a": {
+        "w": "船",
+        "zy": "ㄔㄨㄢˊ",
+        "py": "chuán",
+        "en": "boat, ship",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "床",
+        "zy": "ㄔㄨㄤˊ",
+        "py": "chuáng",
+        "en": "bed",
+        "pos": "noun"
+      }
+    },
+    {
+      "id": "xin4-xing4",
+      "contrast": "-n / -ng",
+      "a": {
+        "w": "信",
+        "zy": "ㄒㄧㄣˋ",
+        "py": "xìn",
+        "en": "letter (mail)",
+        "pos": "noun"
+      },
+      "b": {
+        "w": "姓",
+        "zy": "ㄒㄧㄥˋ",
+        "py": "xìng",
+        "en": "family name; be surnamed",
+        "pos": "noun"
+      },
+      "note": "Many speakers in Taiwan say these two endings alike in everyday speech."
+    },
+    {
+      "id": "zhen1-zheng1",
+      "contrast": "-n / -ng",
+      "a": {
+        "w": "真",
+        "zy": "ㄓㄣ",
+        "py": "zhēn",
+        "en": "really",
+        "pos": "adverb"
+      },
+      "b": {
+        "w": "蒸",
+        "zy": "ㄓㄥ",
+        "py": "zhēng",
+        "en": "to steam (food)",
+        "pos": "verb"
+      },
+      "note": "Many speakers in Taiwan say these two endings alike in everyday speech."
+    }
+  ],
+  "pairs": [
+    {
+      "w": "今天",
+      "zy": "ㄐㄧㄣ ㄊㄧㄢ",
+      "py": "jīn tiān",
+      "en": "today",
+      "citation": [
+        1,
+        1
+      ],
+      "spoken": [
+        1,
+        1
+      ]
+    },
+    {
+      "w": "飛機",
+      "zy": "ㄈㄟ ㄐㄧ",
+      "py": "fēi jī",
+      "en": "airplane",
+      "citation": [
+        1,
+        1
+      ],
+      "spoken": [
+        1,
+        1
+      ]
+    },
+    {
+      "w": "咖啡",
+      "zy": "ㄎㄚ ㄈㄟ",
+      "py": "kā fēi",
+      "en": "coffee",
+      "citation": [
+        1,
+        1
+      ],
+      "spoken": [
+        1,
+        1
+      ]
+    },
+    {
+      "w": "一些",
+      "zy": "ㄧ ㄒㄧㄝ",
+      "py": "yī xiē",
+      "en": "some",
+      "citation": [
+        1,
+        1
+      ],
+      "spoken": [
+        4,
+        1
+      ]
+    },
+    {
+      "w": "中文",
+      "zy": "ㄓㄨㄥ ㄨㄣˊ",
+      "py": "zhōng wén",
+      "en": "Chinese language",
+      "citation": [
+        1,
+        2
+      ],
+      "spoken": [
+        1,
+        2
+      ]
+    },
+    {
+      "w": "公園",
+      "zy": "ㄍㄨㄥ ㄩㄢˊ",
+      "py": "gōng yuán",
+      "en": "park",
+      "citation": [
+        1,
+        2
+      ],
+      "spoken": [
+        1,
+        2
+      ]
+    },
+    {
+      "w": "星期",
+      "zy": "ㄒㄧㄥ ㄑㄧˊ",
+      "py": "xīng qí",
+      "en": "week",
+      "citation": [
+        1,
+        2
+      ],
+      "spoken": [
+        1,
+        2
+      ]
+    },
+    {
+      "w": "一直",
+      "zy": "ㄧ ㄓˊ",
+      "py": "yī zhí",
+      "en": "all along; straight",
+      "citation": [
+        1,
+        2
+      ],
+      "spoken": [
+        4,
+        2
+      ]
+    },
+    {
+      "w": "鉛筆",
+      "zy": "ㄑㄧㄢ ㄅㄧˇ",
+      "py": "qiān bǐ",
+      "en": "pencil",
+      "citation": [
+        1,
+        3
+      ],
+      "spoken": [
+        1,
+        3
+      ]
+    },
+    {
+      "w": "中午",
+      "zy": "ㄓㄨㄥ ㄨˇ",
+      "py": "zhōng wǔ",
+      "en": "noon",
+      "citation": [
+        1,
+        3
+      ],
+      "spoken": [
+        1,
+        3
+      ]
+    },
+    {
+      "w": "開始",
+      "zy": "ㄎㄞ ㄕˇ",
+      "py": "kāi shǐ",
+      "en": "to begin",
+      "citation": [
+        1,
+        3
+      ],
+      "spoken": [
+        1,
+        3
+      ]
+    },
+    {
+      "w": "一起",
+      "zy": "ㄧ ㄑㄧˇ",
+      "py": "yī qǐ",
+      "en": "together",
+      "citation": [
+        1,
+        3
+      ],
+      "spoken": [
+        4,
+        3
+      ]
+    },
+    {
+      "w": "車站",
+      "zy": "ㄔㄜ ㄓㄢˋ",
+      "py": "chē zhàn",
+      "en": "station (bus or train)",
+      "citation": [
+        1,
+        4
+      ],
+      "spoken": [
+        1,
+        4
+      ]
+    },
+    {
+      "w": "工作",
+      "zy": "ㄍㄨㄥ ㄗㄨㄛˋ",
+      "py": "gōng zuò",
+      "en": "job; to work",
+      "citation": [
+        1,
+        4
+      ],
+      "spoken": [
+        1,
+        4
+      ]
+    },
+    {
+      "w": "商店",
+      "zy": "ㄕㄤ ㄉㄧㄢˋ",
+      "py": "shāng diàn",
+      "en": "shop, store",
+      "citation": [
+        1,
+        4
+      ],
+      "spoken": [
+        1,
+        4
+      ]
+    },
+    {
+      "w": "一定",
+      "zy": "ㄧ ㄉㄧㄥˋ",
+      "py": "yī dìng",
+      "en": "definitely",
+      "citation": [
+        1,
+        4
+      ],
+      "spoken": [
+        2,
+        4
+      ]
+    },
+    {
+      "w": "一樣",
+      "zy": "ㄧ ㄧㄤˋ",
+      "py": "yī yàng",
+      "en": "the same",
+      "citation": [
+        1,
+        4
+      ],
+      "spoken": [
+        2,
+        4
+      ]
+    },
+    {
+      "w": "桌子",
+      "zy": "ㄓㄨㄛ ˙ㄗ",
+      "py": "zhuō zi",
+      "en": "table; desk",
+      "citation": [
+        1,
+        5
+      ],
+      "spoken": [
+        1,
+        5
+      ]
+    },
+    {
+      "w": "東西",
+      "zy": "ㄉㄨㄥ ˙ㄒㄧ",
+      "py": "dōng xi",
+      "en": "thing, object",
+      "citation": [
+        1,
+        5
+      ],
+      "spoken": [
+        1,
+        5
+      ]
+    },
+    {
+      "w": "他們",
+      "zy": "ㄊㄚ ˙ㄇㄣ",
+      "py": "tā men",
+      "en": "they, them",
+      "citation": [
+        1,
+        5
+      ],
+      "spoken": [
+        1,
+        5
+      ]
+    },
+    {
+      "w": "媽媽",
+      "zy": "ㄇㄚ ˙ㄇㄚ",
+      "py": "mā ma",
+      "en": "mom, mother",
+      "citation": [
+        1,
+        5
+      ],
+      "spoken": [
+        1,
+        5
+      ]
+    },
+    {
+      "w": "昨天",
+      "zy": "ㄗㄨㄛˊ ㄊㄧㄢ",
+      "py": "zuó tiān",
+      "en": "yesterday",
+      "citation": [
+        2,
+        1
+      ],
+      "spoken": [
+        2,
+        1
+      ]
+    },
+    {
+      "w": "明天",
+      "zy": "ㄇㄧㄥˊ ㄊㄧㄢ",
+      "py": "míng tiān",
+      "en": "tomorrow",
+      "citation": [
+        2,
+        1
+      ],
+      "spoken": [
+        2,
+        1
+      ]
+    },
+    {
+      "w": "房間",
+      "zy": "ㄈㄤˊ ㄐㄧㄢ",
+      "py": "fáng jiān",
+      "en": "room",
+      "citation": [
+        2,
+        1
+      ],
+      "spoken": [
+        2,
+        1
+      ]
+    },
+    {
+      "w": "時間",
+      "zy": "ㄕˊ ㄐㄧㄢ",
+      "py": "shí jiān",
+      "en": "time",
+      "citation": [
+        2,
+        1
+      ],
+      "spoken": [
+        2,
+        1
+      ]
+    },
+    {
+      "w": "同學",
+      "zy": "ㄊㄨㄥˊ ㄒㄩㄝˊ",
+      "py": "tóng xué",
+      "en": "classmate",
+      "citation": [
+        2,
+        2
+      ],
+      "spoken": [
+        2,
+        2
+      ]
+    },
+    {
+      "w": "學習",
+      "zy": "ㄒㄩㄝˊ ㄒㄧˊ",
+      "py": "xué xí",
+      "en": "to study, learn (formal)",
+      "citation": [
+        2,
+        2
+      ],
+      "spoken": [
+        2,
+        2
+      ]
+    },
+    {
+      "w": "回答",
+      "zy": "ㄏㄨㄟˊ ㄉㄚˊ",
+      "py": "huí dá",
+      "en": "to answer",
+      "citation": [
+        2,
+        2
+      ],
+      "spoken": [
+        2,
+        2
+      ]
+    },
+    {
+      "w": "牛奶",
+      "zy": "ㄋㄧㄡˊ ㄋㄞˇ",
+      "py": "niú nǎi",
+      "en": "milk",
+      "citation": [
+        2,
+        3
+      ],
+      "spoken": [
+        2,
+        3
+      ]
+    },
+    {
+      "w": "蘋果",
+      "zy": "ㄆㄧㄥˊ ㄍㄨㄛˇ",
+      "py": "píng guǒ",
+      "en": "apple",
+      "citation": [
+        2,
+        3
+      ],
+      "spoken": [
+        2,
+        3
+      ]
+    },
+    {
+      "w": "朋友",
+      "zy": "ㄆㄥˊ ㄧㄡˇ",
+      "py": "péng yǒu",
+      "en": "friend",
+      "citation": [
+        2,
+        3
+      ],
+      "spoken": [
+        2,
+        3
+      ]
+    },
+    {
+      "w": "游泳",
+      "zy": "ㄧㄡˊ ㄩㄥˇ",
+      "py": "yóu yǒng",
+      "en": "to swim",
+      "citation": [
+        2,
+        3
+      ],
+      "spoken": [
+        2,
+        3
+      ]
+    },
+    {
+      "w": "學校",
+      "zy": "ㄒㄩㄝˊ ㄒㄧㄠˋ",
+      "py": "xué xiào",
+      "en": "school",
+      "citation": [
+        2,
+        4
+      ],
+      "spoken": [
+        2,
+        4
+      ]
+    },
+    {
+      "w": "遲到",
+      "zy": "ㄔˊ ㄉㄠˋ",
+      "py": "chí dào",
+      "en": "to arrive late",
+      "citation": [
+        2,
+        4
+      ],
+      "spoken": [
+        2,
+        4
+      ]
+    },
+    {
+      "w": "容易",
+      "zy": "ㄖㄨㄥˊ ㄧˋ",
+      "py": "róng yì",
+      "en": "easy",
+      "citation": [
+        2,
+        4
+      ],
+      "spoken": [
+        2,
+        4
+      ]
+    },
+    {
+      "w": "房子",
+      "zy": "ㄈㄤˊ ˙ㄗ",
+      "py": "fáng zi",
+      "en": "house (the building)",
+      "citation": [
+        2,
+        5
+      ],
+      "spoken": [
+        2,
+        5
+      ]
+    },
+    {
+      "w": "孩子",
+      "zy": "ㄏㄞˊ ˙ㄗ",
+      "py": "hái zi",
+      "en": "child",
+      "citation": [
+        2,
+        5
+      ],
+      "spoken": [
+        2,
+        5
+      ]
+    },
+    {
+      "w": "什麼",
+      "zy": "ㄕㄣˊ ˙ㄇㄜ",
+      "py": "shén me",
+      "en": "what",
+      "citation": [
+        2,
+        5
+      ],
+      "spoken": [
+        2,
+        5
+      ]
+    },
+    {
+      "w": "覺得",
+      "zy": "ㄐㄩㄝˊ ˙ㄉㄜ",
+      "py": "jué de",
+      "en": "to feel; have an opinion",
+      "citation": [
+        2,
+        5
+      ],
+      "spoken": [
+        2,
+        5
+      ]
+    },
+    {
+      "w": "老師",
+      "zy": "ㄌㄠˇ ㄕ",
+      "py": "lǎo shī",
+      "en": "teacher",
+      "citation": [
+        3,
+        1
+      ],
+      "spoken": [
+        3,
+        1
+      ]
+    },
+    {
+      "w": "火車",
+      "zy": "ㄏㄨㄛˇ ㄔㄜ",
+      "py": "huǒ chē",
+      "en": "train",
+      "citation": [
+        3,
+        1
+      ],
+      "spoken": [
+        3,
+        1
+      ]
+    },
+    {
+      "w": "手機",
+      "zy": "ㄕㄡˇ ㄐㄧ",
+      "py": "shǒu jī",
+      "en": "mobile phone",
+      "citation": [
+        3,
+        1
+      ],
+      "spoken": [
+        3,
+        1
+      ]
+    },
+    {
+      "w": "每天",
+      "zy": "ㄇㄟˇ ㄊㄧㄢ",
+      "py": "měi tiān",
+      "en": "every day",
+      "citation": [
+        3,
+        1
+      ],
+      "spoken": [
+        3,
+        1
+      ]
+    },
+    {
+      "w": "旅行",
+      "zy": "ㄌㄩˇ ㄒㄧㄥˊ",
+      "py": "lǚ xíng",
+      "en": "to travel",
+      "citation": [
+        3,
+        2
+      ],
+      "spoken": [
+        3,
+        2
+      ]
+    },
+    {
+      "w": "起床",
+      "zy": "ㄑㄧˇ ㄔㄨㄤˊ",
+      "py": "qǐ chuáng",
+      "en": "to get out of bed",
+      "citation": [
+        3,
+        2
+      ],
+      "spoken": [
+        3,
+        2
+      ]
+    },
+    {
+      "w": "小時",
+      "zy": "ㄒㄧㄠˇ ㄕˊ",
+      "py": "xiǎo shí",
+      "en": "hour (length of time)",
+      "citation": [
+        3,
+        2
+      ],
+      "spoken": [
+        3,
+        2
+      ]
+    },
+    {
+      "w": "你好",
+      "zy": "ㄋㄧˇ ㄏㄠˇ",
+      "py": "nǐ hǎo",
+      "en": "hello",
+      "citation": [
+        3,
+        3
+      ],
+      "spoken": [
+        2,
+        3
+      ]
+    },
+    {
+      "w": "水果",
+      "zy": "ㄕㄨㄟˇ ㄍㄨㄛˇ",
+      "py": "shuǐ guǒ",
+      "en": "fruit",
+      "citation": [
+        3,
+        3
+      ],
+      "spoken": [
+        2,
+        3
+      ]
+    },
+    {
+      "w": "可以",
+      "zy": "ㄎㄜˇ ㄧˇ",
+      "py": "kě yǐ",
+      "en": "may, be allowed to; can",
+      "citation": [
+        3,
+        3
+      ],
+      "spoken": [
+        2,
+        3
+      ]
+    },
+    {
+      "w": "雨傘",
+      "zy": "ㄩˇ ㄙㄢˇ",
+      "py": "yǔ sǎn",
+      "en": "umbrella for rain",
+      "citation": [
+        3,
+        3
+      ],
+      "spoken": [
+        2,
+        3
+      ]
+    },
+    {
+      "w": "手錶",
+      "zy": "ㄕㄡˇ ㄅㄧㄠˇ",
+      "py": "shǒu biǎo",
+      "en": "wristwatch",
+      "citation": [
+        3,
+        3
+      ],
+      "spoken": [
+        2,
+        3
+      ]
+    },
+    {
+      "w": "洗澡",
+      "zy": "ㄒㄧˇ ㄗㄠˇ",
+      "py": "xǐ zǎo",
+      "en": "to shower or bathe",
+      "citation": [
+        3,
+        3
+      ],
+      "spoken": [
+        2,
+        3
+      ]
+    },
+    {
+      "w": "早上",
+      "zy": "ㄗㄠˇ ㄕㄤˋ",
+      "py": "zǎo shàng",
+      "en": "morning",
+      "citation": [
+        3,
+        4
+      ],
+      "spoken": [
+        3,
+        4
+      ]
+    },
+    {
+      "w": "馬上",
+      "zy": "ㄇㄚˇ ㄕㄤˋ",
+      "py": "mǎ shàng",
+      "en": "immediately",
+      "citation": [
+        3,
+        4
+      ],
+      "spoken": [
+        3,
+        4
+      ]
+    },
+    {
+      "w": "考試",
+      "zy": "ㄎㄠˇ ㄕˋ",
+      "py": "kǎo shì",
+      "en": "test; to take a test",
+      "citation": [
+        3,
+        4
+      ],
+      "spoken": [
+        3,
+        4
+      ]
+    },
+    {
+      "w": "姐姐",
+      "zy": "ㄐㄧㄝˇ ˙ㄐㄧㄝ",
+      "py": "jiě jie",
+      "en": "older sister",
+      "citation": [
+        3,
+        5
+      ],
+      "spoken": [
+        3,
+        5
+      ]
+    },
+    {
+      "w": "椅子",
+      "zy": "ㄧˇ ˙ㄗ",
+      "py": "yǐ zi",
+      "en": "chair",
+      "citation": [
+        3,
+        5
+      ],
+      "spoken": [
+        3,
+        5
+      ]
+    },
+    {
+      "w": "怎麼",
+      "zy": "ㄗㄣˇ ˙ㄇㄜ",
+      "py": "zěn me",
+      "en": "how; how come",
+      "citation": [
+        3,
+        5
+      ],
+      "spoken": [
+        3,
+        5
+      ]
+    },
+    {
+      "w": "我們",
+      "zy": "ㄨㄛˇ ˙ㄇㄣ",
+      "py": "wǒ men",
+      "en": "we, us",
+      "citation": [
+        3,
+        5
+      ],
+      "spoken": [
+        3,
+        5
+      ]
+    },
+    {
+      "w": "大家",
+      "zy": "ㄉㄚˋ ㄐㄧㄚ",
+      "py": "dà jiā",
+      "en": "everyone",
+      "citation": [
+        4,
+        1
+      ],
+      "spoken": [
+        4,
+        1
+      ]
+    },
+    {
+      "w": "上班",
+      "zy": "ㄕㄤˋ ㄅㄢ",
+      "py": "shàng bān",
+      "en": "to go to work",
+      "citation": [
+        4,
+        1
+      ],
+      "spoken": [
+        4,
+        1
+      ]
+    },
+    {
+      "w": "電梯",
+      "zy": "ㄉㄧㄢˋ ㄊㄧ",
+      "py": "diàn tī",
+      "en": "elevator",
+      "citation": [
+        4,
+        1
+      ],
+      "spoken": [
+        4,
+        1
+      ]
+    },
+    {
+      "w": "上學",
+      "zy": "ㄕㄤˋ ㄒㄩㄝˊ",
+      "py": "shàng xué",
+      "en": "to go to school",
+      "citation": [
+        4,
+        2
+      ],
+      "spoken": [
+        4,
+        2
+      ]
+    },
+    {
+      "w": "大學",
+      "zy": "ㄉㄚˋ ㄒㄩㄝˊ",
+      "py": "dà xué",
+      "en": "university, college",
+      "citation": [
+        4,
+        2
+      ],
+      "spoken": [
+        4,
+        2
+      ]
+    },
+    {
+      "w": "問題",
+      "zy": "ㄨㄣˋ ㄊㄧˊ",
+      "py": "wèn tí",
+      "en": "question; problem",
+      "citation": [
+        4,
+        2
+      ],
+      "spoken": [
+        4,
+        2
+      ]
+    },
+    {
+      "w": "電影",
+      "zy": "ㄉㄧㄢˋ ㄧㄥˇ",
+      "py": "diàn yǐng",
+      "en": "movie",
+      "citation": [
+        4,
+        3
+      ],
+      "spoken": [
+        4,
+        3
+      ]
+    },
+    {
+      "w": "下午",
+      "zy": "ㄒㄧㄚˋ ㄨˇ",
+      "py": "xià wǔ",
+      "en": "afternoon",
+      "citation": [
+        4,
+        3
+      ],
+      "spoken": [
+        4,
+        3
+      ]
+    },
+    {
+      "w": "上網",
+      "zy": "ㄕㄤˋ ㄨㄤˇ",
+      "py": "shàng wǎng",
+      "en": "to go online",
+      "citation": [
+        4,
+        3
+      ],
+      "spoken": [
+        4,
+        3
+      ]
+    },
+    {
+      "w": "電視",
+      "zy": "ㄉㄧㄢˋ ㄕˋ",
+      "py": "diàn shì",
+      "en": "television",
+      "citation": [
+        4,
+        4
+      ],
+      "spoken": [
+        4,
+        4
+      ]
+    },
+    {
+      "w": "再見",
+      "zy": "ㄗㄞˋ ㄐㄧㄢˋ",
+      "py": "zài jiàn",
+      "en": "goodbye",
+      "citation": [
+        4,
+        4
+      ],
+      "spoken": [
+        4,
+        4
+      ]
+    },
+    {
+      "w": "現在",
+      "zy": "ㄒㄧㄢˋ ㄗㄞˋ",
+      "py": "xiàn zài",
+      "en": "now",
+      "citation": [
+        4,
+        4
+      ],
+      "spoken": [
+        4,
+        4
+      ]
+    },
+    {
+      "w": "不要",
+      "zy": "ㄅㄨˋ ㄧㄠˋ",
+      "py": "bù yào",
+      "en": "do not want; do not",
+      "citation": [
+        4,
+        4
+      ],
+      "spoken": [
+        2,
+        4
+      ]
+    },
+    {
+      "w": "不會",
+      "zy": "ㄅㄨˋ ㄏㄨㄟˋ",
+      "py": "bù huì",
+      "en": "cannot; will not",
+      "citation": [
+        4,
+        4
+      ],
+      "spoken": [
+        2,
+        4
+      ]
+    },
+    {
+      "w": "不對",
+      "zy": "ㄅㄨˋ ㄉㄨㄟˋ",
+      "py": "bù duì",
+      "en": "not right, incorrect",
+      "citation": [
+        4,
+        4
+      ],
+      "spoken": [
+        2,
+        4
+      ]
+    },
+    {
+      "w": "不用",
+      "zy": "ㄅㄨˋ ㄩㄥˋ",
+      "py": "bù yòng",
+      "en": "no need to",
+      "citation": [
+        4,
+        4
+      ],
+      "spoken": [
+        2,
+        4
+      ]
+    },
+    {
+      "w": "不是",
+      "zy": "ㄅㄨˋ ㄕˋ",
+      "py": "bù shì",
+      "en": "is not, are not",
+      "citation": [
+        4,
+        4
+      ],
+      "spoken": [
+        2,
+        4
+      ]
+    },
+    {
+      "w": "爸爸",
+      "zy": "ㄅㄚˋ ˙ㄅㄚ",
+      "py": "bà ba",
+      "en": "dad, father",
+      "citation": [
+        4,
+        5
+      ],
+      "spoken": [
+        4,
+        5
+      ]
+    },
+    {
+      "w": "謝謝",
+      "zy": "ㄒㄧㄝˋ ˙ㄒㄧㄝ",
+      "py": "xiè xie",
+      "en": "thank you",
+      "citation": [
+        4,
+        5
+      ],
+      "spoken": [
+        4,
+        5
+      ]
+    },
+    {
+      "w": "帽子",
+      "zy": "ㄇㄠˋ ˙ㄗ",
+      "py": "mào zi",
+      "en": "hat, cap",
+      "citation": [
+        4,
+        5
+      ],
+      "spoken": [
+        4,
+        5
+      ]
+    },
+    {
+      "w": "意思",
+      "zy": "ㄧˋ ˙ㄙ",
+      "py": "yì si",
+      "en": "meaning",
+      "citation": [
+        4,
+        5
+      ],
+      "spoken": [
+        4,
+        5
+      ]
+    }
+  ]
+}

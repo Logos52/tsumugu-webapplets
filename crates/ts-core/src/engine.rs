@@ -1,0 +1,438 @@
+//! Runs one applet without a browser: configuration, loading, messages, routing of
+//! events, saving, and the frame around the applet (title bar, settings, dictionary card,
+//! error screen). The browser runtime and the test host both drive this.
+
+use crate::app::*;
+use crate::node::*;
+use crate::rng::Rng;
+use crate::shell::{Shell, ShellMsg};
+use crate::store::{Kv, Store};
+use crate::types::*;
+use serde_json::Value;
+use std::cell::Cell;
+use std::collections::BTreeMap;
+use std::rc::Rc;
+
+/// A message for the applet or for the frame around it.
+#[derive(Clone)]
+pub enum Root<M> {
+    App(M),
+    Shell(ShellMsg),
+}
+
+/// What the platform has to do.
+pub enum Out<M> {
+    Ready,
+    /// `applet:error`
+    Error(Fault),
+    Effect(Effect<M>),
+    /// Load the packs again and start from the beginning.
+    Restart,
+}
+
+pub enum Phase<A> {
+    /// Waiting for a configuration.
+    Idle,
+    Loading,
+    Fail(Fault),
+    Live(Box<A>),
+}
+
+/// A pack to load: its name, and the host's own address or JSON when it gave one.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PackWanted {
+    pub name: String,
+    pub given: Option<PackRef>,
+}
+
+pub struct Engine<A: Applet> {
+    pub phase: Phase<A>,
+    pub shell: Shell,
+    kv: Rc<dyn Kv>,
+    config: Config,
+    env: Option<Rc<Env>>,
+    store: Option<Store>,
+    rng: Rng,
+    ids: Rc<Cell<u32>>,
+    saved: String,
+    pub offset_min: f64,
+    pub still: bool,
+    pub online: bool,
+    pub width: f32,
+}
+
+type R<A> = Root<<A as Applet>::Msg>;
+type Outs<A> = Vec<Out<R<A>>>;
+
+impl<A: Applet> Engine<A> {
+    pub fn new(kv: Rc<dyn Kv>, seed: u64) -> Self {
+        Engine {
+            phase: Phase::Idle,
+            shell: Shell::default(),
+            kv,
+            config: Config::default(),
+            env: None,
+            store: None,
+            rng: Rng::new(seed),
+            ids: Rc::new(Cell::new(0)),
+            saved: String::new(),
+            offset_min: 0.0,
+            still: false,
+            online: true,
+            width: 720.0,
+        }
+    }
+
+    pub fn env(&self) -> Option<&Rc<Env>> {
+        self.env.as_ref()
+    }
+    pub fn store(&self) -> Option<&Store> {
+        self.store.as_ref()
+    }
+    pub fn config(&self) -> &Config {
+        &self.config
+    }
+    pub fn app(&self) -> Option<&A> {
+        match &self.phase {
+            Phase::Live(a) => Some(a),
+            _ => None,
+        }
+    }
+
+    /// Takes the host's configuration and says which packs to load. On a bad
+    /// configuration the applet shows the reason and the list is empty.
+    pub fn configure(&mut self, json: &str) -> (Vec<PackWanted>, Outs<A>) {
+        self.save();
+        match Config::parse(json) {
+            Err(f) => {
+                self.store.get_or_insert_with(|| Store::new(self.kv.clone(), "guest", A::META.slug));
+                (vec![], self.fail(f))
+            }
+            Ok(c) => {
+                self.config = c;
+                (self.load(), vec![])
+            }
+        }
+    }
+
+    /// Starts loading again with the same configuration.
+    pub fn load(&mut self) -> Vec<PackWanted> {
+        self.phase = Phase::Loading;
+        self.env = None;
+        if let Some(s) = self.config.seed {
+            self.rng = Rng::new(s);
+        }
+        let store = Store::new(self.kv.clone(), &self.config.learner_id, A::META.slug);
+        self.shell.begin(&store, &self.config);
+        self.store = Some(store);
+        let mut names: Vec<&str> = vec!["lexicon"];
+        if self.config.vocab.is_none() {
+            names.push("vocab");
+        }
+        for p in A::META.packs {
+            if !names.contains(p) {
+                names.push(p);
+            }
+        }
+        names.into_iter().map(|n| PackWanted { name: n.into(), given: self.config.packs.get(n).cloned() }).collect()
+    }
+
+    /// The packs have arrived, or one could not be loaded.
+    pub fn start(&mut self, packs: Result<BTreeMap<String, Rc<str>>, Fault>, now: f64) -> Outs<A> {
+        let built = packs.and_then(|p| Env::new(A::META, self.config.clone(), p));
+        let env = match built {
+            Ok(e) => Rc::new(e),
+            Err(f) => return self.fail(f),
+        };
+        self.env = Some(env);
+        let saved = self.store.as_ref().and_then(Store::own);
+        self.saved = saved.as_ref().map(Value::to_string).unwrap_or_default();
+        let mut cx = self.cx(now);
+        match A::init(&mut cx, saved) {
+            Ok(a) => {
+                self.phase = Phase::Live(Box::new(a));
+                let mut out = vec![Out::Ready];
+                out.extend(self.finish(cx));
+                out
+            }
+            Err(f) => self.fail(f),
+        }
+    }
+
+    fn fail(&mut self, f: Fault) -> Outs<A> {
+        self.phase = Phase::Fail(f.clone());
+        vec![Out::Error(f)]
+    }
+
+    fn cx(&self, now: f64) -> Cx<A::Msg> {
+        let env = self.env.clone().expect("an applet runs only after its packs are loaded");
+        let store = self.store.clone().expect("the store is made before loading");
+        let mut cx = Cx::new(env, store, now, self.rng.clone(), self.ids.clone());
+        cx.offset_min = self.offset_min;
+        cx.online = self.online;
+        cx.still = self.still;
+        cx.ruby = self.shell.ruby();
+        cx
+    }
+
+    /// Collects what a handler asked for.
+    fn finish(&mut self, mut cx: Cx<A::Msg>) -> Outs<A> {
+        self.rng = cx.rng.clone();
+        let wrap: Rc<dyn Fn(A::Msg) -> R<A>> = Rc::new(Root::App);
+        let mut out = Vec::new();
+        for e in cx.take() {
+            match e {
+                Effect::Fail(f) => out.extend(self.fail(f)),
+                Effect::Report(f) => out.push(Out::Error(f)),
+                Effect::Announce(s) => self.shell.announce(s),
+                Effect::Sfx(_) | Effect::Buzz(_) if !self.shell.prefs.sound => {}
+                Effect::Fx(_) if self.still => {}
+                e => out.push(Out::Effect(e.map(&wrap))),
+            }
+        }
+        out
+    }
+
+    fn with_app(&mut self, now: f64, f: impl FnOnce(&mut A, &mut Cx<A::Msg>)) -> Outs<A> {
+        let Phase::Live(_) = self.phase else { return vec![] };
+        let mut cx = self.cx(now);
+        if let Phase::Live(a) = &mut self.phase {
+            f(a, &mut cx);
+        }
+        self.finish(cx)
+    }
+
+    pub fn send(&mut self, m: R<A>, now: f64) -> Outs<A> {
+        match m {
+            Root::App(m) => self.with_app(now, |a, cx| a.update(m, cx)),
+            Root::Shell(m) => {
+                let Some(store) = self.store.clone() else { return vec![] };
+                let env = self.env.clone();
+                let did = self.shell.update(m, &store, env.as_deref(), now);
+                let mut out: Outs<A> = did.effects.into_iter().map(Out::Effect).collect();
+                if let Some(ev) = did.card {
+                    out.extend(self.with_app(now, |a, cx| a.card(&ev, cx)));
+                }
+                if did.erase {
+                    // Dropped before the store is cleared, so nothing is written back.
+                    self.phase = Phase::Loading;
+                    self.saved.clear();
+                    store.clear_own();
+                }
+                if did.reload {
+                    self.phase = Phase::Loading;
+                }
+                if did.erase || did.reload {
+                    out.push(Out::Restart);
+                }
+                out
+            }
+        }
+    }
+
+    pub fn animating(&self) -> bool {
+        self.app().is_some_and(A::animating)
+    }
+    pub fn tick(&mut self, now: f64) -> Outs<A> {
+        self.with_app(now, A::tick)
+    }
+    /// Another applet or tab wrote to the records.
+    pub fn store_changed(&mut self, now: f64) -> Outs<A> {
+        if let Some(s) = &self.store {
+            s.refresh();
+        }
+        self.with_app(now, A::store_changed)
+    }
+
+    /// The value of `data-state`.
+    pub fn state(&self) -> &'static str {
+        match &self.phase {
+            Phase::Idle => "idle",
+            Phase::Loading => "loading",
+            Phase::Fail(_) => "error",
+            Phase::Live(a) => a.state(),
+        }
+    }
+
+    /// Writes the applet's state when it has changed. True when it wrote.
+    pub fn save(&mut self) -> bool {
+        let (Phase::Live(a), Some(store)) = (&self.phase, &self.store) else { return false };
+        let raw = a.save().to_string();
+        if raw == self.saved {
+            return false;
+        }
+        store.set_own(&raw);
+        self.saved = raw;
+        true
+    }
+
+    pub fn view(&self, now: f64) -> Node<R<A>> {
+        let body = match (&self.phase, &self.env, &self.store) {
+            (Phase::Live(a), Some(env), Some(store)) => {
+                let vx = Vx {
+                    env,
+                    store,
+                    now,
+                    offset_min: self.offset_min,
+                    ruby: self.shell.ruby(),
+                    prefs: self.shell.prefs,
+                    picked: self.shell.picked.as_deref(),
+                    still: self.still,
+                    online: self.online,
+                    width: self.width,
+                    notes: store.words(),
+                };
+                a.view(&vx).map(Root::App)
+            }
+            (Phase::Fail(f), _, _) => crate::shell::error_view(f).map(Root::Shell),
+            _ => crate::shell::loading_view().map(Root::Shell),
+        };
+        let mut n = self.shell.view(&A::META, self.env.as_deref(), self.store.as_ref(), body, self.width);
+        if let Some(p) = &self.shell.picked {
+            mark_picked(&mut n, p);
+        }
+        n
+    }
+
+    /// Finds what an event means. `path` gives the child index at every level from the top
+    /// of the tree to the element the event happened on.
+    pub fn route(&self, tree: &Node<R<A>>, path: &[usize], kind: On, ev: &Event) -> Vec<R<A>> {
+        let chain = chain(tree, path);
+        let picked = self.shell.picked.as_deref();
+        match kind {
+            On::Click => click(&chain, picked, ev),
+            On::Key => {
+                if let Some(m) = key(&chain, ev) {
+                    return vec![m];
+                }
+                if ev.key == "Escape" && !self.shell.is_calm() {
+                    return vec![Root::Shell(ShellMsg::Escape)];
+                }
+                let target = chain.last();
+                let typing = target.is_some_and(|e| e.is_text_field());
+                let enter = ev.key == "Enter" || ev.key == " ";
+                let pressable = target.is_some_and(|e| e.is_pressable() || e.get("role") == Some("button"));
+                let allowed = if typing { ev.key == "Enter" && target.is_some_and(|e| e.tag == "input") } else { !(enter && pressable) };
+                if ev.command || ev.repeat || !allowed {
+                    return vec![];
+                }
+                // While a panel or card is open, only its own keys work.
+                let top = find(tree, &|e| e.get("data-layer").is_some()).unwrap_or(tree);
+                match find(top, &|e| e.get("data-hotkey").is_some_and(|k| k.eq_ignore_ascii_case(&ev.key)) && !e.is_disabled()) {
+                    Some(Node::El(e)) => click(&[e], picked, ev),
+                    _ => vec![],
+                }
+            }
+            On::Drop => {
+                let zone = chain.iter().rev().find(|e| e.get("data-zone").is_some());
+                let mut out = vec![Root::Shell(ShellMsg::Unpick)];
+                out.extend(zone.and_then(|e| e.handler(On::Drop)).and_then(|h| h.run(ev)));
+                out
+            }
+            _ => chain.iter().rev().filter_map(|e| e.handler(kind)).find_map(|h| h.run(ev)).into_iter().collect(),
+        }
+    }
+}
+
+/// The elements from the top of the tree down to the one at `path`.
+pub fn chain<'a, M>(tree: &'a Node<M>, path: &[usize]) -> Vec<&'a El<M>> {
+    let mut out = Vec::new();
+    let mut at = tree;
+    out.extend(at.el());
+    for i in path {
+        let Some(next) = at.el().and_then(|e| e.kids.get(*i)) else { break };
+        at = next;
+        out.extend(at.el());
+    }
+    out
+}
+
+/// First node in reading order that fits.
+pub fn find<'a, M>(n: &'a Node<M>, fits: &dyn Fn(&El<M>) -> bool) -> Option<&'a Node<M>> {
+    let e = n.el()?;
+    if fits(e) {
+        return Some(n);
+    }
+    e.kids.iter().find_map(|k| find(k, fits))
+}
+
+fn key<M: Clone>(chain: &[&El<Root<M>>], ev: &Event) -> Option<Root<M>> {
+    let target = chain.last()?;
+    let own = target.handler(On::Key).and_then(|h| h.run(ev));
+    if own.is_some() {
+        return own;
+    }
+    let stops_here = (target.is_text_field() && ev.key != "Escape")
+        || ((ev.key == "Enter" || ev.key == " ") && (target.is_pressable() || target.get("role") == Some("button")));
+    if stops_here {
+        return None;
+    }
+    chain.iter().rev().skip(1).filter_map(|e| e.handler(On::Key)).find_map(|h| h.run(ev))
+}
+
+fn click<M: Clone>(chain: &[&El<Root<M>>], picked: Option<&str>, ev: &Event) -> Vec<Root<M>> {
+    let mut drag: Option<&str> = None;
+    for (i, e) in chain.iter().enumerate().rev() {
+        if e.is_disabled() {
+            return vec![];
+        }
+        if let Some(h) = e.handler(On::Click) {
+            return h.run(ev).into_iter().collect();
+        }
+        if let (None, Some(d)) = (drag, e.get("data-drag")) {
+            if picked == Some(d) {
+                return vec![Root::Shell(ShellMsg::Unpick)];
+            }
+            drag = Some(d);
+        }
+        if let (Some(p), Some(_)) = (picked, e.get("data-zone")) {
+            let index = count_drags(e);
+            let ev = Event { payload: p.to_string(), index, ..ev.clone() };
+            let mut out = vec![Root::Shell(ShellMsg::Unpick)];
+            out.extend(e.handler(On::Drop).and_then(|h| h.run(&ev)));
+            return out;
+        }
+        if let Some(w) = e.get("data-word") {
+            let get = |n: &str| e.get(n).map(str::to_string);
+            return vec![Root::Shell(ShellMsg::Card(WordTap {
+                w: w.to_string(),
+                id: get("id").unwrap_or_default(),
+                en: get("data-en"),
+                zy: get("data-zy"),
+                py: get("data-py"),
+                rect: ev.rect,
+                room: ev.room,
+            }))];
+        }
+        if i == 0 {
+            break;
+        }
+    }
+    match drag {
+        Some(d) => vec![Root::Shell(ShellMsg::Pick(d.to_string()))],
+        None => vec![],
+    }
+}
+
+fn count_drags<M>(e: &El<M>) -> usize {
+    e.kids.iter().filter_map(Node::el).map(|k| usize::from(k.get("data-drag").is_some()) + count_drags(k)).sum()
+}
+
+/// Shows which draggable is picked up and where it can go.
+fn mark_picked<M>(n: &mut Node<M>, picked: &str) {
+    let Node::El(e) = n else { return };
+    if let Some(d) = e.get("data-drag") {
+        let on = d == picked;
+        if on {
+            e.class.push_str(" picked");
+        }
+        e.attrs.retain(|(k, _)| *k != "aria-pressed");
+        e.attrs.push(("aria-pressed", if on { "true" } else { "false" }.into()));
+    }
+    if e.get("data-zone").is_some() {
+        e.class.push_str(" can-drop");
+    }
+    for k in &mut e.kids {
+        mark_picked(k, picked);
+    }
+}

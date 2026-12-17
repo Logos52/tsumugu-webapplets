@@ -1,0 +1,114 @@
+[
+  {
+    "w": "牆",
+    "zy": "ㄑㄧㄤˊ",
+    "py": "qiáng",
+    "en": "wall",
+    "pos": "noun",
+    "mw": [
+      "面",
+      "道"
+    ]
+  },
+  {
+    "w": "路邊",
+    "zy": "ㄌㄨˋ ㄅㄧㄢ",
+    "py": "lù biān",
+    "en": "side of the road",
+    "pos": "place"
+  },
+  {
+    "w": "長椅",
+    "zy": "ㄔㄤˊ ㄧˇ",
+    "py": "cháng yǐ",
+    "en": "bench",
+    "pos": "noun",
+    "mw": [
+      "張"
+    ]
+  },
+  {
+    "w": "黑板",
+    "zy": "ㄏㄟ ㄅㄢˇ",
+    "py": "hēi bǎn",
+    "en": "blackboard",
+    "pos": "noun",
+    "mw": [
+      "塊",
+      "面"
+    ]
+  },
+  {
+    "w": "時鐘",
+    "zy": "ㄕˊ ㄓㄨㄥ",
+    "py": "shí zhōng",
+    "en": "clock",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "公車站",
+    "zy": "ㄍㄨㄥ ㄔㄜ ㄓㄢˋ",
+    "py": "gōng chē zhàn",
+    "en": "bus stop",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "站牌",
+    "zy": "ㄓㄢˋ ㄆㄞˊ",
+    "py": "zhàn pái",
+    "en": "bus stop sign",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "支"
+    ]
+  },
+  {
+    "w": "中間",
+    "zy": "ㄓㄨㄥ ㄐㄧㄢ",
+    "py": "zhōng jiān",
+    "en": "middle; between",
+    "pos": "place"
+  },
+  {
+    "w": "攤位",
+    "zy": "ㄊㄢ ㄨㄟˋ",
+    "py": "tān wèi",
+    "en": "market stall",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "燈籠",
+    "zy": "ㄉㄥ ㄌㄨㄥˊ",
+    "py": "dēng lóng",
+    "en": "lantern",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "盞"
+    ]
+  },
+  {
+    "w": "掛",
+    "zy": "ㄍㄨㄚˋ",
+    "py": "guà",
+    "en": "to hang",
+    "pos": "verb"
+  },
+  {
+    "w": "撐",
+    "zy": "ㄔㄥ",
+    "py": "chēng",
+    "en": "to hold up; to hold open (an umbrella)",
+    "pos": "verb"
+  }
+]

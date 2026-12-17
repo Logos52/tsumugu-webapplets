@@ -7,5 +7,28 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+ts-packs.workspace = true
+ts-lang.workspace = true
+ts-sched.workspace = true
+ts-audio.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+js-sys.workspace = true
+web-sys = { workspace = true, features = [
+  "AnalyserNode", "AudioBuffer", "AudioBufferSourceNode", "AudioContext", "AudioContextState", "AudioDestinationNode",
+  "AudioNode", "AudioParam", "BaseAudioContext", "Blob", "BlobPropertyBag", "CanvasRenderingContext2d", "CssStyleDeclaration",
+  "CustomEvent", "CustomEventInit", "Document", "DocumentFragment", "DomRect", "Element", "Event", "EventInit", "EventTarget",
+  "File", "FileList", "FileReader", "FocusEvent", "FocusOptions", "GainNode", "HtmlAnchorElement", "HtmlAudioElement", "HtmlCanvasElement",
+  "HtmlCollection", "HtmlElement", "HtmlInputElement", "HtmlMediaElement", "HtmlSelectElement", "HtmlTextAreaElement",
+  "HtmlVideoElement", "ImageBitmap", "ImageData", "InputEvent", "KeyboardEvent", "Location", "MediaDevices", "MediaQueryList",
+  "MediaRecorder", "MediaRecorderOptions", "MediaStream", "MediaStreamAudioSourceNode", "MediaStreamConstraints",
+  "MediaStreamTrack", "MessageEvent", "MouseEvent", "Navigator", "Node", "NodeList", "Path2d", "Performance", "PointerEvent",
+  "Headers", "RequestInit", "Response", "ScrollIntoViewOptions", "ScrollLogicalPosition", "ShadowRoot", "ShadowRootInit", "ShadowRootMode",
+  "SpeechSynthesis", "SpeechSynthesisEvent", "SpeechSynthesisUtterance", "SpeechSynthesisVoice", "Storage", "StorageEvent",
+  "Text", "TouchEvent", "Url", "VisibilityState", "Window", "CanvasWindingRule", "BlobEvent", "SpeechSynthesisErrorEvent",
+  "RecordingState", "ResizeObserver", "DomTokenList", "HtmlScriptElement",
+] }

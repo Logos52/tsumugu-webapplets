@@ -1,0 +1,705 @@
+[
+  {
+    "w": "車",
+    "zy": "ㄔㄜ",
+    "py": "chē",
+    "en": "vehicle with wheels",
+    "pos": "noun",
+    "mw": [
+      "台",
+      "輛",
+      "部"
+    ]
+  },
+  {
+    "w": "郵票",
+    "zy": "ㄧㄡˊ ㄆㄧㄠˋ",
+    "py": "yóu piào",
+    "en": "postage stamp",
+    "pos": "noun",
+    "mw": [
+      "張"
+    ]
+  },
+  {
+    "w": "卡片",
+    "zy": "ㄎㄚˇ ㄆㄧㄢˋ",
+    "py": "kǎ piàn",
+    "en": "card",
+    "pos": "noun",
+    "mw": [
+      "張"
+    ]
+  },
+  {
+    "w": "圍巾",
+    "zy": "ㄨㄟˊ ㄐㄧㄣ",
+    "py": "wéi jīn",
+    "en": "scarf",
+    "pos": "noun",
+    "mw": [
+      "條"
+    ]
+  },
+  {
+    "w": "繩子",
+    "zy": "ㄕㄥˊ ˙ㄗ",
+    "py": "shéng zi",
+    "en": "rope, string",
+    "pos": "noun",
+    "mw": [
+      "條",
+      "根"
+    ]
+  },
+  {
+    "w": "蛇",
+    "zy": "ㄕㄜˊ",
+    "py": "shé",
+    "en": "snake",
+    "pos": "noun",
+    "mw": [
+      "條",
+      "隻"
+    ]
+  },
+  {
+    "w": "吐司",
+    "zy": "ㄊㄨˇ ㄙ",
+    "py": "tǔ sī",
+    "en": "sliced white bread",
+    "pos": "noun",
+    "mw": [
+      "片",
+      "條"
+    ]
+  },
+  {
+    "w": "筆記本",
+    "zy": "ㄅㄧˇ ㄐㄧˋ ㄅㄣˇ",
+    "py": "bǐ jì běn",
+    "en": "notebook",
+    "pos": "noun",
+    "mw": [
+      "本"
+    ]
+  },
+  {
+    "w": "課本",
+    "zy": "ㄎㄜˋ ㄅㄣˇ",
+    "py": "kè běn",
+    "en": "textbook",
+    "pos": "noun",
+    "mw": [
+      "本"
+    ]
+  },
+  {
+    "w": "護照",
+    "zy": "ㄏㄨˋ ㄓㄠˋ",
+    "py": "hù zhào",
+    "en": "passport",
+    "pos": "noun",
+    "mw": [
+      "本"
+    ]
+  },
+  {
+    "w": "兔子",
+    "zy": "ㄊㄨˋ ˙ㄗ",
+    "py": "tù zi",
+    "en": "rabbit",
+    "pos": "noun",
+    "mw": [
+      "隻"
+    ]
+  },
+  {
+    "w": "老虎",
+    "zy": "ㄌㄠˇ ㄏㄨˇ",
+    "py": "lǎo hǔ",
+    "en": "tiger",
+    "pos": "noun",
+    "mw": [
+      "隻"
+    ]
+  },
+  {
+    "w": "猴子",
+    "zy": "ㄏㄡˊ ˙ㄗ",
+    "py": "hóu zi",
+    "en": "monkey",
+    "pos": "noun",
+    "mw": [
+      "隻"
+    ]
+  },
+  {
+    "w": "蚊子",
+    "zy": "ㄨㄣˊ ˙ㄗ",
+    "py": "wén zi",
+    "en": "mosquito",
+    "pos": "noun",
+    "mw": [
+      "隻"
+    ]
+  },
+  {
+    "w": "鋼琴",
+    "zy": "ㄍㄤ ㄑㄧㄣˊ",
+    "py": "gāng qín",
+    "en": "piano",
+    "pos": "noun",
+    "mw": [
+      "台",
+      "架"
+    ]
+  },
+  {
+    "w": "剪刀",
+    "zy": "ㄐㄧㄢˇ ㄉㄠ",
+    "py": "jiǎn dāo",
+    "en": "scissors",
+    "pos": "noun",
+    "mw": [
+      "把",
+      "支"
+    ]
+  },
+  {
+    "w": "梳子",
+    "zy": "ㄕㄨ ˙ㄗ",
+    "py": "shū zi",
+    "en": "comb",
+    "pos": "noun",
+    "mw": [
+      "把",
+      "支"
+    ]
+  },
+  {
+    "w": "吉他",
+    "zy": "ㄐㄧˊ ㄊㄚ",
+    "py": "jí tā",
+    "en": "guitar",
+    "pos": "noun",
+    "mw": [
+      "把"
+    ]
+  },
+  {
+    "w": "蠟燭",
+    "zy": "ㄌㄚˋ ㄓㄨˊ",
+    "py": "là zhú",
+    "en": "candle",
+    "pos": "noun",
+    "mw": [
+      "根",
+      "支",
+      "枝"
+    ]
+  },
+  {
+    "w": "毛衣",
+    "zy": "ㄇㄠˊ ㄧ",
+    "py": "máo yī",
+    "en": "sweater",
+    "pos": "noun",
+    "mw": [
+      "件"
+    ]
+  },
+  {
+    "w": "襯衫",
+    "zy": "ㄔㄣˋ ㄕㄢ",
+    "py": "chèn shān",
+    "en": "shirt with buttons",
+    "pos": "noun",
+    "mw": [
+      "件"
+    ]
+  },
+  {
+    "w": "禮物",
+    "zy": "ㄌㄧˇ ㄨˋ",
+    "py": "lǐ wù",
+    "en": "present, gift",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "份",
+      "件"
+    ]
+  },
+  {
+    "w": "行李",
+    "zy": "ㄒㄧㄥˊ ㄌㄧˇ",
+    "py": "xíng lǐ",
+    "en": "luggage",
+    "pos": "noun",
+    "mw": [
+      "件",
+      "個"
+    ]
+  },
+  {
+    "w": "報紙",
+    "zy": "ㄅㄠˋ ㄓˇ",
+    "py": "bào zhǐ",
+    "en": "newspaper",
+    "pos": "noun",
+    "mw": [
+      "份",
+      "張"
+    ]
+  },
+  {
+    "w": "餅乾",
+    "zy": "ㄅㄧㄥˇ ㄍㄢ",
+    "py": "bǐng gān",
+    "en": "cookie, cracker",
+    "pos": "noun",
+    "mw": [
+      "片",
+      "塊"
+    ]
+  },
+  {
+    "w": "石頭",
+    "zy": "ㄕˊ ˙ㄊㄡ",
+    "py": "shí tou",
+    "en": "stone, rock",
+    "pos": "noun",
+    "mw": [
+      "顆",
+      "塊",
+      "個"
+    ]
+  },
+  {
+    "w": "星星",
+    "zy": "ㄒㄧㄥ ㄒㄧㄥ",
+    "py": "xīng xīng",
+    "en": "star in the sky",
+    "pos": "noun",
+    "mw": [
+      "顆"
+    ]
+  },
+  {
+    "w": "牙齒",
+    "zy": "ㄧㄚˊ ㄔˇ",
+    "py": "yá chǐ",
+    "en": "tooth",
+    "pos": "noun",
+    "mw": [
+      "顆"
+    ]
+  },
+  {
+    "w": "高麗菜",
+    "zy": "ㄍㄠ ㄌㄧˋ ㄘㄞˋ",
+    "py": "gāo lì cài",
+    "en": "cabbage",
+    "pos": "noun",
+    "mw": [
+      "顆",
+      "棵",
+      "片"
+    ]
+  },
+  {
+    "w": "香菇",
+    "zy": "ㄒㄧㄤ ㄍㄨ",
+    "py": "xiāng gū",
+    "en": "shiitake mushroom",
+    "pos": "noun",
+    "mw": [
+      "朵",
+      "顆",
+      "個"
+    ]
+  },
+  {
+    "w": "雲",
+    "zy": "ㄩㄣˊ",
+    "py": "yún",
+    "en": "cloud",
+    "pos": "noun",
+    "mw": [
+      "朵",
+      "片"
+    ]
+  },
+  {
+    "w": "橋",
+    "zy": "ㄑㄧㄠˊ",
+    "py": "qiáo",
+    "en": "bridge",
+    "pos": "noun",
+    "mw": [
+      "座"
+    ]
+  },
+  {
+    "w": "大樓",
+    "zy": "ㄉㄚˋ ㄌㄡˊ",
+    "py": "dà lóu",
+    "en": "tall building",
+    "pos": "noun",
+    "mw": [
+      "棟",
+      "座"
+    ]
+  },
+  {
+    "w": "電子郵件",
+    "zy": "ㄉㄧㄢˋ ㄗˇ ㄧㄡˊ ㄐㄧㄢˋ",
+    "py": "diàn zǐ yóu jiàn",
+    "en": "email",
+    "pos": "noun",
+    "mw": [
+      "封"
+    ]
+  },
+  {
+    "w": "針",
+    "zy": "ㄓㄣ",
+    "py": "zhēn",
+    "en": "needle; injection",
+    "pos": "noun",
+    "mw": [
+      "支",
+      "根"
+    ]
+  },
+  {
+    "w": "招呼",
+    "zy": "ㄓㄠ ㄏㄨ",
+    "py": "zhāo hū",
+    "en": "greeting",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "澡",
+    "zy": "ㄗㄠˇ",
+    "py": "zǎo",
+    "en": "bath, shower (in 洗澡)",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "夢",
+    "zy": "ㄇㄥˋ",
+    "py": "mèng",
+    "en": "dream",
+    "pos": "noun",
+    "mw": [
+      "個",
+      "場"
+    ]
+  },
+  {
+    "w": "高鐵",
+    "zy": "ㄍㄠ ㄊㄧㄝˇ",
+    "py": "gāo tiě",
+    "en": "high-speed rail",
+    "pos": "noun",
+    "mw": [
+      "班",
+      "列"
+    ]
+  },
+  {
+    "w": "馬",
+    "zy": "ㄇㄚˇ",
+    "py": "mǎ",
+    "en": "horse",
+    "pos": "noun",
+    "mw": [
+      "匹",
+      "隻"
+    ]
+  },
+  {
+    "w": "覺",
+    "zy": "ㄐㄧㄠˋ",
+    "py": "jiào",
+    "en": "a sleep (in 睡覺)",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "午覺",
+    "zy": "ㄨˇ ㄐㄧㄠˋ",
+    "py": "wǔ jiào",
+    "en": "nap after lunch",
+    "pos": "noun",
+    "mw": [
+      "個"
+    ]
+  },
+  {
+    "w": "被子",
+    "zy": "ㄅㄟˋ ˙ㄗ",
+    "py": "bèi zi",
+    "en": "quilt, bed cover",
+    "pos": "noun",
+    "mw": [
+      "條",
+      "件"
+    ]
+  },
+  {
+    "w": "聞",
+    "zy": "ㄨㄣˊ",
+    "py": "wén",
+    "en": "to smell (something)",
+    "pos": "verb"
+  },
+  {
+    "w": "教師",
+    "zy": "ㄐㄧㄠˋ ㄕ",
+    "py": "jiào shī",
+    "en": "teacher (formal)",
+    "pos": "noun",
+    "mw": [
+      "位",
+      "個"
+    ]
+  },
+  {
+    "w": "讚",
+    "zy": "ㄗㄢˋ",
+    "py": "zàn",
+    "en": "great; a like (online)",
+    "pos": "adjective"
+  },
+  {
+    "w": "豬",
+    "zy": "ㄓㄨ",
+    "py": "zhū",
+    "en": "pig",
+    "pos": "noun",
+    "mw": [
+      "隻",
+      "頭"
+    ]
+  },
+  {
+    "w": "租",
+    "zy": "ㄗㄨ",
+    "py": "zū",
+    "en": "to rent",
+    "pos": "verb"
+  },
+  {
+    "w": "粗",
+    "zy": "ㄘㄨ",
+    "py": "cū",
+    "en": "thick (around); rough",
+    "pos": "adjective"
+  },
+  {
+    "w": "炒",
+    "zy": "ㄔㄠˇ",
+    "py": "chǎo",
+    "en": "to stir-fry",
+    "pos": "verb"
+  },
+  {
+    "w": "草",
+    "zy": "ㄘㄠˇ",
+    "py": "cǎo",
+    "en": "grass",
+    "pos": "noun",
+    "mw": [
+      "根",
+      "棵"
+    ]
+  },
+  {
+    "w": "插",
+    "zy": "ㄔㄚ",
+    "py": "chā",
+    "en": "to stick in, insert",
+    "pos": "verb"
+  },
+  {
+    "w": "擦",
+    "zy": "ㄘㄚ",
+    "py": "cā",
+    "en": "to wipe",
+    "pos": "verb"
+  },
+  {
+    "w": "蟲",
+    "zy": "ㄔㄨㄥˊ",
+    "py": "chóng",
+    "en": "insect, worm",
+    "pos": "noun",
+    "mw": [
+      "隻",
+      "條"
+    ]
+  },
+  {
+    "w": "掃",
+    "zy": "ㄙㄠˇ",
+    "py": "sǎo",
+    "en": "to sweep",
+    "pos": "verb"
+  },
+  {
+    "w": "素",
+    "zy": "ㄙㄨˋ",
+    "py": "sù",
+    "en": "without meat (food)",
+    "pos": "adjective"
+  },
+  {
+    "w": "男",
+    "zy": "ㄋㄢˊ",
+    "py": "nán",
+    "en": "male",
+    "pos": "adjective"
+  },
+  {
+    "w": "藍",
+    "zy": "ㄌㄢˊ",
+    "py": "lán",
+    "en": "blue (short form)",
+    "pos": "adjective"
+  },
+  {
+    "w": "辣",
+    "zy": "ㄌㄚˋ",
+    "py": "là",
+    "en": "spicy hot",
+    "pos": "adjective"
+  },
+  {
+    "w": "牛",
+    "zy": "ㄋㄧㄡˊ",
+    "py": "niú",
+    "en": "cow, cattle",
+    "pos": "noun",
+    "mw": [
+      "隻",
+      "頭"
+    ]
+  },
+  {
+    "w": "流",
+    "zy": "ㄌㄧㄡˊ",
+    "py": "liú",
+    "en": "to flow",
+    "pos": "verb"
+  },
+  {
+    "w": "汗",
+    "zy": "ㄏㄢˋ",
+    "py": "hàn",
+    "en": "sweat",
+    "pos": "noun"
+  },
+  {
+    "w": "扶",
+    "zy": "ㄈㄨˊ",
+    "py": "fú",
+    "en": "to hold up, steady by hand",
+    "pos": "verb"
+  },
+  {
+    "w": "湖",
+    "zy": "ㄏㄨˊ",
+    "py": "hú",
+    "en": "lake",
+    "pos": "noun",
+    "mw": [
+      "座",
+      "個"
+    ]
+  },
+  {
+    "w": "船",
+    "zy": "ㄔㄨㄢˊ",
+    "py": "chuán",
+    "en": "boat, ship",
+    "pos": "noun",
+    "mw": [
+      "艘",
+      "條"
+    ]
+  },
+  {
+    "w": "姓",
+    "zy": "ㄒㄧㄥˋ",
+    "py": "xìng",
+    "en": "family name; be surnamed",
+    "pos": "noun"
+  },
+  {
+    "w": "蒸",
+    "zy": "ㄓㄥ",
+    "py": "zhēng",
+    "en": "to steam (food)",
+    "pos": "verb"
+  },
+  {
+    "w": "不要",
+    "zy": "ㄅㄨˋ ㄧㄠˋ",
+    "py": "bù yào",
+    "en": "do not want; do not",
+    "pos": "auxiliary"
+  },
+  {
+    "w": "不會",
+    "zy": "ㄅㄨˋ ㄏㄨㄟˋ",
+    "py": "bù huì",
+    "en": "cannot; will not",
+    "pos": "auxiliary"
+  },
+  {
+    "w": "不對",
+    "zy": "ㄅㄨˋ ㄉㄨㄟˋ",
+    "py": "bù duì",
+    "en": "not right, incorrect",
+    "pos": "adjective"
+  },
+  {
+    "w": "不用",
+    "zy": "ㄅㄨˋ ㄩㄥˋ",
+    "py": "bù yòng",
+    "en": "no need to",
+    "pos": "auxiliary"
+  },
+  {
+    "w": "不是",
+    "zy": "ㄅㄨˋ ㄕˋ",
+    "py": "bù shì",
+    "en": "is not, are not",
+    "pos": "verb"
+  },
+  {
+    "w": "匹",
+    "zy": "ㄆㄧ",
+    "py": "pī",
+    "en": "for horses",
+    "pos": "measure"
+  },
+  {
+    "w": "艘",
+    "zy": "ㄙㄠ",
+    "py": "sāo",
+    "en": "for boats and ships",
+    "pos": "measure"
+  }
+]
