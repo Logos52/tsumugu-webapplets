@@ -51,7 +51,7 @@ Everything on the screen is ordinary HTML: text, buttons, fields, lists. Screen 
 
 ## Why not a game engine or a UI framework
 
-MEASURED
+The comparison with macroquad, Bevy, Leptos and Dioxus is not finished. Its numbers will stand here.
 
 ## Sound
 

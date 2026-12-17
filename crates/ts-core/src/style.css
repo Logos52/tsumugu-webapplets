@@ -12,8 +12,8 @@
 
   --bg: var(--ts-bg, #f5f6f8);
   --fg: var(--ts-fg, #1c1c1e);
-  --accent: var(--ts-accent, #0b7391);
-  --ok: var(--ts-ok, #1b7548);
+  --accent: var(--ts-accent, #096a86);
+  --ok: var(--ts-ok, #176a40);
   --bad: var(--ts-bad, #b4232a);
   --warn: #835400;
   --lift: 80%;

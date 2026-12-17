@@ -4,6 +4,8 @@
 
 **[Open the applets](https://logos52.github.io/tsumugu-webapplets/)**
 
+Status: 2 of the 114 applets are finished, Listen and pick and Write from memory. The others are being built. The command `cargo xtask check` is not in the repository yet.
+
 - Traditional characters, with zhuyin, pinyin or neither.
 - Stroke order as it is taught in Taiwan.
 - Free, without an account. Progress stays in the browser, and you can save it as a file.

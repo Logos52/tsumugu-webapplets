@@ -10,7 +10,7 @@
   --muted: light-dark(#616165, #a9a9ae);
   --line: light-dark(#d0d1d4, #35353a);
   --grid: light-dark(#5e9c76, #4d8a66);
-  --accent: light-dark(#0b7391, #4fb5cd);
+  --accent: light-dark(#096a86, #4fb5cd);
   --on-accent: light-dark(#fff, #05222b);
   --warn: light-dark(#835400, #e0ac4f);
 }
