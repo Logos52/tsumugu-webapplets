@@ -13,6 +13,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "a019-tap-to-gloss-reader"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a022-sentence-mining-capture"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-core",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a036-coverage-meter"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a097-write-from-memory"
 version = "0.1.0"
 dependencies = [

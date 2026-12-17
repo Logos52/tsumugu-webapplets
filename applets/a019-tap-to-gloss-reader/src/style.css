@@ -1,0 +1,48 @@
+/* The list of texts */
+.shelf > h2 { margin: 22px 0 8px; }
+.shelf > .start { padding-top: 6px; }
+.rows { border-top: 1px solid var(--line); }
+.text-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 9px 6px; border: 0; border-bottom: 1px solid var(--line);
+  background: none; text-align: start; cursor: pointer; touch-action: manipulation;
+}
+.text-row:hover { background: var(--hush); }
+.text-row:active { background: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
+.text-row small { display: block; }
+.title-text { display: block; font-weight: 700; line-height: 1.3; }
+.title-text > * { display: block; }
+.text-row .title-text { font-size: 17px; }
+.done-tag { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 15px; color: var(--seal); }
+.done-tag .icon { width: 20px; height: 20px; }
+
+/* The text */
+#title { scroll-margin-top: 80px; }
+#title:focus-visible, #ts-score:focus-visible { outline: none; }
+.top { display: flex; align-items: center; gap: 6px; }
+.top > .tool { margin-left: -8px; flex: none; }
+.top > .quiet { flex: none; }
+.keys-row { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 10px; font-size: 15px; color: var(--muted); }
+.legend { display: inline-flex; align-items: center; gap: 7px; }
+.legend strong { color: var(--fg); font-size: 17px; }
+.sample { width: 24px; height: 18px; border: 1px solid var(--line); border-bottom: 3px solid var(--line); background: var(--paper); }
+.sample.st-new { border-bottom-color: var(--accent); }
+.sample.st-learning { border-bottom: 3px dashed var(--warn); }
+.sample.st-known { border-bottom: 1px solid var(--line); }
+.sent { padding: 4px 6px 8px; margin: 0 -6px; border-radius: 6px; transition: background-color .15s; }
+.sent.now { background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.sent > .en { padding-inline: 4px; color: var(--muted); }
+.note-mid { max-width: 40ch; }
+
+/* The line under a word is drawn from the left, and runs back when the word is known. */
+.w.tap { scroll-margin: 12px; }
+.w.tap.st-new, .w.tap.st-learning { background-position: 5px calc(100% - 3px); background-size: calc(100% - 10px) 3px; }
+.w.tap.st-new { animation: draw-new .28s ease-out; }
+.w.tap.st-learning { animation: draw-learning .28s ease-out; }
+.w.tap.just { background-image: linear-gradient(var(--ok), var(--ok)); background-position: 5px calc(100% - 3px); background-size: 0 3px; animation: draw-known .45s ease-in; }
+@keyframes draw-new { from { background-size: 0 3px; } }
+@keyframes draw-learning { from { background-size: 0 3px; } }
+@keyframes draw-known { from { background-size: calc(100% - 10px) 3px; } 30% { background-size: calc(100% - 10px) 3px; } }
+
+@container applet (max-width: 430px) {
+  .stage .mark-cell > .cells { --cell: 92px; }
+}
