@@ -195,7 +195,6 @@ C.hop = () => {
 };
 
 // What would make a run depend on this computer, speak aloud, or send sound to a server.
-try { speechSynthesis.getVoices = () => []; } catch {}
 delete window.SpeechRecognition;
 delete window.webkitSpeechRecognition;
 window.print = () => { C.prints++; };
