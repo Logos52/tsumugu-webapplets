@@ -13,6 +13,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "a012-tone-id-drill"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a013-tone-pair-drill"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a015-minimal-pair-listen"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a097-write-from-memory"
 version = "0.1.0"
 dependencies = [

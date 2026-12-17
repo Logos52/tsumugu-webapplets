@@ -1,0 +1,55 @@
+.shape { width: 48px; height: 26px; max-width: 100%; fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.top { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; text-align: start; }
+.top .speaker { width: 72px; height: 72px; }
+
+/* The grid: the first tone chooses the row, the second the column. */
+.pairs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 560px; }
+.pairs.told { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pairs .head { display: grid; place-items: center; align-content: center; min-height: 34px; padding: 0; border: 0; background: none; font-size: 19px; line-height: 1.15; color: var(--muted); }
+.pairs .head small { font-size: 12px; }
+.pairs button.head { min-height: 52px; border-radius: 6px; cursor: pointer; }
+.pairs button.head:hover { background: var(--hush); color: var(--fg); }
+.pairs button.head.on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.pair-cell {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 52px; padding: 3px 0; border: 1.5px solid var(--line); border-radius: 6px;
+  background: var(--paper); box-shadow: 0 3px 0 var(--edge); font-size: 15px; line-height: 1.15; cursor: pointer; touch-action: manipulation;
+  transition: transform .07s, box-shadow .07s, opacity .12s, border-color .12s;
+}
+.pair-cell .shape { color: var(--accent); }
+.pair-cell:hover:enabled { border-color: var(--accent); }
+.pair-cell:active:enabled { transform: translateY(3px); box-shadow: none; }
+.pair-cell.row-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--paper)); }
+.pair-cell.row-off { opacity: .55; }
+.pair-cell:disabled { opacity: 1; box-shadow: none; }
+.told .pair-cell { min-height: 44px; }
+.told .pair-cell .shape { height: 20px; }
+.pair-cell.dim { color: var(--muted); }
+.pair-cell.dim .shape { color: var(--faint); }
+.pair-cell.right, .pair-cell.wrong { font-weight: 700; border-width: 2.5px; }
+.pair-cell.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 15%, var(--paper)); }
+.pair-cell.right .shape, .pair-cell.right .sign { color: var(--ok); }
+.pair-cell.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 13%, var(--paper)); }
+.pair-cell.wrong .shape, .pair-cell.wrong .sign { color: var(--bad); }
+/* The mark stands beside the numbers. */
+.pair-cell:is(.right, .wrong) > span { margin-right: 15px; }
+.pair-cell .sign { position: absolute; right: 1px; bottom: 1px; width: 18px; height: 18px; stroke-width: 3.2; }
+
+.lines { width: min(100%, 440px); background: var(--paper); border: 1.5px solid var(--grid); }
+.scene .en { font-size: 17px; }
+.both-tones { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.both-tones > div { display: flex; gap: 8px; }
+.both-tones dd { font-weight: 700; }
+.spoken { display: inline-flex; flex-direction: column; align-items: center; font-size: 15px; line-height: 1.15; }
+.spoken > .shape { color: var(--accent); }
+
+/* After a wrong answer the bar has two buttons. They share a line of their own. */
+.scene.tight { gap: 10px; }
+@container applet (max-width: 430px) { .dock.bad > .say { flex-basis: 100%; } }
+
+/* What the lines of the chart mean, when there is more than one. */
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; font-size: 14px; line-height: 1.3; }
+.legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.legend > span::before { content: ""; width: 24px; border-top: 4px solid var(--ok); }
+.legend > .dictionary::before { border-top: 3px dashed var(--muted); }
+.legend > .yours::before { border-top: 3px dashed var(--bad); }

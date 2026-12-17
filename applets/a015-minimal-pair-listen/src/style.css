@@ -1,0 +1,16 @@
+/* Two words side by side at every width, as large as the screen allows. */
+.two-words { max-width: 600px; padding-top: 8px; }
+.two-words .opt { padding: 22px 6px 16px; }
+.card-word { display: grid; justify-items: center; gap: 10px; transition: transform .14s; }
+.card-word .cells { --cell: clamp(62px, 22cqi, 104px); flex-wrap: nowrap; }
+.card-word .cells.two { --cell: clamp(40px, 11.6cqi, 74px); }
+.card-word .en { font-size: 17px; line-height: 1.25; }
+.card-word .sign { display: grid; justify-items: center; gap: 4px; font-size: 16px; font-weight: 700; line-height: 1.2; }
+.shape { height: 34px; max-width: 100%; fill: none; stroke: currentColor; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The card of the word that sounds rises. */
+.two-words .opt:has(.sounds) { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 12px 0 var(--edge); }
+
+.pack-note { font-size: 15px; line-height: 1.35; }
+.kinds { margin-top: 10px; }
+.kinds > div > span:first-child { text-align: start; }
