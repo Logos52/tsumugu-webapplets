@@ -1,0 +1,20 @@
+.echo { justify-content: flex-start; gap: 14px; padding-top: 10px; }
+.echo .cells.large { --cell: 96px; }
+.echo > .ask { font-size: 22px; font-weight: 700; }
+.echo > .ask.turn { color: var(--seal); }
+.echo > .text { display: grid; justify-items: center; gap: 6px; }
+.echo > .text > .en { font-size: 18px; max-width: 34ch; text-wrap: balance; }
+.lanes { display: grid; gap: 12px; width: min(100%, 500px); padding: 12px 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+.lane { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 2px 14px; text-align: start; }
+.lane > .speaker, .speaker-place { grid-row: 1 / 3; }
+.lane > .who { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; }
+.lane > .who > .num { font-weight: 400; color: var(--muted); }
+.lane.mine .speaker { background: var(--seal); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--seal) 66%, #000); }
+.strip-of-sound { height: auto; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; flex: 1 0 100%; max-width: 560px; }
+.three > button { min-height: 52px; padding-inline: 6px; }
+@container applet (max-width: 430px) {
+  .echo { gap: 14px; }
+  .lanes { padding: 12px 10px; }
+  .lane { column-gap: 10px; }
+}

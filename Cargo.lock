@@ -13,6 +13,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "a014-pitch-contour-mirror"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a017-shadow-a-word"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a037-read-aloud-check"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a097-write-from-memory"
 version = "0.1.0"
 dependencies = [

@@ -1,0 +1,25 @@
+.mirror { justify-content: flex-start; gap: 12px; padding-top: clamp(0px, 3cqi, 28px); }
+.mirror .pitch { width: min(100%, 500px); }
+.mirror .prompt .en { max-width: 26ch; }
+/* The record button between the two lines' buttons, its meter under it, and its messages
+   across the whole width. The row for the meter is always there, so nothing moves. */
+.trio { display: grid; grid-template-columns: 1fr 120px 1fr; grid-template-rows: auto 12px auto; align-items: center; justify-items: center; gap: 8px 12px; width: min(100%, 500px); margin-top: 6px; }
+.trio > .col { display: contents; }
+.trio > .line-key { grid-row: 1; width: 100%; }
+.trio .speaker { grid-area: 1 / 2; }
+.trio .meter { grid-area: 2 / 2; width: 100%; margin-top: 4px; }
+.trio > .voice { grid-area: 3 / 1 / auto / -1; }
+.trio > .col p { grid-area: 4 / 1 / auto / -1; max-width: 44ch; }
+.line-key { flex-direction: column; gap: 6px; padding: 8px 6px; }
+.line-key > i { width: 44px; height: 11px; border-radius: 6px; background: color-mix(in srgb, var(--faint) 60%, var(--paper)); }
+.line-key > i.mine { height: 5px; background: var(--accent); }
+.line-key.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--paper)); }
+.two { display: flex; gap: 12px; }
+.two > button { min-width: 112px; }
+@container applet (max-width: 430px) {
+  .mirror { gap: 8px; }
+  .trio { grid-template-columns: 1fr 88px 1fr; }
+  .trio .speaker { width: 72px; height: 72px; }
+  .two { flex: 1 0 100%; }
+  .two > button { flex: 1; min-height: 52px; }
+}
