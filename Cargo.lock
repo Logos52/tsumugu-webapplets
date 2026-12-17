@@ -3,6 +3,17 @@
 version = 4
 
 [[package]]
+name = "a006-mastery-ladder"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-core",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a008-listen-and-pick"
 version = "0.1.0"
 dependencies = [
@@ -13,11 +24,33 @@ dependencies = [
 ]
 
 [[package]]
+name = "a053-unit-mastery-map"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-core",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a097-write-from-memory"
 version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a114-writing-progress-map"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-core",
  "ts-kit",
  "wasm-bindgen",
 ]

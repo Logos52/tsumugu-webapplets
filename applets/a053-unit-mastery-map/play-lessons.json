@@ -1,0 +1,12 @@
+{
+ "applet": "unit-mastery-map",
+ "config": {"seed":7,"vocab":{"items":[{"gloss":"word","hanzi":"買","id":"0","lesson":{"book":1,"lesson":1}},{"gloss":"word","hanzi":"茶","id":"1","lesson":{"book":1,"lesson":2}},{"gloss":"word","hanzi":"水","id":"2","lesson":{"book":1,"lesson":3}},{"gloss":"word","hanzi":"貓","id":"3","lesson":{"book":1,"lesson":4}},{"gloss":"word","hanzi":"狗","id":"4","lesson":{"book":1,"lesson":5}},{"gloss":"word","hanzi":"紙","id":"5","lesson":{"book":1,"lesson":6}}],"source":"student","version":1}},
+ "steps": [
+  {"act":"click","path":[1,0,3],"name":"See an example","state":"map-view","results":0,"completes":0},
+  {"act":"wait","ms":500.0,"state":"map-view","results":0,"completes":0},
+  {"act":"click","path":[1,0,7,2],"name":"Show 2 more lessons","state":"map-view","results":0,"completes":0},
+  {"act":"wait","ms":300.0,"state":"map-view","results":0,"completes":0},
+  {"act":"click","path":[1,0,5,1,0],"name":"Know a word when you see it, Proficient","state":"skill-detail","results":0,"completes":0},
+  {"act":"wait","ms":300.0,"state":"skill-detail","results":0,"completes":0}
+ ]
+}

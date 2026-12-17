@@ -1,0 +1,20 @@
+[package]
+name = "a006-mastery-ladder"
+description = "See how far each of your words has come, from seen to used in a sentence"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ts-core.workspace = true
+ts-kit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen.workspace = true
