@@ -131,6 +131,15 @@ impl<T: Default> Default for Cached<T> {
     }
 }
 
+/// The results read so far, and the text each part of them came from.
+#[derive(Default)]
+struct Log {
+    rows: Rc<Vec<AppletResult>>,
+    /// Key, text and number of results.
+    parts: Vec<(String, String, usize)>,
+    fresh: bool,
+}
+
 struct Inner {
     kv: Rc<dyn Kv>,
     learner: String,
@@ -138,7 +147,7 @@ struct Inner {
     words: RefCell<Cached<BTreeMap<String, WordNote>>>,
     srs: RefCell<Cached<BTreeMap<String, ts_sched::fsrs::Card>>>,
     cards: RefCell<Cached<Vec<OwnCard>>>,
-    log: RefCell<Option<Rc<Vec<AppletResult>>>>,
+    log: RefCell<Log>,
 }
 
 /// The learner's records. Cloning gives another handle to the same records.
@@ -154,7 +163,7 @@ impl Store {
             words: RefCell::default(),
             srs: RefCell::default(),
             cards: RefCell::default(),
-            log: RefCell::new(None),
+            log: RefCell::default(),
         }))
     }
     fn key(&self, name: &str) -> String {
@@ -169,7 +178,7 @@ impl Store {
         self.0.words.borrow_mut().fresh = false;
         self.0.srs.borrow_mut().fresh = false;
         self.0.cards.borrow_mut().fresh = false;
-        *self.0.log.borrow_mut() = None;
+        self.0.log.borrow_mut().fresh = false;
     }
 
     fn read<T: Default + DeserializeOwned>(&self, cell: &RefCell<Cached<T>>, name: &str) -> Rc<T> {
@@ -272,16 +281,37 @@ impl Store {
     }
     /// Every scored action of every applet, oldest first.
     pub fn log(&self) -> Rc<Vec<AppletResult>> {
-        if let Some(l) = &*self.0.log.borrow() {
-            return l.clone();
+        let log = &mut *self.0.log.borrow_mut();
+        if log.fresh {
+            return log.rows.clone();
         }
-        let mut all = Vec::new();
-        for k in self.log_parts() {
-            all.extend(self.0.kv.get(&k).unwrap_or_default().lines().filter_map(|l| serde_json::from_str::<AppletResult>(l).ok()));
+        let old = std::mem::take(&mut log.parts);
+        let rows = Rc::make_mut(&mut log.rows);
+        // `at` results still hold. After the first part that changed, all are read again.
+        let (mut at, mut holds) = (0, true);
+        for (i, key) in self.log_parts().into_iter().enumerate() {
+            let text = self.0.kv.get(&key).unwrap_or_default();
+            // A part only grows at its end.
+            let (kept, from) = match old.get(i) {
+                Some((k, t, n)) if holds && *k == key && text.starts_with(t.as_str()) => (*n, t.len()),
+                _ => (0, 0),
+            };
+            if holds && from < text.len() {
+                rows.truncate(at + kept);
+                holds = false;
+            }
+            let start = at;
+            if holds {
+                at += kept;
+            } else {
+                rows.extend(text[from..].lines().filter_map(|l| serde_json::from_str::<AppletResult>(l).ok()));
+                at = rows.len();
+            }
+            log.parts.push((key, text, at - start));
         }
-        let all = Rc::new(all);
-        *self.0.log.borrow_mut() = Some(all.clone());
-        all
+        rows.truncate(at);
+        log.fresh = true;
+        log.rows.clone()
     }
     pub(crate) fn append(&self, r: &AppletResult) {
         let Ok(line) = serde_json::to_string(r) else { return };
@@ -301,8 +331,20 @@ impl Store {
         }
         body.push_str(&line);
         self.0.kv.set(&key, &body);
-        if let Some(l) = &mut *self.0.log.borrow_mut() {
-            Rc::make_mut(l).push(r.clone());
+        let log = &mut *self.0.log.borrow_mut();
+        match log.parts.last_mut() {
+            // The usual case: one more line in the part that is known already.
+            Some((k, t, n))
+                if log.fresh
+                    && *k == key
+                    && body.starts_with(t.as_str())
+                    && body.len() == t.len() + usize::from(!t.is_empty()) + line.len() =>
+            {
+                *t = body;
+                *n += 1;
+                Rc::make_mut(&mut log.rows).push(r.clone());
+            }
+            _ => log.fresh = false,
         }
     }
 
@@ -430,6 +472,56 @@ mod tests {
         assert_eq!(a.word("書").status, Some(Status::Learning));
         a.set_word("桌子", |w| w.status = None);
         assert_eq!(a.words().len(), 1);
+    }
+
+    /// The log of `s` is what a store that never read before finds.
+    fn same_log(kv: &Rc<Memory>, s: &Store) -> usize {
+        assert_eq!(s.log(), store(kv, "fresh").log());
+        s.log().len()
+    }
+
+    #[test]
+    fn the_log_stays_right_however_it_changes() {
+        let kv = Rc::new(Memory::default());
+        let (a, b) = (store(&kv, "a"), store(&kv, "b"));
+        assert_eq!(same_log(&kv, &a), 0);
+        for i in 0..250 {
+            let (one, other) = if i % 3 == 0 { (&b, &a) } else { (&a, &b) };
+            one.append(&result(i));
+            other.refresh();
+            if i % 7 == 0 {
+                assert_eq!(same_log(&kv, &a), i + 1);
+                assert_eq!(same_log(&kv, &b), i + 1);
+            }
+        }
+        // An earlier part changes, then the last one goes, then all of them.
+        let keys = a.log_parts();
+        assert_eq!(keys.len(), 3);
+        kv.set(&keys[0], &kv.get(&keys[1]).unwrap());
+        a.refresh();
+        assert_eq!(same_log(&kv, &a), 250);
+        kv.remove(&keys[2]);
+        a.refresh();
+        assert_eq!(same_log(&kv, &a), 200);
+        a.append(&result(7));
+        assert_eq!(same_log(&kv, &a), 201);
+        for k in a.log_parts() {
+            kv.remove(&k);
+        }
+        a.refresh();
+        assert_eq!(same_log(&kv, &a), 0);
+    }
+
+    #[test]
+    fn a_full_log_drops_its_oldest_part() {
+        let kv = Rc::new(Memory::default());
+        let a = store(&kv, "a");
+        for i in 0..LOG_PART * LOG_PARTS {
+            a.append(&result(i));
+        }
+        assert_eq!(same_log(&kv, &a), LOG_PART * LOG_PARTS);
+        a.append(&result(1));
+        assert_eq!(same_log(&kv, &a), LOG_PART * (LOG_PARTS - 1) + 1);
     }
 
     #[test]

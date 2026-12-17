@@ -1,0 +1,141 @@
+//! The titles of all applets, for views that show results of other applets.
+//! A test compares the list with `catalog/applets.json`.
+
+/// The title that belongs to a slug.
+pub fn title(slug: &str) -> Option<&'static str> {
+    TITLES.iter().find(|t| t.0 == slug).map(|t| t.1)
+}
+
+#[rustfmt::skip]
+const TITLES: [(&str, &str); 114] = [
+    ("spaced-recall-card", "Spaced recall card"),
+    ("typed-answer-recall", "Typed-answer recall"),
+    ("successive-relearning", "Successive relearning"),
+    ("pre-test-then-reveal", "Pre-test, then reveal"),
+    ("confidence-rated-recall", "Confidence-rated recall"),
+    ("mastery-ladder", "Mastery ladder"),
+    ("four-way-match-board", "Four-way match board"),
+    ("listen-and-pick", "Listen and pick"),
+    ("picture-word-card", "Picture-word card"),
+    ("keyword-mnemonic-builder", "Keyword mnemonic builder"),
+    ("snap-an-object", "Snap an object"),
+    ("tone-id-drill", "Tone ID drill"),
+    ("tone-pair-drill", "Tone-pair drill"),
+    ("pitch-contour-mirror", "Pitch-contour mirror"),
+    ("minimal-pair-listen", "Minimal-pair listen"),
+    ("keyboard-trainer", "Zhuyin and pinyin keyboard trainer"),
+    ("shadow-a-word", "Shadow a word"),
+    ("cloze-card", "Cloze card"),
+    ("tap-to-gloss-reader", "Tap-to-gloss reader"),
+    ("collocation-builder", "Collocation builder"),
+    ("one-word-many-sentences", "One word, many sentences"),
+    ("sentence-mining-capture", "Sentence-mining capture"),
+    ("measure-word-picker", "Measure-word picker"),
+    ("classifier-sort", "Classifier sort by shape"),
+    ("speed-round", "Speed round"),
+    ("boss-review", "Boss review"),
+    ("word-search", "Word search and anagram"),
+    ("sentence-dictation", "Sentence dictation"),
+    ("dictogloss", "Dictogloss"),
+    ("loop-player", "Slow-down and loop player"),
+    ("listen-and-sequence", "Listen and sequence"),
+    ("true-false-audio", "True or false on audio"),
+    ("graded-mini-story", "Graded mini-story"),
+    ("mark-the-words", "Mark the words"),
+    ("paragraph-ordering", "Sentence-ordering paragraph"),
+    ("coverage-meter", "Coverage meter"),
+    ("read-aloud-check", "Read-aloud check"),
+    ("picture-description", "Picture description"),
+    ("role-play-dialogue", "Role-play dialogue"),
+    ("conversation-partner", "Conversation partner"),
+    ("word-bank-sentence", "Word-bank sentence build"),
+    ("free-translation", "Free translation with checklist"),
+    ("back-translation-loop", "Back-translation loop"),
+    ("substitution-drill", "Substitution drill"),
+    ("expansion-drill", "Expansion drill"),
+    ("question-answer-drill", "Question-answer drill"),
+    ("fill-in-the-blank", "Fill in the blank"),
+    ("matching-columns", "Matching columns"),
+    ("sentence-slot-machine", "Sentence slot machine"),
+    ("open-card-sort", "Open card sort"),
+    ("explorable-explainer", "Explorable explainer"),
+    ("hint-ladder-check", "Skill check with hint ladder"),
+    ("unit-mastery-map", "Unit mastery map"),
+    ("adaptive-difficulty", "Adaptive difficulty selector"),
+    ("session-planner", "Study-session planner"),
+    ("error-notebook", "Error notebook"),
+    ("spot-the-pattern", "Spot the pattern"),
+    ("input-processing-choice", "Input-processing choice"),
+    ("pattern-card", "Pattern card with slots"),
+    ("sentence-unjumble", "Sentence unjumble"),
+    ("insert-the-particle", "Insert the particle"),
+    ("complement-builder", "Complement builder"),
+    ("transformation-drill", "Transformation drill"),
+    ("combine-sentences", "Combine the sentences"),
+    ("aspect-timeline", "Aspect timeline"),
+    ("minimal-pair-grammar", "Minimal-pair grammar judge"),
+    ("interleaved-pattern-quiz", "Interleaved pattern quiz"),
+    ("grammaticality-judgment", "Grammaticality judgment"),
+    ("find-and-fix", "Find and fix"),
+    ("recast-feedback", "Recast feedback"),
+    ("worked-example", "Worked example, then faded practice"),
+    ("sentence-x-ray", "Annotated sentence X-ray"),
+    ("word-order-rail", "Word-order rail"),
+    ("grammar-pattern-map", "Grammar pattern map"),
+    ("tone-sandhi-visualizer", "Tone-sandhi visualizer"),
+    ("grammar-sandbox", "Grammar sandbox"),
+    ("stroke-order-trace", "Stroke order, animate and trace"),
+    ("stroke-stepper", "Stroke stepper"),
+    ("stroke-order-rules", "Stroke-order rule cards"),
+    ("next-stroke-prediction", "Next-stroke prediction"),
+    ("stroke-error-replay", "Stroke-order error replay"),
+    ("taiwan-stroke-order-note", "Taiwan stroke-order note"),
+    ("stroke-type-drill", "Stroke-type drill"),
+    ("guided-tracing", "Guided tracing"),
+    ("fading-trace", "Fading trace"),
+    ("copy-beside-model", "Copy beside the model"),
+    ("grid-placement", "Grid placement trainer"),
+    ("worksheet-export", "Practice-grid worksheet"),
+    ("copybook-builder", "Copybook builder"),
+    ("stroke-order-rows", "Stroke-order copybook rows"),
+    ("photo-check", "Photo check of paper writing"),
+    ("brush-canvas", "Pressure-and-speed brush"),
+    ("ink-diffusion", "Ink on paper"),
+    ("eight-strokes-of-yong", "The eight strokes of 永"),
+    ("script-comparison", "Script comparison"),
+    ("brush-replay", "Brush-stroke replay"),
+    ("write-from-memory", "Write from memory"),
+    ("listen-and-write", "Listen and write"),
+    ("delayed-recall-writing", "Delayed recall writing"),
+    ("missing-character", "Write the missing character"),
+    ("finger-tracing-recall", "Finger-tracing recall"),
+    ("component-explode", "Component explode view"),
+    ("sound-series-explorer", "Sound-series explorer"),
+    ("semantic-family-sort", "Semantic family sort"),
+    ("build-a-character", "Build a character"),
+    ("look-alike-discriminator", "Look-alike discriminator"),
+    ("component-unlock-path", "Component-first path"),
+    ("radical-lookup", "Radical lookup"),
+    ("component-carry-over", "Component stroke-order carry-over"),
+    ("layout-sorter", "Structure layout sorter"),
+    ("handwriting-grader", "Stroke-level handwriting grader"),
+    ("shape-overlay-score", "Shape overlay score"),
+    ("handwriting-vs-typing", "Handwriting and typing compared"),
+    ("writing-progress-map", "Writing progress map"),
+];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::Value;
+
+    #[test]
+    fn the_titles_are_those_of_the_catalogue() {
+        let all: Value = serde_json::from_str(include_str!("../../../catalog/applets.json")).unwrap();
+        let all = all["applets"].as_array().unwrap();
+        assert_eq!(all.len(), TITLES.len());
+        for a in all {
+            assert_eq!(title(a["slug"].as_str().unwrap()), a["title"].as_str());
+        }
+    }
+}

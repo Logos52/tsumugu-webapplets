@@ -27,6 +27,13 @@ pub fn day(ms: f64, offset_min: f64) -> i64 {
     ((ms + offset_min * 60_000.0) / 86_400_000.0).floor() as i64
 }
 
+/// The local day in words: `17 Dec`.
+pub fn day_label(ms: f64, offset_min: f64) -> String {
+    const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    let (_, m, d) = civil(day(ms, offset_min));
+    format!("{d} {}", MONTHS[(m - 1) as usize])
+}
+
 /// Days to year, month, day. Howard Hinnant's public-domain `civil_from_days`.
 fn civil(z: i64) -> (i64, i64, i64) {
     let z = z + 719_468;
@@ -51,6 +58,13 @@ fn days(y: i64, m: i64, d: i64) -> i64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn days_in_words() {
+        assert_eq!(day_label(0.0, 0.0), "1 Jan");
+        assert_eq!(day_label(from_iso("2026-12-17T20:00:00.000Z").unwrap(), 0.0), "17 Dec");
+        assert_eq!(day_label(from_iso("2026-12-17T20:00:00.000Z").unwrap(), 480.0), "18 Dec");
+    }
 
     #[test]
     fn iso_round_trip() {

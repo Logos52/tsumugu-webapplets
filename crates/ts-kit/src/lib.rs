@@ -38,7 +38,7 @@ pub mod typed;
 
 #[cfg(not(target_arch = "wasm32"))]
 pub use ts_core::host;
-pub use ts_core::{applet, serde_json};
+pub use ts_core::{applet, serde_json, time, titles::title};
 pub use {ts_audio as audio, ts_ink as ink, ts_lang as lang, ts_packs as packs, ts_sched as sched};
 
 /// `use ts_kit::prelude::*;` brings in the core and the parts.
