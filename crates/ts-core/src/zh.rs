@@ -55,12 +55,22 @@ pub fn zhuyin<M>(s: &Syl) -> Node<M> {
 /// A word in focus: one practice-book cell per character, with the reading in the narrow
 /// column at its right, as in a Taiwanese exercise book. `ruby` is usually `vx.ruby`.
 pub fn cells<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
+    cells_gap(w, syl, ruby, usize::MAX)
+}
+
+/// The same with an empty cell in place of the character at index `gap`, which the learner
+/// has to write or name. Its reading stays.
+pub fn cells_gap<M>(w: &str, syl: &[Syl], ruby: Ruby, gap: usize) -> Node<M> {
     let han = w.chars().filter(|c| is_han(*c)).count();
     let aligned = han == syl.len();
     let mut next = syl.iter();
-    let row = span().class("cells").kids(w.chars().map(|c| {
+    let row = span().class("cells").kids(w.chars().enumerate().map(|(i, c)| {
         let s = if is_han(c) && aligned { next.next() } else { None };
-        let cell = span().class("cell").kid(span().class("h").text(c.to_string()));
+        let cell = if i == gap {
+            span().class("cell gap").kid(span().class("sr").attr("lang", "en").text("blank"))
+        } else {
+            span().class("cell").kid(span().class("h").text(c.to_string()))
+        };
         match (ruby, s) {
             (Ruby::Zhuyin, Some(s)) => span().class("cellbox zy").kid(cell).kid(span().class("col").kid(zhuyin(s))),
             (Ruby::Pinyin, Some(s)) => span().class("cellbox pin").kid(span().class("r").hidden_from_readers().text(s.pinyin())).kid(cell),

@@ -3,12 +3,22 @@
 version = 4
 
 [[package]]
-name = "a000-smoke"
+name = "a008-listen-and-pick"
 version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
- "ts-core",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a097-write-from-memory"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
  "wasm-bindgen",
 ]
 

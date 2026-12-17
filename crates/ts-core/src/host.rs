@@ -558,6 +558,22 @@ impl<A: Applet> TestHost<A> {
             self.send(m);
         }
         self.engine.save();
+        self.keep_focus();
+    }
+    /// When the focused control is gone or switched off, the focus goes to the element that
+    /// asks for it with `data-focus`, else to the applet itself. The browser runtime does the same.
+    fn keep_focus(&mut self) {
+        let Some(id) = self.focus.clone() else { return };
+        let t = self.view();
+        let list = all(&t);
+        if list.iter().any(|(_, e)| e.get("id") == Some(&id) && !e.is_disabled()) {
+            return;
+        }
+        let asks = |p: &Path| chain(&t, p).iter().any(|e| e.get("data-layer").is_some());
+        let mut next = list.iter().filter(|(_, e)| e.get("data-focus").is_some());
+        let first = next.clone().find(|(p, _)| asks(p)).or_else(|| next.next());
+        let id = first.and_then(|(_, e)| e.get("id")).unwrap_or("ts-stage").to_string();
+        self.go_to(Some(id));
     }
 
     /// Presses the control with this name: its `aria-label`, or else its text.

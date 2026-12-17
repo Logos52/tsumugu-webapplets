@@ -57,10 +57,13 @@ impl Speaker {
 
     /// The large round button. The space bar presses it.
     pub fn button<M>(&self, name: &str, m: M) -> Node<M> {
-        self.small(name, m).class("large-one").hotkey(" ").id("speaker")
+        self.round(name, m).hotkey(" ").id("speaker")
     }
     /// The small round button, for a line of text. It has no key and no id.
     pub fn small<M>(&self, name: &str, m: M) -> Node<M> {
+        self.round(name, m).class("small")
+    }
+    fn round<M>(&self, name: &str, m: M) -> Node<M> {
         button().class("speaker").class_if(self.on, "on").aria(name.to_string()).kid(icon("sound")).on_click(m)
     }
     /// Says which voice spoke, so nobody takes a computer voice for a person.

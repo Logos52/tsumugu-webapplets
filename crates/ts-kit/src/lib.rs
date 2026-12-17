@@ -32,6 +32,9 @@ pub mod sound;
 pub mod tiles;
 pub mod typed;
 
+#[cfg(not(target_arch = "wasm32"))]
+pub use ts_core::host;
+pub use ts_core::{applet, serde_json};
 pub use {ts_audio as audio, ts_ink as ink, ts_lang as lang, ts_packs as packs, ts_sched as sched};
 
 /// `use ts_kit::prelude::*;` brings in the core and the parts.
@@ -40,12 +43,12 @@ pub mod prelude {
     pub use crate::columns::{Columns, ColumnsMsg};
     pub use crate::gaps::{Gaps, GapsMsg};
     pub use crate::options::options;
-    pub use crate::pad::{Glyph, Glyphs, Pad, PadMsg, Player, Quiz};
+    pub use crate::pad::{Glyph, Glyphs, Pad, PadMsg, Player, Quiz, Target, Under};
     pub use crate::run::{Mark, Run, Stage};
     pub use crate::screen::{Told, check, choice, dock, end, scene, start, verdict};
     pub use crate::sound::{Recorder, Speaker};
     pub use crate::tiles::{Face, Tiles, TilesMsg};
     pub use crate::typed::{Typed, TypedMsg};
-    pub use crate::{diff, feel, pick};
+    pub use crate::{diff, feel, pick, screen};
     pub use ts_core::prelude::*;
 }

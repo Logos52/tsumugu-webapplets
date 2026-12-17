@@ -192,7 +192,7 @@ fn rename(font: &[u8], family: &str, weight: &str, note: &str) -> Result<Vec<u8>
         (0..count).map(|i| 6 + 12 * i).find(|r| u16_at(&old, *r) == 3 && u16_at(&old, r + 4) == 0x409 && u16_at(&old, r + 6) == id).map(
             |r| {
                 let (l, o) = (u16_at(&old, r + 8), store + u16_at(&old, r + 10));
-                let units: Vec<u16> = old[o..o + l].chunks_exact(2).map(|c| u16::from_be_bytes([c[0], c[1]])).collect();
+                let units: Vec<u16> = old[o..o + l].as_chunks::<2>().0.iter().map(|c| u16::from_be_bytes(*c)).collect();
                 String::from_utf16_lossy(&units)
             },
         )

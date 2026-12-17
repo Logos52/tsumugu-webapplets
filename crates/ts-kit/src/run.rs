@@ -161,17 +161,16 @@ impl Run {
         right += self.count(Mark::Half);
         let said = format!("{} of {n} answered, {right} right", self.marks.len());
         let marks = if n <= 20 {
-            let told = self.marks.len();
+            let here = if self.stage == Stage::Done { n } else { self.at() };
             span().class("marks").role("img").aria(said).kids((0..n).map(|i| {
-                let i_node = el("i");
-                match self.marks.get(i) {
-                    Some(Mark::Right) => i_node.class("right"),
-                    Some(Mark::Half) => i_node.class("half"),
-                    Some(Mark::Wrong) => i_node.class("wrong"),
-                    Some(Mark::Skip) => i_node.class("skip"),
-                    None if i == told => i_node.class("at"),
-                    None => i_node,
-                }
+                let mark = match self.marks.get(i) {
+                    Some(Mark::Right) => "right",
+                    Some(Mark::Half) => "half",
+                    Some(Mark::Wrong) => "wrong",
+                    Some(Mark::Skip) => "skip",
+                    None => "",
+                };
+                el("i").class(mark).class_if(i == here, "at")
             }))
         } else {
             let part = self.marks.len() as f32 / n as f32;

@@ -63,23 +63,47 @@ pub fn shares_tone_or_initial(a: &[Syl], b: &[Syl]) -> bool {
     a.iter().zip(b).any(|(x, y)| x.tone == y.tone || (!x.initial().is_empty() && x.initial() == y.initial()))
 }
 
-/// Wrong answers for `w` that sound close to it, closest first with some chance, never with
-/// the same sound, the same characters or the same meaning. May return fewer than `n`.
+/// Where wrong answers come from: the learner's list, and the dictionary when the list is
+/// too short to choose from.
+fn pool(env: &Env) -> Vec<Word> {
+    let mut all = env.words.clone();
+    if all.len() < 12 {
+        let more: Vec<Word> = env
+            .lex
+            .iter()
+            .filter(|e| env.word(&e.w).is_none())
+            .filter_map(|e| {
+                let syl = ts_lang::syllable::parse_zhuyin(&e.zy)?;
+                let (zy, py, pos) = (e.zy.clone(), e.py.clone(), e.pos.clone().unwrap_or_default());
+                Some(Word { id: e.w.clone(), w: e.w.clone(), syl, zy, py, en: e.en.clone(), pos, level: 1, ..Word::default() })
+            })
+            .collect();
+        all.extend(more);
+    }
+    all
+}
+
+/// Wrong answers for `w` that sound close to it. Words that share its tone or initial come
+/// first, the closest ones with some chance. None has the same sound, the same characters or
+/// the same meaning.
 pub fn confusable(rng: &mut Rng, env: &Env, w: &Word, n: usize) -> Vec<Word> {
-    let mut all: Vec<(f32, &Word)> = env
-        .words
+    let pool = pool(env);
+    let mut all: Vec<(bool, f32, &Word)> = pool
         .iter()
         .filter(|o| o.w != w.w && o.syl != w.syl && !same_meaning(&o.en, &w.en))
-        .map(|o| (sounds_alike(&w.syl, &o.syl) + rng.f64() as f32 * 0.12, o))
+        .map(|o| {
+            let close = o.syl.len() == w.syl.len() && shares_tone_or_initial(&w.syl, &o.syl);
+            (close, sounds_alike(&w.syl, &o.syl) + rng.f64() as f32 * 0.12, o)
+        })
         .collect();
-    all.sort_by(|a, b| b.0.total_cmp(&a.0));
-    distinct(all.into_iter().map(|(_, o)| o), n)
+    all.sort_by(|a, b| b.0.cmp(&a.0).then(b.1.total_cmp(&a.1)));
+    distinct(all.into_iter().map(|(_, _, o)| o), n)
 }
 
 /// Wrong answers for `w` by meaning: the same kind of word first, never the same meaning.
 pub fn others(rng: &mut Rng, env: &Env, w: &Word, n: usize) -> Vec<Word> {
-    let mut all: Vec<(f32, &Word)> = env
-        .words
+    let pool = pool(env);
+    let mut all: Vec<(f32, &Word)> = pool
         .iter()
         .filter(|o| o.w != w.w && !same_meaning(&o.en, &w.en))
         .map(|o| {

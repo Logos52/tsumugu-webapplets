@@ -35,6 +35,11 @@ impl<M> Start<M> {
         self.scene = n;
         self
     }
+    /// The applet's own character in a practice cell, as in the catalog. `zy` is its zhuyin.
+    pub fn mark(self, vx: &Vx, c: &'static str, zy: &str, en: &'static str) -> Self {
+        let syl = ts_lang::syllable::parse_zhuyin(zy).unwrap_or_default();
+        self.scene(div().class("mark-cell").kid(zh::cells(c, &syl, vx.ruby)).kid(span().class("muted").text(en)))
+    }
     /// Settings or notes between the text and the button.
     pub fn kid(mut self, n: Node<M>) -> Self {
         self.more.push(n);

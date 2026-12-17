@@ -1,0 +1,126 @@
+use a008_listen_and_pick::*;
+use ts_kit::host::{TestHost, shared_checks};
+use ts_kit::prelude::*;
+
+type Host = TestHost<App>;
+
+/// Answers every question; every third one wrongly.
+fn play(h: &mut Host) {
+    h.click("Start");
+    for n in 0..h.app().run.ids.len() {
+        h.settle(3000.0);
+        if n == 1 {
+            h.key(" ");
+            h.click("Play slowly");
+            h.settle(5000.0);
+        }
+        let a = h.app().item.answer;
+        if n % 3 == 2 {
+            h.click_id(&format!("opt-{}", (a + 1) % 4));
+            h.key("b");
+            h.settle(6000.0);
+        } else {
+            h.key(&(a + 1).to_string());
+        }
+        h.key("Enter");
+    }
+}
+
+#[test]
+fn shared() {
+    shared_checks::<App>(play);
+}
+
+#[test]
+fn four_options_with_one_right() {
+    let mut h = Host::new();
+    h.click("Start");
+    for _ in 0..h.app().run.ids.len() {
+        let i = h.app().item.clone();
+        assert_eq!(i.options.len(), 4);
+        let word = h.app().run.id().to_string();
+        let w = h.env().words.iter().find(|w| w.id == word).cloned().unwrap();
+        assert_eq!(i.options.iter().filter(|o| o.w == w.w).count(), 1);
+        assert_eq!(i.options[i.answer].w, w.w);
+        assert_eq!(h.controls().iter().filter(|c| i.options.iter().any(|o| o.w == **c)).count(), 4);
+        h.click_id("opt-0");
+        assert_eq!(h.last().correct, Some(i.answer == 0));
+        h.key("Enter");
+    }
+}
+
+/// For every word of the list: when three other words share its tone or initial, all three
+/// wrong options do.
+#[test]
+fn wrong_options_share_the_tone_or_the_initial() {
+    let h = Host::new();
+    let env = h.env();
+    let mut rng = Rng::new(7);
+    let mut full = 0;
+    for w in &env.words {
+        let close = |o: &Word| o.syl.len() == w.syl.len() && pick::shares_tone_or_initial(&w.syl, &o.syl);
+        let wrong = pick::confusable(&mut rng, &env, w, 3);
+        assert_eq!(wrong.len(), 3, "{}", w.w);
+        assert!(wrong.iter().all(|o| o.syl != w.syl && o.w != w.w));
+        let can = env.words.iter().filter(|o| o.syl != w.syl && !pick::same_meaning(&o.en, &w.en) && close(o)).count();
+        if can >= 6 {
+            full += 1;
+            assert!(wrong.iter().all(close), "{}: {:?}", w.w, wrong.iter().map(|o| &o.w).collect::<Vec<_>>());
+        }
+    }
+    assert!(full > 200, "only {full} words were tested");
+}
+
+#[test]
+fn every_replay_is_counted() {
+    let mut h = Host::new();
+    h.click("Start");
+    assert_eq!(h.state(), "playing");
+    h.settle(3000.0);
+    assert_eq!(h.state(), "choosing");
+    for _ in 0..7 {
+        h.click("Play the word");
+    }
+    h.click("Play slowly");
+    assert_eq!(h.played.len(), 9);
+    h.click_id("opt-0");
+    assert_eq!(h.last().detail.as_ref().unwrap()["replays"], 8);
+    h.key("Enter");
+    h.click_id("opt-0");
+    assert_eq!(h.last().detail.as_ref().unwrap()["replays"], 0, "the count starts again with every word");
+}
+
+#[test]
+fn a_short_list_still_gives_four_options() {
+    let mut h = Host::with(json!({ "vocab": { "version": 1, "source": "student", "items": [
+        { "id": "a", "hanzi": "買", "zhuyin": "ㄇㄞˇ", "gloss": "to buy" }
+    ]}}));
+    h.click("Start");
+    assert_eq!(h.app().item.options.len(), 4);
+}
+
+#[test]
+fn meanings_instead_of_characters() {
+    let mut h = Host::new();
+    h.click("Meanings");
+    h.click("Start");
+    let i = h.app().item.clone();
+    assert!(h.controls().contains(&i.options[2].en));
+    assert!(!h.text().contains(&i.options[2].w));
+    h.click_id("opt-2");
+    assert!(h.text().contains(&i.options[2].w), "the characters appear with the answer");
+}
+
+#[test]
+fn a_reload_keeps_the_question() {
+    let mut h = Host::new();
+    h.click("Start");
+    h.click_id("opt-1");
+    h.key("Enter");
+    let before = h.app().item.clone();
+    h.reload();
+    assert_eq!(h.app().item, before);
+    assert_eq!(h.state(), "choosing");
+    h.click("Play the word");
+    assert_eq!(h.state(), "playing");
+}

@@ -42,7 +42,7 @@ macro_rules! applet {
     ($app:ty) => {
         #[cfg(target_arch = "wasm32")]
         #[wasm_bindgen::prelude::wasm_bindgen(start)]
-        pub fn start() {
+        pub fn tsumugu_applet_start() {
             $crate::web::register::<$app>();
         }
     };

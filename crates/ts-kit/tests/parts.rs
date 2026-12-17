@@ -69,7 +69,8 @@ impl Applet for Parts {
         }
     }
     fn view(&self, vx: &Vx) -> Node<Msg> {
-        let face = |i: usize| Face::word(vx, &Tok { w: WORDS[i].into(), ..Tok::default() }).mark((!self.open).then_some(i % 2 == 0));
+        let face =
+            |i: usize| Face::word(vx, &Tok { w: WORDS[i].into(), ..Tok::default() }).mark((!self.open).then_some(i.is_multiple_of(2)));
         let body = match self.which.as_str() {
             "tiles" => self.tiles.view(self.open, "Tap the words in order", face, Msg::Tiles),
             "list" => self.tiles.list_view(self.open, face, Msg::Tiles),
@@ -247,7 +248,7 @@ fn a_character_is_written_and_checked() {
     let (a, b) = (stroke(&h, 0), stroke(&h, 1));
     h.draw("pad", &b);
     assert!(matches!(&h.app().did[..], [Did::Wrong { stroke: 0, .. }]), "the second stroke comes too early: {:?}", h.app().did);
-    assert_eq!(h.app().quiz.misses, 1);
+    assert_eq!(h.app().quiz.now.wrong.len(), 1);
     h.draw("pad", &a);
     h.draw("pad", &b);
     assert!(h.app().quiz.done());

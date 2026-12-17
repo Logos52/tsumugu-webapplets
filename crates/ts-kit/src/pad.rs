@@ -10,6 +10,7 @@
 //! Stroke data has y pointing up. [`full`] places stroke data over the whole pad, and every
 //! stroke that leaves this module is already in the units of the stroke data.
 
+use crate::run::Mark;
 use serde_json::value::RawValue;
 use std::cell::{OnceCell, RefCell};
 use std::ops::Range;
@@ -207,6 +208,27 @@ impl Glyphs {
         let c = c.to_string();
         cx.fetch_pack(&format!("strokes/{:x}.json", code as u32), move |text| Some(wrap(Fetched { c: c.clone(), text })));
     }
+    /// Gives the character when it is here. Otherwise asks for its file, and the answer comes
+    /// as a message for [`Glyphs::take`].
+    pub fn want<M: 'static>(&self, c: &str, cx: &mut Cx<M>, wrap: impl Fn(Fetched) -> M + 'static) -> Option<Rc<Glyph>> {
+        let g = self.get(c);
+        if g.is_none() {
+            self.fetch(c, cx, wrap);
+        }
+        g
+    }
+    /// Asks for every character of a round that is not here yet, so that the rest of the
+    /// round also works without a network.
+    pub fn gather<'a, M: 'static>(
+        &self,
+        all: impl Iterator<Item = &'a str>,
+        cx: &mut Cx<M>,
+        wrap: impl Fn(Fetched) -> M + Clone + 'static,
+    ) {
+        for c in all.filter(|c| !self.has(c)) {
+            self.fetch(c, cx, wrap.clone());
+        }
+    }
     /// Keeps a character that has arrived.
     pub fn take(&self, f: Fetched) -> Result<Rc<Glyph>, Fault> {
         let name = format!("strokes of {}", f.c);
@@ -215,25 +237,45 @@ impl Glyphs {
         self.ready.borrow_mut().insert(f.c, Some(g.clone()));
         Ok(g)
     }
-    /// Characters of the learner's words that are in the practice set, each with the shortest
-    /// word it occurs in and its place in that word.
-    pub fn practice<'a>(&self, env: &'a Env) -> Vec<(String, &'a Word, usize)> {
-        let mut out: Vec<(String, &Word, usize)> = vec![];
+    /// Characters of the learner's words that can be written here, each in the shortest word
+    /// it occurs in. From the default list only the practice set is used, which is always
+    /// loaded; the learner's own list also gives characters whose strokes have to be fetched.
+    pub fn practice(&self, env: &Env) -> Vec<Target> {
+        let own = env.config.vocab.is_some();
+        let mut out: Vec<Target> = vec![];
         let mut seen: BTreeMap<char, usize> = BTreeMap::new();
         for w in &env.words {
-            for (i, c) in w.w.chars().enumerate() {
+            for (place, c) in w.w.chars().enumerate() {
+                let t = || Target { c: c.to_string(), word: w.w.clone(), place };
                 match seen.get(&c) {
-                    Some(k) if out[*k].1.w.chars().count() > w.w.chars().count() => out[*k] = (c.to_string(), w, i),
+                    Some(k) if out[*k].word.chars().count() > w.w.chars().count() => out[*k] = t(),
                     Some(_) => {}
-                    None if self.raw.contains_key(c.encode_utf8(&mut [0; 4]) as &str) => {
+                    None if self.has(c.encode_utf8(&mut [0; 4])) || own && self.exists(c.encode_utf8(&mut [0; 4])) => {
                         seen.insert(c, out.len());
-                        out.push((c.to_string(), w, i));
+                        out.push(t());
                     }
                     None => {}
                 }
             }
         }
         out
+    }
+}
+
+/// A character to write, in a word that gives its meaning and sound.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Target {
+    pub c: String,
+    /// A word of the learner's list: `env.word(&t.word)`.
+    pub word: String,
+    /// Place of the character in the word, counted from 0.
+    pub place: usize,
+}
+
+impl Target {
+    /// Names the item in results and reviews, for example "館@圖書館".
+    pub fn id(&self) -> String {
+        format!("{}@{}", self.c, self.word)
     }
 }
 
@@ -312,7 +354,7 @@ pub struct Pad {
 
 impl Default for Pad {
     fn default() -> Self {
-        let style = Style { size: 52.0, thinning: 0.45, smoothing: 0.5, taper_start: 6.0, taper_end: 34.0 };
+        let style = Style { size: 52.0, thinning: 0.45, smoothing: 0.5, taper_start: 0.0, taper_end: 34.0 };
         Pad { strokes: vec![], taps: false, style, now: None, pen: None, pen_shown: false, pen_used: false }
     }
 }
@@ -596,13 +638,24 @@ impl Player {
 
 // ---------------------------------------------------------------- writing with a check of every stroke
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+/// How one stroke went.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Step {
-    /// Wrong tries before the stroke was right.
-    pub misses: u32,
+    /// What was wrong with each try before the stroke was right.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub wrong: Vec<ErrorType>,
     /// The learner asked to see it, or it was shown after several wrong tries.
     #[serde(default)]
     pub shown: bool,
+}
+
+/// The strokes written so far, to keep with the applet's state.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Written {
+    pub steps: Vec<Step>,
+    /// The stroke that comes next.
+    #[serde(default)]
+    pub now: Step,
 }
 
 /// What the learner's stroke was.
@@ -612,6 +665,14 @@ pub enum Did {
     Right { stroke: usize },
     /// The stroke with this index was expected. `say` tells the learner what is wrong.
     Wrong { stroke: usize, verdict: StrokeVerdict, say: String },
+}
+
+fn kind(v: &StrokeVerdict) -> ErrorType {
+    match v {
+        StrokeVerdict::WrongOrder { .. } => ErrorType::Order,
+        StrokeVerdict::WrongDirection => ErrorType::Direction,
+        _ => ErrorType::Shape,
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -660,13 +721,11 @@ pub struct Quiz {
     pub glyph: Rc<Glyph>,
     pub pad: Pad,
     grader: CharGrader,
+    /// The strokes that are written.
     pub steps: Vec<Step>,
-    /// Wrong tries at the stroke that comes next.
-    pub misses: u32,
-    /// The stroke that comes next has been shown.
-    shown: bool,
-    /// 0 never shows a stroke by itself.
-    pub help_after: u32,
+    /// The stroke that comes next: its wrong tries, and whether it has been shown.
+    pub now: Step,
+    help_after: u32,
     motions: Vec<(f64, Motion)>,
 }
 
@@ -674,16 +733,26 @@ impl Quiz {
     /// `leniency` above 1 forgives more, below 1 less.
     pub fn new(glyph: Rc<Glyph>, leniency: f32) -> Quiz {
         let grader = CharGrader::new(glyph.data.clone(), Opts { leniency, ..Opts::default() });
-        Quiz { glyph, pad: Pad::default(), grader, steps: vec![], misses: 0, shown: false, help_after: 3, motions: vec![] }
+        Quiz { glyph, pad: Pad::default(), grader, steps: vec![], now: Step::default(), help_after: 3, motions: vec![] }
     }
-    /// Goes on with a character of which these strokes were already written.
-    pub fn resume(mut self, steps: Vec<Step>) -> Quiz {
-        for s in steps {
+    /// A stroke is shown by itself after this many wrong tries. 0 never shows it. The
+    /// default is 3.
+    pub fn help_after(mut self, tries: u32) -> Quiz {
+        self.help_after = tries;
+        self
+    }
+    /// Goes on with a character of which some strokes were already written.
+    pub fn resume(mut self, w: Written) -> Quiz {
+        for s in w.steps {
             if self.grader.force_next() {
                 self.steps.push(s);
             }
         }
+        self.now = w.now;
         self
+    }
+    pub fn written(&self) -> Written {
+        Written { steps: self.steps.clone(), now: self.now.clone() }
     }
     /// The index of the stroke that comes next.
     pub fn next(&self) -> usize {
@@ -694,18 +763,45 @@ impl Quiz {
     }
     /// Strokes that were right at once and without help.
     pub fn clean(&self) -> usize {
-        self.steps.iter().filter(|s| s.misses == 0 && !s.shown).count()
+        self.steps.iter().filter(|s| s.wrong.is_empty() && !s.shown).count()
     }
+    fn all(&self) -> impl Iterator<Item = &Step> {
+        self.steps.iter().chain([&self.now])
+    }
+    /// Wrong tries, all strokes together.
     pub fn mistakes(&self) -> u32 {
-        self.steps.iter().map(|s| s.misses).sum::<u32>() + self.misses
+        self.all().map(|s| s.wrong.len() as u32).sum()
     }
+    /// Strokes that had to be shown.
     pub fn helped(&self) -> u32 {
-        self.steps.iter().filter(|s| s.shown).count() as u32 + u32::from(self.shown)
+        self.all().filter(|s| s.shown).count() as u32
+    }
+    /// What went wrong most often.
+    pub fn error(&self) -> Option<ErrorType> {
+        let of = |e: ErrorType| self.all().flat_map(|s| &s.wrong).filter(|w| **w == e).count();
+        [ErrorType::Order, ErrorType::Direction, ErrorType::Shape].into_iter().filter(|e| of(*e) > 0).max_by_key(|e| of(*e))
+    }
+    /// How the character went as a whole: right at once, right after mistakes, or only with help.
+    pub fn mark(&self) -> Mark {
+        match (self.helped(), self.mistakes()) {
+            (0, 0) => Mark::Right,
+            (0, _) => Mark::Half,
+            _ => Mark::Wrong,
+        }
+    }
+    /// Fills in a result for the whole character: right when no stroke had to be shown, the
+    /// most frequent mistake, and the grade of every stroke.
+    pub fn report(&self, r: Scored) -> Scored {
+        let mut r = r.right(self.helped() == 0).hints(self.helped()).skill(Skill::Write);
+        if let Some(e) = self.error() {
+            r = r.error(e);
+        }
+        r.with("mistakes", self.mistakes()).with("strokes", json!(self.steps))
     }
     /// Shows the next stroke.
     pub fn show<M: 'static>(&mut self, cx: &mut Cx<M>) {
         if !self.done() {
-            self.shown = true;
+            self.now.shown = true;
             self.motions.retain(|(_, m)| !matches!(m, Motion::Show { .. }));
             self.motions.push((cx.now, Motion::Show { stroke: self.next() }));
             cx.announce(format!("Showing stroke {}", self.next() + 1));
@@ -721,28 +817,27 @@ impl Quiz {
         let stroke = self.next();
         match self.grader.stroke(&pts) {
             StrokeVerdict::Correct => {
-                self.steps.push(Step { misses: self.misses, shown: self.shown });
-                (self.misses, self.shown) = (0, false);
+                self.steps.push(std::mem::take(&mut self.now));
                 self.motions.retain(|(_, m)| !matches!(m, Motion::Show { .. }));
                 if !cx.still {
                     let at = full();
                     let from = geom::resample(&pts, 24).into_iter().map(|p| at.apply(p)).collect();
                     self.motions.push((cx.now, Motion::Settle { stroke, from }));
                 }
-                let row = self.steps.iter().rev().take_while(|s| s.misses == 0).count();
+                let row = self.steps.iter().rev().take_while(|s| s.wrong.is_empty()).count();
                 cx.sfx(Sfx::Combo(row.min(8) as u8));
                 cx.buzz(10);
                 Some(Did::Right { stroke })
             }
             verdict => {
-                self.misses += 1;
+                self.now.wrong.push(kind(&verdict));
                 if let Some(d) = drawn {
                     self.motions.push((cx.now, Motion::Fade { outline: d.outline }));
                 }
                 cx.sfx(Sfx::Wrong);
                 let say = explain(&verdict, stroke + 1);
                 cx.announce(say.clone());
-                if self.help_after > 0 && self.misses >= self.help_after {
+                if self.help_after > 0 && self.now.wrong.len() as u32 >= self.help_after {
                     self.show(cx);
                 }
                 Some(Did::Wrong { stroke, verdict, say })

@@ -1955,7 +1955,7 @@ mod tests {
             ("patterns", "/patterns/0/needs", json!(["nope"]), "needs names the pattern \"nope\""),
             ("patterns", "/patterns/0/contrast", json!(["nope"]), "contrast names the pattern \"nope\""),
             ("patterns", "/patterns/0/needs", json!(["bei"]), "form a circle: ba → bei → ba"),
-            ("patterns", "/patterns/0/lesson", json!({"book": 1, "lesson": 16}), "no book 1 lesson 16"),
+            ("patterns", "/patterns/0/lesson", json!({"book": 7, "lesson": 1}), "no book 7 lesson 1"),
             // Grammar.
             ("grammar", "/cues/0/pattern", json!("nope"), "[c1] pattern names the pattern \"nope\""),
             ("grammar", "/cues/0/cue", json!([4]), "cue is 4"),
@@ -2030,7 +2030,7 @@ mod tests {
             ("objects", "/objects/0/phrase_zy", json!("ㄧˋ ㄅㄣˇ ㄕㄨ"), "do not agree"),
             ("objects", "/objects/0/mw", json!("張"), "does not hold the word and 張"),
             ("lessons", "/citation", json!("Book {book}"), "the citation has no {lesson}"),
-            ("lessons", "/skills/0/lesson/book", json!(2), "no book 2 lesson 15"),
+            ("lessons", "/skills/0/lesson/book", json!(7), "no book 7 lesson 15"),
         ];
         for (file, path, value, want) in cases {
             let mut files = good.clone();

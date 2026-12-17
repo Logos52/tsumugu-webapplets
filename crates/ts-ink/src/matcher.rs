@@ -312,10 +312,10 @@ pub fn explain(v: &StrokeVerdict, n: usize) -> String {
         StrokeVerdict::Correct => format!("Stroke {n} is right."),
         StrokeVerdict::WrongOrder { matches } => format!("That is stroke {}. Write stroke {n} first.", matches.saturating_add(1)),
         StrokeVerdict::WrongDirection => {
-            format!("Stroke {n} goes the other way: start where the green dot is.")
+            format!("Stroke {n} goes the other way. Start at its other end.")
         }
         StrokeVerdict::WrongShape => {
-            format!("That does not match stroke {n}. Check its place, length and shape.")
+            format!("That is not stroke {n}. Check its place, length and shape.")
         }
     }
 }
@@ -674,7 +674,7 @@ mod tests {
 
     #[test]
     fn explanations_name_the_stroke() {
-        assert_eq!(explain(&StrokeVerdict::WrongDirection, 2), "Stroke 2 goes the other way: start where the green dot is.");
+        assert_eq!(explain(&StrokeVerdict::WrongDirection, 2), "Stroke 2 goes the other way. Start at its other end.");
         assert_eq!(explain(&StrokeVerdict::WrongOrder { matches: 3 }, 2), "That is stroke 4. Write stroke 2 first.");
         assert!(explain(&StrokeVerdict::Correct, 1).contains("Stroke 1 is right"));
         assert!(explain(&StrokeVerdict::WrongShape, 5).contains("stroke 5"));

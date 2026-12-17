@@ -73,6 +73,14 @@ pub enum Ruby {
     None,
 }
 
+impl Ruby {
+    /// For a reading that is part of the task, which is shown even when the learner has
+    /// hidden the reading aids.
+    pub fn always(self) -> Ruby {
+        if self == Ruby::None { Ruby::Zhuyin } else { self }
+    }
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Theme {
