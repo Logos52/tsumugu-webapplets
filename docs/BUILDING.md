@@ -83,6 +83,8 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | `review::..` | dates of the next review, shared by all applets |
 | `order::misplaced` | time, place and manner before the verb |
 | `zh::line`, `zh::cells`, `zh::pair`, `zh::word` | Chinese with zhuyin, pinyin or neither; words of a line open the dictionary card |
+| `zh::mixed(text)` | English text with Chinese in it |
+| `ts_kit::title(slug)`, `ts_kit::time::day_label(..)` | the title of another applet, a day such as "17 Dec" |
 
 Attributes the runtime understands, for parts of your own:
 

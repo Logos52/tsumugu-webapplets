@@ -17,6 +17,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use ts_lang::script::is_han;
 
+const KAI: &str = "Characters selected from TW-Kai. Copyright Ministry of Digital Affairs, Taiwan; SIL Open Font License 1.1 chosen.";
+
 /// Han characters per file.
 const PER_FILE: usize = 110;
 
@@ -59,9 +61,13 @@ pub fn fonts(root: &Path, args: &[String]) -> Result<(), String> {
     }
     for (i, g) in groups.iter().enumerate() {
         let g: BTreeSet<char> = g.iter().copied().filter(|c| has.contains(*c as u32)).collect();
-        let note = "Characters selected from TW-Kai. Copyright Ministry of Digital Affairs, Taiwan; SIL Open Font License 1.1 chosen.";
-        list.push(write(&out, &format!("kai-{i:02}.woff2"), "TS Kai", "400", &kai, &g, note)?);
+        list.push(write(&out, &format!("kai-{i:02}.woff2"), "TS Kai", "400", &kai, &g, KAI)?);
     }
+
+    // The gallery shows one character of every applet. One small file holds them all.
+    let marks: BTreeSet<char> =
+        crate::site::catalog(root)?.iter().flat_map(|e| e.mark.chars()).chain(['練']).chain(groups[0].iter().copied()).collect();
+    write(&out, "marks.woff2", "TS Marks", "400", &kai, &marks.into_iter().filter(|c| has.contains(*c as u32)).collect(), KAI)?;
 
     let latin: BTreeSet<char> = (' '..='~')
         .chain("āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüêĀÁǍÀĒÉĚÈŌÓǑÒ’‘“”–—…×÷·•°✓←→↑↓½¼\u{a0}".chars())
