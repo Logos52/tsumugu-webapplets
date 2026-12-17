@@ -650,7 +650,12 @@ impl<A: Applet> Rt<A> {
         on(m, "pointercancel", |me, e| me.on_pointer(e.unchecked_ref(), On::Cancel));
         on(m, "pointerover", |me, e| me.on_hover(e.unchecked_ref(), On::Enter));
         on(m, "pointerout", |me, e| me.on_hover(e.unchecked_ref(), On::Leave));
-        on(m, "focusin", |me, e| me.on_plain(&e, On::Focus));
+        on(m, "focusin", |me, e| {
+            if let Some(t) = e.target().and_then(|t| t.dyn_into::<w::Element>().ok()) {
+                one_stop(&t);
+            }
+            me.on_plain(&e, On::Focus);
+        });
         on(m, "focusout", |me, e| me.on_plain(&e, On::Blur));
         let win = js::win();
         let doc = js::doc();
@@ -852,7 +857,7 @@ impl<A: Applet> Rt<A> {
         }
     }
 
-    /// Arrow keys move between the words of a text.
+    /// Arrow keys move between the words of a text, or between the controls of a group.
     fn rove(&self, at: &w::Element, key: &str) -> bool {
         let step: i32 = match key {
             "ArrowRight" | "ArrowDown" => 1,
@@ -861,13 +866,9 @@ impl<A: Applet> Rt<A> {
             "End" => i32::MAX,
             _ => return false,
         };
-        if !at.has_attribute("data-word") {
-            return false;
-        }
-        let Ok(Some(text)) = at.closest("[data-roving]") else { return false };
-        let Ok(list) = text.query_selector_all("[data-word]") else { return false };
+        let Some(list) = group(at) else { return false };
         let n = list.length() as i32;
-        let here = (0..n).find(|i| list.get(*i as u32).as_ref() == Some(at.as_ref())).unwrap_or(0);
+        let Some(here) = (0..n).find(|i| list.get(*i as u32).as_ref() == Some(at.as_ref())) else { return false };
         let to = here.saturating_add(step).clamp(0, n - 1);
         if let Some(e) = list.get(to as u32) {
             let _ = e.unchecked_ref::<w::HtmlElement>().focus();
@@ -975,6 +976,27 @@ impl<A: Applet> Rt<A> {
             }
         }
         (rect.width(), rect.height())
+    }
+}
+
+/// The words or controls that stand in one `data-roving` group with this element.
+fn group(at: &w::Element) -> Option<w::NodeList> {
+    let all = at.closest("[data-roving]").ok()??;
+    let kind = if at.has_attribute("data-word") {
+        "[data-word]"
+    } else {
+        "button:not(:disabled), a[href], [role=button], [role=option], [role=radio]"
+    };
+    all.query_selector_all(kind).ok().filter(|_| at.matches(kind).unwrap_or(false))
+}
+
+/// The Tab key stops once in a group: at the control that had the focus last.
+fn one_stop(at: &w::Element) {
+    let Some(list) = group(at) else { return };
+    for i in 0..list.length() {
+        if let Some(e) = list.get(i).and_then(|n| n.dyn_into::<w::Element>().ok()) {
+            let _ = e.set_attribute("tabindex", if e == *at { "0" } else { "-1" });
+        }
     }
 }
 
