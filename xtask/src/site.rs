@@ -262,22 +262,132 @@ fn page(title: &str, about: &str, style: &str, body: &str) -> String {
 
 const CSS: &str = include_str!("site.css");
 
-/// Writes the table of applets between the two marks in `README.md`.
+/// Fills the two parts of `README.md` that change with every applet: the pictures with the
+/// state of the project, and the list of all applets.
 fn readme(root: &Path, all: &[Entry]) -> Result<(), String> {
-    const OPEN: &str = "<!-- applets: written by cargo xtask site -->\n";
-    const CLOSE: &str = "<!-- /applets -->";
     let path = root.join("README.md");
     let old = fs::read_to_string(&path).map_err(|e| format!("README.md: {e}"))?;
-    let (Some(a), Some(z)) = (old.find(OPEN), old.find(CLOSE)) else { return Err("README.md has no place for the table".into()) };
+    let there = |e: &Entry| root.join("applets").join(format!("a{:03}-{}", e.no, e.slug)).is_dir();
+    let drawn = |e: &Entry| root.join(thumb(e)).is_file();
+    let new = between(&old, "glance", &glance(all, there, drawn))?;
+    let new = between(&new, "applets", &list(all, there))?;
+    if new == old { Ok(()) } else { fs::write(&path, new).map_err(|e| e.to_string()) }
+}
+
+/// Replaces what stands between `<!-- name: … -->` and `<!-- /name -->`.
+fn between(text: &str, name: &str, new: &str) -> Result<String, String> {
+    let (open, close) = (format!("<!-- {name}: written by cargo xtask site -->\n"), format!("<!-- /{name} -->"));
+    let (Some(a), Some(z)) = (text.find(&open), text.find(&close)) else {
+        return Err(format!("README.md has no place for the part \"{name}\""));
+    };
+    Ok(format!("{}{open}\n{new}\n{}", &text[..a], &text[z..]))
+}
+
+fn thumb(e: &Entry) -> String {
+    format!("docs/thumbs/{}.webp", e.slug)
+}
+
+/// How far an applet is.
+fn stage(e: &Entry, there: bool) -> &'static str {
+    match (there, e.label.as_deref()) {
+        (false, _) => "not finished",
+        (true, Some("Needs recordings")) => "needs recordings",
+        (true, _) => "ready",
+    }
+}
+
+/// One sentence on the state of the project, then the pictures, seven in a row.
+fn glance(all: &[Entry], there: impl Fn(&Entry) -> bool, drawn: impl Fn(&Entry) -> bool) -> String {
+    let count = |what: &str| all.iter().filter(|e| stage(e, there(e)) == what).count();
+    let (ready, waiting, open) = (count("ready"), count("needs recordings"), count("not finished"));
+    let mut t = format!("**{ready} of the {} applets can be used now.**", all.len());
+    if waiting > 0 {
+        let _ = write!(
+            t,
+            " {waiting} more {} built and {} recordings of a person, which do not exist yet.",
+            if waiting == 1 { "is" } else { "are" },
+            if waiting == 1 { "needs" } else { "need" }
+        );
+    }
+    if open > 0 {
+        let _ =
+            write!(t, " {open} {} not finished. Each one gets its picture here when it is finished.", if open == 1 { "is" } else { "are" });
+    }
+    t += " Press a picture to open the applet.\n\n<table>\n";
+    let shown: Vec<&Entry> = all.iter().filter(|e| there(e) && drawn(e)).collect();
+    for row in shown.chunks(7) {
+        t += "<tr>\n";
+        for e in row {
+            let title = esc(&e.title);
+            let _ = writeln!(
+                t,
+                r#"<td align="center" valign="top"><a href="{HOME}{}/"><img src="{}" width="96" alt="Picture of the applet {title}"></a><br><sub>{title}</sub></td>"#,
+                e.slug,
+                thumb(e)
+            );
+        }
+        t += "</tr>\n";
+    }
+    t + "</table>\n"
+}
+
+/// Every applet with what the learner does in it, in the order of the catalogue.
+fn list(all: &[Entry], there: impl Fn(&Entry) -> bool) -> String {
     let mut t = String::new();
-    let list: Vec<&Entry> = all.iter().collect();
-    for (name, entries) in runs(&list, |e| &e.section) {
-        let _ = write!(t, "\n### {name}\n\n| | Applet | What you do |\n|---|---|---|\n");
+    let all: Vec<&Entry> = all.iter().collect();
+    for (name, entries) in runs(&all, |e| &e.section) {
+        let _ = write!(t, "### {name}\n\n| No. | Applet | What you do | State |\n|---|---|---|---|\n");
         for e in entries {
-            let label = e.label.as_ref().map_or(String::new(), |l| format!(" {l}."));
-            let _ = writeln!(t, "| {} | [{}]({HOME}{}/) | {}{label} |", e.no, e.title, e.slug, e.about);
+            let is = there(e);
+            let title = if is { format!("[{}]({HOME}{}/)", e.title, e.slug) } else { e.title.clone() };
+            let label = e.label.as_deref().filter(|l| *l != "Needs recordings").map_or(String::new(), |l| format!(" {l}."));
+            let _ = writeln!(t, "| {} | {title} | {}{label} | {} |", e.no, e.about, stage(e, is));
+        }
+        t.push('\n');
+    }
+    t.trim_end().to_string() + "\n"
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn entry(no: u32, label: Option<&str>) -> Entry {
+        let s = |t: &str| t.to_string();
+        Entry {
+            no,
+            slug: format!("slug-{no}"),
+            title: format!("Title {no}"),
+            section: s("Part"),
+            group: s("Group"),
+            about: s("About."),
+            mark: s("字"),
+            mark_zy: s("ㄗˋ"),
+            evidence: s("study"),
+            why: s("Why."),
+            sources: vec![],
+            label: label.map(s),
         }
     }
-    let new = format!("{}{OPEN}{t}\n{}", &old[..a], &old[z..]);
-    if new == old { Ok(()) } else { fs::write(&path, new).map_err(|e| e.to_string()) }
+
+    #[test]
+    fn the_readme_tells_what_is_ready() {
+        let all = [entry(1, None), entry(2, Some("Needs recordings")), entry(3, None)];
+        let there = |e: &Entry| e.no < 3;
+        let t = glance(&all, there, there);
+        assert!(t.contains("**1 of the 3 applets can be used now.** 1 more is built and needs recordings"), "{t}");
+        assert!(t.contains("1 is not finished") && t.contains("docs/thumbs/slug-1.webp") && !t.contains("slug-3"), "{t}");
+        let t = list(&all, there);
+        assert!(t.contains(&format!("| 1 | [Title 1]({HOME}slug-1/) | About. | ready |")), "{t}");
+        assert!(t.contains("| About. | needs recordings |") && t.contains("| 3 | Title 3 | About. | not finished |"), "{t}");
+    }
+
+    #[test]
+    fn only_the_marked_part_is_replaced() {
+        let old = "a\n<!-- x: written by cargo xtask site -->\nold\n<!-- /x -->\nz\n";
+        let new = between(old, "x", "new\n").expect("the marks are there");
+        assert_eq!(new, "a\n<!-- x: written by cargo xtask site -->\n\nnew\n\n<!-- /x -->\nz\n");
+        assert_eq!(between(&new, "x", "new\n").as_ref(), Ok(&new));
+        assert!(between(old, "y", "").is_err());
+    }
 }
