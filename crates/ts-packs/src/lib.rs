@@ -1295,6 +1295,56 @@ pub struct SkillRef {
     pub lesson: Option<LessonRef>,
 }
 
+// ---------------------------------------------------------------- scripts
+
+/// Characters as they look in older scripts, traced from old works: `packs/scripts.json`.
+/// The regular form (楷書) is not here. It is in the stroke data of the character.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct ScriptPack {
+    pub version: u32,
+    pub works: Vec<ScriptWork>,
+    pub chars: Vec<ScriptChar>,
+}
+
+/// The work that forms were traced from. An applet shows it beside the form.
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct ScriptWork {
+    pub id: String,
+    /// "running" (行書), "cursive" (草書), "clerical" (隸書) or "seal" (篆書).
+    pub script: String,
+    pub title: String,
+    pub title_en: String,
+    pub maker: String,
+    pub maker_en: String,
+    /// In plain English, such as "AD 185".
+    pub date: String,
+    /// The library or museum that keeps the copy in the picture.
+    pub holder: String,
+    /// Address of the page that describes the picture.
+    pub source: String,
+    /// Terms of use of the picture.
+    pub licence: String,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct ScriptChar {
+    pub c: String,
+    /// At most one for each script. A script in which the character was not found is absent.
+    pub forms: Vec<ScriptForm>,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct ScriptForm {
+    /// The same names as in [`ScriptWork::script`].
+    pub script: String,
+    /// Outline as SVG path data in stroke coordinates: 1024 wide, y up, from 900 at the top to
+    /// -124 at the bottom. Holes run the other way round than the outline around them, so both
+    /// fill rules give the same picture.
+    pub d: String,
+    /// Id of the work.
+    pub work: String,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
