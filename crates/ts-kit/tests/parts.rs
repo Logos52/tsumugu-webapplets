@@ -291,3 +291,25 @@ fn after_three_misses_the_stroke_is_shown() {
     assert_eq!(h.app().quiz.helped(), 1);
     assert!(h.said().contains("Showing stroke 1"), "{}", h.said());
 }
+
+/// Reviews of one word are dated apart, and come back with the word and what is asked.
+#[test]
+fn reviews_have_their_own_dates() {
+    use std::rc::Rc;
+    use ts_core::store::Memory;
+    let store = Store::new(Rc::new(Memory::default()), "guest", "parts");
+    let now = 1.8e12;
+    let by = review::Scheduler::default();
+    let first = |what: Recall, r: Rating| {
+        let c = by.next(&review::card(&store, "桌子", what).unwrap_or_default(), r, now, 0);
+        store.set_review(&what.key("桌子"), c);
+        c
+    };
+    let meaning = first(Recall::Meaning, Rating::Easy);
+    let write = first(Recall::Write, Rating::Again);
+    assert!(meaning.due > now + 86_400_000.0 && write.due < now + 120_000.0);
+    assert_eq!(review::due(&store, now), []);
+    assert_eq!(review::due(&store, now + 120_000.0), [("桌子".to_string(), Recall::Write)]);
+    assert_eq!(review::due(&store, now + 4e10).len(), 2);
+    assert_eq!(review::wait(&write, now), "1 min");
+}

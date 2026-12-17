@@ -173,6 +173,78 @@ impl Recorder {
     }
 }
 
+/// Speech recognition by the browser. The applet keeps it, starts it with [`Ears::start`] and
+/// passes every [`Heard`] message to [`Ears::hear`]. It is never the only way to answer: some
+/// browsers do not have it, and it needs a network.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Ears {
+    pub on: bool,
+    /// What has been understood so far.
+    pub partial: String,
+    /// Why it cannot be used.
+    pub problem: Option<&'static str>,
+    /// This browser has no speech recognition.
+    pub missing: bool,
+}
+
+impl Ears {
+    pub fn start<M: 'static>(&mut self, cx: &mut Cx<M>, wrap: impl Fn(Heard) -> M + 'static) {
+        *self = Ears { on: true, missing: self.missing, ..Ears::default() };
+        cx.hush();
+        cx.listen(move |h| Some(wrap(h)));
+    }
+    pub fn stop<M: 'static>(&mut self, cx: &mut Cx<M>) {
+        cx.stop_listening();
+    }
+    /// Returns what the learner said once it is final.
+    pub fn hear(&mut self, h: Heard) -> Option<String> {
+        self.on = matches!(h, Heard::Listening | Heard::Partial(_));
+        self.problem = match h {
+            Heard::Partial(s) => {
+                self.partial = s;
+                None
+            }
+            Heard::Final(s) => {
+                self.partial.clear();
+                self.problem = None;
+                return Some(s);
+            }
+            Heard::Listening => None,
+            Heard::NoSpeech => Some("Nothing was heard. Press the button and speak."),
+            Heard::Denied => Some("The microphone is blocked. Allow it for this page in your browser's settings."),
+            Heard::Network => Some("Speech recognition needs a network connection."),
+            Heard::Unsupported => {
+                self.missing = true;
+                Some("This browser has no speech recognition.")
+            }
+        };
+        None
+    }
+    /// The button with what was understood so far. The note about the browser's maker stays
+    /// on the screen, because the learner has to know it before speaking.
+    pub fn view<M: Clone + 'static>(&self, start: M, stop: M) -> Node<M> {
+        let on = self.on;
+        div()
+            .class("col mid-col")
+            .kid(
+                button()
+                    .class("speaker rec")
+                    .class_if(on, "on")
+                    .id("ears")
+                    .hotkey("r")
+                    .aria(if on { "Stop listening" } else { "Answer by speaking" })
+                    .disabled(self.missing)
+                    .kid(icon(if on { "stop" } else { "mic" }))
+                    .on_click(if on { stop } else { start }),
+            )
+            .kid(when(!self.partial.is_empty(), || p(self.partial.clone()).class("big").zh()))
+            .kid(match self.problem {
+                Some(why) => p(why).class("badc"),
+                None => p("Your browser turns speech into text. It may send the sound to its maker's server.").class("voice"),
+            })
+    }
+}
+
 /// Pitch curves on five lines, the model behind and the learner's own in front. Both come
 /// from `ts_audio::contour` on the same axis: x from 0 to 1, y from level 1 to 5. `gaps` are
 /// the stretches of x without voice.
