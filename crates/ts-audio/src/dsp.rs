@@ -18,63 +18,6 @@ impl Rng {
         self.0 ^= self.0 << 5;
         (self.0 >> 8) as f32 / (1u32 << 23) as f32 - 1.0
     }
-    /// Roughly normal with unit variance: the sum of three uniforms, each with variance 1/3.
-    pub fn gauss(&mut self) -> f32 {
-        self.uni() + self.uni() + self.uni()
-    }
-}
-
-/// Two-pole resonator with unit gain at 0 Hz, used for formants in a cascade.
-#[derive(Clone, Copy, Default)]
-pub(crate) struct Pole {
-    a: f32,
-    b: f32,
-    c: f32,
-    y1: f32,
-    y2: f32,
-}
-
-/// Coefficients of a unit-gain two-pole resonator.
-fn pole_coef(hz: f32, bw: f32, rate: f32) -> (f32, f32, f32) {
-    let r = (-PI * bw / rate).exp();
-    let c = -r * r;
-    let b = 2.0 * r * (2.0 * PI * hz / rate).cos();
-    (1.0 - b - c, b, c)
-}
-
-impl Pole {
-    pub fn set(&mut self, hz: f32, bw: f32, rate: f32) {
-        (self.a, self.b, self.c) = pole_coef(hz, bw, rate);
-    }
-    pub fn run(&mut self, x: f32) -> f32 {
-        let y = self.a * x + self.b * self.y1 + self.c * self.y2;
-        self.y2 = self.y1;
-        self.y1 = y;
-        y
-    }
-}
-
-/// Two-zero filter, the exact inverse of [`Pole`] at the same settings.
-#[derive(Clone, Copy, Default)]
-pub(crate) struct Zero {
-    a: f32,
-    b: f32,
-    c: f32,
-    x1: f32,
-    x2: f32,
-}
-
-impl Zero {
-    pub fn set(&mut self, hz: f32, bw: f32, rate: f32) {
-        let (a, b, c) = pole_coef(hz, bw, rate);
-        (self.a, self.b, self.c) = (1.0 / a, -b / a, -c / a);
-    }
-    pub fn run(&mut self, x: f32) -> f32 {
-        let y = self.a * x + self.b * self.x1 + self.c * self.x2;
-        self.x2 = self.x1;
-        self.x1 = x;
-        y
-    }
 }
 
 /// General second-order filter.
@@ -146,7 +89,7 @@ pub(crate) fn fade(v: &mut [f32], n: usize) {
     }
 }
 
-/// Smallest sample rate the generators accept. Below this the formants do not fit.
+/// Smallest sample rate the generators accept.
 const MIN_RATE: f32 = 8_000.0;
 
 /// Replaces a rate that cannot be used (not finite, too low or too high) by a near one that can.
