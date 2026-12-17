@@ -100,8 +100,8 @@
     "en": "teacher",
     "pos": "noun",
     "mw": [
-      "個",
-      "位"
+      "位",
+      "個"
     ]
   },
   {
@@ -144,8 +144,8 @@
     "en": "doctor",
     "pos": "noun",
     "mw": [
-      "個",
-      "位"
+      "位",
+      "個"
     ]
   },
   {
@@ -198,8 +198,8 @@
     "en": "chair",
     "pos": "noun",
     "mw": [
-      "把",
-      "張"
+      "張",
+      "把"
     ]
   },
   {
@@ -273,8 +273,8 @@
     "en": "room",
     "pos": "noun",
     "mw": [
-      "個",
-      "間"
+      "間",
+      "個"
     ]
   },
   {
@@ -449,8 +449,8 @@
     "en": "elevator",
     "pos": "noun",
     "mw": [
-      "部",
-      "台"
+      "台",
+      "部"
     ]
   },
   {
@@ -471,7 +471,8 @@
     "en": "umbrella for rain",
     "pos": "noun",
     "mw": [
-      "把"
+      "把",
+      "支"
     ]
   },
   {
@@ -1057,6 +1058,7 @@
     "pos": "noun",
     "mw": [
       "輛",
+      "台",
       "班"
     ]
   },
@@ -1088,8 +1090,8 @@
     "en": "taxi",
     "pos": "noun",
     "mw": [
-      "輛",
-      "台"
+      "台",
+      "輛"
     ]
   },
   {
@@ -1099,8 +1101,8 @@
     "en": "bicycle",
     "pos": "noun",
     "mw": [
-      "輛",
-      "台"
+      "台",
+      "輛"
     ]
   },
   {
@@ -1110,8 +1112,8 @@
     "en": "motor scooter, motorcycle",
     "pos": "noun",
     "mw": [
-      "輛",
-      "台"
+      "台",
+      "輛"
     ]
   },
   {
@@ -1132,8 +1134,8 @@
     "en": "car, vehicle",
     "pos": "noun",
     "mw": [
-      "輛",
-      "台"
+      "台",
+      "輛"
     ]
   },
   {
@@ -2085,7 +2087,7 @@
     "w": "拿",
     "zy": "ㄋㄚˊ",
     "py": "ná",
-    "en": "to take in the hand",
+    "en": "to hold; to take in the hand",
     "pos": "verb"
   },
   {
@@ -2113,7 +2115,7 @@
     "w": "送",
     "zy": "ㄙㄨㄥˋ",
     "py": "sòng",
-    "en": "give as a gift; deliver",
+    "en": "to give as a gift; deliver",
     "pos": "verb"
   },
   {
@@ -3430,7 +3432,7 @@
     "zy": "ㄇㄟˊ ㄧㄡˇ",
     "py": "méi yǒu",
     "en": "not have; did not",
-    "pos": "adverb"
+    "pos": "verb"
   },
   {
     "w": "別",
@@ -3562,7 +3564,7 @@
     "w": "好像",
     "zy": "ㄏㄠˇ ㄒㄧㄤˋ",
     "py": "hǎo xiàng",
-    "en": "to seem",
+    "en": "it seems that; as if",
     "pos": "adverb"
   },
   {
@@ -3765,7 +3767,7 @@
     "w": "隻",
     "zy": "ㄓ",
     "py": "zhī",
-    "en": "for animals; one of two",
+    "en": "for animals; one of a pair",
     "pos": "measure"
   },
   {
@@ -4045,7 +4047,7 @@
     "w": "節",
     "zy": "ㄐㄧㄝˊ",
     "py": "jié",
-    "en": "for class sections",
+    "en": "for periods in a timetable; for sections",
     "pos": "measure"
   },
   {
@@ -4786,8 +4788,8 @@
     "en": "guest; customer",
     "pos": "noun",
     "mw": [
-      "個",
-      "位"
+      "位",
+      "個"
     ]
   },
   {
@@ -4860,7 +4862,8 @@
     "en": "banana",
     "pos": "noun",
     "mw": [
-      "根"
+      "根",
+      "條"
     ]
   },
   {
@@ -4961,5 +4964,19 @@
     "py": "xī wàng",
     "en": "to hope; a hope",
     "pos": "verb"
+  },
+  {
+    "w": "陣",
+    "zy": "ㄓㄣˋ",
+    "py": "zhèn",
+    "en": "for wind or rain that lasts a short time",
+    "pos": "measure"
+  },
+  {
+    "w": "層",
+    "zy": "ㄘㄥˊ",
+    "py": "céng",
+    "en": "for floors and layers",
+    "pos": "measure"
   }
 ]

@@ -488,12 +488,10 @@ impl Checker<'_> {
     }
 
     fn lesson(&mut self, lesson: Option<LessonRef>) {
-        let (Some(l), Some(pack)) = (lesson, &self.p.lessons) else {
-            return;
-        };
-        let known = pack.books.iter().any(|b| b.book == l.book && (1..=b.lessons).contains(&l.lesson));
-        if !known {
-            self.error(format!("lessons.json has no book {} lesson {}", l.book, l.lesson));
+        let Some(l) = lesson else { return };
+        // The series has six books. How many lessons a book has is not checked.
+        if !(1..=6).contains(&l.book) || l.lesson == 0 {
+            self.error(format!("there is no book {} lesson {}", l.book, l.lesson));
         }
     }
 
@@ -1632,7 +1630,7 @@ fn stats(p: &Packs) -> Vec<(&'static str, String)> {
     count!(radicals: radicals, chars);
     count!(pictures: pictures, prompts);
     count!(objects: objects);
-    count!(lessons: books, skills);
+    count!(lessons: skills);
     out
 }
 
@@ -1871,7 +1869,6 @@ mod tests {
                 "py": "shū", "en": "x", "mw": "本", "phrase": "一本書", "phrase_zy": "ㄧ ㄅㄣˇ ㄕㄨ",
                 "phrase_py": "yī běn shū", "phrase_en": "x"}]},
             "lessons": {"version": 1, "citation": "Book {book}, lesson {lesson}", "notice": "x",
-                "books": [{"book": 1, "lessons": 15}],
                 "skills": [{"id": "k", "label": "x", "kind": "tones", "lesson": {"book": 1, "lesson": 15}}]}
         });
         serde_json::from_value(packs).unwrap()
@@ -1958,7 +1955,7 @@ mod tests {
             ("patterns", "/patterns/0/needs", json!(["nope"]), "needs names the pattern \"nope\""),
             ("patterns", "/patterns/0/contrast", json!(["nope"]), "contrast names the pattern \"nope\""),
             ("patterns", "/patterns/0/needs", json!(["bei"]), "form a circle: ba → bei → ba"),
-            ("patterns", "/patterns/0/lesson", json!({"book": 1, "lesson": 16}), "no book 1 lesson 16"),
+            ("patterns", "/patterns/0/lesson", json!({"book": 7, "lesson": 1}), "no book 7 lesson 1"),
             // Grammar.
             ("grammar", "/cues/0/pattern", json!("nope"), "[c1] pattern names the pattern \"nope\""),
             ("grammar", "/cues/0/cue", json!([4]), "cue is 4"),
@@ -2033,7 +2030,7 @@ mod tests {
             ("objects", "/objects/0/phrase_zy", json!("ㄧˋ ㄅㄣˇ ㄕㄨ"), "do not agree"),
             ("objects", "/objects/0/mw", json!("張"), "does not hold the word and 張"),
             ("lessons", "/citation", json!("Book {book}"), "the citation has no {lesson}"),
-            ("lessons", "/skills/0/lesson/book", json!(2), "no book 2 lesson 15"),
+            ("lessons", "/skills/0/lesson/book", json!(7), "no book 7 lesson 15"),
         ];
         for (file, path, value, want) in cases {
             let mut files = good.clone();

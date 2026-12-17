@@ -55,12 +55,22 @@ pub fn zhuyin<M>(s: &Syl) -> Node<M> {
 /// A word in focus: one practice-book cell per character, with the reading in the narrow
 /// column at its right, as in a Taiwanese exercise book. `ruby` is usually `vx.ruby`.
 pub fn cells<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
+    cells_gap(w, syl, ruby, usize::MAX)
+}
+
+/// The same with an empty cell in place of the character at index `gap`, which the learner
+/// has to write or name. Its reading stays.
+pub fn cells_gap<M>(w: &str, syl: &[Syl], ruby: Ruby, gap: usize) -> Node<M> {
     let han = w.chars().filter(|c| is_han(*c)).count();
     let aligned = han == syl.len();
     let mut next = syl.iter();
-    let row = span().class("cells").kids(w.chars().map(|c| {
+    let row = span().class("cells").kids(w.chars().enumerate().map(|(i, c)| {
         let s = if is_han(c) && aligned { next.next() } else { None };
-        let cell = span().class("cell").kid(span().class("h").text(c.to_string()));
+        let cell = if i == gap {
+            span().class("cell gap").kid(span().class("sr").attr("lang", "en").text("blank"))
+        } else {
+            span().class("cell").kid(span().class("h").text(c.to_string()))
+        };
         match (ruby, s) {
             (Ruby::Zhuyin, Some(s)) => span().class("cellbox zy").kid(cell).kid(span().class("col").kid(zhuyin(s))),
             (Ruby::Pinyin, Some(s)) => span().class("cellbox pin").kid(span().class("r").hidden_from_readers().text(s.pinyin())).kid(cell),
@@ -175,6 +185,22 @@ impl<'a> Line<'a> {
     }
 }
 
+/// English text with Chinese in it, such as "sentences with 把". The Chinese is marked as
+/// Chinese, so that it gets its own font and a screen reader reads it with the right voice.
+pub fn mixed<M>(text: &str) -> Node<M> {
+    let han = |c: char| ts_lang::script::is_han(c) || ('\u{3100}'..='\u{312f}').contains(&c);
+    let mut out = span();
+    let mut rest = text;
+    while let Some(c) = rest.chars().next() {
+        let zh = han(c);
+        let end = rest.find(|c| han(c) != zh).unwrap_or(rest.len());
+        let (run, tail) = rest.split_at(end);
+        out = if zh { out.kid(span().zh().text(run.to_string())) } else { out.text(run.to_string()) };
+        rest = tail;
+    }
+    out
+}
+
 /// Chinese with its English gloss under it, for options and cards. Not tappable.
 pub fn pair<M>(vx: &Vx, toks: &[Tok], en: &str) -> Node<M> {
     span().class("pair").kid(line(toks).plain().view(vx)).kid(span().class("en").text(en.to_string()))
@@ -188,4 +214,28 @@ pub fn word<M>(w: &Word, ruby: Ruby) -> Node<M> {
 /// Syllables of characters, from the dictionary.
 pub fn syl(env: &Env, w: &str) -> Vec<Syl> {
     env.lex.syllables(&Tok::new(w))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn mixed_text_marks_the_chinese() {
+        let kinds = |t: &str| -> Vec<(bool, String)> {
+            let n: Node<()> = mixed(t);
+            let Node::El(e) = n else { panic!() };
+            let words = |k: &Node<()>| match k {
+                Node::Text(t) => (false, t.to_string()),
+                Node::El(e) => (true, e.kids.iter().map(|k| if let Node::Text(t) = k { t.as_ref() } else { "" }).collect()),
+                Node::Empty => (false, String::new()),
+            };
+            e.kids.iter().map(words).collect()
+        };
+        let own = |v: &[(bool, &str)]| v.iter().map(|(z, t)| (*z, t.to_string())).collect::<Vec<_>>();
+        assert_eq!(kinds("把 sentences"), own(&[(true, "把"), (false, " sentences")]));
+        assert_eq!(kinds("verb + 了 (ㄌㄜ˙)"), own(&[(false, "verb + "), (true, "了"), (false, " ("), (true, "ㄌㄜ"), (false, "˙)")]));
+        assert_eq!(kinds("plain"), own(&[(false, "plain")]));
+        assert_eq!(kinds(""), own(&[]));
+    }
 }

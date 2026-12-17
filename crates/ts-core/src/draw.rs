@@ -21,6 +21,10 @@ pub enum Ink {
     Ok,
     Bad,
     Warn,
+    /// The green of a practice grid.
+    Grid,
+    /// The red of a teacher's seal and of characters to trace.
+    Seal,
     Role(Role),
     Rgb(u8, u8, u8),
 }

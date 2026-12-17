@@ -1275,14 +1275,7 @@ pub struct LessonPack {
     /// The citation line, with `{book}` and `{lesson}` to fill in.
     pub citation: String,
     pub notice: String,
-    pub books: Vec<BookInfo>,
     pub skills: Vec<SkillRef>,
-}
-
-#[derive(Clone, Debug, Default, Serialize, Deserialize)]
-pub struct BookInfo {
-    pub book: u8,
-    pub lessons: u8,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]

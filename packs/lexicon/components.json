@@ -469,13 +469,6 @@
     "pos": "noun"
   },
   {
-    "w": "橋",
-    "zy": "ㄑㄧㄠˊ",
-    "py": "qiáo",
-    "en": "bridge",
-    "pos": "noun"
-  },
-  {
     "w": "較",
     "zy": "ㄐㄧㄠˋ",
     "py": "jiào",
@@ -550,13 +543,6 @@
     "zy": "ㄩㄢˋ",
     "py": "yuàn",
     "en": "courtyard; institution",
-    "pos": "noun"
-  },
-  {
-    "w": "草",
-    "zy": "ㄘㄠˇ",
-    "py": "cǎo",
-    "en": "grass",
     "pos": "noun"
   },
   {
@@ -697,13 +683,6 @@
     "zy": "ㄒㄩㄝˇ",
     "py": "xuě",
     "en": "snow",
-    "pos": "noun"
-  },
-  {
-    "w": "雲",
-    "zy": "ㄩㄣˊ",
-    "py": "yún",
-    "en": "cloud",
     "pos": "noun"
   },
   {
@@ -868,13 +847,6 @@
     "pos": "noun"
   },
   {
-    "w": "湖",
-    "zy": "ㄏㄨˊ",
-    "py": "hú",
-    "en": "lake",
-    "pos": "noun"
-  },
-  {
     "w": "街",
     "zy": "ㄐㄧㄝ",
     "py": "jiē",
@@ -950,13 +922,6 @@
     "py": "qīng",
     "en": "blue-green",
     "pos": "adjective"
-  },
-  {
-    "w": "馬",
-    "zy": "ㄇㄚˇ",
-    "py": "mǎ",
-    "en": "horse",
-    "pos": "noun"
   },
   {
     "w": "罵",
