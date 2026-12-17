@@ -204,22 +204,14 @@ impl Env {
     pub fn spoken(&self, toks: &[Tok]) -> Vec<ts_lang::sandhi::Spoken> {
         ts_lang::sandhi::apply(&self.lex.words_for_sandhi(toks))
     }
-    /// Audio for a phrase. The system voice gets the characters; the computer voice gets
-    /// the syllables with their spoken tones.
-    pub fn clip(&self, toks: &[Tok]) -> Clip {
-        let words = self.lex.words_for_sandhi(toks);
-        let spoken = ts_lang::sandhi::apply(&words);
-        let syl = words.iter().flat_map(|(_, s)| s.iter()).zip(&spoken).map(|(s, t)| (s.base.clone(), t.spoken)).collect();
-        Clip { text: ts_packs::text(toks), syl, url: None }
+    /// The recording of these characters, when the list has them as a word with a recording.
+    pub fn clip(&self, toks: &[Tok]) -> Option<Clip> {
+        self.clip_word(self.word(&ts_packs::text(toks))?)
     }
-    /// Audio for a word of the list. A recording is used when the list has one.
-    pub fn clip_word(&self, w: &Word) -> Clip {
-        let spoken = ts_lang::sandhi::apply(&[(w.w.clone(), w.syl.clone())]);
-        Clip {
-            text: w.w.clone(),
-            syl: w.syl.iter().zip(&spoken).map(|(s, t)| (s.base.clone(), t.spoken)).collect(),
-            url: w.audio.first().map(|a| a.url.clone()),
-        }
+    /// The recording of a word of the list. There are no computer voices, so a word without a
+    /// recording is never spoken, and its play button is left out.
+    pub fn clip_word(&self, w: &Word) -> Option<Clip> {
+        w.audio.first().map(|a| Clip { text: w.w.clone(), url: a.url.clone() })
     }
     /// Splits text into words with the dictionary.
     pub fn toks(&self, text: &str) -> Vec<Tok> {
@@ -256,23 +248,11 @@ fn fill(it: &VocabItem, known: &BTreeMap<String, LexEntry>) -> Option<Word> {
 
 // ---------------------------------------------------------------- sound
 
-/// Something to say or play.
+/// A recording of a person, and what is said in it.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Clip {
     pub text: String,
-    /// Syllables without tone, with the tone as spoken (1 to 4, 5 neutral).
-    pub syl: Vec<(String, u8)>,
-    /// A recording. It is used before any voice.
-    pub url: Option<String>,
-}
-
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum Voice {
-    /// The recording, else the device's Taiwan voice, else a computer voice.
-    #[default]
-    Auto,
-    /// One of the six computer voices, 0 to 5.
-    Computer(u8),
+    pub url: String,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -280,41 +260,27 @@ pub struct Play {
     pub clips: Vec<Clip>,
     /// 1.0 is normal speed. Pitch stays the same.
     pub rate: f32,
-    pub voice: Voice,
     /// Silence between clips in milliseconds.
     pub gap: f32,
 }
 
 impl Play {
     pub fn one(clip: Clip) -> Play {
-        Play { clips: vec![clip], rate: 1.0, voice: Voice::Auto, gap: 0.0 }
+        Play { clips: vec![clip], rate: 1.0, gap: 0.0 }
     }
     pub fn many(clips: Vec<Clip>) -> Play {
-        Play { clips, rate: 1.0, voice: Voice::Auto, gap: 350.0 }
+        Play { clips, rate: 1.0, gap: 350.0 }
     }
     pub fn rate(mut self, r: f32) -> Play {
         self.rate = r;
         self
     }
-    pub fn voice(mut self, v: Voice) -> Play {
-        self.voice = v;
-        self
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Source {
-    Recording,
-    /// The device's own Taiwan Mandarin voice.
-    System,
-    /// Made on the device by this project's synthesiser.
-    Computer,
 }
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Sound {
     /// Sound is coming out.
-    Started(Source),
+    Started,
     /// Clip number `n` of the request is now playing.
     At(usize),
     Ended,
@@ -691,11 +657,11 @@ impl<M: 'static> Cx<M> {
     pub fn cancel(&mut self, id: u32) {
         self.out.push(Effect::Cancel(id));
     }
-    /// Plays sound. A new request stops the one before it.
+    /// Plays recordings. A new request stops the one before it.
     pub fn play(&mut self, what: Play, on: impl Fn(Sound) -> Option<M> + 'static) {
         self.out.push(Effect::Play { what, on: Rc::new(on) });
     }
-    /// Plays a word or phrase and needs no answer.
+    /// Plays one recording and needs no answer.
     pub fn say(&mut self, clip: Clip) {
         self.play(Play::one(clip), |_| None);
     }
