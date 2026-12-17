@@ -66,7 +66,8 @@ impl App {
         };
         let Some(q) = self.quiz.as_ref().filter(|q| q.done()) else { return };
         let ms = self.run.judge(cx, q.mark(), "pad");
-        cx.result(q.report(Scored::new(self.run.id())).ms(ms).word(&self.items[self.run.at()].word));
+        let t = &self.items[self.run.at()];
+        cx.result(q.report(Scored::new(self.run.id())).ms(ms).word(&t.c).with("in", t.word.as_str()));
         cx.focus("next");
     }
 }
@@ -118,7 +119,7 @@ impl Applet for App {
                 let past = pick::record(&cx.store, env.meta.slug);
                 let mut all = self.glyphs.practice(&env);
                 cx.rng.shuffle(&mut all);
-                all.sort_by_key(|t| (past.get(&t.word).copied().unwrap_or(0), env.word(&t.word).map_or(9, |w| w.level)));
+                all.sort_by_key(|t| (past.get(&t.c).copied().unwrap_or(0), env.word(&t.word).map_or(9, |w| w.level)));
                 all.truncate(ROUND);
                 cx.rng.shuffle(&mut all);
                 self.run = Run::start(all.iter().map(Target::id).collect(), cx.now);

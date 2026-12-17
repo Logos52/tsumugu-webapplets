@@ -111,7 +111,7 @@ Attributes the runtime understands, for parts of your own:
 2. The end of a round sends `cx.complete(..)` once. `Run::next` does it.
 3. After an answer the learner sees what was right and why.
 
-4. `.word(w)` takes the word or character in characters. `.skill(..)`: `Recognise` picked it among several, `Recall` gave it from memory, `Produce` used it in a sentence, `Tone`, `Listen`, `Trace`, `Copy`, `Write` (from memory), `Component`, `Grammar`, `Read`, `Speak`, `Type`, `Plan`.
+4. `.word(w)` takes the word the action was about, in characters. When a character is written by hand, it takes that one character, and `.with("in", word)` the word around it. `.skill(..)`: `Recognise` picked it among several, `Recall` gave it from memory, `Produce` used it in a sentence, `Tone`, `Listen`, `Trace`, `Copy`, `Write` (from memory), `Component`, `Grammar`, `Read`, `Speak`, `Type`, `Plan`.
 5. `.with(..)` adds details. Use these names: `sentence` (its id), `pattern` (its id), `chosen`, `expected`, `replays`, `mode`.
 6. Dates of reviews go through `review::rate`, so a word that was reviewed in one applet is not asked again in the next.
 
