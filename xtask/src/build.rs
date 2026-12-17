@@ -3,6 +3,7 @@
 //! Each applet is packaged by wasm-pack into one `.wasm` file and one loader, then made
 //! smaller by wasm-opt. `--play` skips the slow steps, for working on an applet.
 
+use crate::site::{Entry, catalog};
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -74,6 +75,7 @@ pub fn build(root: &Path, args: &[String]) -> Result<(), String> {
     }
     run(&mut cargo)?;
 
+    let catalog = catalog(root)?;
     let out = dist(root);
     fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
     shared(root, &out)?;
@@ -84,7 +86,7 @@ pub fn build(root: &Path, args: &[String]) -> Result<(), String> {
         for _ in 0..workers {
             s.spawn(|| {
                 while let Some(c) = list.get(next.fetch_add(1, Ordering::Relaxed)) {
-                    match package(c, &out, play) {
+                    match package(c, &catalog, &out, play) {
                         Ok(n) => println!("{:>3} {:<36} {:>4} KB", c.no, c.slug, n / 1024),
                         Err(e) => errors.lock().unwrap_or_else(|e| e.into_inner()).push(format!("{}: {e}", c.name)),
                     }
@@ -133,7 +135,7 @@ pub fn copy(from: &Path, to: &Path, keep: &dyn Fn(&Path) -> bool) -> Result<(), 
 }
 
 /// Packages one applet. Returns the size of its two files after gzip.
-fn package(c: &Crate, out: &Path, play: bool) -> Result<usize, String> {
+fn package(c: &Crate, catalog: &[Entry], out: &Path, play: bool) -> Result<usize, String> {
     let dir = out.join(&c.slug);
     let tmp = out.join(".tmp").join(&c.slug);
     let _ = fs::remove_dir_all(&tmp);
@@ -184,7 +186,7 @@ fn package(c: &Crate, out: &Path, play: bool) -> Result<usize, String> {
     fs::write(dir.join(&file), &bytes).map_err(|e| e.to_string())?;
     fs::write(dir.join(format!("{}.js", c.slug)), &js).map_err(|e| e.to_string())?;
     let v = format!("{:08x}", hash(js.as_bytes()) as u32);
-    fs::write(dir.join("index.html"), page(&title(c)?, &c.slug, &v)).map_err(|e| e.to_string())?;
+    fs::write(dir.join("index.html"), page(c, catalog, &v)?).map_err(|e| e.to_string())?;
     let _ = fs::remove_dir_all(&tmp);
     Ok(gzip(&bytes)? + gzip(js.as_bytes())?)
 }
@@ -201,21 +203,18 @@ pub fn gzip(b: &[u8]) -> Result<usize, String> {
     z.write_all(b).and_then(|()| z.finish()).map(|v| v.len()).map_err(|e| e.to_string())
 }
 
-fn title(c: &Crate) -> Result<String, String> {
-    let toml = fs::read_to_string(c.dir.join("Cargo.toml")).map_err(|e| e.to_string())?;
-    let line = toml.lines().find_map(|l| l.strip_prefix("description = \"")).and_then(|l| l.strip_suffix('"'));
-    Ok(line.unwrap_or(&c.slug).to_string())
-}
-
 /// The applet's own page, which also serves inside a frame.
-fn page(title: &str, slug: &str, v: &str) -> String {
-    format!(
+fn page(c: &Crate, catalog: &[Entry], v: &str) -> Result<String, String> {
+    let e = catalog.iter().find(|e| e.slug == c.slug).ok_or("the applet is not in catalog/applets.json")?;
+    let (title, about, slug) = (&e.title, &e.about, &e.slug);
+    Ok(format!(
         r#"<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<meta name="description" content="{about}">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <link rel="modulepreload" href="./{slug}.js?v={v}">
@@ -228,7 +227,7 @@ fn page(title: &str, slug: &str, v: &str) -> String {
 </body>
 </html>
 "#
-    )
+    ))
 }
 
 /// Sizes of all built applets, by slug.
