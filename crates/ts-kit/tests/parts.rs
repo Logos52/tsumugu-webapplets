@@ -1,0 +1,292 @@
+//! Every part inside the real frame, used by mouse, by dragging and by keyboard alone.
+//! The test host checks names, sizes of the tree and focus after every step.
+
+use ts_core::host::TestHost;
+use ts_ink::grid::GridKind;
+use ts_kit::bins::Bin;
+use ts_kit::columns::Side;
+use ts_kit::pad::{Did, Under};
+use ts_kit::prelude::*;
+use ts_kit::typed::Look;
+
+struct Parts {
+    which: String,
+    tiles: Tiles,
+    bins: Bins,
+    gaps: Gaps,
+    cols: Columns,
+    typed: Typed,
+    quiz: Quiz,
+    did: Vec<Did>,
+    open: bool,
+}
+
+#[derive(Clone, Debug)]
+enum Msg {
+    Tiles(TilesMsg),
+    Bins(BinsMsg),
+    Gaps(GapsMsg),
+    Cols(ColumnsMsg),
+    Typed(TypedMsg),
+    Pad(PadMsg),
+    Check,
+}
+
+const WORDS: [&str; 4] = ["我", "喜歡", "喝", "茶"];
+
+impl Applet for Parts {
+    type Msg = Msg;
+    const META: Meta = Meta { no: 0, slug: "parts", title: "Parts", how: "Try them.", packs: &["strokes"], states: &["idle"], note: "" };
+
+    fn init(cx: &mut Cx<Msg>, _: Option<Value>) -> Result<Self, Fault> {
+        let which: String = cx.env.option("part", "tiles".to_string());
+        let g = Glyphs::new(&cx.env)?.get("人").ok_or_else(|| Fault::pack("strokes", "人 is missing"))?;
+        Ok(Parts {
+            tiles: if which == "list" { Tiles::list(vec![2, 0, 3, 1]) } else { Tiles::bank(vec![2, 0, 3, 1]) },
+            which,
+            bins: Bins::new(vec![0, 1, 2, 3]),
+            gaps: Gaps::new(2, vec![0, 1, 2]),
+            cols: Columns::new(vec![0, 1, 2], vec![2, 0, 1]),
+            typed: Typed::default(),
+            quiz: Quiz::new(g, 1.0),
+            did: vec![],
+            open: true,
+        })
+    }
+    fn update(&mut self, m: Msg, cx: &mut Cx<Msg>) {
+        match m {
+            Msg::Tiles(m) => self.tiles.update(m, cx),
+            Msg::Bins(m) => {
+                self.bins.update(m, cx);
+            }
+            Msg::Gaps(m) => self.gaps.update(m, cx),
+            Msg::Cols(m) => {
+                self.cols.update(m, cx);
+            }
+            Msg::Typed(m) => self.typed.update(m),
+            Msg::Pad(m) => self.did.extend(self.quiz.update(m, cx)),
+            Msg::Check => self.open = false,
+        }
+    }
+    fn view(&self, vx: &Vx) -> Node<Msg> {
+        let face = |i: usize| Face::word(vx, &Tok { w: WORDS[i].into(), ..Tok::default() }).mark((!self.open).then_some(i % 2 == 0));
+        let body = match self.which.as_str() {
+            "tiles" => self.tiles.view(self.open, "Tap the words in order", face, Msg::Tiles),
+            "list" => self.tiles.list_view(self.open, face, Msg::Tiles),
+            "bins" => {
+                let bin = |name: &'static str| Bin { name: name.into(), head: text(name), tint: "" };
+                self.bins.view(self.open, vec![bin("People"), bin("Drinks")], face, Msg::Bins)
+            }
+            "gaps" => div()
+                .kid(self.gaps.gap(0, "Gap 1", self.open, face, Msg::Gaps))
+                .kid(self.gaps.gap(1, "Gap 2", self.open, face, Msg::Gaps))
+                .kid(self.gaps.bank_view(self.open, face, Msg::Gaps)),
+            "columns" => self.cols.view(
+                self.open,
+                ("Words", "Meanings"),
+                |left, i| Side {
+                    name: if left { WORDS[i].into() } else { format!("meaning {i}").into() },
+                    node: if left { span().zh().text(WORDS[i]) } else { text(format!("meaning {i}")) },
+                    mark: (!self.open).then_some(self.cols.partner(left, i) == Some(i)),
+                },
+                Msg::Cols,
+            ),
+            "typed" => self.typed.view(vx, Look::new("Type the reading").zh().keys().off(!self.open), Msg::Typed),
+            _ => self.quiz.view(
+                vx,
+                self.open,
+                "Write 人",
+                &Under { grid: GridKind::Mi, arrow: true, numbers: true, model: 0.4, ..Under::default() },
+                Msg::Pad,
+            ),
+        };
+        let play = div().class("play").kid(div().class("scene").kid(body));
+        play.kid(div().class("dock").kid(btn("Check").class("go").id("check").hotkey("Enter").disabled(!self.open).on_click(Msg::Check)))
+    }
+    fn state(&self) -> &'static str {
+        "idle"
+    }
+    fn save(&self) -> Value {
+        Value::Null
+    }
+    fn animating(&self) -> bool {
+        self.quiz.animating()
+    }
+    fn tick(&mut self, cx: &mut Cx<Msg>) {
+        self.quiz.tick(cx.now);
+    }
+}
+
+fn host(part: &str) -> TestHost<Parts> {
+    TestHost::with(json!({ "options": { "part": part } }))
+}
+
+#[test]
+fn tiles_by_tap_drag_and_keyboard() {
+    let mut h = host("tiles");
+    // The bank shows 喝 我 茶 喜歡.
+    h.click_id("tile-0");
+    h.click_id("tile-1");
+    assert_eq!(h.app().tiles.row, [0, 1]);
+    h.drag("2", "row", 1);
+    assert_eq!(h.app().tiles.row, [0, 2, 1]);
+    h.drag("2", "bank", 0);
+    assert_eq!(h.app().tiles.row, [0, 1]);
+    // Numbers press the tiles of the bank, Backspace takes the last one back.
+    h.key("1");
+    h.key("3");
+    assert_eq!(h.app().tiles.row, [0, 1, 2, 3]);
+    h.key("Backspace");
+    assert_eq!(h.app().tiles.row, [0, 1, 2]);
+    // The arrow keys move a tile and the focus stays on it.
+    h.focus("tile-2");
+    h.key("ArrowLeft");
+    h.key("ArrowLeft");
+    assert_eq!(h.app().tiles.row, [2, 0, 1]);
+    assert_eq!(h.focused(), Some("tile-2"));
+    // Space picks a tile up, Enter puts it before the tile that has the focus.
+    h.carry("3", "row", 1);
+    assert_eq!(h.app().tiles.row, [2, 3, 0, 1]);
+    h.carry("3", "bank", 9);
+    assert_eq!(h.app().tiles.row, [2, 0, 1]);
+    h.key("Enter");
+    assert!(!h.app().open, "Enter checks the answer when no control takes it");
+}
+
+#[test]
+fn a_list_is_rearranged() {
+    let mut h = host("list");
+    assert_eq!(h.app().tiles.row, [2, 0, 3, 1]);
+    h.drag("1", "row", 0);
+    assert_eq!(h.app().tiles.row, [1, 2, 0, 3]);
+    h.focus("tile-3");
+    h.key("ArrowUp");
+    h.key("ArrowUp");
+    h.key("ArrowUp");
+    h.key("ArrowUp");
+    assert_eq!(h.app().tiles.row, [3, 1, 2, 0]);
+    // Without dragging: press a tile, then press the tile it should stand before.
+    h.click_id("tile-0");
+    h.click_id("tile-1");
+    assert_eq!(h.app().tiles.row, [3, 0, 1, 2]);
+    h.carry("3", "row", 9);
+    assert_eq!(h.app().tiles.row, [0, 1, 2, 3]);
+}
+
+#[test]
+fn bins_by_number_tap_and_drag() {
+    let mut h = host("bins");
+    h.key("1");
+    h.key("2");
+    assert_eq!(h.app().bins.at, [Some(0), Some(1), None, None]);
+    h.drag("3", "bin-1", 0);
+    h.click_id("tile-0");
+    assert_eq!(h.app().bins.next, Some(0), "a tile taken out is the next one again");
+    h.click_id("into-1");
+    h.click_id("into-0");
+    assert_eq!(h.app().bins.at, [Some(1), Some(1), Some(0), Some(1)]);
+    assert!(h.app().bins.all_placed());
+    h.carry("3", "bank", 0);
+    assert_eq!(h.app().bins.waiting().collect::<Vec<_>>(), [3]);
+}
+
+#[test]
+fn gaps_fill_in_turn() {
+    let mut h = host("gaps");
+    h.key("2");
+    assert_eq!((h.app().gaps.fill.clone(), h.app().gaps.active), (vec![Some(1), None], 1));
+    h.drag("0", "gap-1", 0);
+    assert!(h.app().gaps.is_full());
+    h.click_id("gap-0");
+    assert_eq!(h.app().gaps.fill, [None, Some(0)]);
+    h.drag("0", "gap-0", 0);
+    assert_eq!(h.app().gaps.fill, [Some(0), None], "a word is only in one gap");
+    h.carry("2", "gap-1", 0);
+    assert_eq!(h.app().gaps.fill, [Some(0), Some(2)]);
+    h.click("Check");
+    h.check_screen();
+}
+
+#[test]
+fn columns_join_from_either_side() {
+    let mut h = host("columns");
+    h.click_id("left-0");
+    h.click_id("right-2");
+    h.click_id("right-1");
+    h.click_id("left-1");
+    assert_eq!(h.app().cols.pairs, [(0, 2), (1, 1)]);
+    h.drag("right-0", "left-0", 0);
+    h.drag("left-2", "right-2", 0);
+    assert!(h.app().cols.all_joined());
+    assert_eq!(h.app().cols.partner(false, 0), Some(0));
+    h.click("Check");
+    h.check_screen();
+}
+
+#[test]
+fn typed_with_the_zhuyin_keys() {
+    let mut h = host("typed");
+    h.click("Show zhuyin keys");
+    for k in ["ㄏ", "ㄜ"] {
+        h.click(k);
+    }
+    h.click("first tone, space bar");
+    assert_eq!(h.app().typed.text.trim(), "ㄏㄜ");
+    h.type_into("Type the reading", "he1");
+    assert_eq!(h.app().typed.text, "he1");
+}
+
+/// A stroke as the learner would draw it, in the units of the pad.
+fn stroke(h: &TestHost<Parts>, i: usize) -> Vec<[f32; 2]> {
+    h.app().quiz.glyph.median(i).iter().map(|p| ts_kit::pad::full().apply(*p)).collect()
+}
+
+#[test]
+fn a_character_is_written_and_checked() {
+    let mut h = host("quiz");
+    let (a, b) = (stroke(&h, 0), stroke(&h, 1));
+    h.draw("pad", &b);
+    assert!(matches!(&h.app().did[..], [Did::Wrong { stroke: 0, .. }]), "the second stroke comes too early: {:?}", h.app().did);
+    assert_eq!(h.app().quiz.misses, 1);
+    h.draw("pad", &a);
+    h.draw("pad", &b);
+    assert!(h.app().quiz.done());
+    assert_eq!(h.app().quiz.clean(), 1);
+    assert_eq!(h.app().quiz.mistakes(), 1);
+    h.wait(1500.0);
+    assert!(!h.app().quiz.animating());
+}
+
+#[test]
+fn a_character_is_written_with_the_keyboard() {
+    let mut h = host("quiz");
+    for i in 0..2 {
+        let pts = ts_ink::geom::simplify(&stroke(&h, i), 24.0);
+        h.focus("check");
+        h.focus("pad");
+        let mut pen = [512.0f32, 512.0];
+        for (n, p) in pts.iter().enumerate() {
+            for (axis, less, more) in [(0, "ArrowLeft", "ArrowRight"), (1, "ArrowUp", "ArrowDown")] {
+                while (p[axis] - pen[axis]).abs() > 16.0 {
+                    let up = p[axis] > pen[axis];
+                    h.key(if up { more } else { less });
+                    pen[axis] += if up { 32.0 } else { -32.0 };
+                }
+            }
+            assert_eq!(h.attr("pad", "data-pen"), Some(format!("{},{}", pen[0], pen[1])));
+            h.key(if n + 1 == pts.len() { "Enter" } else { " " });
+        }
+    }
+    assert!(h.app().quiz.done(), "{:?}", h.app().did);
+    assert!(h.app().open, "Enter ended the strokes and did not press Check");
+}
+
+#[test]
+fn after_three_misses_the_stroke_is_shown() {
+    let mut h = host("quiz");
+    for _ in 0..3 {
+        h.draw("pad", &[[100.0, 900.0], [300.0, 900.0]]);
+    }
+    assert_eq!(h.app().quiz.helped(), 1);
+    assert!(h.said().contains("Showing stroke 1"), "{}", h.said());
+}

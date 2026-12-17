@@ -1,0 +1,22 @@
+Fonts
+
+Files in this repository that hold font data: everything in fonts/.
+
+"TS Kai" is a subset of TW-Kai (全字庫正楷體)
+  (c)2026 Ministry of Digital Affairs
+  數位發展部，CNS11643中文標準交換碼全字庫網站，https://www.cns11643.gov.tw
+  Licence: SIL Open Font License 1.1, see TW-Kai-OFL.txt in this folder.
+
+"TS Text" is a subset of Andika, Regular and Bold
+  Copyright (c) 2004-2022 SIL International (http://www.sil.org/)
+  with Reserved Font Names "Andika" and "SIL".
+  Licence: SIL Open Font License 1.1, see Andika-OFL.txt in this folder.
+
+Changes
+  Both fonts were cut down to the characters the applets use, some layout tables were
+  left out, and the files were renamed and saved as WOFF2. The new names keep clear of
+  the reserved names. The command that makes the files is "cargo xtask fonts"; its source
+  is xtask/src/fonts.rs.
+
+The fonts in fonts/ stay under the SIL Open Font License 1.1. The rest of this
+repository is under its own licence.

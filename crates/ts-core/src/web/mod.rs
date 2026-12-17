@@ -632,6 +632,13 @@ impl<A: Applet> Rt<A> {
         on(m, "input", |me, e| me.on_field(&e, On::Input));
         on(m, "change", |me, e| me.on_field(&e, On::Change));
         on(m, "keydown", |me, e| me.on_key(e.unchecked_ref(), None));
+        on(m, "keyup", |_, e| {
+            // Space picked the tile up when the key went down, so it must not press it as well.
+            let on_tile = e.target().and_then(|t| t.dyn_into::<w::Element>().ok()).is_some_and(|t| t.has_attribute("data-drag"));
+            if on_tile && js::get(&e, "key").as_string().as_deref() == Some(" ") {
+                e.prevent_default();
+            }
+        });
         on(m, "compositionstart", |me, _| me.composing.set(true));
         on(m, "compositionend", |me, e| {
             me.composing.set(false);

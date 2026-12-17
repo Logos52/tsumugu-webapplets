@@ -856,6 +856,12 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
+ "ts-audio",
+ "ts-core",
+ "ts-ink",
+ "ts-lang",
+ "ts-packs",
+ "ts-sched",
 ]
 
 [[package]]

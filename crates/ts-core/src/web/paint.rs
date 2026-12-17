@@ -18,7 +18,7 @@ pub struct Palette {
     kai: String,
 }
 
-const NAMES: [&str; 26] = [
+const NAMES: [&str; 28] = [
     "fg",
     "muted",
     "faint",
@@ -28,6 +28,8 @@ const NAMES: [&str; 26] = [
     "ok",
     "bad",
     "warn",
+    "grid",
+    "seal",
     "role-subject",
     "role-time",
     "role-place",
@@ -77,6 +79,8 @@ impl Palette {
             Ink::Ok => "ok",
             Ink::Bad => "bad",
             Ink::Warn => "warn",
+            Ink::Grid => "grid",
+            Ink::Seal => "seal",
             Ink::Role(r) => role_var(r),
             Ink::Rgb(r, g, b) => return format!("rgb({r} {g} {b})"),
         };

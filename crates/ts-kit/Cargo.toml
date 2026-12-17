@@ -1,5 +1,6 @@
 [package]
 name = "ts-kit"
+description = "Parts that many applets share: rounds, options, tiles, sorting, typed answers, sound, writing"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -7,5 +8,11 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
+ts-audio.workspace = true
+ts-core.workspace = true
+ts-ink.workspace = true
+ts-lang.workspace = true
+ts-packs.workspace = true
+ts-sched.workspace = true
 serde.workspace = true
-serde_json.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }

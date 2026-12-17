@@ -265,7 +265,7 @@ impl<A: Applet> TestHost<A> {
             Effect::Result(r) => self.results.push(r),
             Effect::Complete(v) => self.completes.push(v),
             Effect::Report(f) | Effect::Fail(f) => self.errors.push(f),
-            Effect::Focus(id) => self.focus = Some(id),
+            Effect::Focus(id) => self.go_to(Some(id)),
             Effect::After { id, ms, msg } => self.at(ms, Due::Msg(id, msg)),
             Effect::Cancel(id) => self.due.retain(|(_, _, d)| !matches!(d, Due::Msg(i, _) if *i == id)),
             Effect::Play { what, on } => {
@@ -580,7 +580,9 @@ impl<A: Applet> TestHost<A> {
         let room = (self.engine.width, 900.0);
         let rect = Rect { x: 40.0, y: 120.0, w: 60.0, h: 40.0 };
         let tree = self.view();
-        self.focus = chain(&tree, p).last().and_then(|e| e.get("id")).map(str::to_string).or(self.focus.take());
+        if let Some(id) = chain(&tree, p).last().and_then(|e| e.get("id")) {
+            self.go_to(Some(id.to_string()));
+        }
         self.fire(p, On::Click, Event { rect, room, ..Event::default() });
     }
     /// Taps a word in running text, which opens its dictionary card.
@@ -594,7 +596,7 @@ impl<A: Applet> TestHost<A> {
     pub fn type_into(&mut self, label: &str, value: &str) {
         let p = self.control(label);
         let t = self.view();
-        self.focus = chain(&t, &p).last().and_then(|e| e.get("id")).map(str::to_string);
+        self.go_to(chain(&t, &p).last().and_then(|e| e.get("id")).map(str::to_string));
         self.steps.push(Step { act: "type", path: Some(p.clone()), name: label.into(), text: Some(value.into()), ..Step::default() });
         self.fire(&p, On::Input, Event { value: value.into(), ..Event::default() });
         self.did();
@@ -615,12 +617,14 @@ impl<A: Applet> TestHost<A> {
     pub fn key_code(&mut self, key: &str, code: &str) {
         let p = self.focus.clone().and_then(|id| self.by_id(&id)).or_else(|| self.by_id("ts-stage")).unwrap_or_default();
         let tree = self.view();
-        let pressable = chain(&tree, &p).last().is_some_and(|e| e.is_pressable() || e.get("role") == Some("button"));
+        let target = chain(&tree, &p);
+        let pressable = target.last().is_some_and(|e| e.is_pressable() || e.get("role") == Some("button"));
+        let tile = target.last().is_some_and(|e| e.get("data-drag").is_some());
         let ev = Event { key: key.into(), code: code.into(), ..Event::default() };
         self.steps.push(Step { act: "key", path: Some(p.clone()), key: key.into(), code: code.into(), ..Step::default() });
         self.fire(&p, On::Key, ev);
-        if pressable && (key == "Enter" || key == " ") {
-            // A browser presses a focused button on these keys.
+        if pressable && (key == "Enter" || key == " " && !tile) {
+            // A browser presses a focused button on these keys. Space on a tile picks it up.
             self.press(&p);
         }
         self.did();
@@ -628,7 +632,19 @@ impl<A: Applet> TestHost<A> {
     /// Moves the focus to the element with this id.
     pub fn focus(&mut self, id: &str) {
         assert!(self.has_id(id), "no element with id {id:?}");
-        self.focus = Some(id.into());
+        self.go_to(Some(id.into()));
+    }
+    /// Moves the focus and tells both elements, as a browser does.
+    fn go_to(&mut self, id: Option<String>) {
+        if self.focus == id {
+            return;
+        }
+        let old = std::mem::replace(&mut self.focus, id.clone());
+        for (id, kind) in [(old, On::Blur), (id, On::Focus)] {
+            if let Some(p) = id.and_then(|id| self.by_id(&id)) {
+                self.fire(&p, kind, Event::default());
+            }
+        }
     }
     pub fn focused(&self) -> Option<&str> {
         self.focus.as_deref()
@@ -650,6 +666,33 @@ impl<A: Applet> TestHost<A> {
         });
         self.fire(&p, On::Drop, Event { payload: payload.into(), index, ..Event::default() });
         self.did();
+    }
+    /// Moves a tile with the keyboard alone: Space on it, then Enter on the tile that should
+    /// follow it, or on the zone itself to put it at the end.
+    pub fn carry(&mut self, payload: &str, zone: &str, index: usize) {
+        let id_of = |h: &Self, path: &Path| {
+            let t = h.view();
+            chain(&t, path).last().and_then(|e| e.get("id")).map(str::to_string).expect("tiles and zones need an id")
+        };
+        let find = |h: &Self, name: &str, v: &str| {
+            let t = h.view();
+            all(&t).into_iter().find(|(_, e)| e.get(name) == Some(v)).map(|(p, _)| p).unwrap_or_else(|| panic!("no {name} {v:?}"))
+        };
+        let tile = find(self, "data-drag", payload);
+        let id = id_of(self, &tile);
+        self.go_to(Some(id));
+        self.key(" ");
+        let place = find(self, "data-zone", zone);
+        let t = self.view();
+        let inside: Vec<Path> = all(&t)
+            .into_iter()
+            .filter(|(p, e)| p.starts_with(&place) && *p != place && e.get("data-drag").is_some())
+            .map(|(p, _)| p)
+            .collect();
+        let to = inside.get(index).cloned().unwrap_or(place);
+        let id = id_of(self, &to);
+        self.go_to(Some(id));
+        self.key("Enter");
     }
     /// Payloads of everything that can be dragged.
     pub fn drags(&self) -> Vec<String> {
@@ -690,6 +733,9 @@ impl<A: Applet> TestHost<A> {
         let path = self.by_id(id).unwrap_or_else(|| panic!("no element with id {id:?}. State {}", self.state()));
         let at = vec![Sample { x: p[0], y: p[1], t: self.now, pressure }];
         self.fire(&path, on, Event { pointer: 1, kind, at, ..Event::default() });
+        if on == On::Down && self.attr(id, "tabindex").is_some() {
+            self.go_to(Some(id.into()));
+        }
     }
 
     // ------------------------------------------------------------ what the device does

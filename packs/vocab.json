@@ -158,8 +158,8 @@
       "gloss": "teacher",
       "pos": "noun",
       "measureWords": [
-        "個",
-        "位"
+        "位",
+        "個"
       ],
       "tags": [
         "concrete",
@@ -229,8 +229,8 @@
       "gloss": "doctor",
       "pos": "noun",
       "measureWords": [
-        "個",
-        "位"
+        "位",
+        "個"
       ],
       "tags": [
         "concrete",
@@ -316,8 +316,8 @@
       "gloss": "chair",
       "pos": "noun",
       "measureWords": [
-        "把",
-        "張"
+        "張",
+        "把"
       ],
       "tags": [
         "concrete",
@@ -433,8 +433,8 @@
       "gloss": "room",
       "pos": "noun",
       "measureWords": [
-        "個",
-        "間"
+        "間",
+        "個"
       ],
       "tags": [
         "concrete",
@@ -718,8 +718,8 @@
       "gloss": "elevator",
       "pos": "noun",
       "measureWords": [
-        "部",
-        "台"
+        "台",
+        "部"
       ],
       "tags": [
         "concrete",
@@ -754,7 +754,8 @@
       "gloss": "umbrella for rain",
       "pos": "noun",
       "measureWords": [
-        "把"
+        "把",
+        "支"
       ],
       "tags": [
         "concrete",
@@ -1693,6 +1694,7 @@
       "pos": "noun",
       "measureWords": [
         "輛",
+        "台",
         "班"
       ],
       "tags": [
@@ -1742,8 +1744,8 @@
       "gloss": "taxi",
       "pos": "noun",
       "measureWords": [
-        "輛",
-        "台"
+        "台",
+        "輛"
       ],
       "tags": [
         "concrete",
@@ -1759,8 +1761,8 @@
       "gloss": "bicycle",
       "pos": "noun",
       "measureWords": [
-        "輛",
-        "台"
+        "台",
+        "輛"
       ],
       "tags": [
         "concrete",
@@ -1776,8 +1778,8 @@
       "gloss": "motor scooter, motorcycle",
       "pos": "noun",
       "measureWords": [
-        "輛",
-        "台"
+        "台",
+        "輛"
       ],
       "tags": [
         "concrete",
@@ -1810,8 +1812,8 @@
       "gloss": "car, vehicle",
       "pos": "noun",
       "measureWords": [
-        "輛",
-        "台"
+        "台",
+        "輛"
       ],
       "tags": [
         "concrete",
@@ -2424,7 +2426,7 @@
       ],
       "tags": [
         "concrete",
-        "level-3",
+        "level-2",
         "body"
       ]
     },
@@ -3232,7 +3234,7 @@
       "tags": [
         "abstract",
         "level-2",
-        "people"
+        "describe"
       ]
     },
     {
@@ -3485,7 +3487,7 @@
       "hanzi": "拿",
       "zhuyin": "ㄋㄚˊ",
       "pinyin": "ná",
-      "gloss": "to take in the hand",
+      "gloss": "to hold; to take in the hand",
       "pos": "verb",
       "measureWords": [],
       "tags": [
@@ -3541,7 +3543,7 @@
       "hanzi": "送",
       "zhuyin": "ㄙㄨㄥˋ",
       "pinyin": "sòng",
-      "gloss": "give as a gift; deliver",
+      "gloss": "to give as a gift; deliver",
       "pos": "verb",
       "measureWords": [],
       "tags": [
@@ -3975,8 +3977,8 @@
       "tags": [
         "abstract",
         "level-2",
-        "leisure",
-        "transport"
+        "action",
+        "leisure"
       ]
     },
     {
@@ -4696,7 +4698,7 @@
       "measureWords": [],
       "tags": [
         "abstract",
-        "level-3",
+        "level-2",
         "describe",
         "home"
       ]

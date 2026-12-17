@@ -488,12 +488,10 @@ impl Checker<'_> {
     }
 
     fn lesson(&mut self, lesson: Option<LessonRef>) {
-        let (Some(l), Some(pack)) = (lesson, &self.p.lessons) else {
-            return;
-        };
-        let known = pack.books.iter().any(|b| b.book == l.book && (1..=b.lessons).contains(&l.lesson));
-        if !known {
-            self.error(format!("lessons.json has no book {} lesson {}", l.book, l.lesson));
+        let Some(l) = lesson else { return };
+        // The series has six books. How many lessons a book has is not checked.
+        if !(1..=6).contains(&l.book) || l.lesson == 0 {
+            self.error(format!("there is no book {} lesson {}", l.book, l.lesson));
         }
     }
 
@@ -1632,7 +1630,7 @@ fn stats(p: &Packs) -> Vec<(&'static str, String)> {
     count!(radicals: radicals, chars);
     count!(pictures: pictures, prompts);
     count!(objects: objects);
-    count!(lessons: books, skills);
+    count!(lessons: skills);
     out
 }
 
@@ -1871,7 +1869,6 @@ mod tests {
                 "py": "shū", "en": "x", "mw": "本", "phrase": "一本書", "phrase_zy": "ㄧ ㄅㄣˇ ㄕㄨ",
                 "phrase_py": "yī běn shū", "phrase_en": "x"}]},
             "lessons": {"version": 1, "citation": "Book {book}, lesson {lesson}", "notice": "x",
-                "books": [{"book": 1, "lessons": 15}],
                 "skills": [{"id": "k", "label": "x", "kind": "tones", "lesson": {"book": 1, "lesson": 15}}]}
         });
         serde_json::from_value(packs).unwrap()
