@@ -931,7 +931,7 @@ pub fn shared_checks_with<A: Applet>(config: Value, play: impl Fn(&mut TestHost<
     let h = TestHost::<A>::with(json!({"locale": "xx"}));
     assert_eq!(h.errors()[0].code, ErrorCode::BadConfig);
     // A whole session. The state then goes through a reload and through the exported file.
-    let mut h = TestHost::<A>::with(config);
+    let mut h = TestHost::<A>::with(config.clone());
     play(&mut h);
     assert!(h.errors().is_empty(), "applet:error during play: {:?}", h.errors());
     if m.states.contains(&"done") {
@@ -945,7 +945,7 @@ pub fn shared_checks_with<A: Applet>(config: Value, play: impl Fn(&mut TestHost<
     h.reload();
     h.engine.save();
     assert_eq!(h.store().own(), own, "a reload keeps the state");
-    let mut other = TestHost::<A>::new();
+    let mut other = TestHost::<A>::with(config);
     other.import(&file);
     other.engine.save();
     assert_eq!(other.store().own(), own, "an exported file brings the state back");
