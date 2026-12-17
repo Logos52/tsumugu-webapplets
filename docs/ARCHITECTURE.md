@@ -9,7 +9,8 @@ crates/      what the applets share
 packs/       words, sentences, stroke data and the other content, as JSON
 fonts/       the two fonts, cut down to the characters in use
 licenses/    licences and sources of the data and the fonts
-xtask/       the commands: build, check, look, site, packs, strokes, fonts
+docs/        this page, the guide for writing an applet, the pictures of the README
+xtask/       the commands: build, look, thumbs, site, packs, strokes, fonts
 ```
 
 ## The crates
@@ -76,5 +77,4 @@ Lessons of textbooks are named by book and lesson number only. No text, word lis
 ## Tests
 
 - **Without a browser.** `cargo test` plays every applet through its own interface. Each acceptance criterion has a test. `shared_checks` covers the rules that hold for all applets: the states, the events, reading without colour, saving and loading, missing packs.
-- **In a browser.** The tests write down one full round as `play.json`. `cargo xtask check` repeats it in Chrome with a real mouse, with a finger and with the keyboard alone, at several sizes, offline and after a reload, and measures size and speed.
-- **By eye.** `cargo xtask look` puts a picture of every state on one sheet.
+- **In a browser.** The tests write down one full round as `play.json`. `cargo xtask look` repeats it in Chrome, reports every difference, and puts a picture of every state on one sheet. A larger check, `cargo xtask check`, is being prepared and is not in the repository yet. It will repeat the round with a mouse, with a finger and with the keyboard alone, offline and after a reload, and measure size and speed.

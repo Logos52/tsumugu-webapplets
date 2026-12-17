@@ -71,7 +71,9 @@ pub fn look(root: &Path, args: &[String]) -> Result<(), String> {
 
 type Replayed = (Vec<String>, Vec<String>);
 
-fn replay(b: &mut Browser, url: &str, plan: &Value, out: &Path, all: bool) -> Result<Replayed, String> {
+/// Opens an applet's page with the configuration of its recording and with nothing kept from
+/// before. Returns the id of the script that sets the configuration.
+pub fn begin(b: &mut Browser, url: &str, plan: &Value) -> Result<Value, String> {
     // The configuration has to be there before the element starts.
     let early = format!(
         "window.__cfg={};new MutationObserver(()=>{{const e=document.querySelector('[standalone]');if(e&&!e.__c){{e.__c=1;e.config=window.__cfg}}}}).observe(document,{{childList:true,subtree:true}});",
@@ -84,17 +86,37 @@ fn replay(b: &mut Browser, url: &str, plan: &Value, out: &Path, all: bool) -> Re
     b.eval("localStorage.clear();window.__old=1")?;
     b.open(url)?;
     b.until(HERE, 15_000)?;
-    let mut faults = Vec::new();
-    let mut pictures: Vec<String> = Vec::new();
-    let state = |b: &mut Browser| -> Result<String, String> {
-        Ok(b.eval("document.querySelector('[standalone]').getAttribute('data-state')||''")?.as_str().unwrap_or_default().to_string())
-    };
     for _ in 0..60 {
         if !matches!(state(b)?.as_str(), "" | "loading") {
             break;
         }
         sleep(Duration::from_millis(50));
     }
+    Ok(id)
+}
+
+/// The state the applet shows.
+pub fn state(b: &mut Browser) -> Result<String, String> {
+    Ok(b.eval("document.querySelector('[standalone]').getAttribute('data-state')||''")?.as_str().unwrap_or_default().to_string())
+}
+
+/// Waits until the applet has the state a step ends with. Returns the state it has.
+pub fn settle(b: &mut Browser, want: &str) -> Result<String, String> {
+    let mut now = state(b)?;
+    for _ in 0..80 {
+        if now == want {
+            break;
+        }
+        sleep(Duration::from_millis(50));
+        now = state(b)?;
+    }
+    Ok(now)
+}
+
+fn replay(b: &mut Browser, url: &str, plan: &Value, out: &Path, all: bool) -> Result<Replayed, String> {
+    let id = begin(b, url, plan)?;
+    let mut faults = Vec::new();
+    let mut pictures: Vec<String> = Vec::new();
     let mut seen: Vec<String> = Vec::new();
     let mut shot = |b: &mut Browser, label: &str| -> Result<(), String> {
         let name = format!("{:02}-{label}.png", pictures.len() + 1);
@@ -120,14 +142,7 @@ fn replay(b: &mut Browser, url: &str, plan: &Value, out: &Path, all: bool) -> Re
         }
         // The applet may need a moment, for example for a sound that ends.
         let want = s["state"].as_str().unwrap_or_default();
-        let mut now = state(b)?;
-        for _ in 0..80 {
-            if now == want {
-                break;
-            }
-            sleep(Duration::from_millis(50));
-            now = state(b)?;
-        }
+        let now = settle(b, want)?;
         let fresh = !seen.contains(&now);
         if all || fresh || i + 1 == steps.len() {
             sleep(Duration::from_millis(380));
@@ -162,7 +177,7 @@ fn rect(b: &mut Browser, path: &Value) -> Result<[f64; 4], String> {
     Ok([n(0), n(1), n(2), n(3)])
 }
 
-fn act(b: &mut Browser, s: &Value) -> Result<(), String> {
+pub fn act(b: &mut Browser, s: &Value) -> Result<(), String> {
     let text = s["text"].as_str().unwrap_or_default();
     match s["act"].as_str().unwrap_or_default() {
         "click" => {

@@ -29,6 +29,8 @@ cargo xtask look listen-and-pick            build it, replay play.json in Chrome
                                             state on one sheet: target/look/listen-and-pick/play-390.png
 cargo xtask look listen-and-pick --size=1100x760 --dark
 cargo xtask check listen-and-pick --play    the full browser check: mouse, finger, keyboard, offline, reload, speed
+                                            (being prepared, not in the repository yet)
+cargo xtask thumbs listen-and-pick          the small picture for the README; then run cargo xtask site
 ```
 
 ## The shape of an applet
