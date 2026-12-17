@@ -59,6 +59,11 @@ fn play_order(h: &mut Host) {
                 in_order(h);
                 h.wait(1500.0);
                 h.click("Play the word");
+                h.wait(1500.0);
+                // The play button has the focus now, so Enter would play the word again.
+                h.click("Next");
+                h.wait(FRAME);
+                continue;
             }
             _ => in_order(h),
         }
