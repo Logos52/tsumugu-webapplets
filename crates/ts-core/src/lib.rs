@@ -11,6 +11,7 @@ pub mod rng;
 pub mod shell;
 pub mod store;
 pub mod time;
+pub mod titles;
 pub mod types;
 #[cfg(target_arch = "wasm32")]
 pub mod web;
