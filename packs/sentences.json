@@ -22,7 +22,8 @@
         ["忙"]
       ],
       "alt_en": ["Today I am busy."],
-      "tags": ["work", "hen-adj", "dictation"]
+      "tags": ["work", "hen-adj", "dictation"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s001.mp3" }]
     },
     {
       "id": "s002",
@@ -48,7 +49,8 @@
         ["休息"]
       ],
       "alt_en": ["Tomorrow I will rest at home."],
-      "tags": ["home", "time-place", "dictation"]
+      "tags": ["home", "time-place", "dictation"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s002.mp3" }]
     },
     {
       "id": "s003",
@@ -73,7 +75,8 @@
         ["房間"],
         ["睡覺", "睡"]
       ],
-      "tags": ["home", "time-place", "dictation"]
+      "tags": ["home", "time-place", "dictation"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s003.mp3" }]
     },
     {
       "id": "s004",
@@ -100,7 +103,8 @@
         ["午餐", "午飯"]
       ],
       "alt_en": ["Every day I eat lunch at school."],
-      "tags": ["school", "food", "time-place", "dictation", "tone-change"]
+      "tags": ["school", "food", "time-place", "dictation", "tone-change"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s004.mp3" }]
     },
     {
       "id": "s005",
@@ -127,7 +131,8 @@
         ["菜"]
       ],
       "alt_en": ["In the morning, Mom buys vegetables at the market."],
-      "tags": ["shopping", "food", "time-place", "dictation", "tone-change"]
+      "tags": ["shopping", "food", "time-place", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s005.mp3" }]
     },
     {
       "id": "s006",
@@ -154,7 +159,8 @@
         ["籃球"]
       ],
       "alt_en": ["On Saturday they play basketball in the park."],
-      "tags": ["free-time", "time-place"]
+      "tags": ["free-time", "time-place"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s006.mp3" }]
     },
     {
       "id": "s007",
@@ -181,7 +187,8 @@
         ["看"]
       ],
       "alt_en": ["In the evening my older sister watches TV in the living room."],
-      "tags": ["home", "time-place"]
+      "tags": ["home", "time-place"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s007.mp3" }]
     },
     {
       "id": "s008",
@@ -207,7 +214,8 @@
         ["寫", "做"],
         ["功課", "作業"]
       ],
-      "tags": ["school", "time-place"]
+      "tags": ["school", "time-place"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s008.mp3" }]
     },
     {
       "id": "s009",
@@ -233,7 +241,8 @@
         ["開會"]
       ],
       "alt_en": ["Yesterday Dad had a meeting at his company."],
-      "tags": ["work", "time-place", "dictation"]
+      "tags": ["work", "time-place", "dictation"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s009.mp3" }]
     },
     {
       "id": "s010",
@@ -259,7 +268,8 @@
         ["喝"],
         ["豆漿"]
       ],
-      "tags": ["food", "time-place"]
+      "tags": ["food", "time-place"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s010.mp3" }]
     },
     {
       "id": "s011",
@@ -284,7 +294,8 @@
         ["便利商店", "超商"],
         ["上班", "工作"]
       ],
-      "tags": ["work", "homophone-zai", "time-place"]
+      "tags": ["work", "homophone-zai", "time-place"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s011.mp3" }]
     },
     {
       "id": "s012",
@@ -310,7 +321,8 @@
         ["運動"]
       ],
       "alt_en": ["Every day Grandma exercises in the park."],
-      "tags": ["health", "time-place", "dictation"]
+      "tags": ["health", "time-place", "dictation"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s012.mp3" }]
     },
     {
       "id": "s013",
@@ -340,7 +352,8 @@
         ["電影"]
       ],
       "alt_en": ["Today we are watching a movie together at home."],
-      "tags": ["free-time", "time-place"]
+      "tags": ["free-time", "time-place"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s013.mp3" }]
     },
     {
       "id": "s014",
@@ -371,7 +384,8 @@
         ["寫"]
       ],
       "alt_en": ["In the morning the students write characters seriously in the classroom."],
-      "tags": ["school", "de-manner", "homophone-de", "time-place"]
+      "tags": ["school", "de-manner", "homophone-de", "time-place"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s014.mp3" }]
     },
     {
       "id": "s015",
@@ -401,7 +415,8 @@
         ["公園"],
         ["高興", "開心", "快樂"]
       ],
-      "tags": ["free-time", "de-manner", "homophone-de", "time-place"]
+      "tags": ["free-time", "de-manner", "homophone-de", "time-place"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s015.mp3" }]
     },
     {
       "id": "s016",
@@ -431,7 +446,8 @@
         ["安靜"],
         ["功課", "作業"]
       ],
-      "tags": ["school", "home", "de-manner", "homophone-de", "time-place"]
+      "tags": ["school", "home", "de-manner", "homophone-de", "time-place"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s016.mp3" }]
     },
     {
       "id": "s017",
@@ -460,7 +476,8 @@
         ["一起"],
         ["水餃", "餃子"]
       ],
-      "tags": ["food", "time-place"]
+      "tags": ["food", "time-place"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s017.mp3" }]
     },
     {
       "id": "s018",
@@ -490,7 +507,8 @@
         ["慢慢"],
         ["茶"]
       ],
-      "tags": ["home", "food", "de-manner", "homophone-de", "time-place"]
+      "tags": ["home", "food", "de-manner", "homophone-de", "time-place"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s018.mp3" }]
     },
     {
       "id": "s019",
@@ -513,7 +531,8 @@
         ["有空", "有時間"]
       ],
       "alt_en": ["Do you have time tomorrow?"],
-      "tags": ["people", "ma", "dictation"]
+      "tags": ["people", "ma", "dictation"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s019.mp3" }]
     },
     {
       "id": "s020",
@@ -537,7 +556,8 @@
         ["上"]
       ],
       "alt_en": ["My cell phone is on the desk."],
-      "tags": ["home", "homophone-de", "de-of", "dictation"]
+      "tags": ["home", "homophone-de", "de-of", "dictation"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s020.mp3" }]
     },
     {
       "id": "s021",
@@ -559,7 +579,8 @@
         ["中文", "華語"],
         ["老師"]
       ],
-      "tags": ["school", "people", "homophone-de", "de-of"]
+      "tags": ["school", "people", "homophone-de", "de-of"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s021.mp3" }]
     },
     {
       "id": "s022",
@@ -583,7 +604,8 @@
         ["水"]
       ],
       "alt_en": ["I want to drink a glass of water."],
-      "tags": ["food", "measure", "dictation", "tone-change"]
+      "tags": ["food", "measure", "dictation", "tone-change"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s022.mp3" }]
     },
     {
       "id": "s023",
@@ -605,7 +627,8 @@
         ["關"]
       ],
       "alt_en": ["Please shut the door."],
-      "tags": ["home", "ba", "result", "dictation", "tone-change"]
+      "tags": ["home", "ba", "result", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s023.mp3" }]
     },
     {
       "id": "s024",
@@ -627,7 +650,8 @@
         ["冷"]
       ],
       "alt_en": ["It is colder today than yesterday."],
-      "tags": ["weather", "bi", "dictation"]
+      "tags": ["weather", "bi", "dictation"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s024.mp3" }]
     },
     {
       "id": "s025",
@@ -650,7 +674,8 @@
         ["中文", "華語"]
       ],
       "alt_en": ["I know how to speak a little Chinese."],
-      "tags": ["school", "hui-neng-keyi", "dictation", "tone-change"]
+      "tags": ["school", "hui-neng-keyi", "dictation", "tone-change"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s025.mp3" }]
     },
     {
       "id": "s026",
@@ -674,7 +699,8 @@
         ["拍照", "照相"]
       ],
       "alt_en": ["Can I take photos here?"],
-      "tags": ["city", "hui-neng-keyi", "ma", "dictation", "tone-change"]
+      "tags": ["city", "hui-neng-keyi", "ma", "dictation", "tone-change"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s026.mp3" }]
     },
     {
       "id": "s027",
@@ -697,7 +723,8 @@
         ["台灣"]
       ],
       "alt_en": ["I have visited Taiwan before."],
-      "tags": ["travel", "guo", "dictation"]
+      "tags": ["travel", "guo", "dictation"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s027.mp3" }]
     },
     {
       "id": "s028",
@@ -718,7 +745,8 @@
         ["下雨"],
         ["了"]
       ],
-      "tags": ["weather", "le-change", "dictation"]
+      "tags": ["weather", "le-change", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s028.mp3" }]
     },
     {
       "id": "s029",
@@ -737,7 +765,8 @@
         ["不是"],
         ["學生"]
       ],
-      "tags": ["people", "tone-change"]
+      "tags": ["people", "tone-change"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s029.mp3" }]
     },
     {
       "id": "s030",
@@ -763,7 +792,8 @@
         ["咖啡"]
       ],
       "alt_en": ["How many coffees would you like?"],
-      "tags": ["food", "measure", "dictation"]
+      "tags": ["food", "measure", "dictation"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s030.mp3" }]
     },
     {
       "id": "s031",
@@ -785,7 +815,8 @@
         ["多少錢"]
       ],
       "alt_en": ["How much does this piece of clothing cost?"],
-      "tags": ["shopping", "measure", "dictation"]
+      "tags": ["shopping", "measure", "dictation"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s031.mp3" }]
     },
     {
       "id": "s032",
@@ -806,7 +837,8 @@
         ["車站"],
         ["旁邊"]
       ],
-      "tags": ["city", "homophone-zai", "dictation"]
+      "tags": ["city", "homophone-zai", "dictation"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s032.mp3" }]
     },
     {
       "id": "s033",
@@ -829,7 +861,8 @@
         ["有"],
         ["三本"]
       ],
-      "tags": ["home", "measure", "dictation"]
+      "tags": ["home", "measure", "dictation"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s033.mp3" }]
     },
     {
       "id": "s034",
@@ -851,7 +884,8 @@
         ["人"]
       ],
       "alt_en": ["There is nobody in the classroom."],
-      "tags": ["school", "dictation"]
+      "tags": ["school", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s034.mp3" }]
     },
     {
       "id": "s035",
@@ -874,7 +908,8 @@
         ["得"],
         ["好"]
       ],
-      "tags": ["free-time", "de-degree", "homophone-de", "dictation", "tone-change"]
+      "tags": ["free-time", "de-degree", "homophone-de", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s035.mp3" }]
     },
     {
       "id": "s036",
@@ -897,7 +932,8 @@
         ["太"],
         ["慢"]
       ],
-      "tags": ["people", "de-degree", "homophone-de"]
+      "tags": ["people", "de-degree", "homophone-de"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s036.mp3" }]
     },
     {
       "id": "s037",
@@ -918,7 +954,8 @@
         ["學校"]
       ],
       "alt_en": ["I go to school on foot."],
-      "tags": ["transport", "dictation", "tone-change"]
+      "tags": ["transport", "dictation", "tone-change"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s037.mp3" }]
     },
     {
       "id": "s038",
@@ -940,7 +977,8 @@
         ["夜市"]
       ],
       "alt_en": ["We go to the night market by metro."],
-      "tags": ["transport", "city", "dictation"]
+      "tags": ["transport", "city", "dictation"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s038.mp3" }]
     },
     {
       "id": "s039",
@@ -963,7 +1001,8 @@
         ["清楚"]
       ],
       "alt_en": ["The teacher explained it clearly."],
-      "tags": ["school", "de-degree", "homophone-de", "dictation"]
+      "tags": ["school", "de-degree", "homophone-de", "dictation"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s039.mp3" }]
     },
     {
       "id": "s040",
@@ -987,7 +1026,8 @@
         ["高興", "開心", "快樂"]
       ],
       "alt_en": ["Why are you not happy?"],
-      "tags": ["people", "dictation"]
+      "tags": ["people", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s040.mp3" }]
     },
     {
       "id": "s041",
@@ -1009,7 +1049,8 @@
         ["哪裡", "哪兒"]
       ],
       "alt_en": ["Excuse me, where is the toilet?"],
-      "tags": ["city", "dictation", "tone-change"]
+      "tags": ["city", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s041.mp3" }]
     },
     {
       "id": "s042",
@@ -1030,7 +1071,8 @@
         ["停車"]
       ],
       "alt_en": ["Parking is not allowed here."],
-      "tags": ["transport", "city", "hui-neng-keyi", "dictation", "tone-change"]
+      "tags": ["transport", "city", "hui-neng-keyi", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s042.mp3" }]
     },
     {
       "id": "s043",
@@ -1056,7 +1098,8 @@
         ["姐姐"]
       ],
       "alt_en": ["Just now I saw your older sister."],
-      "tags": ["people", "homophone-de", "de-of", "dictation"]
+      "tags": ["people", "homophone-de", "de-of", "dictation"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s043.mp3" }]
     },
     {
       "id": "s044",
@@ -1082,7 +1125,8 @@
         ["上課"]
       ],
       "alt_en": ["Yesterday he did not come to class."],
-      "tags": ["school"]
+      "tags": ["school"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s044.mp3" }]
     },
     {
       "id": "s045",
@@ -1105,7 +1149,8 @@
         ["一點"]
       ],
       "alt_en": ["She is slightly taller than I am."],
-      "tags": ["people", "bi", "tone-change"]
+      "tags": ["people", "bi", "tone-change"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s045.mp3" }]
     },
     {
       "id": "s046",
@@ -1126,7 +1171,8 @@
         ["真", "好", "很", "非常"],
         ["乾淨"]
       ],
-      "tags": ["home", "homophone-de", "de-of", "dictation"]
+      "tags": ["home", "homophone-de", "de-of", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s046.mp3" }]
     },
     {
       "id": "s047",
@@ -1152,7 +1198,8 @@
         ["雨傘", "傘"]
       ],
       "alt_en": ["I forgot to bring my umbrella."],
-      "tags": ["weather", "dictation", "tone-change"]
+      "tags": ["weather", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s047.mp3" }]
     },
     {
       "id": "s048",
@@ -1175,7 +1222,8 @@
         ["太"],
         ["小"]
       ],
-      "tags": ["shopping", "homophone-de", "de-of", "dictation"]
+      "tags": ["shopping", "homophone-de", "de-of", "dictation"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s048.mp3" }]
     },
     {
       "id": "s049",
@@ -1201,7 +1249,8 @@
         ["起床", "起來"]
       ],
       "alt_en": ["I wake up and get out of bed at seven in the morning."],
-      "tags": ["home", "dictation", "tone-change"]
+      "tags": ["home", "dictation", "tone-change"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s049.mp3" }]
     },
     {
       "id": "s050",
@@ -1228,7 +1277,8 @@
         ["近"]
       ],
       "alt_en": ["The station is near my home."],
-      "tags": ["city", "hen-adj", "dictation"]
+      "tags": ["city", "hen-adj", "dictation"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s050.mp3" }]
     },
     {
       "id": "s051",
@@ -1250,7 +1300,8 @@
         ["好吃"]
       ],
       "alt_en": ["This bowl of noodles tastes good."],
-      "tags": ["food", "measure", "hen-adj", "dictation", "tone-change"]
+      "tags": ["food", "measure", "hen-adj", "dictation", "tone-change"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s051.mp3" }]
     },
     {
       "id": "s052",
@@ -1273,7 +1324,8 @@
         ["教"],
         ["寫"]
       ],
-      "tags": ["school", "zai-progress", "homophone-zai", "dictation"]
+      "tags": ["school", "zai-progress", "homophone-zai", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s052.mp3" }]
     },
     {
       "id": "s053",
@@ -1296,7 +1348,8 @@
         ["上"]
       ],
       "alt_en": ["The cat sits on the couch."],
-      "tags": ["home", "homophone-zai", "dictation"]
+      "tags": ["home", "homophone-zai", "dictation"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s053.mp3" }]
     },
     {
       "id": "s054",
@@ -1319,7 +1372,8 @@
         ["客人"]
       ],
       "alt_en": ["There is a customer standing at the entrance."],
-      "tags": ["shopping", "zhe", "measure", "dictation", "tone-change"]
+      "tags": ["shopping", "zhe", "measure", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s054.mp3" }]
     },
     {
       "id": "s055",
@@ -1343,7 +1397,8 @@
         ["次", "遍"]
       ],
       "alt_en": ["Please say it one more time."],
-      "tags": ["people", "zai-you", "homophone-zai", "dictation", "tone-change"]
+      "tags": ["people", "zai-you", "homophone-zai", "dictation", "tone-change"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s055.mp3" }]
     },
     {
       "id": "s056",
@@ -1363,7 +1418,8 @@
         ["遲到"]
       ],
       "alt_en": ["He was late again."],
-      "tags": ["school", "zai-you", "le-done"]
+      "tags": ["school", "zai-you", "le-done"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s056.mp3" }]
     },
     {
       "id": "s057",
@@ -1388,7 +1444,8 @@
         ["來"]
       ],
       "alt_en": ["Let us come again tomorrow."],
-      "tags": ["people", "zai-you", "homophone-zai", "dictation"]
+      "tags": ["people", "zai-you", "homophone-zai", "dictation"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s057.mp3" }]
     },
     {
       "id": "s058",
@@ -1413,7 +1470,8 @@
         ["了"]
       ],
       "alt_en": ["The milk in the refrigerator has been drunk up."],
-      "tags": ["food", "home", "result", "le-done", "homophone-de", "de-of", "dictation"]
+      "tags": ["food", "home", "result", "le-done", "homophone-de", "de-of", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s058.mp3" }]
     },
     {
       "id": "s059",
@@ -1436,7 +1494,8 @@
         ["了"]
       ],
       "alt_en": ["The train will arrive soon."],
-      "tags": ["transport", "yao-le", "dictation"]
+      "tags": ["transport", "yao-le", "dictation"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s059.mp3" }]
     },
     {
       "id": "s060",
@@ -1463,7 +1522,8 @@
         ["句", "句話"]
       ],
       "alt_en": ["I do not understand this sentence when I hear it."],
-      "tags": ["school", "potential", "measure", "dictation"]
+      "tags": ["school", "potential", "measure", "dictation"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s060.mp3" }]
     },
     {
       "id": "s061",
@@ -1489,7 +1549,8 @@
         ["早餐", "早飯"]
       ],
       "alt_en": ["Did you eat breakfast?"],
-      "tags": ["food", "le-done", "ma", "dictation"]
+      "tags": ["food", "le-done", "ma", "dictation"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s061.mp3" }]
     },
     {
       "id": "s062",
@@ -1516,7 +1577,8 @@
         ["了"]
       ],
       "alt_en": ["I finished writing my homework."],
-      "tags": ["school", "result", "le-done", "dictation", "tone-change"]
+      "tags": ["school", "result", "le-done", "dictation", "tone-change"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s062.mp3" }]
     },
     {
       "id": "s063",
@@ -1540,7 +1602,8 @@
         ["乾淨"],
         ["了"]
       ],
-      "tags": ["home", "ba", "result", "le-done", "ma", "dictation", "tone-change"]
+      "tags": ["home", "ba", "result", "le-done", "ma", "dictation", "tone-change"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s063.mp3" }]
     },
     {
       "id": "s064",
@@ -1564,7 +1627,8 @@
         ["吃"]
       ],
       "alt_en": ["My younger brother ate up the cake."],
-      "tags": ["food", "bei", "result", "le-done", "dictation"]
+      "tags": ["food", "bei", "result", "le-done", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s064.mp3" }]
     },
     {
       "id": "s065",
@@ -1590,7 +1654,8 @@
         ["高"]
       ],
       "alt_en": ["My older sister and I are the same height."],
-      "tags": ["people", "gen-yiyang", "dictation", "tone-change"]
+      "tags": ["people", "gen-yiyang", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s065.mp3" }]
     },
     {
       "id": "s066",
@@ -1617,7 +1682,8 @@
         ["杯子"],
         ["你的"]
       ],
-      "tags": ["home", "homophone-de", "de-of", "measure", "dictation"]
+      "tags": ["home", "homophone-de", "de-of", "measure", "dictation"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s066.mp3" }]
     },
     {
       "id": "s067",
@@ -1640,7 +1706,8 @@
         ["幾號"]
       ],
       "alt_en": ["What day of the month is it today?"],
-      "tags": ["time", "dictation"]
+      "tags": ["time", "dictation"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s067.mp3" }]
     },
     {
       "id": "s068",
@@ -1661,7 +1728,8 @@
         ["熱"]
       ],
       "alt_en": ["It is getting hotter and hotter."],
-      "tags": ["weather", "yuelaiyue", "le-change", "dictation"]
+      "tags": ["weather", "yuelaiyue", "le-change", "dictation"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s068.mp3" }]
     },
     {
       "id": "s069",
@@ -1683,7 +1751,8 @@
         ["忙"]
       ],
       "alt_en": ["I am not as busy as you are."],
-      "tags": ["work", "meiyou-name", "dictation", "tone-change"]
+      "tags": ["work", "meiyou-name", "dictation", "tone-change"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s069.mp3" }]
     },
     {
       "id": "s070",
@@ -1709,7 +1778,8 @@
         ["咖啡"]
       ],
       "alt_en": ["Would you like tea or coffee?"],
-      "tags": ["food", "dictation"]
+      "tags": ["food", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s070.mp3" }]
     },
     {
       "id": "s071",
@@ -1735,7 +1805,8 @@
         ["海邊"]
       ],
       "alt_en": ["Would you like to go to the beach?"],
-      "tags": ["travel", "a-not-a", "dictation", "tone-change"]
+      "tags": ["travel", "a-not-a", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s071.mp3" }]
     },
     {
       "id": "s072",
@@ -1755,7 +1826,8 @@
         ["回家", "回去"],
         ["了"]
       ],
-      "tags": ["home", "le-done"]
+      "tags": ["home", "le-done"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s072.mp3" }]
     },
     {
       "id": "s073",
@@ -1776,7 +1848,8 @@
         ["了"]
       ],
       "alt_en": ["He ran outside."],
-      "tags": ["people", "direction", "le-done"]
+      "tags": ["people", "direction", "le-done"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s073.mp3" }]
     },
     {
       "id": "s074",
@@ -1797,7 +1870,8 @@
         ["什麼"]
       ],
       "alt_en": ["What do you want to buy?"],
-      "tags": ["shopping", "dictation"]
+      "tags": ["shopping", "dictation"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s074.mp3" }]
     },
     {
       "id": "s075",
@@ -1818,7 +1892,8 @@
         ["有一點", "有點"],
         ["痛"]
       ],
-      "tags": ["health", "de-of", "dictation", "tone-change"]
+      "tags": ["health", "de-of", "dictation", "tone-change"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s075.mp3" }]
     },
     {
       "id": "s076",
@@ -1841,7 +1916,8 @@
         ["生日"],
         ["什麼時候", "幾月", "哪天", "哪一天", "幾號"]
       ],
-      "tags": ["people", "de-of", "dictation"]
+      "tags": ["people", "de-of", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s076.mp3" }]
     },
     {
       "id": "s077",
@@ -1864,7 +1940,8 @@
         ["等"]
       ],
       "alt_en": ["I will wait for you at the entrance of the movie theater."],
-      "tags": ["free-time", "homophone-zai", "dictation", "tone-change"]
+      "tags": ["free-time", "homophone-zai", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s077.mp3" }]
     },
     {
       "id": "s078",
@@ -1889,7 +1966,8 @@
         ["了"]
       ],
       "alt_en": ["I am no longer hungry."],
-      "tags": ["food", "le-change", "dictation", "tone-change"]
+      "tags": ["food", "le-change", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s078.mp3" }]
     },
     {
       "id": "s079",
@@ -1916,7 +1994,8 @@
         ["醫院"],
         ["對面"]
       ],
-      "tags": ["transport", "city", "de-of", "dictation"]
+      "tags": ["transport", "city", "de-of", "dictation"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s079.mp3" }]
     },
     {
       "id": "s080",
@@ -1943,7 +2022,8 @@
         ["湯"]
       ],
       "alt_en": ["Would you like some soup?"],
-      "tags": ["food", "a-not-a", "dictation", "tone-change"]
+      "tags": ["food", "a-not-a", "dictation", "tone-change"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s080.mp3" }]
     },
     {
       "id": "s081",
@@ -1965,7 +2045,8 @@
         ["不"],
         ["貴"]
       ],
-      "tags": ["shopping", "measure", "dictation", "tone-change"]
+      "tags": ["shopping", "measure", "dictation", "tone-change"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s081.mp3" }]
     },
     {
       "id": "s082",
@@ -2745,7 +2826,8 @@
         ["開"]
       ],
       "alt_en": ["Yesterday the wind blew the window open."],
-      "tags": ["weather", "bei", "result", "le-done", "dictation"]
+      "tags": ["weather", "bei", "result", "le-done", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s107.mp3" }]
     },
     {
       "id": "s108",
@@ -2849,7 +2931,8 @@
         ["越來越"],
         ["好"]
       ],
-      "tags": ["school", "yuelaiyue", "le-change", "de-of", "dictation"]
+      "tags": ["school", "yuelaiyue", "le-change", "de-of", "dictation"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s111.mp3" }]
     },
     {
       "id": "s112",
@@ -2913,7 +2996,8 @@
         ["水果"]
       ],
       "alt_en": ["I have never tried this kind of fruit."],
-      "tags": ["food", "guo", "measure", "dictation", "tone-change"]
+      "tags": ["food", "guo", "measure", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s113.mp3" }]
     },
     {
       "id": "s114",
@@ -2960,7 +3044,8 @@
         ["還", "還是"],
         ["開", "亮"]
       ],
-      "tags": ["home", "zhe", "de-of", "dictation"]
+      "tags": ["home", "zhe", "de-of", "dictation"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s115.mp3" }]
     },
     {
       "id": "s116",
@@ -3107,7 +3192,8 @@
         ["吃不完"]
       ],
       "alt_en": ["There is so much food that we cannot finish it."],
-      "tags": ["food", "potential", "dictation"]
+      "tags": ["food", "potential", "dictation"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s120.mp3" }]
     },
     {
       "id": "s121",
@@ -3225,7 +3311,8 @@
         ["洗澡"]
       ],
       "alt_en": ["As soon as I get home, I take a shower."],
-      "tags": ["home", "yi-jiu", "dictation", "tone-change"]
+      "tags": ["home", "yi-jiu", "dictation", "tone-change"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s124.mp3" }]
     },
     {
       "id": "s125",
@@ -3282,7 +3369,8 @@
         ["的"]
       ],
       "alt_en": ["We met at school."],
-      "tags": ["school", "people", "shi-de", "homophone-de", "dictation"]
+      "tags": ["school", "people", "shi-de", "homophone-de", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s126.mp3" }]
     },
     {
       "id": "s127",
@@ -3329,7 +3417,8 @@
         ["的"]
       ],
       "alt_en": ["How did you come to school?"],
-      "tags": ["transport", "school", "shi-de", "homophone-de", "dictation"]
+      "tags": ["transport", "school", "shi-de", "homophone-de", "dictation"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s128.mp3" }]
     },
     {
       "id": "s129",
@@ -3378,7 +3467,8 @@
         ["出去"]
       ],
       "alt_en": ["Please take out the garbage."],
-      "tags": ["home", "ba", "direction", "dictation", "tone-change"]
+      "tags": ["home", "ba", "direction", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s130.mp3" }]
     },
     {
       "id": "s131",
@@ -3406,7 +3496,8 @@
         ["湯"]
       ],
       "alt_en": ["I want one more bowl of soup."],
-      "tags": ["food", "zai-you", "homophone-zai", "measure", "dictation", "tone-change"]
+      "tags": ["food", "zai-you", "homophone-zai", "measure", "dictation", "tone-change"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s131.mp3" }]
     },
     {
       "id": "s132",
@@ -3612,7 +3703,8 @@
         ["比我"],
         ["快"]
       ],
-      "tags": ["free-time", "de-degree", "homophone-de", "bi", "dictation", "tone-change"]
+      "tags": ["free-time", "de-degree", "homophone-de", "bi", "dictation", "tone-change"],
+      "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/sentence-s138.mp3" }]
     },
     {
       "id": "s139",
@@ -3635,7 +3727,8 @@
         ["走進", "進"],
         ["教室"]
       ],
-      "tags": ["school", "de-manner", "direction", "homophone-de", "dictation"]
+      "tags": ["school", "de-manner", "direction", "homophone-de", "dictation"],
+      "audio": [{ "speaker": "白龍", "url": "audio/bailong/sentence-s139.mp3" }]
     },
     {
       "id": "s140",
@@ -3688,7 +3781,8 @@
         ["最"]
       ],
       "alt_en": ["Mom's cooking is the best."],
-      "tags": ["food", "homophone-de", "de-of", "dictation"]
+      "tags": ["food", "homophone-de", "de-of", "dictation"],
+      "audio": [{ "speaker": "星野", "url": "audio/xingye/sentence-s141.mp3" }]
     },
     {
       "id": "s142",
@@ -3860,7 +3954,8 @@
         ["記得"]
       ],
       "alt_en": ["I remember all the things you said."],
-      "tags": ["people", "homophone-de", "de-of", "dictation"]
+      "tags": ["people", "homophone-de", "de-of", "dictation"],
+      "audio": [{ "speaker": "阿迪", "url": "audio/adi/sentence-s147.mp3" }]
     },
     {
       "id": "s148",
@@ -3949,7 +4044,8 @@
         ["三次"]
       ],
       "alt_en": ["Every week I exercise three times."],
-      "tags": ["health", "dictation", "tone-change"]
+      "tags": ["health", "dictation", "tone-change"],
+      "audio": [{ "speaker": "阮草", "url": "audio/ruancao/sentence-s150.mp3" }]
     },
     {
       "id": "s151",
@@ -4113,7 +4209,8 @@
         ["客人", "顧客"]
       ],
       "alt_en": ["All the seats in the restaurant are taken."],
-      "tags": ["food", "result", "le-done", "dictation"]
+      "tags": ["food", "result", "le-done", "dictation"],
+      "audio": [{ "speaker": "沈文", "url": "audio/shenwen/sentence-s156.mp3" }]
     },
     {
       "id": "s157",
@@ -5336,7 +5433,8 @@
             { "w": "晚", "r": "complement" },
             "。"
           ],
-          "en": "This morning I got up late."
+          "en": "This morning I got up late.",
+          "audio": [{ "speaker": "沈文", "url": "audio/shenwen/text-p01-1.mp3" }]
         },
         {
           "t": [
@@ -5351,7 +5449,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "I ran out without eating breakfast."
+          "en": "I ran out without eating breakfast.",
+          "audio": [{ "speaker": "沈文", "url": "audio/shenwen/text-p01-2.mp3" }]
         },
         {
           "t": [
@@ -5368,7 +5467,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "Only when I arrived at the station did I realize I had forgotten my umbrella."
+          "en": "Only when I arrived at the station did I realize I had forgotten my umbrella.",
+          "audio": [{ "speaker": "沈文", "url": "audio/shenwen/text-p01-3.mp3" }]
         },
         {
           "t": [
@@ -5388,7 +5488,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "It was raining hard, and my clothes and shoes were all wet."
+          "en": "It was raining hard, and my clothes and shoes were all wet.",
+          "audio": [{ "speaker": "沈文", "url": "audio/shenwen/text-p01-4.mp3" }]
         }
       ],
       "notice": "In 到了車站, 了 comes right after the verb because the arrival is complete before the next event. Where 了 stands at the end of a sentence, it tells you that the situation is now different."
@@ -5410,7 +5511,8 @@
             { "w": "夜市", "r": "place" },
             "。"
           ],
-          "en": "Last night I went to the night market with my older sister."
+          "en": "Last night I went to the night market with my older sister.",
+          "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/text-p02-1.mp3" }]
         },
         {
           "t": [
@@ -5429,7 +5531,8 @@
             { "w": "果汁", "r": "object" },
             "。"
           ],
-          "en": "We ate a bowl of noodles and also drank two glasses of fruit juice."
+          "en": "We ate a bowl of noodles and also drank two glasses of fruit juice.",
+          "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/text-p02-2.mp3" }]
         },
         {
           "t": [
@@ -5441,7 +5544,8 @@
             { "w": "外套", "r": "object" },
             "。"
           ],
-          "en": "My sister bought a jacket."
+          "en": "My sister bought a jacket.",
+          "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/text-p02-3.mp3" }]
         },
         {
           "t": [
@@ -5458,7 +5562,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "We walked for a long time, and later our feet hurt."
+          "en": "We walked for a long time, and later our feet hurt.",
+          "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/text-p02-4.mp3" }]
         }
       ],
       "notice": "When the sentence says how much or how many, 了 comes right after the verb: 吃了一碗麵, 喝了兩杯果汁, 買了一件外套. In the last sentence, the 了 at the end shows a change: now the feet hurt."
@@ -5483,7 +5588,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "I used to take the bus to school every day, but I do not take it anymore."
+          "en": "I used to take the bus to school every day, but I do not take it anymore.",
+          "audio": [{ "speaker": "白龍", "url": "audio/bailong/text-p03-1.mp3" }]
         },
         {
           "t": [
@@ -5500,7 +5606,8 @@
             { "w": "我", "r": "object" },
             "。"
           ],
-          "en": "Last week Dad bought me a bicycle."
+          "en": "Last week Dad bought me a bicycle.",
+          "audio": [{ "speaker": "白龍", "url": "audio/bailong/text-p03-2.mp3" }]
         },
         {
           "t": [
@@ -5516,7 +5623,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "I practiced for three days, and then I could ride it."
+          "en": "I practiced for three days, and then I could ride it.",
+          "audio": [{ "speaker": "白龍", "url": "audio/bailong/text-p03-3.mp3" }]
         },
         {
           "t": [
@@ -5534,7 +5642,8 @@
             { "w": "分鐘", "r": "measure" },
             "。"
           ],
-          "en": "Today I rode my bicycle to school, and it took only ten minutes."
+          "en": "Today I rode my bicycle to school, and it took only ten minutes.",
+          "audio": [{ "speaker": "白龍", "url": "audio/bailong/text-p03-4.mp3" }]
         }
       ],
       "notice": "不坐了 and 會騎了 have 了 at the end because something is different from before. 買了, 練習了 and 花了 have 了 after the verb because the sentence says what or how much was completed."
@@ -5559,7 +5668,8 @@
             { "w": "擔心", "r": "verb" },
             "。"
           ],
-          "en": "Yesterday the neighbor's cat disappeared, and everyone was worried."
+          "en": "Yesterday the neighbor's cat disappeared, and everyone was worried.",
+          "audio": [{ "speaker": "星野", "url": "audio/xingye/text-p04-1.mp3" }]
         },
         {
           "t": [
@@ -5576,7 +5686,8 @@
             { "w": "找到", "r": "verb" },
             "。"
           ],
-          "en": "We looked in the park for two hours and did not find it."
+          "en": "We looked in the park for two hours and did not find it.",
+          "audio": [{ "speaker": "星野", "url": "audio/xingye/text-p04-2.mp3" }]
         },
         {
           "t": [
@@ -5589,7 +5700,8 @@
             { "w": "聲音", "r": "object" },
             "。"
           ],
-          "en": "In the evening I heard a sound at the door."
+          "en": "In the evening I heard a sound at the door.",
+          "audio": [{ "speaker": "星野", "url": "audio/xingye/text-p04-3.mp3" }]
         },
         {
           "t": [
@@ -5604,7 +5716,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "I opened the door, and the cat walked in."
+          "en": "I opened the door, and the cat walked in.",
+          "audio": [{ "speaker": "星野", "url": "audio/xingye/text-p04-4.mp3" }]
         },
         {
           "t": [
@@ -5622,7 +5735,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "It drank a little water and then fell asleep on the sofa."
+          "en": "It drank a little water and then fell asleep on the sofa.",
+          "audio": [{ "speaker": "星野", "url": "audio/xingye/text-p04-5.mp3" }]
         }
       ],
       "notice": "找了兩個小時 says how long, so 了 follows the verb. 不見了, 走進來了 and 睡著了 end with 了 because the situation is new. 沒有找到 has no 了, because 沒有 says that the action did not happen."
@@ -5645,7 +5759,8 @@
             { "w": "吃飯", "r": "verb" },
             "。"
           ],
-          "en": "Tonight guests are coming to our home for dinner."
+          "en": "Tonight guests are coming to our home for dinner.",
+          "audio": [{ "speaker": "阿迪", "url": "audio/adi/text-p05-1.mp3" }]
         },
         {
           "t": [
@@ -5659,7 +5774,8 @@
             { "w": "乾淨", "r": "complement" },
             "。"
           ],
-          "en": "Mom asked me to clean the living room first."
+          "en": "Mom asked me to clean the living room first.",
+          "audio": [{ "speaker": "阿迪", "url": "audio/adi/text-p05-2.mp3" }]
         },
         {
           "t": [
@@ -5677,7 +5793,8 @@
             { "w": "出去", "r": "complement" },
             "。"
           ],
-          "en": "I put the books back in my room and then took the trash out."
+          "en": "I put the books back in my room and then took the trash out.",
+          "audio": [{ "speaker": "阿迪", "url": "audio/adi/text-p05-3.mp3" }]
         },
         {
           "t": [
@@ -5697,7 +5814,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "Finally Dad put the food on the table, and then the guests arrived."
+          "en": "Finally Dad put the food on the table, and then the guests arrived.",
+          "audio": [{ "speaker": "阿迪", "url": "audio/adi/text-p05-4.mp3" }]
         }
       ],
       "notice": "After 把 comes a particular thing that the listener can identify. The verb comes next, and then the result or the new place of the thing: 乾淨, 回房間, 出去, 在桌子上."
@@ -5722,7 +5840,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "My room is small, and there are also too many things in it."
+          "en": "My room is small, and there are also too many things in it.",
+          "audio": [{ "speaker": "阮草", "url": "audio/ruancao/text-p06-1.mp3" }]
         },
         {
           "t": [
@@ -5739,7 +5858,8 @@
             { "w": "旁邊", "r": "place" },
             "。"
           ],
-          "en": "This morning I first moved the desk next to the window."
+          "en": "This morning I first moved the desk next to the window.",
+          "audio": [{ "speaker": "阮草", "url": "audio/ruancao/text-p06-2.mp3" }]
         },
         {
           "t": [
@@ -5755,7 +5875,8 @@
             { "w": "裡", "r": "place" },
             "。"
           ],
-          "en": "Then I put the old magazines into a box."
+          "en": "Then I put the old magazines into a box.",
+          "audio": [{ "speaker": "阮草", "url": "audio/ruancao/text-p06-3.mp3" }]
         },
         {
           "t": [
@@ -5769,7 +5890,8 @@
             { "w": "樓下", "r": "place" },
             "。"
           ],
-          "en": "My younger brother helped me take the box downstairs."
+          "en": "My younger brother helped me take the box downstairs.",
+          "audio": [{ "speaker": "阮草", "url": "audio/ruancao/text-p06-4.mp3" }]
         },
         {
           "t": [
@@ -5781,7 +5903,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "Now the room looks bigger."
+          "en": "Now the room looks bigger.",
+          "audio": [{ "speaker": "阮草", "url": "audio/ruancao/text-p06-5.mp3" }]
         }
       ],
       "notice": "Each 把 sentence tells where a thing goes: 到窗戶旁邊, 進盒子裡, 到樓下. The place comes after the verb."
@@ -5802,7 +5925,8 @@
             { "w": "好", "r": "adjective" },
             "。"
           ],
-          "en": "My luck was not very good today."
+          "en": "My luck was not very good today.",
+          "audio": [{ "speaker": "沈文", "url": "audio/shenwen/text-p07-1.mp3" }]
         },
         {
           "t": [
@@ -5818,7 +5942,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "In the morning someone else took my umbrella."
+          "en": "In the morning someone else took my umbrella.",
+          "audio": [{ "speaker": "沈文", "url": "audio/shenwen/text-p07-2.mp3" }]
         },
         {
           "t": [
@@ -5840,7 +5965,8 @@
             { "w": "我", "r": "object" },
             "。"
           ],
-          "en": "At noon a classmate borrowed my pen, but he forgot to give it back to me."
+          "en": "At noon a classmate borrowed my pen, but he forgot to give it back to me.",
+          "audio": [{ "speaker": "沈文", "url": "audio/shenwen/text-p07-3.mp3" }]
         },
         {
           "t": [
@@ -5859,7 +5985,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "On the way home in the afternoon, my clothes got soaked by the rain."
+          "en": "On the way home in the afternoon, my clothes got soaked by the rain.",
+          "audio": [{ "speaker": "沈文", "url": "audio/shenwen/text-p07-4.mp3" }]
         }
       ],
       "notice": "The word before 被 is the thing that something happened to. The word after 被 is the one who did it: 別人, 同學, 雨."
@@ -5879,7 +6006,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "The cake in the refrigerator is gone."
+          "en": "The cake in the refrigerator is gone.",
+          "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/text-p08-1.mp3" }]
         },
         {
           "t": [
@@ -5896,7 +6024,8 @@
             { "w": "的", "r": "particle" },
             "。"
           ],
-          "en": "My older brother said that he was not the one who ate the cake."
+          "en": "My older brother said that he was not the one who ate the cake.",
+          "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/text-p08-2.mp3" }]
         },
         {
           "t": [
@@ -5914,7 +6043,8 @@
             { "w": "的", "r": "particle" },
             "。"
           ],
-          "en": "My younger sister said that she was not the one who ate it either."
+          "en": "My younger sister said that she was not the one who ate it either.",
+          "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/text-p08-3.mp3" }]
         },
         {
           "t": [
@@ -5930,7 +6060,8 @@
             { "w": "蛋糕", "r": "object" },
             "。"
           ],
-          "en": "Later we saw cake on the dog's nose."
+          "en": "Later we saw cake on the dog's nose.",
+          "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/text-p08-4.mp3" }]
         },
         {
           "t": [
@@ -5943,7 +6074,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "It turned out that the dog had eaten the whole cake."
+          "en": "It turned out that the dog had eaten the whole cake.",
+          "audio": [{ "speaker": "金多恩", "url": "audio/jinduoen/text-p08-5.mp3" }]
         }
       ],
       "notice": "The eater comes after 被, and the cake comes before it. 不是 before 被 says that this person was not the one who ate it."
@@ -5963,7 +6095,8 @@
             { "w": "出門", "r": "verb" },
             "。"
           ],
-          "en": "I leave home at seven every morning."
+          "en": "I leave home at seven every morning.",
+          "audio": [{ "speaker": "白龍", "url": "audio/bailong/text-p09-1.mp3" }]
         },
         {
           "t": [
@@ -5979,7 +6112,8 @@
             { "w": "站", "r": "measure", "en": "stop" },
             "。"
           ],
-          "en": "First I walk to the metro station, and then I ride four stops."
+          "en": "First I walk to the metro station, and then I ride four stops.",
+          "audio": [{ "speaker": "白龍", "url": "audio/bailong/text-p09-2.mp3" }]
         },
         {
           "t": [
@@ -5993,7 +6127,8 @@
             { "w": "分鐘", "r": "measure" },
             "。"
           ],
-          "en": "After getting off, I still need to walk for five minutes."
+          "en": "After getting off, I still need to walk for five minutes.",
+          "audio": [{ "speaker": "白龍", "url": "audio/bailong/text-p09-3.mp3" }]
         },
         {
           "t": [
@@ -6008,7 +6143,8 @@
             { "w": "了", "r": "particle" },
             "。"
           ],
-          "en": "At about eight o'clock I am at school."
+          "en": "At about eight o'clock I am at school.",
+          "audio": [{ "speaker": "白龍", "url": "audio/bailong/text-p09-4.mp3" }]
         }
       ],
       "notice": "The words 先, 再 and 就 show the order of the steps."
@@ -6029,7 +6165,8 @@
             { "w": "早餐店", "r": "object" },
             "。"
           ],
-          "en": "There are two breakfast shops near my home."
+          "en": "There are two breakfast shops near my home.",
+          "audio": [{ "speaker": "星野", "url": "audio/xingye/text-p10-1.mp3" }]
         },
         {
           "t": [
@@ -6045,7 +6182,8 @@
             { "w": "排隊", "r": "verb" },
             "。"
           ],
-          "en": "The one on the left is cheaper, but you often need to stand in line."
+          "en": "The one on the left is cheaper, but you often need to stand in line.",
+          "audio": [{ "speaker": "星野", "url": "audio/xingye/text-p10-2.mp3" }]
         },
         {
           "t": [
@@ -6066,7 +6204,8 @@
             { "w": "等", "r": "verb" },
             "。"
           ],
-          "en": "The one on the right costs ten dollars more than the one on the left, but you do not need to wait."
+          "en": "The one on the right costs ten dollars more than the one on the left, but you do not need to wait.",
+          "audio": [{ "speaker": "星野", "url": "audio/xingye/text-p10-3.mp3" }]
         },
         {
           "t": [
@@ -6083,7 +6222,8 @@
             { "w": "間", "r": "measure" },
             "。"
           ],
-          "en": "When I have time in the morning, I go to the one on the left."
+          "en": "When I have time in the morning, I go to the one on the left.",
+          "audio": [{ "speaker": "星野", "url": "audio/xingye/text-p10-4.mp3" }]
         }
       ],
       "notice": "貴十塊 puts the size of the difference after the adjective. Use 比較 when the sentence does not name the other shop, and 比 when it does."

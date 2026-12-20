@@ -12,7 +12,7 @@ Short exercises for learning Chinese as it is used in Taiwan: vocabulary, readin
 
 <!-- glance: written by cargo xtask site -->
 
-**1 of the 114 applets can be used now.** 1 more is built and needs recordings of a person, which do not exist yet. 112 are not finished. Each one gets its picture here when it is finished. Press a picture to open the applet.
+**2 of the 114 applets can be used now.** 112 are not finished. Each one gets its picture here when it is finished. Press a picture to open the applet.
 
 <table>
 <tr>
@@ -32,7 +32,7 @@ Short exercises for learning Chinese as it is used in Taiwan: vocabulary, readin
 - They work with a mouse, with a finger and with the keyboard alone, in light and in dark.
 - They are free and need no account. Progress stays in the browser, and you can save it as a file.
 - Once an applet is open, it works without a connection.
-- They have no computer voices. A word is heard only when there is a recording of a person.
+- They make no speech while they run. Every voice is a recording made beforehand. A word is heard only when there is a recording of it.
 
 ## Run it on your computer
 
@@ -101,6 +101,8 @@ A word list looks like this. `audio` is optional and holds recordings of the wor
     "audio": [{ "speaker": "Mei", "url": "https://example.com/library.mp3" }] } ] }
 ```
 
+A `url` is a whole address, or the name of a file in the `packs/` folder of this site, such as `audio/shenwen/word-baba.mp3`. Sentences, lines of a text, grammar sentences and the words in `sounds.json` can carry `audio` in the same shape.
+
 ### Events
 
 The element sends these events. In a frame the same data goes to the parent page with `postMessage`.
@@ -158,7 +160,12 @@ An applet is a value with a few functions. `init` reads the data and the saved s
 
 ## Sound
 
-This project has no computer voices, and it does not use the speech of your device. A play button appears only when the word list has a recording of a person. An exercise that cannot do without sound says on its first screen that recordings are missing. The short sounds for a right or a wrong answer are tones, not speech.
+The recordings in this repository were made with the Qwen3-TTS speech model on a computer, before they were published. They are not recordings of people. There are six voices, named 沈文, 金多恩, 白龍, 星野, 阿迪 and 阮草. The files are MP3 files in `packs/audio/`.
+
+- 沈文 says every word: the 326 words of the word list and the 45 words of `sounds.json` that are not in it. The other five voices say the 312 words of the list that have one or two syllables, and the 10 words with 一 or 不.
+- Every sentence, every line of a text and every grammar sentence has one recording, in one of the six voices. No applet plays these yet.
+
+The applets make no speech while they run, and they do not use the speech of your device. A play button appears only when there is a recording. An exercise that cannot do without sound says on its first screen that recordings are missing. The short sounds for a right or a wrong answer are tones, not speech.
 
 ## Privacy
 
@@ -185,7 +192,7 @@ The same list as data: [catalog/applets.json](catalog/applets.json).
 | 5 | Confidence-rated recall | Answer, say how sure you are, and see over time how well the two agree. | not finished |
 | 6 | Mastery ladder | See how far each of your words has come, from seen to used in a sentence. | not finished |
 | 7 | Four-way match board | Match characters, readings, sounds and meanings on one board. | not finished |
-| 8 | [Listen and pick](https://logos52.github.io/tsumugu-webapplets/listen-and-pick/) | Hear a word and pick it from four that are easy to mix up. | needs recordings |
+| 8 | [Listen and pick](https://logos52.github.io/tsumugu-webapplets/listen-and-pick/) | Hear a word and pick it from four that are easy to mix up. | ready |
 | 9 | Picture-word card | Learn words for things you can see with a drawing and the sound. | not finished |
 | 10 | Keyword mnemonic builder | Write a sound-alike word and a picture idea that help you remember a word. | not finished |
 | 11 | Snap an object | Take a photo of a thing and get its Chinese name, measure word and sound. | not finished |

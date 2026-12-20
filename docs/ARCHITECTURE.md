@@ -56,7 +56,7 @@ The comparison with macroquad, Bevy, Leptos and Dioxus is not finished. Its numb
 
 ## Sound
 
-There are no computer voices: none made by this project, and not the speech of the device either. A word is heard only when the word list has a recording of a person. Without one there is no play button, and an exercise that needs sound says that it has no recordings. The game sounds are short tones made in `ts-audio`.
+The applets make no speech while they run, and they do not use the speech of the device. A word is heard only when a pack has a recording of it. The recordings in this repository are MP3 files in `packs/audio/`, made beforehand with the Qwen3-TTS speech model. A `url` that is not a whole address is read from `packs/`. Without a recording there is no play button, and an exercise that needs sound says that it has no recordings. The game sounds are short tones made in `ts-audio`.
 
 ## What is kept, and where
 

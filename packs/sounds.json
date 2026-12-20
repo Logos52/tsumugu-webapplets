@@ -9,14 +9,66 @@
         "zy": "ㄇㄞˇ",
         "py": "mǎi",
         "en": "to buy",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-mai-buy.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-mai-buy.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-mai-buy.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-mai-buy.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-mai-buy.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-mai-buy.mp3"
+          }
+        ]
       },
       "b": {
         "w": "賣",
         "zy": "ㄇㄞˋ",
         "py": "mài",
         "en": "to sell",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-mai-sell.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-mai-sell.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-mai-sell.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-mai-sell.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-mai-sell.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-mai-sell.mp3"
+          }
+        ]
       }
     },
     {
@@ -27,14 +79,66 @@
         "zy": "ㄊㄤ",
         "py": "tāng",
         "en": "soup",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-tang-soup.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-tang-soup.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-tang-soup.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-tang-soup.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-tang-soup.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-tang-soup.mp3"
+          }
+        ]
       },
       "b": {
         "w": "糖",
         "zy": "ㄊㄤˊ",
         "py": "táng",
         "en": "sugar; candy",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-tang-sugar.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-tang-sugar.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-tang-sugar.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-tang-sugar.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-tang-sugar.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-tang-sugar.mp3"
+          }
+        ]
       }
     },
     {
@@ -45,14 +149,66 @@
         "zy": "ㄕㄨ",
         "py": "shū",
         "en": "book",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-shu-book.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-shu-book.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-shu-book.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-shu-book.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-shu-book.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-shu-book.mp3"
+          }
+        ]
       },
       "b": {
         "w": "樹",
         "zy": "ㄕㄨˋ",
         "py": "shù",
         "en": "tree",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-shu-tree.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-shu-tree.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-shu-tree.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-shu-tree.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-shu-tree.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-shu-tree.mp3"
+          }
+        ]
       }
     },
     {
@@ -63,14 +219,46 @@
         "zy": "ㄏㄨㄚ",
         "py": "huā",
         "en": "flower",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-hua.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-hua.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-hua.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-hua.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-hua.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-hua.mp3"
+          }
+        ]
       },
       "b": {
         "w": "話",
         "zy": "ㄏㄨㄚˋ",
         "py": "huà",
         "en": "spoken words",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-hua4.mp3"
+          }
+        ]
       }
     },
     {
@@ -81,14 +269,66 @@
         "zy": "ㄩˊ",
         "py": "yú",
         "en": "fish",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-yu-fish.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-yu-fish.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-yu-fish.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-yu-fish.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-yu-fish.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-yu-fish.mp3"
+          }
+        ]
       },
       "b": {
         "w": "雨",
         "zy": "ㄩˇ",
         "py": "yǔ",
         "en": "rain",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-yu-rain.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-yu-rain.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-yu-rain.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-yu-rain.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-yu-rain.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-yu-rain.mp3"
+          }
+        ]
       }
     },
     {
@@ -99,14 +339,46 @@
         "zy": "ㄅㄟ ˙ㄗ",
         "py": "bēi zi",
         "en": "cup; glass",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-beizi.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-beizi.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-beizi.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-beizi.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-beizi.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-beizi.mp3"
+          }
+        ]
       },
       "b": {
         "w": "被子",
         "zy": "ㄅㄟˋ ˙ㄗ",
         "py": "bèi zi",
         "en": "quilt, bed cover",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-bei4zi5.mp3"
+          }
+        ]
       }
     },
     {
@@ -117,14 +389,66 @@
         "zy": "ㄧㄢˇ ㄐㄧㄥ",
         "py": "yǎn jīng",
         "en": "eye",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-yanjing-eye.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-yanjing-eye.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-yanjing-eye.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-yanjing-eye.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-yanjing-eye.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-yanjing-eye.mp3"
+          }
+        ]
       },
       "b": {
         "w": "眼鏡",
         "zy": "ㄧㄢˇ ㄐㄧㄥˋ",
         "py": "yǎn jìng",
         "en": "eyeglasses",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-yanjing-glasses.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-yanjing-glasses.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-yanjing-glasses.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-yanjing-glasses.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-yanjing-glasses.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-yanjing-glasses.mp3"
+          }
+        ]
       }
     },
     {
@@ -135,14 +459,66 @@
         "zy": "ㄕㄨㄟˇ ㄐㄧㄠˇ",
         "py": "shuǐ jiǎo",
         "en": "boiled dumplings",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-shuijiao-dumplings.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-shuijiao-dumplings.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-shuijiao-dumplings.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-shuijiao-dumplings.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-shuijiao-dumplings.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-shuijiao-dumplings.mp3"
+          }
+        ]
       },
       "b": {
         "w": "睡覺",
         "zy": "ㄕㄨㄟˋ ㄐㄧㄠˋ",
         "py": "shuì jiào",
         "en": "to sleep",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-shuijiao-sleep.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-shuijiao-sleep.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-shuijiao-sleep.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-shuijiao-sleep.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-shuijiao-sleep.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-shuijiao-sleep.mp3"
+          }
+        ]
       },
       "note": "Both syllables of 水餃 have tone 3, so the first one is spoken as tone 2. Both syllables of 睡覺 have tone 4."
     },
@@ -154,14 +530,46 @@
         "zy": "ㄨㄣˊ",
         "py": "wén",
         "en": "to smell (something)",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-wen2.mp3"
+          }
+        ]
       },
       "b": {
         "w": "問",
         "zy": "ㄨㄣˋ",
         "py": "wèn",
         "en": "to ask (a question)",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-wen.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-wen.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-wen.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-wen.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-wen.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-wen.mp3"
+          }
+        ]
       }
     },
     {
@@ -172,14 +580,26 @@
         "zy": "ㄋㄚˇ ㄌㄧˇ",
         "py": "nǎ lǐ",
         "en": "where",
-        "pos": "question"
+        "pos": "question",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-na3li3.mp3"
+          }
+        ]
       },
       "b": {
         "w": "那裡",
         "zy": "ㄋㄚˋ ㄌㄧˇ",
         "py": "nà lǐ",
         "en": "there",
-        "pos": "place"
+        "pos": "place",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-na4li3.mp3"
+          }
+        ]
       },
       "note": "Both syllables of 哪裡 have tone 3, so the first one is spoken as tone 2. The first syllable of 那裡 is tone 4."
     },
@@ -191,14 +611,46 @@
         "zy": "ㄐㄧㄠˋ ㄕ",
         "py": "jiào shī",
         "en": "teacher (formal)",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-jiao4shi1.mp3"
+          }
+        ]
       },
       "b": {
         "w": "教室",
         "zy": "ㄐㄧㄠˋ ㄕˋ",
         "py": "jiào shì",
         "en": "classroom",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-jiaoshi.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-jiaoshi.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-jiaoshi.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-jiaoshi.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-jiaoshi.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-jiaoshi.mp3"
+          }
+        ]
       }
     },
     {
@@ -209,14 +661,66 @@
         "zy": "ㄉㄥ",
         "py": "dēng",
         "en": "lamp; light",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-deng-lamp.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-deng-lamp.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-deng-lamp.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-deng-lamp.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-deng-lamp.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-deng-lamp.mp3"
+          }
+        ]
       },
       "b": {
         "w": "等",
         "zy": "ㄉㄥˇ",
         "py": "děng",
         "en": "to wait",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-deng-wait.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-deng-wait.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-deng-wait.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-deng-wait.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-deng-wait.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-deng-wait.mp3"
+          }
+        ]
       }
     },
     {
@@ -227,14 +731,46 @@
         "zy": "ㄓㄠˇ",
         "py": "zhǎo",
         "en": "to look for",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-zhao.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-zhao.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-zhao.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-zhao.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-zhao.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-zhao.mp3"
+          }
+        ]
       },
       "b": {
         "w": "早",
         "zy": "ㄗㄠˇ",
         "py": "zǎo",
         "en": "early",
-        "pos": "adjective"
+        "pos": "adjective",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-zao3.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge zh and z in everyday speech, so 找 and 早 can sound the same."
     },
@@ -246,14 +782,26 @@
         "zy": "ㄓㄢˋ",
         "py": "zhàn",
         "en": "to stand; station, stop",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-zhan4.mp3"
+          }
+        ]
       },
       "b": {
         "w": "讚",
         "zy": "ㄗㄢˋ",
         "py": "zàn",
         "en": "great; a like (online)",
-        "pos": "adjective"
+        "pos": "adjective",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-zan4.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge zh and z in everyday speech, so 站 and 讚 can sound the same."
     },
@@ -265,14 +813,26 @@
         "zy": "ㄓㄨ",
         "py": "zhū",
         "en": "pig",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-zhu1.mp3"
+          }
+        ]
       },
       "b": {
         "w": "租",
         "zy": "ㄗㄨ",
         "py": "zū",
         "en": "to rent",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-zu1.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge zh and z in everyday speech, so 豬 and 租 can sound the same."
     },
@@ -284,14 +844,46 @@
         "zy": "ㄓㄤ",
         "py": "zhāng",
         "en": "for flat things",
-        "pos": "measure"
+        "pos": "measure",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-zhang1.mp3"
+          }
+        ]
       },
       "b": {
         "w": "髒",
         "zy": "ㄗㄤ",
         "py": "zāng",
         "en": "dirty",
-        "pos": "adjective"
+        "pos": "adjective",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-zang.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-zang.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-zang.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-zang.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-zang.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-zang.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge zh and z in everyday speech, so 張 and 髒 can sound the same."
     },
@@ -303,14 +895,46 @@
         "zy": "ㄓㄨˇ",
         "py": "zhǔ",
         "en": "to cook in water, boil",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-zhu-boil.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-zhu-boil.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-zhu-boil.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-zhu-boil.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-zhu-boil.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-zhu-boil.mp3"
+          }
+        ]
       },
       "b": {
         "w": "組",
         "zy": "ㄗㄨˇ",
         "py": "zǔ",
         "en": "set of; group of",
-        "pos": "measure"
+        "pos": "measure",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-zu3.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge zh and z in everyday speech, so 煮 and 組 can sound the same."
     },
@@ -322,14 +946,26 @@
         "zy": "ㄔㄨ",
         "py": "chū",
         "en": "to go out",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-chu1.mp3"
+          }
+        ]
       },
       "b": {
         "w": "粗",
         "zy": "ㄘㄨ",
         "py": "cū",
         "en": "thick (around); rough",
-        "pos": "adjective"
+        "pos": "adjective",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-cu1.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge ch and c in everyday speech, so 出 and 粗 can sound the same."
     },
@@ -341,14 +977,26 @@
         "zy": "ㄔㄠˇ",
         "py": "chǎo",
         "en": "to stir-fry",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-chao3.mp3"
+          }
+        ]
       },
       "b": {
         "w": "草",
         "zy": "ㄘㄠˇ",
         "py": "cǎo",
         "en": "grass",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-cao3.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge ch and c in everyday speech, so 炒 and 草 can sound the same."
     },
@@ -360,14 +1008,26 @@
         "zy": "ㄔㄚ",
         "py": "chā",
         "en": "to stick in, insert",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-cha1.mp3"
+          }
+        ]
       },
       "b": {
         "w": "擦",
         "zy": "ㄘㄚ",
         "py": "cā",
         "en": "to wipe",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-ca1.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge ch and c in everyday speech, so 插 and 擦 can sound the same."
     },
@@ -379,14 +1039,26 @@
         "zy": "ㄔㄨㄥˊ",
         "py": "chóng",
         "en": "insect, worm",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-chong2.mp3"
+          }
+        ]
       },
       "b": {
         "w": "從",
         "zy": "ㄘㄨㄥˊ",
         "py": "cóng",
         "en": "from",
-        "pos": "marker"
+        "pos": "marker",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-cong2.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge ch and c in everyday speech, so 蟲 and 從 can sound the same."
     },
@@ -398,14 +1070,66 @@
         "zy": "ㄕˊ",
         "py": "shí",
         "en": "ten",
-        "pos": "number"
+        "pos": "number",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-shi-ten.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-shi-ten.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-shi-ten.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-shi-ten.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-shi-ten.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-shi-ten.mp3"
+          }
+        ]
       },
       "b": {
         "w": "四",
         "zy": "ㄙˋ",
         "py": "sì",
         "en": "four",
-        "pos": "number"
+        "pos": "number",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-si.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-si.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-si.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-si.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-si.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-si.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge sh and s in everyday speech. 十 and 四 also differ in tone: 十 has tone 2 and 四 has tone 4. The tone still tells them apart."
     },
@@ -417,14 +1141,46 @@
         "zy": "ㄕㄢ",
         "py": "shān",
         "en": "mountain",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-shan.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-shan.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-shan.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-shan.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-shan.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-shan.mp3"
+          }
+        ]
       },
       "b": {
         "w": "三",
         "zy": "ㄙㄢ",
         "py": "sān",
         "en": "three",
-        "pos": "number"
+        "pos": "number",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-san1.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge sh and s in everyday speech, so 山 and 三 can sound the same."
     },
@@ -436,14 +1192,46 @@
         "zy": "ㄕㄠˇ",
         "py": "shǎo",
         "en": "few, little",
-        "pos": "adjective"
+        "pos": "adjective",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-shao.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-shao.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-shao.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-shao.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-shao.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-shao.mp3"
+          }
+        ]
       },
       "b": {
         "w": "掃",
         "zy": "ㄙㄠˇ",
         "py": "sǎo",
         "en": "to sweep",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-sao3.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge sh and s in everyday speech, so 少 and 掃 can sound the same."
     },
@@ -455,14 +1243,26 @@
         "zy": "ㄕㄨㄟˋ",
         "py": "shuì",
         "en": "to sleep (short form)",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-shui4.mp3"
+          }
+        ]
       },
       "b": {
         "w": "歲",
         "zy": "ㄙㄨㄟˋ",
         "py": "suì",
         "en": "years old",
-        "pos": "measure"
+        "pos": "measure",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-sui4.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge sh and s in everyday speech, so 睡 and 歲 can sound the same."
     },
@@ -474,14 +1274,66 @@
         "zy": "ㄕˋ",
         "py": "shì",
         "en": "matter; thing to do",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-shi-matter.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-shi-matter.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-shi-matter.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-shi-matter.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-shi-matter.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-shi-matter.mp3"
+          }
+        ]
       },
       "b": {
         "w": "四",
         "zy": "ㄙˋ",
         "py": "sì",
         "en": "four",
-        "pos": "number"
+        "pos": "number",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-si.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-si.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-si.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-si.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-si.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-si.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge sh and s in everyday speech, so 事 and 四 can sound the same."
     },
@@ -493,14 +1345,46 @@
         "zy": "ㄕㄨˋ",
         "py": "shù",
         "en": "tree",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-shu-tree.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-shu-tree.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-shu-tree.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-shu-tree.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-shu-tree.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-shu-tree.mp3"
+          }
+        ]
       },
       "b": {
         "w": "素",
         "zy": "ㄙㄨˋ",
         "py": "sù",
         "en": "without meat (food)",
-        "pos": "adjective"
+        "pos": "adjective",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-su4.mp3"
+          }
+        ]
       },
       "note": "Many speakers in Taiwan merge sh and s in everyday speech, so 樹 and 素 can sound the same."
     },
@@ -512,14 +1396,26 @@
         "zy": "ㄋㄢˊ",
         "py": "nán",
         "en": "male",
-        "pos": "adjective"
+        "pos": "adjective",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-nan2.mp3"
+          }
+        ]
       },
       "b": {
         "w": "藍",
         "zy": "ㄌㄢˊ",
         "py": "lán",
         "en": "blue (short form)",
-        "pos": "adjective"
+        "pos": "adjective",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-lan2.mp3"
+          }
+        ]
       }
     },
     {
@@ -530,14 +1426,26 @@
         "zy": "ㄋㄧㄡˊ",
         "py": "niú",
         "en": "cow, cattle",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-niu2.mp3"
+          }
+        ]
       },
       "b": {
         "w": "流",
         "zy": "ㄌㄧㄡˊ",
         "py": "liú",
         "en": "to flow",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-liu2.mp3"
+          }
+        ]
       }
     },
     {
@@ -548,14 +1456,26 @@
         "zy": "ㄋㄚˋ",
         "py": "nà",
         "en": "that",
-        "pos": "pronoun"
+        "pos": "pronoun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-na4.mp3"
+          }
+        ]
       },
       "b": {
         "w": "辣",
         "zy": "ㄌㄚˋ",
         "py": "là",
         "en": "spicy hot",
-        "pos": "adjective"
+        "pos": "adjective",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-la4.mp3"
+          }
+        ]
       }
     },
     {
@@ -566,14 +1486,46 @@
         "zy": "ㄈㄢˋ",
         "py": "fàn",
         "en": "cooked rice; meal",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-fan.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-fan.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-fan.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-fan.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-fan.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-fan.mp3"
+          }
+        ]
       },
       "b": {
         "w": "汗",
         "zy": "ㄏㄢˋ",
         "py": "hàn",
         "en": "sweat",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-han4.mp3"
+          }
+        ]
       }
     },
     {
@@ -584,14 +1536,26 @@
         "zy": "ㄈㄨˊ",
         "py": "fú",
         "en": "to hold up, steady by hand",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-fu2.mp3"
+          }
+        ]
       },
       "b": {
         "w": "湖",
         "zy": "ㄏㄨˊ",
         "py": "hú",
         "en": "lake",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-hu2.mp3"
+          }
+        ]
       }
     },
     {
@@ -602,14 +1566,66 @@
         "zy": "ㄈㄢˋ",
         "py": "fàn",
         "en": "cooked rice; meal",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-fan.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-fan.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-fan.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-fan.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-fan.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-fan.mp3"
+          }
+        ]
       },
       "b": {
         "w": "放",
         "zy": "ㄈㄤˋ",
         "py": "fàng",
         "en": "to put, to place",
-        "pos": "verb"
+        "pos": "verb",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-fang.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-fang.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-fang.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-fang.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-fang.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-fang.mp3"
+          }
+        ]
       }
     },
     {
@@ -627,7 +1643,33 @@
         "zy": "ㄔㄨㄤˊ",
         "py": "chuáng",
         "en": "bed",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-chuang.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-chuang.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-chuang.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-chuang.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-chuang.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-chuang.mp3"
+          }
+        ]
       }
     },
     {
@@ -638,7 +1680,33 @@
         "zy": "ㄒㄧㄣˋ",
         "py": "xìn",
         "en": "letter (mail)",
-        "pos": "noun"
+        "pos": "noun",
+        "audio": [
+          {
+            "speaker": "沈文",
+            "url": "audio/shenwen/word-xin-letter.mp3"
+          },
+          {
+            "speaker": "金多恩",
+            "url": "audio/jinduoen/word-xin-letter.mp3"
+          },
+          {
+            "speaker": "白龍",
+            "url": "audio/bailong/word-xin-letter.mp3"
+          },
+          {
+            "speaker": "星野",
+            "url": "audio/xingye/word-xin-letter.mp3"
+          },
+          {
+            "speaker": "阮草",
+            "url": "audio/ruancao/word-xin-letter.mp3"
+          },
+          {
+            "speaker": "阿迪",
+            "url": "audio/adi/word-xin-letter.mp3"
+          }
+        ]
       },
       "b": {
         "w": "姓",
@@ -682,6 +1750,32 @@
       "spoken": [
         1,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-jintian.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-jintian.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-jintian.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-jintian.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-jintian.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-jintian.mp3"
+        }
       ]
     },
     {
@@ -696,6 +1790,32 @@
       "spoken": [
         1,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-feiji.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-feiji.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-feiji.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-feiji.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-feiji.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-feiji.mp3"
+        }
       ]
     },
     {
@@ -710,6 +1830,32 @@
       "spoken": [
         1,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-kafei.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-kafei.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-kafei.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-kafei.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-kafei.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-kafei.mp3"
+        }
       ]
     },
     {
@@ -724,6 +1870,32 @@
       "spoken": [
         4,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-yi1xie1.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-yi1xie1.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-yi1xie1.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-yi1xie1.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-yi1xie1.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-yi1xie1.mp3"
+        }
       ]
     },
     {
@@ -738,6 +1910,32 @@
       "spoken": [
         1,
         2
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-zhongwen.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-zhongwen.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-zhongwen.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-zhongwen.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-zhongwen.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-zhongwen.mp3"
+        }
       ]
     },
     {
@@ -752,6 +1950,32 @@
       "spoken": [
         1,
         2
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-gongyuan.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-gongyuan.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-gongyuan.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-gongyuan.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-gongyuan.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-gongyuan.mp3"
+        }
       ]
     },
     {
@@ -766,6 +1990,32 @@
       "spoken": [
         1,
         2
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-xingqi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-xingqi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-xingqi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-xingqi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-xingqi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-xingqi.mp3"
+        }
       ]
     },
     {
@@ -780,6 +2030,32 @@
       "spoken": [
         4,
         2
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-yi1zhi2.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-yi1zhi2.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-yi1zhi2.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-yi1zhi2.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-yi1zhi2.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-yi1zhi2.mp3"
+        }
       ]
     },
     {
@@ -794,6 +2070,32 @@
       "spoken": [
         1,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-qianbi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-qianbi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-qianbi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-qianbi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-qianbi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-qianbi.mp3"
+        }
       ]
     },
     {
@@ -808,6 +2110,32 @@
       "spoken": [
         1,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-zhongwu.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-zhongwu.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-zhongwu.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-zhongwu.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-zhongwu.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-zhongwu.mp3"
+        }
       ]
     },
     {
@@ -822,6 +2150,32 @@
       "spoken": [
         1,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-kaishi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-kaishi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-kaishi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-kaishi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-kaishi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-kaishi.mp3"
+        }
       ]
     },
     {
@@ -836,6 +2190,32 @@
       "spoken": [
         4,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-yi1qi3.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-yi1qi3.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-yi1qi3.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-yi1qi3.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-yi1qi3.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-yi1qi3.mp3"
+        }
       ]
     },
     {
@@ -850,6 +2230,32 @@
       "spoken": [
         1,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-chezhan.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-chezhan.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-chezhan.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-chezhan.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-chezhan.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-chezhan.mp3"
+        }
       ]
     },
     {
@@ -864,6 +2270,32 @@
       "spoken": [
         1,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-gongzuo.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-gongzuo.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-gongzuo.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-gongzuo.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-gongzuo.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-gongzuo.mp3"
+        }
       ]
     },
     {
@@ -878,6 +2310,32 @@
       "spoken": [
         1,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-shangdian.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-shangdian.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-shangdian.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-shangdian.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-shangdian.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-shangdian.mp3"
+        }
       ]
     },
     {
@@ -892,6 +2350,32 @@
       "spoken": [
         2,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-yi1ding4.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-yi1ding4.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-yi1ding4.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-yi1ding4.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-yi1ding4.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-yi1ding4.mp3"
+        }
       ]
     },
     {
@@ -906,6 +2390,32 @@
       "spoken": [
         2,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-yi1yang4.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-yi1yang4.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-yi1yang4.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-yi1yang4.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-yi1yang4.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-yi1yang4.mp3"
+        }
       ]
     },
     {
@@ -920,6 +2430,32 @@
       "spoken": [
         1,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-zhuozi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-zhuozi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-zhuozi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-zhuozi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-zhuozi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-zhuozi.mp3"
+        }
       ]
     },
     {
@@ -934,6 +2470,32 @@
       "spoken": [
         1,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-dongxi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-dongxi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-dongxi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-dongxi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-dongxi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-dongxi.mp3"
+        }
       ]
     },
     {
@@ -962,6 +2524,32 @@
       "spoken": [
         1,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-mama.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-mama.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-mama.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-mama.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-mama.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-mama.mp3"
+        }
       ]
     },
     {
@@ -976,6 +2564,32 @@
       "spoken": [
         2,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-zuotian.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-zuotian.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-zuotian.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-zuotian.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-zuotian.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-zuotian.mp3"
+        }
       ]
     },
     {
@@ -990,6 +2604,32 @@
       "spoken": [
         2,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-mingtian.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-mingtian.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-mingtian.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-mingtian.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-mingtian.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-mingtian.mp3"
+        }
       ]
     },
     {
@@ -1004,6 +2644,32 @@
       "spoken": [
         2,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-fangjian.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-fangjian.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-fangjian.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-fangjian.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-fangjian.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-fangjian.mp3"
+        }
       ]
     },
     {
@@ -1018,6 +2684,32 @@
       "spoken": [
         2,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-shijian.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-shijian.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-shijian.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-shijian.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-shijian.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-shijian.mp3"
+        }
       ]
     },
     {
@@ -1032,6 +2724,32 @@
       "spoken": [
         2,
         2
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-tongxue.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-tongxue.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-tongxue.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-tongxue.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-tongxue.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-tongxue.mp3"
+        }
       ]
     },
     {
@@ -1074,6 +2792,32 @@
       "spoken": [
         2,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-niunai.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-niunai.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-niunai.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-niunai.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-niunai.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-niunai.mp3"
+        }
       ]
     },
     {
@@ -1088,6 +2832,32 @@
       "spoken": [
         2,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-pingguo.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-pingguo.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-pingguo.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-pingguo.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-pingguo.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-pingguo.mp3"
+        }
       ]
     },
     {
@@ -1102,6 +2872,32 @@
       "spoken": [
         2,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-pengyou.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-pengyou.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-pengyou.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-pengyou.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-pengyou.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-pengyou.mp3"
+        }
       ]
     },
     {
@@ -1116,6 +2912,32 @@
       "spoken": [
         2,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-youyong.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-youyong.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-youyong.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-youyong.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-youyong.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-youyong.mp3"
+        }
       ]
     },
     {
@@ -1130,6 +2952,32 @@
       "spoken": [
         2,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-xuexiao.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-xuexiao.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-xuexiao.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-xuexiao.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-xuexiao.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-xuexiao.mp3"
+        }
       ]
     },
     {
@@ -1144,6 +2992,32 @@
       "spoken": [
         2,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-chidao.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-chidao.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-chidao.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-chidao.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-chidao.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-chidao.mp3"
+        }
       ]
     },
     {
@@ -1158,6 +3032,32 @@
       "spoken": [
         2,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-rongyi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-rongyi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-rongyi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-rongyi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-rongyi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-rongyi.mp3"
+        }
       ]
     },
     {
@@ -1172,6 +3072,32 @@
       "spoken": [
         2,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-fangzi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-fangzi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-fangzi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-fangzi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-fangzi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-fangzi.mp3"
+        }
       ]
     },
     {
@@ -1186,6 +3112,32 @@
       "spoken": [
         2,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-haizi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-haizi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-haizi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-haizi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-haizi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-haizi.mp3"
+        }
       ]
     },
     {
@@ -1200,6 +3152,32 @@
       "spoken": [
         2,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-shenme.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-shenme.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-shenme.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-shenme.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-shenme.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-shenme.mp3"
+        }
       ]
     },
     {
@@ -1214,6 +3192,32 @@
       "spoken": [
         2,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-juede.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-juede.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-juede.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-juede.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-juede.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-juede.mp3"
+        }
       ]
     },
     {
@@ -1228,6 +3232,32 @@
       "spoken": [
         3,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-laoshi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-laoshi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-laoshi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-laoshi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-laoshi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-laoshi.mp3"
+        }
       ]
     },
     {
@@ -1242,6 +3272,32 @@
       "spoken": [
         3,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-huoche.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-huoche.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-huoche.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-huoche.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-huoche.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-huoche.mp3"
+        }
       ]
     },
     {
@@ -1256,6 +3312,32 @@
       "spoken": [
         3,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-shouji.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-shouji.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-shouji.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-shouji.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-shouji.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-shouji.mp3"
+        }
       ]
     },
     {
@@ -1270,6 +3352,32 @@
       "spoken": [
         3,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-meitian.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-meitian.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-meitian.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-meitian.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-meitian.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-meitian.mp3"
+        }
       ]
     },
     {
@@ -1284,6 +3392,32 @@
       "spoken": [
         3,
         2
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-lvxing.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-lvxing.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-lvxing.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-lvxing.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-lvxing.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-lvxing.mp3"
+        }
       ]
     },
     {
@@ -1298,6 +3432,32 @@
       "spoken": [
         3,
         2
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-qichuang.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-qichuang.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-qichuang.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-qichuang.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-qichuang.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-qichuang.mp3"
+        }
       ]
     },
     {
@@ -1312,6 +3472,32 @@
       "spoken": [
         3,
         2
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-xiaoshi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-xiaoshi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-xiaoshi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-xiaoshi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-xiaoshi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-xiaoshi.mp3"
+        }
       ]
     },
     {
@@ -1326,6 +3512,32 @@
       "spoken": [
         2,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-nihao.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-nihao.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-nihao.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-nihao.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-nihao.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-nihao.mp3"
+        }
       ]
     },
     {
@@ -1340,6 +3552,32 @@
       "spoken": [
         2,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-shuiguo.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-shuiguo.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-shuiguo.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-shuiguo.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-shuiguo.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-shuiguo.mp3"
+        }
       ]
     },
     {
@@ -1354,6 +3592,32 @@
       "spoken": [
         2,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-keyi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-keyi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-keyi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-keyi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-keyi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-keyi.mp3"
+        }
       ]
     },
     {
@@ -1368,6 +3632,32 @@
       "spoken": [
         2,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-yusan.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-yusan.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-yusan.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-yusan.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-yusan.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-yusan.mp3"
+        }
       ]
     },
     {
@@ -1382,6 +3672,32 @@
       "spoken": [
         2,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-shoubiao.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-shoubiao.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-shoubiao.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-shoubiao.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-shoubiao.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-shoubiao.mp3"
+        }
       ]
     },
     {
@@ -1396,6 +3712,32 @@
       "spoken": [
         2,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-xizao.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-xizao.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-xizao.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-xizao.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-xizao.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-xizao.mp3"
+        }
       ]
     },
     {
@@ -1410,6 +3752,32 @@
       "spoken": [
         3,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-zaoshang.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-zaoshang.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-zaoshang.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-zaoshang.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-zaoshang.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-zaoshang.mp3"
+        }
       ]
     },
     {
@@ -1438,6 +3806,32 @@
       "spoken": [
         3,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-kaoshi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-kaoshi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-kaoshi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-kaoshi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-kaoshi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-kaoshi.mp3"
+        }
       ]
     },
     {
@@ -1452,6 +3846,32 @@
       "spoken": [
         3,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-jiejie.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-jiejie.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-jiejie.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-jiejie.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-jiejie.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-jiejie.mp3"
+        }
       ]
     },
     {
@@ -1466,6 +3886,32 @@
       "spoken": [
         3,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-yizi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-yizi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-yizi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-yizi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-yizi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-yizi.mp3"
+        }
       ]
     },
     {
@@ -1522,6 +3968,32 @@
       "spoken": [
         4,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-shangban.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-shangban.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-shangban.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-shangban.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-shangban.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-shangban.mp3"
+        }
       ]
     },
     {
@@ -1536,6 +4008,32 @@
       "spoken": [
         4,
         1
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-dianti.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-dianti.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-dianti.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-dianti.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-dianti.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-dianti.mp3"
+        }
       ]
     },
     {
@@ -1564,6 +4062,32 @@
       "spoken": [
         4,
         2
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-daxue.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-daxue.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-daxue.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-daxue.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-daxue.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-daxue.mp3"
+        }
       ]
     },
     {
@@ -1578,6 +4102,32 @@
       "spoken": [
         4,
         2
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-wenti.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-wenti.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-wenti.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-wenti.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-wenti.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-wenti.mp3"
+        }
       ]
     },
     {
@@ -1592,6 +4142,32 @@
       "spoken": [
         4,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-dianying.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-dianying.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-dianying.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-dianying.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-dianying.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-dianying.mp3"
+        }
       ]
     },
     {
@@ -1606,6 +4182,32 @@
       "spoken": [
         4,
         3
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-xiawu.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-xiawu.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-xiawu.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-xiawu.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-xiawu.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-xiawu.mp3"
+        }
       ]
     },
     {
@@ -1634,6 +4236,32 @@
       "spoken": [
         4,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-dianshi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-dianshi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-dianshi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-dianshi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-dianshi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-dianshi.mp3"
+        }
       ]
     },
     {
@@ -1662,6 +4290,32 @@
       "spoken": [
         4,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-xianzai.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-xianzai.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-xianzai.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-xianzai.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-xianzai.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-xianzai.mp3"
+        }
       ]
     },
     {
@@ -1676,6 +4330,32 @@
       "spoken": [
         2,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-bu4yao4.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-bu4yao4.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-bu4yao4.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-bu4yao4.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-bu4yao4.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-bu4yao4.mp3"
+        }
       ]
     },
     {
@@ -1690,6 +4370,32 @@
       "spoken": [
         2,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-bu4hui4.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-bu4hui4.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-bu4hui4.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-bu4hui4.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-bu4hui4.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-bu4hui4.mp3"
+        }
       ]
     },
     {
@@ -1704,6 +4410,32 @@
       "spoken": [
         2,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-bu4dui4.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-bu4dui4.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-bu4dui4.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-bu4dui4.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-bu4dui4.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-bu4dui4.mp3"
+        }
       ]
     },
     {
@@ -1718,6 +4450,32 @@
       "spoken": [
         2,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-bu4yong4.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-bu4yong4.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-bu4yong4.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-bu4yong4.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-bu4yong4.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-bu4yong4.mp3"
+        }
       ]
     },
     {
@@ -1732,6 +4490,32 @@
       "spoken": [
         2,
         4
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-bu4shi4.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-bu4shi4.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-bu4shi4.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-bu4shi4.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-bu4shi4.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-bu4shi4.mp3"
+        }
       ]
     },
     {
@@ -1746,6 +4530,32 @@
       "spoken": [
         4,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-baba.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-baba.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-baba.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-baba.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-baba.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-baba.mp3"
+        }
       ]
     },
     {
@@ -1760,6 +4570,32 @@
       "spoken": [
         4,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-xiexie.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-xiexie.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-xiexie.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-xiexie.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-xiexie.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-xiexie.mp3"
+        }
       ]
     },
     {
@@ -1774,6 +4610,32 @@
       "spoken": [
         4,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-maozi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-maozi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-maozi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-maozi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-maozi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-maozi.mp3"
+        }
       ]
     },
     {
@@ -1788,6 +4650,32 @@
       "spoken": [
         4,
         5
+      ],
+      "audio": [
+        {
+          "speaker": "沈文",
+          "url": "audio/shenwen/word-yisi.mp3"
+        },
+        {
+          "speaker": "金多恩",
+          "url": "audio/jinduoen/word-yisi.mp3"
+        },
+        {
+          "speaker": "白龍",
+          "url": "audio/bailong/word-yisi.mp3"
+        },
+        {
+          "speaker": "星野",
+          "url": "audio/xingye/word-yisi.mp3"
+        },
+        {
+          "speaker": "阮草",
+          "url": "audio/ruancao/word-yisi.mp3"
+        },
+        {
+          "speaker": "阿迪",
+          "url": "audio/adi/word-yisi.mp3"
+        }
       ]
     }
   ]

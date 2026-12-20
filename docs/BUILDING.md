@@ -127,7 +127,7 @@ Attributes the runtime understands, for parts of your own:
 5. Anything that moves by itself stops when `still` is true, except stroke playback.
 
 **Sound**
-1. No computer voices: never make speech in the program, and never use the speech of the device or the browser. A test fails when a source file names that interface.
+1. No speech is made while an applet runs: never make speech in the program, and never use the speech of the device or the browser. Every voice is a recording. A test fails when a source file names that interface.
 2. `env.clip_word(w)` gives the recording of a word, or nothing. Show a play button only when there is one. An exercise must make sense without it.
 3. An exercise that cannot do without sound says so on its first screen, with `start(..).closed(..)` in place of the button. Its tests use `host::recorded(n)` and `shared_checks_with(..)`.
 
