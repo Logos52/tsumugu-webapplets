@@ -304,7 +304,7 @@ fn glance(all: &[Entry], there: impl Fn(&Entry) -> bool, drawn: impl Fn(&Entry) 
     if waiting > 0 {
         let _ = write!(
             t,
-            " {waiting} more {} built and {} recordings of a person, which do not exist yet.",
+            " {waiting} more {} built and {} recordings, which do not exist yet.",
             if waiting == 1 { "is" } else { "are" },
             if waiting == 1 { "needs" } else { "need" }
         );

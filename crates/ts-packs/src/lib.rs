@@ -167,6 +167,17 @@ pub struct LexEntry {
     /// Measure words, most usual first.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub mw: Vec<String>,
+    /// Recordings of the word. A word of the learner's list carries its own in the list.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub audio: Vec<AudioRef>,
+}
+
+/// One recording. A `url` that is not a whole address names a file in `packs/`, such as
+/// `audio/shenwen/word-baba.mp3`.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct AudioRef {
+    pub speaker: String,
+    pub url: String,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
@@ -217,6 +228,9 @@ pub struct Sentence {
     /// Pattern ids and topics this sentence shows.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tags: Vec<String>,
+    /// Recordings of the whole sentence.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub audio: Vec<AudioRef>,
 }
 
 impl Sentence {
@@ -237,6 +251,9 @@ impl Sentence {
 pub struct Line {
     pub t: Vec<Tok>,
     pub en: String,
+    /// Recordings of the whole line.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub audio: Vec<AudioRef>,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -434,6 +451,9 @@ pub struct CueItem {
     pub cue: Vec<usize>,
     /// Names the cue and what it tells the learner.
     pub why: String,
+    /// Recordings of the whole sentence.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub audio: Vec<AudioRef>,
 }
 
 /// Put a particle into the right gap.
@@ -950,6 +970,9 @@ pub struct TonePairWord {
     pub citation: Vec<u8>,
     /// Tones as spoken, after sandhi.
     pub spoken: Vec<u8>,
+    /// Recordings of the word.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub audio: Vec<AudioRef>,
 }
 
 // ---------------------------------------------------------------- components

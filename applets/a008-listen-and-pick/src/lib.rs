@@ -178,7 +178,7 @@ impl Applet for App {
                 let first =
                     start("You hear a word. Find it among four words that sound alike.", Msg::Start).mark(vx, "聽", "ㄊㄧㄥ", "listen");
                 if !vx.env.words.iter().any(recorded) {
-                    return first.closed("No word of this list has a recording of a person yet, so there is nothing to listen to.").view();
+                    return first.closed("No word of this list has a recording yet, so there is nothing to listen to.").view();
                 }
                 first
                     .kid(choice(

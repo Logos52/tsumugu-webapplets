@@ -169,6 +169,7 @@ impl Env {
                             en: w.en.clone(),
                             pos: it.pos.clone(),
                             mw: w.mw.clone(),
+                            audio: vec![],
                         });
                     }
                     words.push(w);
@@ -208,7 +209,7 @@ impl Env {
     pub fn clip(&self, toks: &[Tok]) -> Option<Clip> {
         self.clip_word(self.word(&ts_packs::text(toks))?)
     }
-    /// The recording of a word of the list. There are no computer voices, so a word without a
+    /// The recording of a word of the list. The applets make no speech, so a word without a
     /// recording is never spoken, and its play button is left out.
     pub fn clip_word(&self, w: &Word) -> Option<Clip> {
         w.audio.first().map(|a| Clip { text: w.w.clone(), url: a.url.clone() })
@@ -248,7 +249,7 @@ fn fill(it: &VocabItem, known: &BTreeMap<String, LexEntry>) -> Option<Word> {
 
 // ---------------------------------------------------------------- sound
 
-/// A recording of a person, and what is said in it.
+/// A recording, and what is said in it.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Clip {
     pub text: String,

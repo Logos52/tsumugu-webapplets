@@ -435,7 +435,16 @@ impl<A: Applet> Rt<A> {
                     js::win().clear_timeout_with_handle(t);
                 }
             }
-            Effect::Play { what, on } => self.speaker.play(what, self.sender(on)),
+            Effect::Play { mut what, on } => {
+                // A recording named without a whole address is a file in packs/.
+                let packs = folder("packs/");
+                for c in &mut what.clips {
+                    if let Ok(u) = w::Url::new_with_base(&c.url, &packs) {
+                        c.url = u.href();
+                    }
+                }
+                self.speaker.play(what, self.sender(on))
+            }
             Effect::PlayBack { what, on } => self.speaker.play_back(what, self.sender(on)),
             Effect::Hush => self.speaker.hush(),
             Effect::OpenMic { on } => self.recorder.prepare(self.sender(on)),

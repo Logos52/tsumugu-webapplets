@@ -174,7 +174,7 @@ fn a_stroke_with_the_keyboard() {
 #[test]
 fn the_play_button_needs_a_recording() {
     let has = |h: &TestHost<App>| h.controls().iter().any(|c| c == "Play the word");
-    let mut h = TestHost::<App>::new();
+    let mut h = TestHost::<App>::with(ts_kit::host::unrecorded());
     h.click("Start");
     assert!(!has(&h));
     assert!(h.played.is_empty());

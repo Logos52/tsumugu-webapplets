@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::collections::BTreeMap;
-pub use ts_packs::LessonRef;
+pub use ts_packs::{AudioRef, LessonRef};
 
 /// One word of the learner's list.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -41,12 +41,6 @@ impl VocabItem {
     pub fn level(&self) -> u8 {
         self.tags.iter().find_map(|t| t.strip_prefix("level-")?.parse().ok()).unwrap_or(1)
     }
-}
-
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-pub struct AudioRef {
-    pub speaker: String,
-    pub url: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

@@ -1,5 +1,5 @@
 //! Plays recordings, what the learner recorded, and the game sounds. Nothing here speaks by
-//! itself: there are no computer voices, and the speech of the device is not used.
+//! itself: the applets make no speech, and the speech of the device is not used.
 
 use super::js;
 use crate::app::{Play, Recording, Sfx, Sound};

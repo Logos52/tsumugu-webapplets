@@ -893,6 +893,18 @@ pub fn recorded(n: usize) -> Value {
     json!({ "vocab": list })
 }
 
+/// A configuration with the words of `packs/vocab.json` and none of their recordings. For the
+/// tests of what an exercise does without sound.
+pub fn unrecorded() -> Value {
+    let mut list: Value = serde_json::from_str(&read_pack("vocab.json").expect("packs/vocab.json")).expect("vocab.json is JSON");
+    for w in list["items"].as_array_mut().expect("the list has items") {
+        if let Some(w) = w.as_object_mut() {
+            w.remove("audio");
+        }
+    }
+    json!({ "vocab": list })
+}
+
 /// Like [`shared_checks`], with a configuration for the session that is played.
 pub fn shared_checks_with<A: Applet>(config: Value, play: impl Fn(&mut TestHost<A>)) {
     let m = A::META;
@@ -1058,8 +1070,8 @@ impl<A: Applet> Drop for TestHost<A> {
 mod tests {
     use super::*;
 
-    /// The owner of this project wants no computer voices: neither made by the applets nor
-    /// spoken by the device.
+    /// The owner of this project wants no speech made while an applet runs: neither by the
+    /// applets nor by the device. Every voice is a recording.
     #[test]
     fn nothing_uses_the_speech_of_the_device() {
         fn look(dir: &std::path::Path, found: &mut Vec<String>) {

@@ -1,5 +1,5 @@
 use a008_listen_and_pick::*;
-use ts_kit::host::{TestHost, recorded, shared_checks_with};
+use ts_kit::host::{TestHost, recorded, shared_checks_with, unrecorded};
 use ts_kit::prelude::*;
 
 type Host = TestHost<App>;
@@ -127,9 +127,9 @@ fn a_reload_keeps_the_question() {
 
 #[test]
 fn without_recordings_it_says_so_and_does_not_start() {
-    let mut h = Host::new();
+    let mut h = Host::with(unrecorded());
     assert_eq!(h.state(), "idle");
-    assert!(h.text().contains("No word of this list has a recording of a person yet"));
+    assert!(h.text().contains("No word of this list has a recording yet"));
     assert!(!h.controls().iter().any(|c| c == "Start"), "{:?}", h.controls());
     h.key("Enter");
     assert_eq!(h.state(), "idle");

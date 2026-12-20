@@ -41,7 +41,7 @@ struct VocabItem {
     #[serde(default)]
     lesson: Option<Value>,
     #[serde(default)]
-    audio: Option<Value>,
+    audio: Vec<AudioRef>,
 }
 
 /// One file of `packs/strokes/`.
@@ -133,6 +133,7 @@ pub fn packs(root: &Path, args: &[String]) -> Result<(), String> {
     packs.stroke_files = stroke_files(&strokes, &mut report);
     packs.stroke_index = strokes.get("index").cloned();
     check(&packs, &mut report);
+    recordings(&folder, &files, &mut report);
 
     if args.iter().any(|a| a == "--stats") {
         for (name, count) in stats(&packs) {
@@ -346,6 +347,46 @@ fn find_simplified(file: &str, id: &str, v: &Value, report: &mut Report) {
             }
         }
         _ => {}
+    }
+}
+
+// ---------------------------------------------------------------- recordings
+
+/// Checks every `audio` list in every pack. A recording names its speaker, and a `url` that is
+/// not a whole address must be a file in `packs/`.
+fn recordings(folder: &Path, files: &BTreeMap<String, String>, report: &mut Report) {
+    fn walk(v: &Value, file: &str, id: &str, folder: &Path, report: &mut Report) {
+        match v {
+            Value::Array(list) => list.iter().for_each(|x| walk(x, file, id, folder, report)),
+            Value::Object(map) => {
+                let id = ["id", "w", "hanzi"].iter().find_map(|k| map.get(*k)?.as_str()).unwrap_or(id);
+                for (k, x) in map {
+                    match (k.as_str(), x) {
+                        ("audio", Value::Array(list)) => list.iter().for_each(|a| one(a, file, id, folder, report)),
+                        ("audio", _) => report.error(file, id, "audio is not a list"),
+                        _ => walk(x, file, id, folder, report),
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    fn one(a: &Value, file: &str, id: &str, folder: &Path, report: &mut Report) {
+        let field = |k: &str| a.get(k).and_then(Value::as_str).unwrap_or_default().trim();
+        if field("speaker").is_empty() {
+            report.error(file, id, "a recording has no speaker");
+        }
+        let url = field("url");
+        if url.is_empty() {
+            report.error(file, id, "a recording has no url");
+        } else if !url.contains(':') && (url.starts_with('/') || url.split('/').any(|p| p == "..") || !folder.join(url).is_file()) {
+            report.error(file, id, format!("the recording {url} is not a file in packs/"));
+        }
+    }
+    for (name, text) in files.iter().filter(|(name, _)| *name != "strokes") {
+        if let Ok(v) = serde_json::from_str::<Value>(text) {
+            walk(&v, &format!("{name}.json"), "", folder, report);
+        }
     }
 }
 
@@ -1850,6 +1891,35 @@ mod tests {
 
     fn lines(list: &[Problem]) -> Vec<String> {
         list.iter().map(|p| format!("{} [{}] {}", p.file, p.id, p.text)).collect()
+    }
+
+    #[test]
+    fn recordings_must_be_files_of_the_packs() {
+        let folder = std::env::temp_dir().join(format!("ts-packs-recordings-{}", std::process::id()));
+        std::fs::create_dir_all(folder.join("audio")).unwrap();
+        std::fs::write(folder.join("audio/here.mp3"), b"x").unwrap();
+        let vocab = json!({"version": 1, "source": "student", "items": [{"id": "1", "hanzi": "書", "zhuyin": "ㄕㄨ",
+            "pinyin": "shū", "gloss": "book", "audio": [
+                {"speaker": "a", "url": "audio/here.mp3"},
+                {"speaker": "a", "url": "https://example.com/book.mp3"},
+                {"speaker": "a", "url": "audio/gone.mp3"},
+                {"speaker": "a", "url": "../audio/here.mp3"},
+                {"speaker": "", "url": "audio/here.mp3"}]}]});
+        let sentences = json!({"sentences": [{"id": "s1", "audio": [{"speaker": "a", "url": "audio/here.mp3"}]}],
+            "passages": [{"id": "p1", "lines": [{"audio": [{"speaker": "a", "url": "audio/none.mp3"}]}]}]});
+        let files = BTreeMap::from([("vocab".to_string(), vocab.to_string()), ("sentences".to_string(), sentences.to_string())]);
+        let mut report = Report::default();
+        recordings(&folder, &files, &mut report);
+        std::fs::remove_dir_all(&folder).unwrap();
+        assert_eq!(
+            lines(&report.errors),
+            [
+                "sentences.json [p1] the recording audio/none.mp3 is not a file in packs/",
+                "vocab.json [1] the recording audio/gone.mp3 is not a file in packs/",
+                "vocab.json [1] the recording ../audio/here.mp3 is not a file in packs/",
+                "vocab.json [1] a recording has no speaker",
+            ]
+        );
     }
 
     #[test]
