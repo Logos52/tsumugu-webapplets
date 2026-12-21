@@ -23,7 +23,7 @@ Short browser exercises for learning Traditional Chinese as it is used in Taiwan
 
 <!-- /glance -->
 
-Current status (December 2026): 2 of the 114 applets are live and ready to use on `main` (#8 Listen and pick, #97 Write from memory). Recordings in six cast voices landed on December 20, 2026, opening Listen and pick. Additional applets are in progress in local work branches before review and rebase onto `main`.
+As of December 2026, 2 of the 114 applets are live and ready to use on `main`, #8 Listen and pick and #97 Write from memory. Recordings in six cast voices landed on December 20, 2026 and made Listen and pick usable. More applets are in progress in local work branches before review and rebase onto `main`.
 
 ## How this fits in Tsumugu
 
@@ -155,7 +155,7 @@ xtask/       the commands above
 | `ts-core` | the runtime: the screen as data, events, storage, and the frame around every applet |
 | `ts-kit` | parts for many applets: options, tiles, a writing square, a round with its score |
 
-An applet is a value with a few functions. `init` reads the data and the saved state. `view` describes the screen. `update` takes what the learner did and changes the applet. The runtime compares the old and the new screen and changes the page where they differ. The applets contain no hand-written JavaScript: the only JavaScript is the loader that wasm-bindgen generates.
+An applet is a value with a few functions. `init` reads the data and the saved state. `view` describes the screen. `update` takes what the learner did and changes the applet. The runtime compares the old and the new screen and changes the page where they differ. The applets contain no hand-written JavaScript. The only JavaScript is the loader that wasm-bindgen generates.
 
 - [How it is put together](docs/ARCHITECTURE.md)
 - [How to write an applet](docs/BUILDING.md)
