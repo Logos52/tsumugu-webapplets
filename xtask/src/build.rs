@@ -145,7 +145,7 @@ fn package(c: &Crate, catalog: &[Entry], out: &Path, play: bool) -> Result<usize
         let small = tmp.join("small.wasm");
         run(Command::new("wasm-opt")
             .args([
-                "-O3",
+                "-Os",
                 "--enable-bulk-memory",
                 "--enable-simd",
                 "--enable-sign-ext",
