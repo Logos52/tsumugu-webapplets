@@ -2,7 +2,7 @@
 
 [![Test and publish](https://github.com/Logos52/tsumugu-webapplets/actions/workflows/publish.yml/badge.svg)](https://github.com/Logos52/tsumugu-webapplets/actions/workflows/publish.yml)
 
-Short exercises for learning Chinese as it is used in Taiwan: vocabulary, reading, listening, grammar and handwriting. The plan has 114 applets. Each one is a small program written in Rust that runs in the browser.
+Short browser exercises for learning Traditional Chinese as it is used in Taiwan: vocabulary, reading, listening, grammar and handwriting. Each applet is a small Rust program compiled to WebAssembly, with 114 applets planned in the catalogue.
 
 - **[Open the applets](https://logos52.github.io/tsumugu-webapplets/)**
 - [Why these exercises](https://logos52.github.io/tsumugu-webapplets/why.html): the reason for each one, with sources
@@ -23,6 +23,20 @@ Short exercises for learning Chinese as it is used in Taiwan: vocabulary, readin
 
 <!-- /glance -->
 
+Current status (December 2026): 2 of the 114 applets are live and ready to use on `main` (#8 Listen and pick, #97 Write from memory). Recordings in six cast voices landed on December 20, 2026, opening Listen and pick. Additional applets are in progress in local work branches before review and rebase onto `main`.
+
+## How this fits in Tsumugu
+
+Tsumugu is a set of tools and sites for learning Traditional Chinese as used in Taiwan, with Simplified characters kept hidden when stored.
+
+| Project | Visibility | Role |
+|---|---|---|
+| [tsumugu-webapplets](https://github.com/Logos52/tsumugu-webapplets) (this repo) | Public | Browser practice applets in Rust and WebAssembly, live at [logos52.github.io/tsumugu-webapplets](https://logos52.github.io/tsumugu-webapplets/) |
+| [tsumugu-wiki](https://github.com/Logos52/tsumugu-wiki) | Public | Parked Quartz v4 site holding older Traditional Chinese reading bundles, pedagogy pages and vocabulary clips |
+| Tsumugu Encoding Dictionary | Private repo, live at [tsumugu-ed.com](https://tsumugu-ed.com) | Character, word and grammar reference dictionary |
+| Tsumugu Core | Private repo, live at [tsumugu.cc](https://tsumugu.cc) | Graded Traditional Chinese reading site with English and Vietnamese rails |
+| Cast voice generation, Story Board, macOS reader | Private repos | Offline cast voice rendering, local story planning tool and planned macOS reader |
+
 ## What the applets do
 
 - They use Traditional characters, with zhuyin, pinyin or neither.
@@ -32,7 +46,7 @@ Short exercises for learning Chinese as it is used in Taiwan: vocabulary, readin
 - They work with a mouse, with a finger and with the keyboard alone, in light and in dark.
 - They are free and need no account. Progress stays in the browser, and you can save it as a file.
 - Once an applet is open, it works without a connection.
-- They make no speech while they run. Every voice is a recording made beforehand. A word is heard only when there is a recording of it.
+- They make no speech while they run. Every voice is a recording made beforehand, and a word is heard only when a recording exists for it.
 
 ## Run it on your computer
 
@@ -45,7 +59,7 @@ You need four tools.
 | wasm-bindgen 0.2.130 | `cargo install wasm-bindgen-cli --version 0.2.130` |
 | binaryen 134 | `brew install binaryen`, or a [release](https://github.com/WebAssembly/binaryen/releases) |
 
-```
+```bash
 git clone https://github.com/Logos52/tsumugu-webapplets
 cd tsumugu-webapplets
 cargo xtask build
@@ -120,7 +134,7 @@ An applet follows these custom properties of your page: `--ts-bg`, `--ts-fg`, `-
 
 ## How the code is organised
 
-```
+```text
 applets/     one crate for each applet
 crates/      what the applets share
 packs/       words, sentences, stroke data and the other content, as JSON
@@ -156,7 +170,7 @@ An applet is a value with a few functions. `init` reads the data and the saved s
 
 ## Tests
 
-`cargo test` plays every applet through its own interface, without a browser. The test also writes the steps of one whole round to `play.json`. `cargo xtask look` repeats these steps in Chrome and reports every difference. On every push GitHub checks the format, the data and the code, runs the tests, builds all applets and publishes the site.
+`cargo test --workspace` plays every applet through its own interface, without a browser. The test also writes the steps of one whole round to `play.json`. `cargo xtask look` repeats these steps in Chrome and reports every difference. On every push GitHub checks the format, the data and the code, runs the tests, builds all applets and publishes the site.
 
 ## Sound
 
