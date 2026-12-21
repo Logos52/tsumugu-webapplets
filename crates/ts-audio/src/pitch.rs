@@ -1,39 +1,27 @@
-//! Finds the pitch of a voice.
-//!
-//! The recording is low-pass filtered and reduced to about 12 kHz. Every frame is compared
-//! with delayed copies of itself (the normalised square difference function). Each peak of
-//! that function is a possible period. A best path through all frames then picks one
-//! candidate per frame, or none. Jumps cost points on that path, which repairs frames where
-//! the strongest peak is one octave off. A median filter removes single odd frames, and short
-//! unclear stretches far from the rest of the voice are dropped.
-
 use crate::dsp::{Biquad, rms};
 use serde::{Deserialize, Serialize};
 use std::f32::consts::PI;
 
-/// One analysis frame.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Frame {
-    /// Time of the middle of the frame, in seconds.
     pub t: f32,
-    /// Pitch, or nothing when no voice was found.
+
     pub hz: Option<f32>,
-    /// RMS level, 0 to 1.
+
     pub level: f32,
-    /// How periodic the frame is, 0 to 1.
+
     pub clarity: f32,
 }
 
-/// Settings for [`track`].
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Opts {
     pub min_hz: f32,
     pub max_hz: f32,
-    /// Time from one frame to the next, in seconds.
+
     pub hop_s: f32,
-    /// Length of one frame, in seconds.
+
     pub win_s: f32,
-    /// Frames with an RMS level below this have no pitch.
+
     pub floor: f32,
 }
 
@@ -43,35 +31,29 @@ impl Default for Opts {
     }
 }
 
-/// What [`hear`] found in a recording.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Heard {
-    /// The recording is silent or nearly silent.
     TooQuiet,
-    /// There is sound, but no voice with a pitch: noise, a whisper, a hum from the mains.
+
     NoVoice,
     Voice(Contour),
 }
 
-/// The pitch of a recording, ready to draw.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Contour {
-    /// `x` runs from 0 to 1 over the voiced part. `y` is in semitones from the speaker's own median.
     pub pts: Vec<[f32; 2]>,
-    /// Parts of the `x` axis without voice, as `[start, end]`. Do not draw a line across them.
+
     pub gaps: Vec<[f32; 2]>,
-    /// Length of the voiced part, gaps included, in seconds.
+
     pub seconds: f32,
-    /// The speaker's median pitch.
+
     pub median_hz: f32,
-    /// Semitones between the lowest and highest pitch, leaving out the outer 5 percent on each side.
+
     pub range: f32,
 }
 
-/// Rate the analysis runs at. High enough for a good period estimate at 500 Hz, low enough to be quick.
 const WORK_RATE: f32 = 12_000.0;
 
-/// Low-pass filters and keeps every `n`th sample, so that higher sounds do not fold down.
 fn decimate(x: &[f32], n: usize) -> Vec<f32> {
     let clean = |v: f32| if v.is_finite() { v } else { 0.0 };
     if n <= 1 {
@@ -98,7 +80,6 @@ fn decimate(x: &[f32], n: usize) -> Vec<f32> {
         .collect()
 }
 
-/// Sum of products, in eight lanes so that the compiler can use vector instructions.
 fn dot(a: &[f32], b: &[f32]) -> f32 {
     let mut acc = [0.0f32; 8];
     let ((ac, at), (bc, bt)) = (a.as_chunks::<8>(), b.as_chunks::<8>());
@@ -111,13 +92,10 @@ fn dot(a: &[f32], b: &[f32]) -> f32 {
     acc.iter().sum::<f32>() + tail
 }
 
-/// Shortest stretch compared with its delayed copy.
 const LEAST_COMPARED_S: f32 = 0.018;
-/// The analysis uses sound below this. Higher harmonics stop matching from one period to the
-/// next when the pitch moves fast, and they carry most of the breath noise.
+
 const TOP_HZ: f32 = 1000.0;
 
-/// Possible periods of one frame, as (hertz, clarity).
 fn candidates(w: &[f32], lo: usize, hi: usize, rate: f32, nsdf: &mut Vec<f32>) -> Vec<(f32, f32)> {
     let n = w.len();
     let hi = hi.min(n * 3 / 4);
@@ -131,8 +109,6 @@ fn candidates(w: &[f32], lo: usize, hi: usize, rate: f32, nsdf: &mut Vec<f32>) -
     }
     let least = LEAST_COMPARED_S * rate;
     nsdf.extend((lo..=hi).map(|lag| {
-        // Two neighbouring stretches of sound, `len` samples each, around the middle of the frame.
-        // A short period needs only a short stretch. The whole frame would blur a fast fall.
         let len = ((lag as f32 * 1.5).max(least) as usize).min(n - lag);
         let a = (n - lag - len) / 2;
         let b = a + lag;
@@ -143,7 +119,6 @@ fn candidates(w: &[f32], lo: usize, hi: usize, rate: f32, nsdf: &mut Vec<f32>) -
     for (i, p) in nsdf.windows(3).enumerate() {
         let (a, b, c) = (p[0], p[1], p[2]);
         if b > 0.3 && b >= a && b > c {
-            // A parabola through the three points gives the period between samples.
             let d = a - 2.0 * b + c;
             let off = if d.abs() > 1e-9 { (0.5 * (a - c) / d).clamp(-0.5, 0.5) } else { 0.0 };
             let top = b - 0.25 * (a - c) * off;
@@ -155,19 +130,17 @@ fn candidates(w: &[f32], lo: usize, hi: usize, rate: f32, nsdf: &mut Vec<f32>) -
     out
 }
 
-/// Clarity a frame needs before it counts as voiced.
 const VOICING: f32 = 0.5;
-/// Small preference for the higher of two equal candidates: two periods match as well as one.
+
 const OCTAVE_COST: f32 = 0.03;
-/// Cost of a jump of one octave between neighbouring frames.
+
 const JUMP_COST: f32 = 0.5;
-/// Cost of going from voiced to unvoiced or back.
+
 const SWITCH_COST: f32 = 0.14;
 
-/// Best path through the candidates. Returns the index chosen in each frame.
 fn best_path(c: &[Vec<(f32, f32)>], o: &Opts) -> Vec<Option<usize>> {
     let step = (0.01 / o.hop_s).clamp(0.2, 5.0);
-    // State 0 is "no voice"; state k + 1 is candidate k.
+
     let own = |f: usize, s: usize| {
         if s == 0 { VOICING } else { c[f][s - 1].1 - OCTAVE_COST * (o.max_hz / c[f][s - 1].0).log2() }
     };
@@ -203,14 +176,13 @@ fn best_path(c: &[Vec<(f32, f32)>], o: &Opts) -> Vec<Option<usize>> {
     out
 }
 
-/// Replaces each voiced value by the median of up to five neighbours in the same voiced run.
 fn smooth(v: &mut [Option<f32>]) {
     let old = v.to_vec();
     for i in 0..v.len() {
         if old[i].is_none() {
             continue;
         }
-        // The window shrinks evenly at the ends of a run, so a rising or falling end is not flattened.
+
         let mut r = 0;
         while r < 2 && i > r && old[i - r - 1].is_some() && old.get(i + r + 1).is_some_and(|x| x.is_some()) {
             r += 1;
@@ -221,16 +193,11 @@ fn smooth(v: &mut [Option<f32>]) {
     }
 }
 
-/// A change of more than this many semitones from one frame to the next is not made by a voice.
-/// The fastest fourth tone moves about one semitone in 10 ms.
 const BREAK: f32 = 4.0;
 
-/// Removes short stretches of pitch that do not belong to the voice. Breath after p, t, k, q, ch
-/// and c, and the dying end of a vowel before a closure, can look periodic for a few frames,
-/// often an octave or more away. One such stretch would spoil the height and range of the word.
 fn drop_strays(v: &mut [Option<f32>], clarity: impl Fn(usize) -> f32, hop_s: f32) {
     let semis = |hz: f32| 12.0 * hz.log2();
-    // Stretches without a break: (first frame, frame after the last).
+
     let mut parts: Vec<(usize, usize)> = Vec::new();
     for i in 0..v.len() {
         let Some(hz) = v[i] else { continue };
@@ -252,7 +219,7 @@ fn drop_strays(v: &mut [Option<f32>], clarity: impl Fn(usize) -> f32, hop_s: f32
     if sure.is_empty() {
         return;
     }
-    // Read before anything is removed: a stretch that touches another one was split from it by a break.
+
     let voiced: Vec<bool> = v.iter().map(Option::is_some).collect();
     for p in unsure {
         let touches = (p.0 > 0 && voiced[p.0 - 1]) || voiced.get(p.1).is_some_and(|x| *x);
@@ -263,8 +230,6 @@ fn drop_strays(v: &mut [Option<f32>], clarity: impl Fn(usize) -> f32, hop_s: f32
     }
 }
 
-/// Pitch, level and clarity of every frame. Settings that make no sense are replaced by
-/// near ones that do. Empty audio or a rate below 2000 Hz gives no frames.
 pub fn track(samples: &[f32], rate: f32, o: &Opts) -> Vec<Frame> {
     if samples.is_empty() || !rate.is_finite() || rate < 2000.0 {
         return Vec::new();
@@ -283,7 +248,7 @@ pub fn track(samples: &[f32], rate: f32, o: &Opts) -> Vec<Frame> {
     let n = ((rate / WORK_RATE).round() as usize).max(1);
     let low = rate / n as f32;
     let mut x = decimate(samples, n);
-    // Rumble below the voice range has slow swings that look periodic.
+
     let mut hp = Biquad::high(o.min_hz * 0.8, low);
     let mut lp = Biquad::low((TOP_HZ).max(o.max_hz * 2.0).min(low * 0.4), low);
     x.iter_mut().for_each(|v| *v = lp.run(hp.run(*v)));
@@ -322,7 +287,6 @@ pub fn track(samples: &[f32], rate: f32, o: &Opts) -> Vec<Frame> {
     frames
 }
 
-/// Value at a share `q` (0 to 1) of a sorted list.
 fn quantile(sorted: &[f32], q: f32) -> f32 {
     match sorted.len() {
         0 => 0.0,
@@ -336,19 +300,15 @@ fn sorted(v: impl Iterator<Item = f32>) -> Vec<f32> {
     v
 }
 
-/// Level (RMS of the loudest frames) below which a recording counts as silent.
 const QUIET: f32 = 0.006;
-/// Shorter voiced runs are dropped: they are clicks or chance matches in noise.
+
 const MIN_RUN_S: f32 = 0.04;
-/// Less voice than this in total is not enough for a curve.
+
 const MIN_VOICE_S: f32 = 0.08;
-/// A pause longer than this separates the word from other sounds in the recording.
+
 const MAX_PAUSE_S: f32 = 0.4;
 
-/// Finds the voice in a recording and returns its pitch curve.
 pub fn hear(samples: &[f32], rate: f32) -> Heard {
-    // The gate below follows the level of the recording. The fixed floor is set low, because in a
-    // recording from a quiet microphone it would remove the weak vowels i, u and ü.
     let o = Opts { floor: 0.001, ..Opts::default() };
     let mut frames = track(samples, rate, &o);
     let levels = sorted(frames.iter().map(|f| f.level));
@@ -356,8 +316,7 @@ pub fn hear(samples: &[f32], rate: f32) -> Heard {
     if frames.is_empty() || loud < QUIET {
         return Heard::TooQuiet;
     }
-    // Frames near the background level belong to the room and not to the speaker. The second
-    // limit keeps the gate below the quiet parts of a voice that fills the whole recording.
+
     let back = quantile(&levels, 0.1);
     let gate = (back * 1.6).min(loud * 0.15).max(loud * 0.05);
     frames.iter_mut().for_each(|f| {
@@ -374,8 +333,7 @@ pub fn hear(samples: &[f32], rate: f32) -> Heard {
             _ => {}
         }
     }
-    // Where a vowel stops, the window holds only its last moment, and the pitch of the first and
-    // last frames can bend away. Up to three such frames are cut from each end.
+
     let bent = |edge: usize, inner: usize| {
         let (e, i) = (&frames[edge], &frames[inner]);
         let off = match (e.hz, i.hz) {
@@ -412,8 +370,7 @@ pub fn hear(samples: &[f32], rate: f32) -> Heard {
         return Heard::NoVoice;
     }
     let clear = voiced.iter().map(|i| frames[*i].clarity).sum::<f32>() / voiced.len() as f32;
-    // Noise from a fan or a pipe has a blurred pitch and one level from start to end. Speech is
-    // clearer, and its level changes, so a recording with one level has to be clearer still.
+
     let even = quantile(&levels, 0.9) < 2.0 * back;
     if clear < if even { 0.8 } else { 0.7 } {
         return Heard::NoVoice;
@@ -422,8 +379,7 @@ pub fn hear(samples: &[f32], rate: f32) -> Heard {
     let semis = |hz: f32| 12.0 * hz.log2();
     let pitch = sorted(voiced.iter().filter_map(|i| frames[*i].hz).map(semis));
     let median = quantile(&pitch, 0.5);
-    // A voice always wavers. A tone at one pitch in a recording that stays at one level from
-    // start to end is electrical hum or a machine.
+
     let steady = quantile(&levels, 0.9) < 1.2 * back;
     let still = quantile(&pitch, 0.9) - quantile(&pitch, 0.1) < 0.1;
     if steady && still {
@@ -442,7 +398,6 @@ pub fn hear(samples: &[f32], rate: f32) -> Heard {
     })
 }
 
-/// RMS level of a block of samples, for a level meter while recording.
 pub fn level(samples: &[f32]) -> f32 {
     let r = rms(samples);
     if r.is_finite() { r.min(1.0) } else { 0.0 }
@@ -453,7 +408,6 @@ mod tests {
     use super::*;
     use crate::dsp::Rng;
 
-    /// A buzz with twelve harmonics whose pitch follows `hz(t)`.
     fn buzz(rate: f32, seconds: f32, amp: f32, hz: impl Fn(f32) -> f32) -> Vec<f32> {
         let mut ph = 0.0f32;
         (0..(seconds * rate) as usize)
@@ -500,8 +454,6 @@ mod tests {
 
     #[test]
     fn repairs_frames_with_a_strong_octave_error() {
-        // Every second pulse is weaker in the middle of the sound, so two periods match
-        // better than one there.
         let rate = 16_000.0;
         let mut v = vec![0.0f32; 8000];
         for k in 0..100 {
@@ -520,13 +472,13 @@ mod tests {
     fn short_unclear_stretches_far_from_the_voice_are_dropped() {
         let voice = |n: usize| vec![Some(200.0); n];
         let mut v = voice(20);
-        v.extend([Some(410.0); 5]); // touches the voice
+        v.extend([Some(410.0); 5]);
         v.extend([None; 10]);
-        v.extend([Some(205.0); 5]); // unclear, but at the height of the voice
+        v.extend([Some(205.0); 5]);
         v.extend([None; 5]);
-        v.extend([Some(420.0); 5]); // unclear and an octave away
+        v.extend([Some(420.0); 5]);
         v.extend([None; 5]);
-        v.extend([Some(120.0); 5]); // low but clear: a neutral syllable
+        v.extend([Some(120.0); 5]);
         let clarity = |i: usize| if !(20..55).contains(&i) { 0.98 } else { 0.8 };
         let mut got = v.clone();
         drop_strays(&mut got, clarity, 0.01);
@@ -534,7 +486,7 @@ mod tests {
         want[20..25].fill(None);
         want[45..50].fill(None);
         assert_eq!(got, want);
-        // With nothing sure to compare with, nothing is dropped.
+
         let mut few = vec![Some(200.0); 5];
         drop_strays(&mut few, |_| 0.6, 0.01);
         assert_eq!(few, vec![Some(200.0); 5]);
@@ -545,7 +497,7 @@ mod tests {
         assert_eq!(hear(&[], 48_000.0), Heard::TooQuiet);
         assert_eq!(hear(&[0.0; 48_000], 48_000.0), Heard::TooQuiet);
         assert_eq!(hear(&noise(48_000, 0.002, 5), 48_000.0), Heard::TooQuiet);
-        // A constant offset is not a sound.
+
         assert_eq!(hear(&[0.3; 48_000], 48_000.0), Heard::TooQuiet);
     }
 
@@ -555,7 +507,7 @@ mod tests {
             for amp in [0.02, 0.6] {
                 let white = noise(96_000, amp, seed);
                 assert_eq!(hear(&white, 48_000.0), Heard::NoVoice, "white {seed} {amp}");
-                // Two low-pass filters: pink-like and brown-like room noise.
+
                 for a in [0.9f32, 0.995] {
                     let mut y = 0.0;
                     let mut soft: Vec<f32> = white

@@ -1,11 +1,8 @@
-//! Write from memory: the meaning and the reading are given, and the learner writes the
-//! character without a model. Every stroke is checked as it is written.
-
 use ts_kit::pad::{Did, Fetched, Written};
 use ts_kit::prelude::*;
 
 const ROUND: usize = 6;
-/// Wrong tries at one stroke before it is shown.
+
 const HELP_AFTER: u32 = 2;
 
 #[derive(Default, Serialize, Deserialize)]
@@ -19,9 +16,9 @@ struct Saved {
 pub struct App {
     pub run: Run,
     pub items: Vec<Target>,
-    /// `None` while the strokes are on their way.
+
     pub quiz: Option<Quiz>,
-    /// What was wrong with the last stroke.
+
     pub said: Option<String>,
     pub speaker: Speaker,
     glyphs: Glyphs,
@@ -115,7 +112,7 @@ impl Applet for App {
         match msg {
             Msg::Start => {
                 let env = cx.env.clone();
-                // Characters that went badly come first, then new ones from easy to hard.
+
                 let past = pick::record(&cx.store, env.meta.slug);
                 let mut all = self.glyphs.practice(&env);
                 cx.rng.shuffle(&mut all);

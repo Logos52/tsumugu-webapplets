@@ -1,6 +1,9 @@
+use proptest::prelude::*;
+use proptest::test_runner::{Config, RngSeed};
 use serde_json::json;
 use ts_core::host::TestHost;
 use ts_core::prelude::*;
+use ts_kit::gaps::Gaps;
 use ts_kit::run::{Mark, Run, Stage};
 
 struct Round {
@@ -64,4 +67,37 @@ fn a_second_next_after_the_round_does_not_complete_again() {
     host.msg(0);
     assert_eq!(host.completes().len(), 1);
     assert_eq!(host.app().run.stage, Stage::Done);
+}
+
+fn cfg() -> Config {
+    Config { cases: 64, failure_persistence: None, rng_seed: RngSeed::Fixed(0x5453_5553_0007), ..Config::default() }
+}
+
+proptest! {
+    #![proptest_config(cfg())]
+
+    #[test]
+    fn a_used_gap_word_stays_in_at_most_one_gap(gaps in 1usize..5, words in 2usize..6, picks in prop::collection::vec(0usize..6, 1..16)) {
+        let mut board = Gaps::new(gaps, (0..words).collect());
+        for pick in picks {
+            let word = pick % words;
+            if board.used(word) {
+                let before = board.fill.clone();
+                let placed = board.fill.iter().filter(|slot| **slot == Some(word)).count();
+                prop_assert_eq!(placed, 1);
+                prop_assert_eq!(board.fill.clone(), before);
+            } else {
+                let empty = board.fill.iter().position(Option::is_none);
+                if let Some(i) = empty {
+                    board.active = i;
+                    board.fill[i] = Some(word);
+                }
+            }
+            let mut seen = vec![0; words];
+            for slot in board.fill.iter().flatten() {
+                seen[*slot] += 1;
+                prop_assert_eq!(seen[*slot], 1);
+            }
+        }
+    }
 }

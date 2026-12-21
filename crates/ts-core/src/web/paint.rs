@@ -1,5 +1,3 @@
-//! Paints a list of [`Draw`] steps on a canvas.
-
 use super::js;
 use crate::draw::{Align, Canvas, Draw, Font, Ink, Pt, Xf};
 use std::cell::RefCell;
@@ -9,7 +7,6 @@ use ts_packs::Role;
 use wasm_bindgen::{Clamped, JsCast, JsValue};
 use web_sys as w;
 
-/// The theme's colours and fonts, read from the page.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Palette {
     colours: HashMap<&'static str, String>,
@@ -50,7 +47,6 @@ const NAMES: [&str; 28] = [
 ];
 
 impl Palette {
-    /// Reads every colour through the browser, so that mixes and variables are worked out.
     pub fn read(mount: &w::Element) -> Palette {
         let Ok(probe) = js::doc().create_element("span") else { return Palette::default() };
         let style = probe.unchecked_ref::<w::HtmlElement>().style();
@@ -118,12 +114,11 @@ pub fn role_var(r: Role) -> &'static str {
     }
 }
 
-/// One canvas on the page.
 pub struct Surface {
     el: w::HtmlCanvasElement,
     ctx: Option<w::CanvasRenderingContext2d>,
     want: Canvas,
-    /// Size of the canvas in device pixels, once it has been measured.
+
     px: (u32, u32),
     pub stale: bool,
 }
@@ -134,7 +129,7 @@ impl Surface {
         let ctx = el.get_context("2d").ok().flatten().and_then(|c| c.dyn_into().ok());
         Surface { el: el.clone(), ctx, want: c.clone(), px: (0, 0), stale: true }
     }
-    /// Takes a new list of steps. True when it differs.
+
     pub fn update(&mut self, c: &Canvas) -> bool {
         if self.want.w != c.w || self.want.h != c.h {
             let _ = self.el.unchecked_ref::<w::HtmlElement>().style().set_property("aspect-ratio", &format!("{} / {}", c.w, c.h));
@@ -146,7 +141,7 @@ impl Surface {
         self.stale = true;
         true
     }
-    /// The element changed size: measure it again.
+
     pub fn resized(&mut self) {
         self.px = (0, 0);
         self.stale = true;
@@ -183,7 +178,7 @@ type PathCache = HashMap<usize, (Rc<str>, w::Path2d)>;
 type ImageCache = HashMap<usize, (Rc<Vec<u8>>, w::HtmlCanvasElement)>;
 
 thread_local! {
-    // Parsing an outline costs more than filling it, so parsed paths are kept.
+
     static PATHS: RefCell<PathCache> = RefCell::default();
     static IMAGES: RefCell<ImageCache> = RefCell::default();
 }
@@ -319,7 +314,6 @@ fn step(ctx: &w::CanvasRenderingContext2d, pal: &Palette, op: &Draw) {
     ctx.restore();
 }
 
-/// The first `part` (0 to 1) of a line, by length.
 fn first_part(pts: &[Pt], part: f32) -> Vec<Pt> {
     let d = |a: Pt, b: Pt| ((a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2)).sqrt();
     let all: f32 = pts.windows(2).map(|w| d(w[0], w[1])).sum();

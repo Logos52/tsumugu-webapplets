@@ -1,30 +1,20 @@
-//! Mandarin syllables, written in pinyin or in zhuyin.
-
 use crate::syllable_table::BASES;
 
-/// One syllable with its tone.
-///
-/// `base` is toneless pinyin, with "ü" where the spelling needs it: "lü", "zhuo", "er".
-/// The base "r" is the suffix ㄦ that merges with the syllable before it (這兒 zhèr).
-/// It always has the neutral tone.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Syl {
     pub base: String,
-    /// 1 to 4, or 5 for the neutral tone.
+
     pub tone: u8,
 }
 
-/// The writing system a reading was typed in.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Script {
     Pinyin,
     Zhuyin,
 }
 
-/// Pinyin initials. The two-letter ones come first so that "zh" is found before "z".
 const INITIALS: [&str; 21] = ["zh", "ch", "sh", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j", "q", "x", "r", "z", "c", "s"];
 
-/// Vowels with the four tone marks.
 const MARKS: [(char, [&str; 4]); 7] = [
     ('a', ["ā", "á", "ǎ", "à"]),
     ('e', ["ē", "é", "ě", "è"]),
@@ -32,12 +22,9 @@ const MARKS: [(char, [&str; 4]); 7] = [
     ('o', ["ō", "ó", "ǒ", "ò"]),
     ('u', ["ū", "ú", "ǔ", "ù"]),
     ('ü', ["ǖ", "ǘ", "ǚ", "ǜ"]),
-    // Unicode has no single character for the first and third tone of ê.
     ('ê', ["ê\u{304}", "ế", "ê\u{30c}", "ề"]),
 ];
 
-/// Every toneless syllable of Taiwan Mandarin with its zhuyin, in zhuyin order.
-/// The suffix "r" is not in the list, because it is not a syllable by itself.
 pub fn all_bases() -> &'static [(&'static str, &'static str)] {
     BASES
 }
@@ -53,7 +40,6 @@ fn base_of_zhuyin(letters: &str) -> Option<&'static str> {
     BASES.iter().find(|(_, z)| *z == letters).map(|(p, _)| *p)
 }
 
-/// The table spelling of a base: "v" for ü, "lue" for "lüe" and "jü" for "ju" are accepted.
 fn canonical_base(s: &str) -> Option<&'static str> {
     let find = |s: &str| BASES.iter().find(|(p, _)| *p == s).map(|(p, _)| *p);
     if let Some(b) = find(s) {
@@ -69,14 +55,13 @@ fn canonical_base(s: &str) -> Option<&'static str> {
     if let Some(b) = find(&umlaut) {
         return Some(b);
     }
-    // After j, q, x and y the dots are never written, but learners do type them.
+
     if umlaut.starts_with(['j', 'q', 'x', 'y']) {
         return find(&umlaut.replace('ü', "u"));
     }
     None
 }
 
-/// Index, counted in characters, of the vowel that carries the tone mark.
 fn mark_index(base: &str) -> Option<usize> {
     let chars: Vec<char> = base.chars().collect();
     if let Some(i) = chars.iter().position(|c| matches!(c, 'a' | 'e' | 'ê')) {
@@ -89,15 +74,12 @@ fn mark_index(base: &str) -> Option<usize> {
 }
 
 impl Syl {
-    /// Makes a syllable from toneless pinyin and a tone from 1 to 5. Returns `None` when
-    /// the syllable does not exist in Mandarin or the tone is out of range.
     pub fn new(base: &str, tone: u8) -> Option<Syl> {
         let base = canonical_base(&base.to_lowercase())?;
         let tone_ok = if base == "r" { tone == 5 } else { (1..=5).contains(&tone) };
         tone_ok.then(|| Syl { base: base.to_string(), tone })
     }
 
-    /// Pinyin with the tone mark on the right vowel: "zhuō", "lǜ", "zi".
     pub fn pinyin(&self) -> String {
         let Some(at) = mark_index(&self.base).filter(|_| (1..=4).contains(&self.tone)) else {
             return self.base.clone();
@@ -112,13 +94,10 @@ impl Syl {
         out
     }
 
-    /// Pinyin with the tone as a number: "zhuo1", "zi5".
     pub fn pinyin_number(&self) -> String {
         format!("{}{}", self.base, self.tone)
     }
 
-    /// Zhuyin. The dot of a neutral syllable comes first, as in Taiwan dictionaries. The
-    /// first tone has no mark. The suffix "r" is written ㄦ without a dot.
     pub fn zhuyin(&self) -> String {
         match self.zhuyin_parts() {
             (letters, None) => letters,
@@ -127,8 +106,6 @@ impl Syl {
         }
     }
 
-    /// Zhuyin letters and tone mark apart, for vertical layout. The mark is one of ˊ ˇ ˋ ˙,
-    /// or `None` for the first tone and for the suffix "r".
     pub fn zhuyin_parts(&self) -> (String, Option<char>) {
         let letters = zhuyin_of(&self.base).unwrap_or_default().to_string();
         let mark = match self.tone {
@@ -141,8 +118,6 @@ impl Syl {
         (letters, mark)
     }
 
-    /// The pinyin initial: "zh", "b", or "" when there is none. The letters y and w are
-    /// spellings of the vowel, so "yi" and "wu" have no initial.
     pub fn initial(&self) -> &'static str {
         if self.base == "r" {
             return "";
@@ -150,9 +125,6 @@ impl Syl {
         INITIALS.iter().find(|i| self.base.starts_with(**i)).copied().unwrap_or("")
     }
 
-    /// The pinyin final in the form used after an initial, with ü always shown: "ju" gives
-    /// "ü", "yan" gives "ian", "you" gives "iu", "wen" gives "un". The final of "zhi" and
-    /// "si" is given as "i", as it is spelled.
     pub fn final_(&self) -> String {
         let initial = self.initial();
         let rest = &self.base[initial.len()..];
@@ -173,27 +145,20 @@ impl Syl {
         }
     }
 
-    /// True when two readings stand for the same sound. The suffix ㄦ is written as "r" or
-    /// as a neutral "er", and a lone unmarked ㄦ reads as a first tone; these count as equal.
     pub fn same_sound(&self, other: &Syl) -> bool {
         let suffix = |s: &Syl| s.base == "r" || (s.base == "er" && matches!(s.tone, 1 | 5));
         self == other || ((self.base == "r" || other.base == "r") && suffix(self) && suffix(other))
     }
 }
 
-// ---------------------------------------------------------------- pinyin
-
-/// One piece of typed pinyin.
 #[derive(Clone, Copy, PartialEq)]
 enum Piece {
-    /// A letter and the tone mark on it.
     Letter(char, Option<u8>),
     Digit(u8),
-    /// A space, hyphen or apostrophe. No syllable runs across it.
+
     Break,
 }
 
-/// Splits a letter with diacritics into the plain letter and its tone.
 fn split_letter(c: char) -> (char, Option<u8>) {
     for (vowel, marked) in MARKS {
         for (tone, m) in (1..).zip(marked) {
@@ -202,7 +167,7 @@ fn split_letter(c: char) -> (char, Option<u8>) {
             }
         }
     }
-    // The breve is often typed in place of the third-tone mark.
+
     match c {
         'ă' => ('a', Some(3)),
         'ĕ' => ('e', Some(3)),
@@ -222,7 +187,7 @@ fn pinyin_pieces(s: &str) -> Option<Vec<Piece>> {
             '1'..='4' => Piece::Digit(c as u8 - b'0'),
             '\'' | '’' | '‘' | 'ʼ' | '`' | '-' | '‐' | '‑' | '–' | '·' => Piece::Break,
             c if c.is_whitespace() => Piece::Break,
-            // Combining marks and the colon of "u:" change the letter before them.
+
             '\u{300}' | '\u{301}' | '\u{304}' | '\u{306}' | '\u{30c}' => {
                 let Some(Piece::Letter(_, tone @ None)) = out.last_mut() else {
                     return None;
@@ -262,24 +227,19 @@ fn pinyin_pieces(s: &str) -> Option<Vec<Piece>> {
     Some(out)
 }
 
-/// What makes one split worse than another, most serious first: a syllable that starts with
-/// a vowel and has no apostrophe before it, a tone mark on the wrong vowel, and the number
-/// of syllables.
 type Cost = (usize, usize, usize);
 
-/// A syllable, or two with the suffix "r", that starts at some position.
 struct Candidate {
     syls: Vec<Syl>,
     end: usize,
     cost: Cost,
 }
 
-/// Every syllable that can start at `at`, longest first.
 fn pinyin_candidates(p: &[Piece], at: usize) -> Vec<Candidate> {
     let mut out = Vec::new();
     let mut letters = String::new();
     let mut marks: Vec<(usize, u8)> = Vec::new();
-    // "zhuang" is the longest syllable.
+
     for (n, piece) in p[at..].iter().take(6).enumerate() {
         let Piece::Letter(c, tone) = *piece else {
             break;
@@ -310,7 +270,7 @@ fn pinyin_candidates(p: &[Piece], at: usize) -> Vec<Candidate> {
         if let Some(s) = Syl::new(base, tone) {
             out.push(Candidate { syls: vec![s], end, cost });
         }
-        // In "zher4" the number belongs to the syllable before the suffix.
+
         if let (None, None, Some(Piece::Letter('r', None)), Some(Piece::Digit(d))) = (mark, digit, p.get(end), p.get(end + 1))
             && let (Some(s), Some(r)) = (Syl::new(base, *d), Syl::new("r", 5))
         {
@@ -321,21 +281,9 @@ fn pinyin_candidates(p: &[Piece], at: usize) -> Vec<Candidate> {
     out
 }
 
-/// Reads pinyin. Returns `None` when the text is not pinyin from beginning to end.
-///
-/// Accepts tone marks in any Unicode normalisation, tone numbers (`ma3`; `ma5` and `ma0` for
-/// the neutral tone), upper case, "v" or "u:" for ü, and "lue" and "nue" for "lüe" and "nüe".
-/// A syllable without a tone is neutral. Syllables may be joined or separated by spaces,
-/// hyphens or apostrophes.
-///
-/// Joined syllables are split by the spelling rule of pinyin: a syllable that begins with a,
-/// e or o needs an apostrophe in front of it inside a word. So "xian" is one syllable and
-/// "xi'an" two, "fangan" is fan + gan (反感) and "fang'an" is fang + an (方案). When only a
-/// split that breaks the rule fits, as in "nüer", that split is used. [`parse_pinyin_like`]
-/// is for checking a typed answer, where the other split should count as well.
 pub fn parse_pinyin(s: &str) -> Option<Vec<Syl>> {
     let p = pinyin_pieces(s)?;
-    // best[i] is the cheapest way to read everything from i on.
+
     let mut best: Vec<Option<(Cost, Vec<Syl>)>> = vec![None; p.len() + 1];
     best[p.len()] = Some(((0, 0, 0), Vec::new()));
     for at in (0..p.len()).rev() {
@@ -356,9 +304,6 @@ pub fn parse_pinyin(s: &str) -> Option<Vec<Syl>> {
     best.swap_remove(0).map(|(_, syls)| syls).filter(|s| !s.is_empty())
 }
 
-/// Reads pinyin typed as an answer to `want`. When the letters can be split into exactly the
-/// syllables of `want`, that split is returned, with the tones that were typed. Otherwise the
-/// result is that of [`parse_pinyin`]. "fangan" is then accepted for 方案 and for 反感.
 pub fn parse_pinyin_like(s: &str, want: &[Syl]) -> Option<Vec<Syl>> {
     fn follow(p: &[Piece], at: usize, want: &[Syl], out: &mut Vec<Syl>) -> bool {
         match (p.get(at), want.first()) {
@@ -388,8 +333,6 @@ pub fn parse_pinyin_like(s: &str, want: &[Syl]) -> Option<Vec<Syl>> {
     parse_pinyin(s)
 }
 
-/// Writes syllables as one word, with an apostrophe where the spelling needs it: "zhuōzi",
-/// "xī'ān", "zhèr".
 pub fn join_pinyin(syls: &[Syl]) -> String {
     let mut out = String::new();
     for s in syls {
@@ -400,8 +343,6 @@ pub fn join_pinyin(syls: &[Syl]) -> String {
     }
     out
 }
-
-// ---------------------------------------------------------------- zhuyin
 
 fn is_zhuyin_letter(c: char) -> bool {
     ('ㄅ'..='ㄩ').contains(&c)
@@ -418,7 +359,6 @@ fn zhuyin_tone(c: char) -> Option<u8> {
     }
 }
 
-/// Every syllable that can start at `at`, longest first, with the position after it.
 fn zhuyin_candidates(chars: &[char], at: usize) -> Vec<(Syl, usize)> {
     let dotted = chars[at] == '˙';
     let start = at + usize::from(dotted);
@@ -441,8 +381,7 @@ fn zhuyin_candidates(chars: &[char], at: usize) -> Vec<(Syl, usize)> {
             add(base, 5, end);
         } else if let Some(tone) = mark {
             add(base, tone, end + 1);
-            // A dot between two syllables belongs to the one after it, as in ㄓㄨㄛ˙ㄗ.
-            // The caller prefers the candidate that comes later in this list.
+
             if tone == 5 && chars.get(end + 1).copied().is_some_and(is_zhuyin_letter) {
                 add(base, 1, end);
             }
@@ -456,11 +395,6 @@ fn zhuyin_candidates(chars: &[char], at: usize) -> Vec<(Syl, usize)> {
     out
 }
 
-/// Reads zhuyin. Returns `None` when the text is not zhuyin from beginning to end.
-///
-/// The neutral-tone dot may stand before or after its syllable. The first tone has no mark or
-/// ˉ. Spaces between syllables are optional. An unmarked ㄦ after another syllable is the
-/// suffix "r". Characters that only look like zhuyin, such as 一 or 丨 for ㄧ, are refused.
 pub fn parse_zhuyin(s: &str) -> Option<Vec<Syl>> {
     let chars: Vec<char> = s.chars().collect();
     let mut best: Vec<Option<Vec<Syl>>> = vec![None; chars.len() + 1];
@@ -480,7 +414,6 @@ pub fn parse_zhuyin(s: &str) -> Option<Vec<Syl>> {
     best.swap_remove(0).filter(|s| !s.is_empty())
 }
 
-/// Reads a reading in either script and says which one it was.
 pub fn parse_any(s: &str) -> Option<(Script, Vec<Syl>)> {
     if s.chars().any(is_zhuyin_letter) {
         parse_zhuyin(s).map(|v| (Script::Zhuyin, v))
@@ -547,7 +480,6 @@ mod tests {
 
     #[test]
     fn every_pair_of_syllables_survives_joining() {
-        // Only these first letters can also end the syllable before, or follow it directly.
         let open = |b: &str| b.starts_with(['a', 'e', 'o', 'ê', 'n', 'g', 'r']);
         for (a, _) in all_bases() {
             for (b, _) in all_bases().iter().filter(|(b, _)| open(b)) {
@@ -597,7 +529,6 @@ mod tests {
 
     #[test]
     fn pinyin_in_any_normalisation() {
-        // "nǚ" composed, fully decomposed, and half decomposed in both orders.
         for s in ["nǚ", "nu\u{308}\u{30c}", "nü\u{30c}", "nu\u{30c}\u{308}", "nǔ\u{308}"] {
             assert_eq!(py(s), "nü3", "{s:?}");
         }
@@ -624,7 +555,7 @@ mod tests {
         let want = parse_pinyin("fāng'àn").unwrap();
         assert_eq!(numbers(parse_pinyin_like("fangan", &want)), "fang5 an5");
         assert_eq!(numbers(parse_pinyin_like("fang1an4", &want)), "fang1 an4");
-        // The apostrophe still counts when it is typed.
+
         assert_eq!(numbers(parse_pinyin_like("fan'gan", &want)), "fan5 gan5");
         assert_eq!(numbers(parse_pinyin_like("hao3", &want)), "hao3");
         assert_eq!(parse_pinyin_like("hello", &want), None);
@@ -671,7 +602,6 @@ mod tests {
 
     #[test]
     fn not_zhuyin() {
-        // The second and third use 一 and 丨 in place of ㄧ.
         for s in ["", "ㄋ一ˇ", "ㄋ丨ˇ", "ㄅ", "ㄋㄧˇˇ", "ˇ", "ㄋㄧˇa", "ㄍㄧ", "˙"] {
             assert_eq!(parse_zhuyin(s), None, "{s:?}");
         }

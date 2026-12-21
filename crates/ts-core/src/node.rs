@@ -1,31 +1,27 @@
-//! The screen as data. A view returns a tree of [`Node`]; the runtime changes the page
-//! to match it. Nothing here touches the browser, so a test can read and click the tree.
-
 use crate::draw::{Canvas, Draw};
 use std::borrow::Cow;
 use std::rc::Rc;
 
 pub type Str = Cow<'static, str>;
 
-/// What can happen to an element.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum On {
     Click,
-    /// Text was typed. [`Event::value`] holds the whole text.
+
     Input,
-    /// A checkbox, select or range was changed.
+
     Change,
     Key,
     Down,
     Move,
     Up,
-    /// The browser took the pointer away.
+
     Cancel,
     Focus,
     Blur,
     Enter,
     Leave,
-    /// Something was dropped on this zone. [`Event::payload`] says what.
+
     Drop,
 }
 
@@ -37,14 +33,13 @@ pub enum PointerKind {
     Pen,
 }
 
-/// One position of a pointer. On a canvas the units are the canvas's own.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Sample {
     pub x: f32,
     pub y: f32,
-    /// Milliseconds, same clock as `Cx::now`.
+
     pub t: f64,
-    /// 0 to 1. Only a pen reports real pressure.
+
     pub pressure: f32,
 }
 
@@ -54,7 +49,6 @@ impl Sample {
     }
 }
 
-/// A rectangle in pixels, measured from the top left of the applet.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Rect {
     pub x: f32,
@@ -63,29 +57,27 @@ pub struct Rect {
     pub h: f32,
 }
 
-/// What an event carries. Fields that do not apply are empty.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Event {
-    /// `KeyboardEvent.key`, for example "Enter", " ", "ArrowLeft", "1".
     pub key: String,
-    /// `KeyboardEvent.code`, for example "KeyQ". It names the physical key.
+
     pub code: String,
     pub shift: bool,
-    /// Ctrl, Alt or Meta is held: normally a browser shortcut, so leave the key alone.
+
     pub command: bool,
     pub repeat: bool,
     pub value: String,
     pub checked: bool,
     pub pointer: i32,
     pub kind: PointerKind,
-    /// Every position since the last event, oldest first. At least one for pointer events.
+
     pub at: Vec<Sample>,
     pub payload: String,
-    /// For a drop on a list: how many items lie before the drop position.
+
     pub index: usize,
-    /// Where the element is.
+
     pub rect: Rect,
-    /// Size of the applet on the page.
+
     pub room: (f32, f32),
 }
 
@@ -120,9 +112,7 @@ impl<M: Clone> Handler<M> {
     }
 }
 
-/// Anything on the screen.
 pub enum Node<M> {
-    /// Nothing. It keeps its place among its siblings.
     Empty,
     Text(Str),
     El(Box<El<M>>),
@@ -132,17 +122,17 @@ pub struct El<M> {
     pub tag: &'static str,
     pub svg: bool,
     pub key: Option<Str>,
-    /// Attributes in the order given. `class` and `style` are kept apart.
+
     pub attrs: Vec<(&'static str, Str)>,
     pub class: String,
     pub style: String,
-    /// The text of an input, or the choice of a select.
+
     pub value: Option<Str>,
     pub checked: Option<bool>,
     pub on: Vec<(On, Handler<M>)>,
     pub kids: Vec<Node<M>>,
     pub canvas: Option<Canvas>,
-    /// Markup of a drawing from the picture pack, set as it is.
+
     pub markup: Option<Rc<str>>,
 }
 
@@ -163,7 +153,6 @@ pub fn el<M>(tag: &'static str) -> Node<M> {
     }))
 }
 
-/// An SVG element such as `g`, `path`, `circle`, `line`, `text`.
 pub fn sv<M>(tag: &'static str) -> Node<M> {
     let mut n = el(tag);
     if let Node::El(e) = &mut n {
@@ -172,7 +161,6 @@ pub fn sv<M>(tag: &'static str) -> Node<M> {
     n
 }
 
-/// An `<svg>` with a view box. It needs `.aria("…")` or `.hidden_from_readers()`.
 pub fn svg<M>(w: f32, h: f32) -> Node<M> {
     sv("svg").attr("viewBox", format!("0 0 {w} {h}"))
 }
@@ -185,7 +173,6 @@ pub fn empty<M>() -> Node<M> {
     Node::Empty
 }
 
-/// The node when `yes`, otherwise nothing.
 pub fn when<M>(yes: bool, f: impl FnOnce() -> Node<M>) -> Node<M> {
     if yes { f() } else { Node::Empty }
 }
@@ -200,17 +187,14 @@ macro_rules! text_tags {
 }
 text_tags!(h1 h2 h3 p small strong em);
 
-/// A button with visible text. Use `.aria("…")` when the text alone is not a clear name.
 pub fn btn<M>(label: impl Into<Str>) -> Node<M> {
     el("button").attr("type", "button").text(label)
 }
 
-/// A button without text of its own. Give it children, or an `aria` name.
 pub fn button<M>() -> Node<M> {
     el("button").attr("type", "button")
 }
 
-/// A one-line text field. Its label is read out; show one beside it as well.
 pub fn field<M>(label: impl Into<Str>, value: impl Into<Str>) -> Node<M> {
     el("input")
         .attr("type", "text")
@@ -221,18 +205,14 @@ pub fn field<M>(label: impl Into<Str>, value: impl Into<Str>) -> Node<M> {
         .value(value)
 }
 
-/// A text area with several lines.
 pub fn area<M>(label: impl Into<Str>, value: impl Into<Str>) -> Node<M> {
     el("textarea").attr("rows", "3").attr("spellcheck", "false").aria(label).value(value)
 }
 
-/// A link that opens in a new tab.
 pub fn link<M>(label: impl Into<Str>, href: impl Into<Str>) -> Node<M> {
     el("a").attr("href", href).attr("target", "_blank").attr("rel", "noopener noreferrer").text(label)
 }
 
-/// A canvas `w` by `h` units. Give it `.aria("…")`, and keep a control in the page for
-/// everything a learner can do on it.
 pub fn canvas<M>(w: f32, h: f32, ops: Vec<Draw>) -> Node<M> {
     let mut n = el("canvas").attr("role", "img");
     if let Node::El(e) = &mut n {
@@ -241,7 +221,6 @@ pub fn canvas<M>(w: f32, h: f32, ops: Vec<Draw>) -> Node<M> {
     n
 }
 
-/// A drawing from the picture pack. `alt` is read out; pass "" when it only decorates.
 pub fn picture<M>(markup: impl Into<Rc<str>>, alt: impl Into<Str>) -> Node<M> {
     let alt = alt.into();
     let mut n = el("span").class("pic");
@@ -264,7 +243,7 @@ impl<M> Node<M> {
         }
         self
     }
-    /// Sets an attribute. Setting it again replaces it.
+
     pub fn attr(self, name: &'static str, v: impl Into<Str>) -> Self {
         let v = v.into();
         self.with(|e| match name {
@@ -282,22 +261,22 @@ impl<M> Node<M> {
     pub fn id(self, v: impl Into<Str>) -> Self {
         self.attr("id", v)
     }
-    /// Adds one or more class names.
+
     pub fn class(self, v: &str) -> Self {
         self.with(|e| push_class(&mut e.class, v))
     }
     pub fn class_if(self, yes: bool, v: &str) -> Self {
         if yes { self.class(v) } else { self }
     }
-    /// Adds inline style, for example `"left:12px"`.
+
     pub fn style(self, v: impl AsRef<str>) -> Self {
         self.with(|e| push_style(&mut e.style, v.as_ref()))
     }
-    /// Ties the node to an item, so it keeps its element when a list is reordered.
+
     pub fn key(self, k: impl Into<Str>) -> Self {
         self.with(|e| e.key = Some(k.into()))
     }
-    /// The name a screen reader speaks.
+
     pub fn aria(self, v: impl Into<Str>) -> Self {
         self.attr("aria-label", v)
     }
@@ -307,15 +286,15 @@ impl<M> Node<M> {
     pub fn hidden_from_readers(self) -> Self {
         self.attr("aria-hidden", "true")
     }
-    /// Marks Traditional Chinese text, so it gets the right font and voice.
+
     pub fn zh(self) -> Self {
         self.attr("lang", "zh-Hant-TW").class("zh")
     }
-    /// A disabled control stays readable but does nothing.
+
     pub fn disabled(self, yes: bool) -> Self {
         if yes { self.attr("disabled", "") } else { self }
     }
-    /// For a toggle button or a chosen option.
+
     pub fn pressed(self, yes: bool) -> Self {
         self.attr("aria-pressed", if yes { "true" } else { "false" })
     }
@@ -325,7 +304,7 @@ impl<M> Node<M> {
     pub fn checked(self, v: bool) -> Self {
         self.with(|e| e.checked = Some(v))
     }
-    /// Takes the keyboard focus when the focused element disappears from the screen.
+
     pub fn focus_here(self) -> Self {
         self.attr("data-focus", "")
     }
@@ -338,42 +317,36 @@ impl<M> Node<M> {
     pub fn kids(self, n: impl IntoIterator<Item = Node<M>>) -> Self {
         self.with(|e| e.kids.extend(n))
     }
-    /// Sends `m` when clicked, tapped, or activated with Enter or Space.
+
     pub fn on_click(self, m: M) -> Self {
         self.with(|e| e.on.push((On::Click, Handler::Msg(m))))
     }
     pub fn on(self, kind: On, f: impl Fn(&Event) -> Option<M> + 'static) -> Self {
         self.with(|e| e.on.push((kind, Handler::Call(Rc::new(f)))))
     }
-    /// Sends the whole text each time it changes.
+
     pub fn on_input(self, f: impl Fn(String) -> M + 'static) -> Self {
         self.on(On::Input, move |e| Some(f(e.value.clone())))
     }
-    /// Keys pressed on this element or inside it. Return `None` for keys you do not use.
-    /// Enter and Space on a button inside are not passed up, because they press that button.
-    /// Keys typed in a text field are not passed up either, except Escape.
+
     pub fn on_key(self, f: impl Fn(&Event) -> Option<M> + 'static) -> Self {
         self.on(On::Key, move |e| if e.command { None } else { f(e) })
     }
-    /// The key that presses this control from anywhere in the applet, for example `"1"`,
-    /// `"Enter"` or `" "`. It does not fire while the learner types in a field, except Enter
-    /// in a one-line field.
+
     pub fn hotkey(self, key: impl Into<Str>) -> Self {
         self.attr("data-hotkey", key)
     }
-    /// Makes this element draggable. `payload` names it to the zone it is dropped on.
-    /// It can also be picked with a tap, Enter or Space and placed on a zone the same way.
+
     pub fn drag(self, payload: impl Into<Str>) -> Self {
         self.attr("data-drag", payload)
     }
-    /// Makes this element a place where draggables can be dropped.
+
     pub fn zone(self, id: impl Into<Str>, f: impl Fn(&Event) -> Option<M> + 'static) -> Self {
         self.attr("data-zone", id).on(On::Drop, f)
     }
 }
 
 impl<M: 'static> Node<M> {
-    /// Wraps every message. Use it to place a part with its own message type.
     pub fn map<N: 'static>(self, f: impl Fn(M) -> N + 'static) -> Node<N> {
         self.map_rc(&(Rc::new(f) as Rc<dyn Fn(M) -> N>))
     }
@@ -425,12 +398,12 @@ impl<M> El<M> {
     pub fn is_disabled(&self) -> bool {
         self.get("disabled").is_some()
     }
-    /// A field the learner types in.
+
     pub fn is_text_field(&self) -> bool {
         self.tag == "textarea"
             || (self.tag == "input" && !matches!(self.get("type"), Some("checkbox" | "radio" | "range" | "button" | "file")))
     }
-    /// Enter or Space activates it.
+
     pub fn is_pressable(&self) -> bool {
         matches!(self.tag, "button" | "a" | "summary") || (self.tag == "input" && !self.is_text_field()) || self.tag == "select"
     }

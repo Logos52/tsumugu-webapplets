@@ -1,44 +1,36 @@
-//! Tiles sorted into groups. One tile is always "the next one", so a learner can sort
-//! without dragging: press a group, or its number, and the next tile goes there.
-
 use crate::tiles::Face;
 use ts_core::prelude::*;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Bins {
-    /// For each tile, the group it is in.
     pub at: Vec<Option<usize>>,
-    /// Tiles in the order they are offered.
+
     pub order: Vec<usize>,
-    /// The tile that goes into the next group pressed.
+
     pub next: Option<usize>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BinsMsg {
-    /// Puts a tile into a group.
     Put(usize, usize),
-    /// Puts the next tile into a group.
+
     Next(usize),
-    /// Makes this the next tile, or takes it out of its group.
+
     Choose(usize),
-    /// Takes a tile out of its group.
+
     Out(usize),
 }
 
-/// A tile that has just been put into a group.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Placed {
     pub tile: usize,
     pub bin: usize,
 }
 
-/// A group to sort into.
 pub struct Bin<M> {
-    /// What a screen reader says for the group.
     pub name: Str,
     pub head: Node<M>,
-    /// Colour of the top edge: a class such as "role-time", or "".
+
     pub tint: &'static str,
 }
 
@@ -52,11 +44,11 @@ impl Bins {
     pub fn all_placed(&self) -> bool {
         self.waiting().next().is_none()
     }
-    /// The tiles of a group, in the order they came.
+
     pub fn inside(&self, bin: usize) -> impl Iterator<Item = usize> + '_ {
         self.order.iter().copied().filter(move |i| self.at.get(*i) == Some(&Some(bin)))
     }
-    /// Takes a tile out again, for example when it does not belong there.
+
     pub fn take_back(&mut self, tile: usize) {
         if let Some(a) = self.at.get_mut(tile) {
             *a = None;
@@ -64,7 +56,6 @@ impl Bins {
         }
     }
 
-    /// Returns the tile that was put into a group, if one was.
     pub fn update<M: 'static>(&mut self, m: BinsMsg, cx: &mut Cx<M>) -> Option<Placed> {
         let (tile, bin) = match m {
             BinsMsg::Choose(i) => {
@@ -101,7 +92,6 @@ impl Bins {
         Some(Placed { tile, bin })
     }
 
-    /// The groups with their tiles, and the waiting tiles under them.
     pub fn view<M: Clone + 'static>(
         &self,
         open: bool,

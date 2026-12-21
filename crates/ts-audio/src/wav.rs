@@ -1,7 +1,3 @@
-//! Mono 16-bit WAV bytes.
-
-/// Encodes mono samples as a 16-bit PCM WAV file. Values outside -1 to 1 are limited,
-/// and values that are not numbers become silence.
 pub fn encode(samples: &[f32], rate: u32) -> Vec<u8> {
     let bytes = (samples.len() * 2) as u32;
     let mut v = Vec::with_capacity(44 + samples.len() * 2);
@@ -9,8 +5,8 @@ pub fn encode(samples: &[f32], rate: u32) -> Vec<u8> {
     v.extend((36 + bytes).to_le_bytes());
     v.extend(b"WAVEfmt ");
     v.extend(16u32.to_le_bytes());
-    v.extend(1u16.to_le_bytes()); // PCM
-    v.extend(1u16.to_le_bytes()); // one channel
+    v.extend(1u16.to_le_bytes());
+    v.extend(1u16.to_le_bytes());
     v.extend(rate.to_le_bytes());
     v.extend(rate.saturating_mul(2).to_le_bytes());
     v.extend(2u16.to_le_bytes());
@@ -24,8 +20,6 @@ pub fn encode(samples: &[f32], rate: u32) -> Vec<u8> {
     v
 }
 
-/// Reads 16-bit PCM WAV bytes. Returns the samples and the rate. Several channels are
-/// averaged into one. Other formats give an error message.
 pub fn decode(bytes: &[u8]) -> Result<(Vec<f32>, u32), &'static str> {
     if bytes.get(0..4) != Some(b"RIFF") || bytes.get(8..12) != Some(b"WAVE") {
         return Err("not a WAV file");
@@ -47,7 +41,7 @@ pub fn decode(bytes: &[u8]) -> Result<(Vec<f32>, u32), &'static str> {
             form = Some((usize::from(ch), rate));
         } else if id == b"data" {
             let (ch, rate) = form.ok_or("the data comes before the format")?;
-            // A file that was cut off still gives the samples it has.
+
             let end = body.saturating_add(len as usize).min(bytes.len());
             let data = &bytes[body..end];
             let out = data
@@ -56,7 +50,7 @@ pub fn decode(bytes: &[u8]) -> Result<(Vec<f32>, u32), &'static str> {
                 .collect();
             return Ok((out, rate));
         }
-        // Chunks start on even offsets.
+
         let Some(next) = body.checked_add(len as usize).and_then(|n| n.checked_add(len as usize & 1)) else {
             break;
         };
@@ -93,7 +87,6 @@ mod tests {
         assert!(decode(b"RIFF....WAVE").is_err());
         let good = encode(&[0.1; 10], 8000);
         for n in 0..good.len() {
-            // Must never panic, whatever the length.
             let _ = decode(&good[..n]);
         }
         let mut huge = good.clone();

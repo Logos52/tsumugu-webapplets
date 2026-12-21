@@ -1,10 +1,7 @@
-//! Listen and pick: hear a word and find it among four that sound alike.
-
 use ts_kit::prelude::*;
 
 const ROUND: usize = 10;
 
-/// What the four options show.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Show {
@@ -13,7 +10,6 @@ pub enum Show {
     Meanings,
 }
 
-/// The question on the screen.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Item {
     pub options: Vec<Choice>,
@@ -21,7 +17,6 @@ pub struct Item {
     pub chosen: Option<usize>,
 }
 
-/// One option. It is kept whole, because a wrong answer can come from the dictionary.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Choice {
     pub w: String,
@@ -52,7 +47,7 @@ pub struct App {
     pub run: Run,
     pub item: Item,
     pub speaker: Speaker,
-    /// Which of the two words sounds while the learner compares them.
+
     comparing: bool,
 }
 
@@ -77,7 +72,7 @@ impl App {
         self.comparing = false;
         self.speaker.play(cx, Play::one(clip).rate(rate), Msg::Sound);
     }
-    /// Sets up the question for the word the round has reached, and plays it.
+
     fn ask(&mut self, cx: &mut Cx<Msg>) {
         let env = cx.env.clone();
         let Some(w) = env.words.iter().find(|w| w.id == self.run.id()) else { return };
@@ -88,7 +83,7 @@ impl App {
         self.speaker.reset();
         self.say(cx, 1.0);
     }
-    /// A different tone, or a different syllable?
+
     fn error(&self, i: usize) -> ErrorType {
         let (a, b) = (self.item.options[self.item.answer].syl(), self.item.options[i].syl());
         let same = a.len() == b.len() && a.iter().zip(&b).all(|(x, y)| x.base == y.base);
@@ -221,7 +216,7 @@ impl App {
             list = match (self.show, told) {
                 (Show::Characters, false) => list.word(&c.w, &[], Ruby::None),
                 (Show::Meanings, false) => list.words(c.en.clone()),
-                // Now the learner sees what every option sounds like and means.
+
                 (_, true) => list.add(
                     format!("{}, {}", c.w, c.en),
                     span().class("col").kid(zh::chars(&c.w, &c.syl(), vx.ruby).zh()).kid(small(c.en.clone())),

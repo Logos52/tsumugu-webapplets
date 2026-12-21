@@ -1,23 +1,17 @@
-//! Playing and recording.
-
 use ts_audio::contour::Segment;
 use ts_core::prelude::*;
 
-/// A play button that knows whether it is playing and how often it was pressed. The applet
-/// keeps it, plays with [`Speaker::play`], and passes every [`Sound`] message to
-/// [`Speaker::hear`]. Show it only when `Env::clip_word` gives a recording.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Speaker {
     pub on: bool,
-    /// Times played for the item on the screen.
+
     pub plays: u32,
-    /// The clip that is playing, when several are played in a row.
+
     pub clip: usize,
     pub failed: bool,
 }
 
 impl Speaker {
-    /// Start of a new item.
     pub fn reset(&mut self) {
         *self = Speaker::default();
     }
@@ -32,7 +26,7 @@ impl Speaker {
         self.on = false;
         cx.hush();
     }
-    /// Returns true when the sound has just ended.
+
     pub fn hear(&mut self, s: &Sound) -> bool {
         match s {
             Sound::Started => {}
@@ -49,23 +43,22 @@ impl Speaker {
         }
         false
     }
-    /// How often it was played again.
+
     pub fn replays(&self) -> u32 {
         self.plays.saturating_sub(1)
     }
 
-    /// The large round button. The space bar presses it.
     pub fn button<M>(&self, name: &str, m: M) -> Node<M> {
         self.round(name, m).hotkey(" ").id("speaker")
     }
-    /// The small round button, for a line of text. It has no key and no id.
+
     pub fn small<M>(&self, name: &str, m: M) -> Node<M> {
         self.round(name, m).class("small")
     }
     fn round<M>(&self, name: &str, m: M) -> Node<M> {
         button().class("speaker").class_if(self.on, "on").aria(name.to_string()).kid(icon("sound")).on_click(m)
     }
-    /// What to say when the recording could not be played.
+
     pub fn problem<M>(&self) -> Node<M> {
         when(self.failed, || p("The sound could not be played. Press the button to try again.").class("voice"))
     }
@@ -75,7 +68,7 @@ impl Speaker {
 pub enum Rec {
     #[default]
     Off,
-    /// Waiting for the learner to allow the microphone.
+
     Asking,
     On {
         since: f64,
@@ -85,8 +78,6 @@ pub enum Rec {
     Unsupported(String),
 }
 
-/// A record button. The applet keeps it, starts it with [`Recorder::start`] and passes every
-/// [`Mic`] message to [`Recorder::hear`].
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Recorder {
     pub rec: Rec,
@@ -97,7 +88,7 @@ impl Recorder {
     pub fn is_on(&self) -> bool {
         matches!(self.rec, Rec::On { .. })
     }
-    /// The microphone cannot be used.
+
     pub fn is_blocked(&self) -> bool {
         matches!(self.rec, Rec::Denied | Rec::Unsupported(_))
     }
@@ -109,7 +100,7 @@ impl Recorder {
     pub fn stop<M: 'static>(&mut self, cx: &mut Cx<M>) {
         cx.stop_recording();
     }
-    /// Returns the recording when it is finished.
+
     pub fn hear(&mut self, m: Mic, now: f64) -> Option<Recording> {
         match m {
             Mic::Recording => self.rec = Rec::On { since: now, level: 0.0 },
@@ -129,7 +120,6 @@ impl Recorder {
         None
     }
 
-    /// The record button with a loudness meter, or the reason why it cannot record.
     pub fn view<M: Clone + 'static>(&self, start: M, stop: M) -> Node<M> {
         let on = self.is_on();
         let level = if let Rec::On { level, .. } = self.rec { level } else { 0.0 };
@@ -165,17 +155,14 @@ impl Recorder {
     }
 }
 
-/// Speech recognition by the browser. The applet keeps it, starts it with [`Ears::start`] and
-/// passes every [`Heard`] message to [`Ears::hear`]. It is never the only way to answer: some
-/// browsers do not have it, and it needs a network.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Ears {
     pub on: bool,
-    /// What has been understood so far.
+
     pub partial: String,
-    /// Why it cannot be used.
+
     pub problem: Option<&'static str>,
-    /// This browser has no speech recognition.
+
     pub missing: bool,
 }
 
@@ -188,7 +175,7 @@ impl Ears {
     pub fn stop<M: 'static>(&mut self, cx: &mut Cx<M>) {
         cx.stop_listening();
     }
-    /// Returns what the learner said once it is final.
+
     pub fn hear(&mut self, h: Heard) -> Option<String> {
         self.on = matches!(h, Heard::Listening | Heard::Partial(_));
         self.problem = match h {
@@ -212,8 +199,7 @@ impl Ears {
         };
         None
     }
-    /// The button with what was understood so far. The note about the browser's maker stays
-    /// on the screen, because the learner has to know it before speaking.
+
     pub fn view<M: Clone + 'static>(&self, start: M, stop: M) -> Node<M> {
         let on = self.on;
         div()
@@ -237,9 +223,6 @@ impl Ears {
     }
 }
 
-/// Pitch curves on five lines, the model behind and the learner's own in front. Both come
-/// from `ts_audio::contour` on the same axis: x from 0 to 1, y from level 1 to 5. `gaps` are
-/// the stretches of x without voice.
 pub fn pitch<M>(model: &[Segment], learner: Option<(&[Pt], &[[f32; 2]])>, label: impl Into<Str>) -> Node<M> {
     const W: f32 = 640.0;
     const H: f32 = 300.0;

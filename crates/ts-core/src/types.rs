@@ -1,24 +1,20 @@
-//! The JSON shapes an applet exchanges with the page that hosts it.
-
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::collections::BTreeMap;
 pub use ts_packs::{AudioRef, LessonRef};
 
-/// One word of the learner's list.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct VocabItem {
-    /// Stable id.
     pub id: String,
-    /// Traditional form.
+
     pub hanzi: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub zhuyin: Option<String>,
-    /// Pinyin with tone marks.
+
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pinyin: Option<String>,
-    /// Original English gloss.
+
     pub gloss: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pos: Option<String>,
@@ -26,7 +22,7 @@ pub struct VocabItem {
     pub measure_words: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tags: Vec<String>,
-    /// A citation only: book and lesson number.
+
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lesson: Option<LessonRef>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -37,7 +33,7 @@ impl VocabItem {
     pub fn has_tag(&self, tag: &str) -> bool {
         self.tags.iter().any(|t| t == tag)
     }
-    /// 1 to 3, from the `level-n` tag. 1 when there is none.
+
     pub fn level(&self) -> u8 {
         self.tags.iter().find_map(|t| t.strip_prefix("level-")?.parse().ok()).unwrap_or(1)
     }
@@ -57,7 +53,6 @@ pub enum VocabSource {
     AccountJson,
 }
 
-/// Reading shown beside characters.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Ruby {
@@ -68,8 +63,6 @@ pub enum Ruby {
 }
 
 impl Ruby {
-    /// For a reading that is part of the task, which is shown even when the learner has
-    /// hidden the reading aids.
     pub fn always(self) -> Ruby {
         if self == Ruby::None { Ruby::Zhuyin } else { self }
     }
@@ -84,7 +77,6 @@ pub enum Theme {
     Dark,
 }
 
-/// A pack given by the host: an address, or the JSON itself.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum PackRef {
@@ -92,7 +84,6 @@ pub enum PackRef {
     Inline(Value),
 }
 
-/// What the host page passes in. Every field may be left out.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Config {
@@ -102,11 +93,11 @@ pub struct Config {
     pub locale: String,
     pub ruby: Option<Ruby>,
     pub theme: Option<Theme>,
-    /// Settings of one applet. Each applet documents its own.
+
     pub options: Map<String, Value>,
-    /// Fixes the order of random choices. Used by tests.
+
     pub seed: Option<u64>,
-    /// Records frame times and response times for the performance checks.
+
     pub probe: bool,
 }
 
@@ -127,7 +118,6 @@ impl Default for Config {
 }
 
 impl Config {
-    /// Reads the host's JSON. An empty string means "use the defaults".
     pub fn parse(json: &str) -> Result<Config, Fault> {
         if json.trim().is_empty() {
             return Ok(Config::default());
@@ -170,7 +160,6 @@ impl Config {
         Ok(())
     }
 
-    /// Reads one applet setting.
     pub fn option<T: serde::de::DeserializeOwned>(&self, name: &str) -> Option<T> {
         self.options.get(name).and_then(|v| serde_json::from_value(v.clone()).ok())
     }
@@ -212,14 +201,13 @@ pub enum Confidence {
     Unsure,
 }
 
-/// One scored action of the learner, as sent to the host in `applet:result`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppletResult {
     pub applet: String,
     pub learner_id: String,
     pub item_id: String,
-    /// ISO time.
+
     pub at: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub correct: Option<bool>,
@@ -236,11 +224,10 @@ pub struct AppletResult {
 }
 
 impl AppletResult {
-    /// A text field of `detail`, such as `skill` or `word`.
     pub fn note(&self, key: &str) -> Option<&str> {
         self.detail.as_ref()?.get(key)?.as_str()
     }
-    /// What kind of knowledge the action showed.
+
     pub fn skill(&self) -> Option<Skill> {
         serde_json::from_value(Value::String(self.note("skill")?.to_string())).ok()
     }
@@ -256,7 +243,6 @@ pub enum ErrorCode {
     NetworkNeeded,
 }
 
-/// Why an applet cannot go on. Shown to the learner and sent in `applet:error`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Fault {
     pub code: ErrorCode,
@@ -272,35 +258,32 @@ impl Fault {
     }
 }
 
-/// The kind of knowledge a scored action shows. Other applets read it from the
-/// shared log, for example to move a word up the mastery ladder.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Skill {
-    /// Picked the right answer among several.
     Recognise,
-    /// Gave the answer from memory.
+
     Recall,
-    /// Used the word in a sentence of one's own.
+
     Produce,
-    /// Heard or said the right tone.
+
     Tone,
-    /// Understood by ear.
+
     Listen,
-    /// Traced a character over a model.
+
     Trace,
-    /// Copied a character beside a model.
+
     Copy,
-    /// Wrote a character from memory.
+
     Write,
-    /// Knows parts of characters.
+
     Component,
     Grammar,
     Read,
     Speak,
-    /// Typed with zhuyin or pinyin.
+
     Type,
-    /// Planning and looking back.
+
     Plan,
 }
 

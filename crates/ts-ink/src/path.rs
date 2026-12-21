@@ -1,19 +1,14 @@
-//! SVG path data as polylines, and conversion between glyph coordinates and pixels.
-
 use std::fmt;
 
 use crate::geom::{add, distance, scale, sub};
 use crate::{BOX, Pt, TOP};
 
-/// Most segments used for one curve, so that bad input cannot use unbounded memory.
 const MAX_SEGMENTS: f32 = 256.0;
-/// Largest number accepted. Beyond this the squares used for arcs would not fit in an `f32`.
+
 const MAX_NUMBER: f32 = 1e9;
 
-/// Where and why path data could not be read.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PathError {
-    /// Byte position in the path data.
     pub at: usize,
     pub reason: &'static str,
 }
@@ -26,8 +21,6 @@ impl fmt::Display for PathError {
 
 impl std::error::Error for PathError {}
 
-/// Reads path data into one polyline per subpath. Curves are split so that they stay within
-/// `tolerance` of the true curve. A subpath closed with `Z` ends at its start point.
 pub fn parse(d: &str, tolerance: f32) -> Result<Vec<Vec<Pt>>, PathError> {
     let (lines, error) = read(d, tolerance);
     match error {
@@ -36,13 +29,10 @@ pub fn parse(d: &str, tolerance: f32) -> Result<Vec<Vec<Pt>>, PathError> {
     }
 }
 
-/// Like [`parse`], but when the data has an error it returns everything before the error,
-/// which is what the SVG specification asks of a renderer.
 pub fn flatten(d: &str, tolerance: f32) -> Vec<Vec<Pt>> {
     read(d, tolerance).0
 }
 
-/// Path data for a polyline, with at most two decimals.
 pub fn to_svg(points: &[Pt], closed: bool) -> String {
     let mut out = String::with_capacity(points.len() * 12);
     for (i, p) in points.iter().enumerate() {
@@ -57,7 +47,6 @@ pub fn to_svg(points: &[Pt], closed: bool) -> String {
     out
 }
 
-/// A number with at most two decimals and no trailing zeros. `-0` becomes `0`.
 pub(crate) fn number(v: f32) -> String {
     let r = (v * 100.0).round() / 100.0;
     if r == 0.0 { "0".to_string() } else { format!("{r}") }
@@ -124,7 +113,6 @@ impl Reader<'_> {
             .ok_or(PathError { at: from, reason: "the number is out of range" })
     }
 
-    /// Arc flags are one character and may touch the next number, as in `a1 1 0 01 5 5`.
     fn flag(&mut self) -> Result<bool, PathError> {
         let value = match self.peek() {
             Some(b'0') => false,
@@ -173,8 +161,6 @@ impl Pen {
         self.line_to(end);
     }
 
-    /// The distance between a curve and `n` equal steps along it is at most an eighth of
-    /// the largest second derivative divided by n squared.
     fn quad(&mut self, c: Pt, end: Pt) {
         let a = self.at;
         let bend = second(a, c, end) / 4.0;
@@ -193,7 +179,6 @@ impl Pen {
         });
     }
 
-    /// Follows the conversion from end points to a centre in the SVG specification (F.6.5).
     fn arc(&mut self, radii: Pt, turn: f32, large: bool, sweep: bool, end: Pt) {
         let a = self.at;
         let (mut rx, mut ry) = (radii[0].abs(), radii[1].abs());
@@ -252,7 +237,6 @@ fn read(d: &str, tolerance: f32) -> (Vec<Vec<Pt>>, Option<PathError>) {
 }
 
 fn run(r: &mut Reader<'_>, pen: &mut Pen) -> Result<(), PathError> {
-    // The last control point, kept only when the last command was a curve of the same family.
     let mut last_cubic: Option<Pt> = None;
     let mut last_quad: Option<Pt> = None;
     let mut first = true;
@@ -286,7 +270,7 @@ fn run(r: &mut Reader<'_>, pen: &mut Pen) -> Result<(), PathError> {
                     pen.finish();
                     pen.start = p;
                     pen.at = p;
-                    // Further pairs after a move are lines.
+
                     command = b'L';
                 }
                 b'L' => {
@@ -350,8 +334,6 @@ fn mirror(control: Option<Pt>, at: Pt) -> Pt {
     control.map_or(at, |c| sub(scale(at, 2.0), c))
 }
 
-/// A square canvas showing the glyph square. `size` is the width of the canvas in pixels and
-/// `pad` is the empty space on each side.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct View {
     pub size: f32,
@@ -359,31 +341,25 @@ pub struct View {
 }
 
 impl View {
-    /// Pixels per glyph unit.
     pub fn scale(&self) -> f32 {
-        // A padding larger than the canvas would give a negative scale and mirror the glyph.
         ((self.size - 2.0 * self.pad) / BOX).max(1e-6)
     }
 
-    /// Glyph coordinates to canvas pixels, where y points down.
     pub fn glyph_to_px(&self, p: Pt) -> Pt {
         let s = self.scale();
         [self.pad + p[0] * s, self.pad + (TOP - p[1]) * s]
     }
 
-    /// Canvas pixels to glyph coordinates.
     pub fn px_to_glyph(&self, p: Pt) -> Pt {
         let s = self.scale();
         [(p[0] - self.pad) / s, TOP - (p[1] - self.pad) / s]
     }
 }
 
-/// Every point from glyph coordinates to pixels.
 pub fn to_screen(points: &[Pt], view: &View) -> Vec<Pt> {
     points.iter().map(|p| view.glyph_to_px(*p)).collect()
 }
 
-/// Every point from pixels to glyph coordinates.
 pub fn to_glyph(points: &[Pt], view: &View) -> Vec<Pt> {
     points.iter().map(|p| view.px_to_glyph(*p)).collect()
 }
@@ -426,12 +402,12 @@ mod tests {
         assert!(q.iter().any(|p| near(*p, [50.0, 50.0])) || near_line(&q, [50.0, 50.0]));
         let c = one("M0 0C0 100 100 100 100 0");
         assert!(near_line(&c, [50.0, 75.0]));
-        // S and T mirror the last control point.
+
         let s = one("M0 0C0 100 100 100 100 0S200-100 200 0");
         assert!(near_line(&s, [150.0, -75.0]));
         let t = one("M0 0q50 100 100 0t100 0");
         assert!(near_line(&t, [150.0, -50.0]));
-        // Without a curve before it, T uses the current point and is a straight line.
+
         let flat = one("M0 0L100 0T200 0");
         assert!(flat.iter().all(|p| p[1] == 0.0));
     }
@@ -448,11 +424,11 @@ mod tests {
             assert!(near_line(&a, [50.0, -50.0]), "{d}");
         }
         assert!(near_line(&one("M0 0A50 50 0 0 0 100 0"), [50.0, 50.0]));
-        // Three quarters of a circle.
+
         let big = one("M50 0A50 50 0 1 1 0-50");
         let b = bbox(&big).expect("points");
         assert!((b.width() - 100.0).abs() < 0.5 && (b.height() - 100.0).abs() < 0.5);
-        // Radii that are too small grow to fit.
+
         assert!(near_line(&one("M0 0A1 1 0 0 1 100 0"), [50.0, -50.0]));
     }
 

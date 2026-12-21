@@ -1,6 +1,3 @@
-//! `cargo xtask look`: pictures of an applet. It replays the steps that the tests recorded in
-//! Chrome and takes a picture of every state the applet reaches, then puts them on one sheet.
-
 use crate::browser::{Browser, serve};
 use crate::build;
 use serde_json::{Value, json};
@@ -17,7 +14,6 @@ const HELP: &str = "usage: cargo xtask look <applet> [--steps=play] [--size=390x
   --all          a picture after every step, not only when the state changes
   --no-build     use what is in dist/";
 
-/// Finds the element that a recorded path leads to. Text and empty nodes count too.
 const FIND: &str = "const root=document.querySelector('[standalone]').shadowRoot;const at=p=>p.reduce((n,i)=>n&&n.childNodes[i],root.querySelector('.ts').firstChild);";
 
 pub fn look(root: &Path, args: &[String]) -> Result<(), String> {
@@ -71,10 +67,7 @@ pub fn look(root: &Path, args: &[String]) -> Result<(), String> {
 
 type Replayed = (Vec<String>, Vec<String>);
 
-/// Opens an applet's page with the configuration of its recording and with nothing kept from
-/// before. Returns the id of the script that sets the configuration.
 pub fn begin(b: &mut Browser, url: &str, plan: &Value) -> Result<Value, String> {
-    // The configuration has to be there before the element starts.
     let early = format!(
         "window.__cfg={};new MutationObserver(()=>{{const e=document.querySelector('[standalone]');if(e&&!e.__c){{e.__c=1;e.config=window.__cfg}}}}).observe(document,{{childList:true,subtree:true}});",
         plan["config"]
@@ -95,12 +88,10 @@ pub fn begin(b: &mut Browser, url: &str, plan: &Value) -> Result<Value, String> 
     Ok(id)
 }
 
-/// The state the applet shows.
 pub fn state(b: &mut Browser) -> Result<String, String> {
     Ok(b.eval("document.querySelector('[standalone]').getAttribute('data-state')||''")?.as_str().unwrap_or_default().to_string())
 }
 
-/// Waits until the applet has the state a step ends with. Returns the state it has.
 pub fn settle(b: &mut Browser, want: &str) -> Result<String, String> {
     let mut now = state(b)?;
     for _ in 0..80 {
@@ -140,7 +131,7 @@ fn replay(b: &mut Browser, url: &str, plan: &Value, out: &Path, all: bool) -> Re
             faults.push(format!("{what}: {e}"));
             break;
         }
-        // The applet may need a moment, for example for a sound that ends.
+
         let want = s["state"].as_str().unwrap_or_default();
         let now = settle(b, want)?;
         let fresh = !seen.contains(&now);
@@ -204,7 +195,7 @@ pub fn act(b: &mut Browser, s: &Value) -> Result<(), String> {
             let [x, y, w, h] = rect(b, &s["path"])?;
             let [zx, zy, zw, zh] = rect(b, &s["to"])?;
             let from = (x + w / 2.0, y + h / 2.0);
-            // Before the tile that has this position in the zone, or after the last one.
+
             let spot = b.eval(&format!(
                 "(()=>{{{FIND}const me=at({}),z=at({});const k=[...z.querySelectorAll('[data-drag]')].filter(e=>e!==me&&e.offsetWidth);const i={};\
                  if(!k.length)return null;const r=(k[i]||k[k.length-1]).getBoundingClientRect();return k[i]?[r.x+3,r.y+r.height/2,r.x+r.width/2,r.y+3]:[r.right+6,r.y+r.height/2,r.x+r.width/2,r.bottom+3]}})()",
@@ -240,7 +231,7 @@ pub fn act(b: &mut Browser, s: &Value) -> Result<(), String> {
             }
             b.mouse("mouseReleased", z.0, z.1)
         }
-        // Another applet on the same device logs a result.
+
         "other" => b
             .eval(&format!(
                 "(()=>{{const r={},k='tsumugu:'+r.learnerId+':shared-log-';const all=Object.keys(localStorage).filter(x=>x.startsWith(k)).sort();\

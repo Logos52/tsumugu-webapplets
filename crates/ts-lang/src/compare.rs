@@ -1,37 +1,26 @@
-//! Comparing what a learner typed with what was wanted.
-
 use crate::near_words::NEAR_WORDS;
 use crate::syllable::Syl;
 
-/// One step of the comparison of two readings.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum SylDiff {
     Same(Syl),
-    /// The right syllable with another tone.
-    Tone {
-        want: Syl,
-        got: Syl,
-    },
-    /// Another syllable, whatever its tone.
-    Syllable {
-        want: Syl,
-        got: Syl,
-    },
+
+    Tone { want: Syl, got: Syl },
+
+    Syllable { want: Syl, got: Syl },
     Missing(Syl),
     Extra(Syl),
 }
 
-/// The result of a whole answer.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Verdict {
     Correct,
-    /// Every syllable is right and at least one tone is wrong.
+
     ToneOnly,
-    /// A syllable is wrong, missing or extra.
+
     SyllableWrong,
 }
 
-/// One step of the comparison of two lists.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Edit<T> {
     Same(T),
@@ -40,11 +29,9 @@ pub enum Edit<T> {
     Extra(T),
 }
 
-/// Aligns two lists at the lowest total cost. `sub` gives the cost of putting two items side
-/// by side and `gap` the cost of leaving one out. The result holds pairs of indexes.
 fn align<T>(want: &[T], got: &[T], gap: usize, sub: impl Fn(&T, &T) -> usize) -> Vec<(Option<usize>, Option<usize>)> {
     let (n, m) = (want.len(), got.len());
-    // cost[i][j] is the cost of aligning want[i..] with got[j..].
+
     let mut cost = vec![vec![0; m + 1]; n + 1];
     for i in (0..=n).rev() {
         for j in (0..=m).rev() {
@@ -73,9 +60,6 @@ fn align<T>(want: &[T], got: &[T], gap: usize, sub: impl Fn(&T, &T) -> usize) ->
     out
 }
 
-/// Compares two readings syllable by syllable, in the best alignment. A wrong tone costs less
-/// than a wrong syllable, and a syllable that shares its initial or final with the wanted one
-/// costs less than an unrelated one. The suffix ㄦ counts as the same in either spelling.
 pub fn compare(want: &[Syl], got: &[Syl]) -> Vec<SylDiff> {
     let cost = |w: &Syl, g: &Syl| {
         if w.same_sound(g) {
@@ -103,7 +87,6 @@ pub fn compare(want: &[Syl], got: &[Syl]) -> Vec<SylDiff> {
         .collect()
 }
 
-/// Sums up a comparison.
 pub fn verdict(d: &[SylDiff]) -> Verdict {
     if d.iter().all(|x| matches!(x, SylDiff::Same(_))) {
         Verdict::Correct
@@ -115,8 +98,6 @@ pub fn verdict(d: &[SylDiff]) -> Verdict {
 }
 
 fn diff<T: Clone + PartialEq>(want: &[T], got: &[T]) -> Vec<Edit<T>> {
-    // Two gaps cost more than one wrong item and less than two, so a word that moved is
-    // shown as extra in one place and missing in the other, with the rest unchanged.
     align(want, got, 2, |w, g| if w == g { 0 } else { 3 })
         .into_iter()
         .filter_map(|(i, j)| {
@@ -131,29 +112,17 @@ fn diff<T: Clone + PartialEq>(want: &[T], got: &[T]) -> Vec<Edit<T>> {
         .collect()
 }
 
-/// Compares two texts character by character. Remove punctuation first when it should not
-/// count.
 pub fn diff_chars(want: &str, got: &str) -> Vec<Edit<char>> {
     diff(&want.chars().collect::<Vec<_>>(), &got.chars().collect::<Vec<_>>())
 }
 
-/// Compares two lists of words.
 pub fn diff_words(want: &[String], got: &[String]) -> Vec<Edit<String>> {
     diff(want, got)
 }
 
-// ---------------------------------------------------------------- English glosses
-
-/// Checks a typed English meaning against a gloss such as "to buy; purchase (formal)".
-///
-/// The gloss may hold several meanings, split by ";", "," or "/"; one is enough. Several
-/// meanings may be typed, and then each must be in the gloss. Capitals, punctuation, articles,
-/// a leading "to", plurals, British or American spelling and text in brackets do not matter.
-/// One typing error is forgiven in a word of five to seven letters and two in a longer word,
-/// unless the first letter is wrong or the typed word is another English word.
 pub fn gloss_match(typed: &str, gloss: &str) -> bool {
     let mut accepted = meanings(&outside_brackets(gloss));
-    // "you (plural)" may be answered with the bracketed words typed out.
+
     accepted.extend(meanings(&brackets_opened(gloss)));
     let mut answers = meanings(&outside_brackets(typed));
     if answers.is_empty() {
@@ -170,7 +139,6 @@ fn is_close(c: char) -> bool {
     matches!(c, ')' | ']' | '）' | '】')
 }
 
-/// The text without its brackets and what is in them.
 fn outside_brackets(s: &str) -> String {
     let mut depth = 0usize;
     let mut out = String::with_capacity(s.len());
@@ -187,8 +155,6 @@ fn outside_brackets(s: &str) -> String {
     out
 }
 
-/// The text with the brackets removed and their content kept. A separator inside brackets
-/// does not start a new meaning.
 fn brackets_opened(s: &str) -> String {
     let mut depth = 0usize;
     s.chars()
@@ -212,7 +178,6 @@ fn is_separator(c: char) -> bool {
     matches!(c, ';' | ',' | '/' | '；' | '，' | '、' | '／')
 }
 
-/// Splits a gloss into meanings and each meaning into plain lower-case words.
 fn meanings(s: &str) -> Vec<Vec<String>> {
     s.split(is_separator).map(words).filter(|w| !w.is_empty()).collect()
 }
@@ -230,14 +195,14 @@ fn words(s: &str) -> Vec<String> {
         kept.remove(0);
     }
     kept.retain(|w| !matches!(*w, "a" | "an" | "the"));
-    // A gloss may be nothing but an article, as for a word that means "the".
+
     let kept = if kept.is_empty() { all } else { kept };
     kept.into_iter().map(str::to_string).collect()
 }
 
 fn same_meaning(typed: &[String], want: &[String]) -> bool {
     let words_match = typed.len() == want.len() && typed.iter().zip(want).all(|(t, w)| same_word(t, w));
-    // "ice cream", "ice-cream" and "icecream" are one answer.
+
     words_match || (typed.len() != want.len() && typed.concat() == want.concat())
 }
 
@@ -263,13 +228,9 @@ const IRREGULAR_PLURALS: [(&str, &str); 14] = [
     ("loaf", "loaves"),
 ];
 
-/// Words whose form with -s or -es means something else.
 const NOT_PLURAL: [&str; 14] =
     ["new", "good", "mean", "custom", "glass", "her", "our", "your", "their", "cloth", "art", "manner", "beside", "sometime"];
 
-/// British spellings and the American ones. Both are in the list of known words, so neither
-/// would pass as a typing error for the other. An entry of five letters or more also counts
-/// inside a longer word (kilometre, neighbours).
 const SPELLINGS: [(&str, &str); 37] = [
     ("colour", "color"),
     ("favour", "favor"),
@@ -310,7 +271,6 @@ const SPELLINGS: [(&str, &str); 37] = [
     ("moustache", "mustache"),
 ];
 
-/// The American spelling of a word that has two.
 fn american(word: &str) -> String {
     SPELLINGS
         .iter()
@@ -321,7 +281,6 @@ fn american(word: &str) -> String {
         .unwrap_or_else(|| word.to_string())
 }
 
-/// True for pairs such as good and goods, which look like a plural and are two words.
 fn false_plural(long: &str, word: &str) -> bool {
     NOT_PLURAL.contains(&word) && matches!(long.strip_prefix(word), Some("s" | "es"))
 }
@@ -354,8 +313,7 @@ fn is_typo_of(typed: &str, want: &str) -> bool {
         5..=7 => 1,
         _ => 2,
     };
-    // A wrong first letter is rare as a typing error and common between different words
-    // (light, night, right).
+
     t.first() == w.first()
         && t.iter().all(|c| c.is_alphabetic())
         && t.len().abs_diff(w.len()) <= allowed
@@ -367,21 +325,17 @@ fn is_typo_of(typed: &str, want: &str) -> bool {
         && !is_known(typed)
 }
 
-/// True when the word, or the word without a final -s, is in the list of English words.
 fn is_known(word: &str) -> bool {
     let singular = word.strip_suffix('s').unwrap_or(word);
     NEAR_WORDS.split(' ').any(|known| known == word || known == singular)
 }
 
-/// True when `long` is `word` with an ending that makes another word of it, such as baked,
-/// baker, taken or cloudy. A doubled last letter is a typing error instead.
 fn adds_ending(long: &str, word: &str) -> bool {
     let ending = long.strip_prefix(word).unwrap_or_default();
     let doubled = ending.len() == 1 && word.ends_with(ending);
     ["d", "r", "n", "y", "ed", "er", "ly", "st"].contains(&ending) && !doubled
 }
 
-/// Number of letters to insert, delete, replace or swap with a neighbour.
 fn distance(a: &[char], b: &[char]) -> usize {
     let mut d = vec![vec![0usize; b.len() + 1]; a.len() + 1];
     for i in 0..=a.len() {
@@ -424,7 +378,6 @@ mod tests {
 
     #[test]
     fn wrong_tone_and_wrong_syllable() {
-        // 買 and 賣 differ in tone only.
         let d = compare(&s("mǎi"), &s("mài"));
         assert_eq!(d, [SylDiff::Tone { want: one("mǎi"), got: one("mài") }]);
         assert_eq!(verdict(&d), Verdict::ToneOnly);
@@ -440,7 +393,7 @@ mod tests {
         assert_eq!(verdict(&d), Verdict::SyllableWrong);
         let d = compare(&s("xuéxiào"), &s("xué xí xiào"));
         assert_eq!(d[1], SylDiff::Extra(one("xí")));
-        // The tone difference is found beside the gap: 圖書館 typed without 書.
+
         let d = compare(&s("túshūguǎn"), &s("túguān"));
         assert_eq!(d[1], SylDiff::Missing(one("shū")));
         assert_eq!(d[2], SylDiff::Tone { want: one("guǎn"), got: one("guān") });
@@ -532,7 +485,6 @@ mod tests {
             ("buy, sell", "to buy"),
             ("teh", "tea"),
             ("chicken", "kitchen"),
-            // Everyday words that differ in one or two letters.
             ("tuesday", "thursday"),
             ("auction", "action"),
             ("basic", "basin"),

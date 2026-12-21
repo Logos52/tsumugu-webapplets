@@ -1,16 +1,12 @@
-//! Two columns whose items are joined with lines: press one item on each side, or drag an
-//! item onto its partner.
-
 use ts_core::prelude::*;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Columns {
-    /// Order shown on the left and on the right, as item numbers.
     pub left: Vec<usize>,
     pub right: Vec<usize>,
-    /// Pairs the learner made: left item, right item.
+
     pub pairs: Vec<(usize, usize)>,
-    /// The item pressed first: true for the left side.
+
     pub held: Option<(bool, usize)>,
 }
 
@@ -20,7 +16,6 @@ pub enum ColumnsMsg {
     Join(usize, usize),
 }
 
-/// How one item looks. `mark` is set after checking.
 pub struct Side<M> {
     pub name: Str,
     pub node: Node<M>,
@@ -37,7 +32,7 @@ impl Columns {
     pub fn partner(&self, left: bool, i: usize) -> Option<usize> {
         self.pairs.iter().find(|(a, b)| if left { *a == i } else { *b == i }).map(|(a, b)| if left { *b } else { *a })
     }
-    /// Returns the pair that was joined, if one was.
+
     pub fn update<M: 'static>(&mut self, m: ColumnsMsg, cx: &mut Cx<M>) -> Option<(usize, usize)> {
         let (a, b) = match m {
             ColumnsMsg::Join(a, b) => (a, b),

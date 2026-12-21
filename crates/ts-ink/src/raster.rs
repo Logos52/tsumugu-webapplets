@@ -1,17 +1,10 @@
-//! Bitmaps for comparing written ink with a model. Only addition, multiplication, division and
-//! square roots are used, so the same input gives the same score on every machine.
-
 use ts_packs::StrokeData;
 
 use crate::Pt;
 use crate::path::{View, flatten, to_screen};
 
-/// How far ink may be from the model and still count, as a share of the width of the bitmap.
-/// It is about a third of the width of a printed stroke.
 pub const TOLERANCE: f32 = 0.03;
 
-/// A square bitmap of `n` by `n` pixels. Pixel `(0, 0)` is at the top left, and the centre of
-/// pixel `(x, y)` is the point `[x + 0.5, y + 0.5]`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Mask {
     n: usize,
@@ -20,47 +13,40 @@ pub struct Mask {
 }
 
 impl Mask {
-    /// An empty bitmap.
     pub fn new(n: usize) -> Self {
         let row_words = n.div_ceil(64);
         Mask { n, row_words, words: vec![0; row_words * n] }
     }
 
-    /// The filled outlines of a whole character in a bitmap with `pad` empty pixels on each side.
     pub fn from_strokes(data: &StrokeData, n: usize, pad: f32) -> Self {
         let view = View { size: n as f32, pad };
         let mut mask = Mask::new(n);
         for stroke in &data.strokes {
             let outline: Vec<Vec<Pt>> = flatten(stroke, 0.25 / view.scale()).iter().map(|line| to_screen(line, &view)).collect();
-            // One stroke at a time: overlapping strokes must add ink, whatever their direction.
+
             mask.fill_path(&outline);
         }
         mask
     }
 
-    /// Width and height in pixels.
     pub fn size(&self) -> usize {
         self.n
     }
 
-    /// Whether a pixel is set. False outside the bitmap.
     pub fn get(&self, x: usize, y: usize) -> bool {
         x < self.n && y < self.n && self.words[y * self.row_words + x / 64] >> (x % 64) & 1 == 1
     }
 
-    /// Sets a pixel. Does nothing outside the bitmap.
     pub fn set(&mut self, x: usize, y: usize) {
         if x < self.n && y < self.n {
             self.words[y * self.row_words + x / 64] |= 1 << (x % 64);
         }
     }
 
-    /// Number of set pixels.
     pub fn count(&self) -> usize {
         self.words.iter().map(|w| w.count_ones() as usize).sum()
     }
 
-    /// Sets the pixels `from..to` of a row.
     fn set_run(&mut self, y: usize, from: usize, to: usize) {
         let to = to.min(self.n);
         let mut x = from;
@@ -73,16 +59,12 @@ impl Mask {
         }
     }
 
-    /// Sets every pixel of a row whose centre is between two x positions.
     fn set_span(&mut self, y: usize, from: f32, to: f32) {
-        // Conversion from f32 to usize stops at 0 for negative numbers.
         let first = (from - 0.5).ceil() as usize;
         let end = (to - 0.5).floor() + 1.0;
         self.set_run(y, first, end as usize);
     }
 
-    /// Fills closed outlines, taken together, by the non-zero rule. A pixel is set when its
-    /// centre is inside. Outlines with points that are not finite are skipped.
     pub fn fill_path(&mut self, outline: &[Vec<Pt>]) {
         let mut edges: Vec<(Pt, Pt, i32)> = Vec::new();
         for line in outline {
@@ -123,8 +105,6 @@ impl Mask {
         }
     }
 
-    /// Draws a line with round ends and joins. One point draws a disc. A pixel is set when its
-    /// centre is within half of `width` of the line.
     pub fn stroke_line(&mut self, points: &[Pt], width: f32) {
         let r = width / 2.0;
         if points.is_empty() || !r.is_finite() || r <= 0.0 {
@@ -151,7 +131,6 @@ impl Mask {
         }
     }
 
-    /// The bitmap with every set pixel grown to a disc of the given radius in pixels.
     pub fn dilate(&self, radius: f32) -> Mask {
         let mut out = self.clone();
         if !radius.is_finite() || radius < 1.0 {
@@ -184,13 +163,11 @@ impl Mask {
         out
     }
 
-    /// Number of pixels set in both bitmaps, which must have the same size.
     fn common(&self, other: &Mask) -> usize {
         let pairs = self.words.iter().zip(&other.words);
         pairs.map(|(a, b)| (a & b).count_ones() as usize).sum()
     }
 
-    /// The bitmap at another size, taking the nearest pixel.
     fn resized(&self, n: usize) -> Mask {
         let mut out = Mask::new(n);
         for y in 0..n {
@@ -203,7 +180,6 @@ impl Mask {
         out
     }
 
-    /// Left, top, right and bottom edges of the set pixels.
     fn bounds(&self) -> Option<[f32; 4]> {
         let mut b: Option<[usize; 4]> = None;
         for y in 0..self.n {
@@ -218,34 +194,19 @@ impl Mask {
     }
 }
 
-/// How well ink agrees with a model. The shares are from 0 to 1.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Overlap {
-    /// Pixels in both, divided by pixels in either, without any tolerance.
     pub iou: f32,
-    /// Share of the model that has ink on it or within the tolerance.
+
     pub covered: f32,
-    /// Share of the ink that is on the model or within the tolerance.
+
     pub inside: f32,
-    /// Similarity of the two bounding boxes in centre, width and height.
+
     pub proportion: f32,
-    /// 0 to 100. See [`overlap`].
+
     pub score: u8,
 }
 
-/// Compares ink with a model.
-///
-/// The model is grown by [`TOLERANCE`] times the bitmap width before `inside` is measured, and
-/// the ink is grown by the same amount before `covered` is measured.
-///
-/// `proportion` is the product of three numbers: the smaller width divided by the larger, the
-/// same for height, and 1 minus the distance between the box centres divided by half of the
-/// bitmap width.
-///
-/// `score` is `100 * f * (0.7 + 0.3 * proportion)`, rounded, where `f` is the harmonic mean of
-/// `covered` and `inside`. A page filled with ink covers the model but has a low `inside`, so
-/// it scores low. When either bitmap is empty everything is 0. Ink of another size is scaled
-/// to the size of the model first.
 pub fn overlap(model: &Mask, ink: &Mask) -> Overlap {
     let scaled;
     let ink = if ink.n == model.n {
@@ -361,14 +322,13 @@ mod tests {
         assert_eq!((same.iou, same.covered, same.inside, same.proportion), (1.0, 1.0, 1.0, 1.0));
         assert_eq!(same.score, 100);
 
-        // Half of the model, exactly.
         let mut half = Mask::new(200);
         half.fill_path(&[vec![[50.0, 50.0], [100.0, 50.0], [100.0, 150.0], [50.0, 150.0]]]);
         let o = overlap(&a, &half);
         assert_eq!((o.iou, o.inside), (0.5, 1.0));
-        // The tolerance of 6 pixels adds 6 of the 100 columns.
+
         assert!((o.covered - 0.56).abs() < 0.001);
-        // Same height, half the width, and the centres are 25 of 100 pixels apart.
+
         assert!((o.proportion - 0.375).abs() < 0.001);
 
         let mut full = Mask::new(200);

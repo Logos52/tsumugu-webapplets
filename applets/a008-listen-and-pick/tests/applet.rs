@@ -4,7 +4,6 @@ use ts_kit::prelude::*;
 
 type Host = TestHost<App>;
 
-/// Answers every question; every third one wrongly.
 fn play(h: &mut Host) {
     h.click("Start");
     for n in 0..h.app().run.ids.len() {
@@ -32,6 +31,23 @@ fn shared() {
 }
 
 #[test]
+fn saved_state_reloads_with_the_same_recorded_list() {
+    let config = recorded(24);
+    let mut h = Host::with(config.clone());
+    play(&mut h);
+    h.engine.save();
+    let own = h.store().own();
+    let file = h.export();
+    h.reload();
+    h.engine.save();
+    assert_eq!(h.store().own(), own);
+    let mut other = Host::with(config);
+    other.import(&file);
+    other.engine.save();
+    assert_eq!(other.store().own(), own);
+}
+
+#[test]
 fn four_options_with_one_right() {
     let mut h = Host::with(recorded(24));
     h.click("Start");
@@ -49,8 +65,6 @@ fn four_options_with_one_right() {
     }
 }
 
-/// For every word of the list: when three other words share its tone or initial, all three
-/// wrong options do.
 #[test]
 fn wrong_options_share_the_tone_or_the_initial() {
     let h = Host::new();

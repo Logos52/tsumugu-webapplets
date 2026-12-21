@@ -1,15 +1,3 @@
-//! `cargo xtask strokes`: builds the stroke, radical and writing packs.
-//!
-//! The outlines come from AnimCJK. Their order is checked against the stroke
-//! sequences of Taiwan's CNS11643 data, stroke by stroke: the shape of each centre
-//! line has to agree with the type CNS gives for that position. A character that
-//! does not agree is left out, unless it is listed in [`REORDER`] or [`MINISTRY`]
-//! with the order that was confirmed for it.
-//!
-//! `packs/writing.json` and the radical names in `packs/radicals.json` are written
-//! by hand. This command fills in their computed fields and refuses to write when a
-//! stroke index, a reading or a component does not match the data.
-
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -17,13 +5,11 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 type Res<T> = Result<T, String>;
-/// A point in stroke coordinates.
+
 pub type Pt = [f64; 2];
 
-/// The day the extracted files were last changed. The Arphic licence asks for it.
 const CHANGED: &str = "2026-12-17";
 
-/// Downloads, with the checksum of the copy the packs were built from.
 const SOURCES: &[(&str, &str, &str)] = &[
     (
         "animcjk-graphicsZhHant.txt",
@@ -52,10 +38,6 @@ const SOURCES: &[(&str, &str, &str)] = &[
     ),
 ];
 
-/// Characters whose outlines are right but whose order in AnimCJK is not the Taiwan
-/// order. The list gives the old stroke numbers, counted from 1, in their new order.
-/// Every new order is the one shown by the Ministry of Education. It also agrees with
-/// the CNS sequence, except for 聯, which is in [`MINISTRY`] too.
 const REORDER: &[(char, &[usize])] = &[
     ('來', &[1, 6, 2, 3, 4, 5, 7, 8]),
     ('儀', &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 14]),
@@ -77,48 +59,36 @@ const REORDER: &[(char, &[usize])] = &[
     ('顧', &[1, 4, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]),
 ];
 
-/// Characters for which the CNS sequence and the order shown by the Ministry of
-/// Education differ. The ministry sets the standard, so its order is kept.
 const MINISTRY: &[char] = &['幣', '聯', '關'];
 
-/// Characters of AnimCJK that are the mainland or Japanese form of a character Taiwan
-/// writes 內, 嘆, 呂 or 啟.
 const NOT_TAIWAN: &[char] = &['内', '叹', '吕', '启'];
 
-/// Characters of the practice set that are parts of other characters and are not
-/// used as words on their own.
 const NOT_WORDS: &str = "川士石父母兒足目耳言們什麼可必末己已巳方今昨明時星期春夏秋冬夕晴青清情森竹虫貝出起語知飲食豆皿衣立休安同力工示戈戶隹糸習房師友朋永現作";
 
-// ---------------------------------------------------------------- geometry
-
-/// Distance between two points.
 fn dist(a: Pt, b: Pt) -> f64 {
     (a[0] - b[0]).hypot(a[1] - b[1])
 }
 
-/// Direction from `a` to `b` in degrees, 0 to the right and 90 upward.
 fn direction(a: Pt, b: Pt) -> f64 {
     (b[1] - a[1]).atan2(b[0] - a[0]).to_degrees()
 }
 
-/// Smallest angle between two directions, 0 to 180.
 fn between(a: f64, b: f64) -> f64 {
     ((a - b + 540.0).rem_euclid(360.0) - 180.0).abs()
 }
 
-/// What the centre line of a stroke looks like.
 #[derive(Clone, Copy, Debug)]
 pub struct Shape {
     pub length: f64,
-    /// Direction from start to end, between -200 and 160 degrees.
+
     pub angle: f64,
-    /// Direction of the longest straight piece, on the same scale.
+
     pub main: f64,
-    /// Share of the length taken by that piece.
+
     pub main_share: f64,
-    /// Distance from start to end divided by the length.
+
     pub straight: f64,
-    /// Largest change of direction between two pieces.
+
     pub turn: f64,
 }
 
@@ -126,9 +96,6 @@ fn scale_angle(a: f64) -> f64 {
     if a > 160.0 { a - 360.0 } else { a }
 }
 
-/// Measures a centre line. The brush enters many strokes with one or two short pieces
-/// that slant down to the right; they are ignored, because they say nothing about the
-/// stroke's type.
 pub fn measure(median: &[Pt]) -> Shape {
     let whole: f64 = median.windows(2).map(|w| dist(w[0], w[1])).sum();
     let mut m = median;
@@ -164,14 +131,12 @@ pub fn measure(median: &[Pt]) -> Shape {
     }
 }
 
-/// The stroke types of the CNS sequence, by their code.
 pub const HORIZONTAL: u8 = 1;
 pub const VERTICAL: u8 = 2;
 pub const LEFT_FALLING: u8 = 3;
 pub const DOT: u8 = 4;
 pub const BEND: u8 = 5;
 
-/// The CNS type a shape has when nothing but the shape is known.
 pub fn implied(s: &Shape) -> u8 {
     if s.turn >= 60.0 && s.straight < 0.9 {
         return BEND;
@@ -184,8 +149,6 @@ pub fn implied(s: &Shape) -> u8 {
     }
 }
 
-/// Why a shape may carry a CNS type other than the one its shape implies, or `None`
-/// when it may not.
 pub fn exception(s: &Shape, code: u8) -> Option<&'static str> {
     let a = s.angle;
     let plain = s.straight >= 0.88;
@@ -195,11 +158,11 @@ pub fn exception(s: &Shape, code: u8) -> Option<&'static str> {
         VERTICAL if plain && (-124.0..=-55.0).contains(&a) => Some("slanting vertical"),
         VERTICAL if s.main_share > 0.55 && (-100.0..=-80.0).contains(&s.main) => Some("drawn with a hook that CNS does not count"),
         LEFT_FALLING if s.straight >= 0.8 && (-172.0..=-75.0).contains(&a) => Some("steep, flat or curved left-falling"),
-        // CNS codes the rising stroke of 氵 and 冫 as a dot.
+
         DOT if plain && s.length < 480.0 && (2.0..=78.0).contains(&a) => Some("rising stroke coded as a dot"),
         DOT if plain && s.length < 265.0 && (-128.0..=-62.0).contains(&a) => Some("dot leaning to the left"),
         DOT if plain && s.length < 200.0 && (-142.0..=-62.0).contains(&a) => Some("dot leaning to the left"),
-        // The long right-falling stroke ends almost level.
+
         DOT if s.straight >= 0.85 && (-75.0..=2.0).contains(&a) => Some("long right-falling stroke"),
         BEND if s.straight > 0.94 && (-97.0..=-83.0).contains(&a) => Some("drawn without the hook that CNS counts"),
         BEND if s.turn >= 30.0 => Some("shallow bend"),
@@ -208,12 +171,10 @@ pub fn exception(s: &Shape, code: u8) -> Option<&'static str> {
     }
 }
 
-/// True when the shape can be the stroke type `code`.
 pub fn fits(s: &Shape, code: u8) -> bool {
     implied(s) == code || exception(s, code).is_some()
 }
 
-/// `n + 1` points at equal distances along a line.
 fn resample(m: &[Pt], n: usize) -> Vec<Pt> {
     let Some(last) = m.last().copied() else {
         return Vec::new();
@@ -237,12 +198,10 @@ fn resample(m: &[Pt], n: usize) -> Vec<Pt> {
     out
 }
 
-/// Mean distance between two lines, compared point by point.
 fn gap(a: &[Pt], b: &[Pt]) -> f64 {
     a.iter().zip(b).map(|(p, q)| dist(*p, *q)).sum::<f64>() / a.len().max(1) as f64
 }
 
-/// Lines moved and scaled so that together they fill a square of side 1.
 fn normal(lines: &[Vec<Pt>]) -> Vec<Vec<Pt>> {
     let all = || lines.iter().flatten();
     let low = |k: usize| all().map(|p| p[k]).fold(f64::INFINITY, f64::min);
@@ -252,8 +211,6 @@ fn normal(lines: &[Vec<Pt>]) -> Vec<Vec<Pt>> {
     lines.iter().map(|l| resample(&l.iter().map(|p| [(p[0] - x) / w, (p[1] - y) / h]).collect::<Vec<_>>(), 8)).collect()
 }
 
-/// For every stroke of `a`, the index of the stroke of `b` that lies nearest to it,
-/// each used once. `None` when the two do not have the same number of strokes.
 fn pair_up(a: &[Vec<Pt>], b: &[Vec<Pt>]) -> Option<Vec<usize>> {
     if a.len() != b.len() || a.is_empty() {
         return None;
@@ -273,8 +230,6 @@ fn pair_up(a: &[Vec<Pt>], b: &[Vec<Pt>]) -> Option<Vec<usize>> {
     }
     Some(out)
 }
-
-// ---------------------------------------------------------------- sources
 
 struct Paths {
     root: PathBuf,
@@ -305,7 +260,6 @@ fn run(cmd: &mut Command) -> Res<Vec<u8>> {
     if out.status.success() { Ok(out.stdout) } else { Err(format!("{cmd:?}: {}", String::from_utf8_lossy(&out.stderr))) }
 }
 
-/// Downloads what is missing and checks every file against its recorded checksum.
 fn fetch(paths: &Paths) -> Res<()> {
     let dir = paths.source("");
     fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
@@ -313,7 +267,7 @@ fn fetch(paths: &Paths) -> Res<()> {
         let file = paths.source(name);
         if !file.exists() {
             println!("downloading {url}");
-            // A download that stops halfway must not be taken for the file the next time.
+
             let part = paths.source(&format!("{name}.part"));
             run(Command::new("curl").args(["-sSfL", "-o"]).arg(&part).arg(url))?;
             fs::rename(&part, &file).map_err(|e| format!("{}: {e}", file.display()))?;
@@ -330,14 +284,12 @@ fn fetch(paths: &Paths) -> Res<()> {
     Ok(())
 }
 
-/// One text file out of a zip archive.
 fn member(paths: &Paths, zip: &str, name: &str) -> Res<String> {
     let out = run(Command::new("unzip").arg("-p").arg(paths.source(zip)).arg(name))?;
     let text = String::from_utf8(out).map_err(|e| format!("{name}: {e}"))?;
     Ok(text.trim_start_matches('\u{feff}').to_string())
 }
 
-/// What CNS11643 says about one character.
 #[derive(Clone, Debug, Default)]
 struct Cns {
     seq: Vec<u8>,
@@ -348,7 +300,7 @@ struct Cns {
 
 struct CnsData {
     chars: BTreeMap<char, Cns>,
-    /// Zhuyin syllable to pinyin with tone marks.
+
     pinyin: BTreeMap<String, String>,
 }
 
@@ -395,7 +347,6 @@ fn load_cns(paths: &Paths) -> Res<CnsData> {
     Ok(CnsData { chars, pinyin })
 }
 
-/// Outlines and centre lines of one character.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Glyph {
     pub strokes: Vec<String>,
@@ -411,12 +362,10 @@ impl Glyph {
         Some(Glyph { strokes, medians })
     }
 
-    /// The glyph as `StrokeData`, with whole numbers as coordinates.
     fn to_json(&self) -> Value {
         json!({ "strokes": self.strokes, "medians": self.medians.iter().map(|m| whole(m)).collect::<Vec<_>>() })
     }
 
-    /// The same strokes in another order, given as old numbers counted from 1.
     fn reordered(&self, order: &[usize]) -> Option<Glyph> {
         let mut seen: Vec<usize> = order.to_vec();
         seen.sort_unstable();
@@ -429,8 +378,6 @@ impl Glyph {
         })
     }
 
-    /// Numbers, counted from 1, of the strokes whose shape cannot have its CNS type.
-    /// `None` when the number of strokes differs.
     fn misfits(&self, seq: &[u8]) -> Option<Vec<usize>> {
         if self.strokes.len() != seq.len() || self.medians.len() != seq.len() {
             return None;
@@ -444,7 +391,6 @@ fn whole(m: &[Pt]) -> Vec<[i64; 2]> {
     m.iter().map(|p| [p[0].round() as i64, p[1].round() as i64]).collect()
 }
 
-/// Reads a file with one JSON object per line, keyed by `character`.
 fn load_glyphs(p: &Path) -> Res<BTreeMap<char, Glyph>> {
     let mut out = BTreeMap::new();
     for (n, line) in read(p)?.lines().enumerate().filter(|(_, l)| !l.trim().is_empty()) {
@@ -458,11 +404,9 @@ fn load_glyphs(p: &Path) -> Res<BTreeMap<char, Glyph>> {
     Ok(out)
 }
 
-/// 巳, which AnimCJK does not have, made from its 已. The two differ only in where the
-/// last stroke begins: level with the first stroke in 巳, level with the second in 已.
 fn make_si(yi: &Glyph) -> Res<Glyph> {
     const RAISE: f64 = 128.0;
-    /// Everything of the last stroke above this height is its head.
+
     const HEAD: f64 = 430.0;
     let mut g = yi.clone();
     let [_, _, outline] = &mut g.strokes[..] else {
@@ -476,7 +420,6 @@ fn make_si(yi: &Glyph) -> Res<Glyph> {
     Ok(g)
 }
 
-/// Applies `f` to every point of an SVG path with absolute M, L, C, Q and Z commands.
 fn map_path(d: &str, f: impl Fn(Pt) -> Pt) -> String {
     let mut out = String::new();
     for (cmd, pts) in path_commands(d) {
@@ -487,11 +430,9 @@ fn map_path(d: &str, f: impl Fn(Pt) -> Pt) -> String {
     out
 }
 
-/// Splits an SVG path into commands with their points.
 fn path_commands(d: &str) -> Vec<(char, Vec<Pt>)> {
     let mut out = Vec::new();
     for part in d.split_inclusive(|c: char| c.is_ascii_alphabetic()).collect::<Vec<_>>().windows(2) {
-        // `split_inclusive` leaves each command letter at the end of the piece before its numbers.
         let Some(cmd) = part[0].chars().last() else {
             continue;
         };
@@ -505,7 +446,6 @@ fn path_commands(d: &str) -> Vec<(char, Vec<Pt>)> {
     out
 }
 
-/// A path as a polygon, curves replaced by short lines.
 fn flatten(d: &str) -> Vec<Pt> {
     let mut out: Vec<Pt> = Vec::new();
     for (cmd, pts) in path_commands(d) {
@@ -538,7 +478,6 @@ fn flatten(d: &str) -> Vec<Pt> {
     out
 }
 
-/// The part of a polygon on the left side of the line from `a` to `b`.
 fn clip(poly: &[Pt], a: Pt, b: Pt) -> Vec<Pt> {
     let side = |p: Pt| (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
     let mut out = Vec::new();
@@ -561,17 +500,15 @@ fn polygon_path(poly: &[Pt]) -> String {
     format!("M{}Z", pts.join("L"))
 }
 
-// ---------------------------------------------------------------- checking
-
 #[derive(Clone, Debug, PartialEq)]
 enum Outcome {
     Kept,
-    /// Listed in [`NOT_TAIWAN`].
+
     OtherForm,
     NoCnsSequence,
     WrongCount,
     WrongType(Vec<usize>),
-    /// The mainland order differs but has the same types, so CNS cannot tell which is meant.
+
     Undecided,
 }
 
@@ -579,11 +516,10 @@ enum Outcome {
 struct Checked {
     kept: BTreeMap<char, Glyph>,
     outcomes: BTreeMap<char, Outcome>,
-    /// Exceptions used, with the characters that needed them.
+
     exceptions: BTreeMap<&'static str, BTreeSet<char>>,
 }
 
-/// True when swapping to the mainland order would leave the types as they are.
 fn same_types_in_mainland_order(g: &Glyph, seq: &[u8], mainland: Option<&Glyph>) -> bool {
     let Some(at) = mainland.and_then(|m| pair_up(&g.medians, &m.medians)) else {
         return false;
@@ -601,7 +537,6 @@ fn same_types_in_mainland_order(g: &Glyph, seq: &[u8], mainland: Option<&Glyph>)
 fn check(anim: &BTreeMap<char, Glyph>, mainland: &BTreeMap<char, Glyph>, cns: &CnsData) -> Res<Checked> {
     let mut out = Checked::default();
     for (&c, g) in anim {
-        // Only characters of the basic block; the rest of the file is components and strokes.
         if !('\u{4e00}'..='\u{9fff}').contains(&c) {
             continue;
         }
@@ -639,8 +574,6 @@ fn check(anim: &BTreeMap<char, Glyph>, mainland: &BTreeMap<char, Glyph>, cns: &C
     Ok(out)
 }
 
-/// How many swaps of two neighbouring strokes of different types the test can see: the
-/// number it rejects and the number tried.
 fn swap_test(checked: &Checked, cns: &CnsData) -> (usize, usize) {
     let (mut seen, mut tried) = (0, 0);
     for (c, g) in &checked.kept {
@@ -662,10 +595,6 @@ fn swap_test(checked: &Checked, cns: &CnsData) -> (usize, usize) {
     (seen, tried)
 }
 
-// ---------------------------------------------------------------- packs
-
-/// Writes a JSON object with every array or object entry on a line of its own, so that
-/// a change to one entry is one changed line.
 fn by_line(v: &Value) -> String {
     let Some(top) = v.as_object() else {
         return v.to_string();
@@ -701,9 +630,6 @@ fn indexes(v: &Value) -> Vec<usize> {
     v.as_array().into_iter().flatten().filter_map(|n| usize::try_from(n.as_u64()?).ok()).collect()
 }
 
-/// The parts of 永 that hold two or three of the eight strokes in one written stroke:
-/// id, stroke, centre line, and the lines that cut the outline. The part lies to the
-/// left of each line, seen from its first point to its second.
 type Part = (&'static str, usize, &'static [Pt], &'static [(Pt, Pt)]);
 const PARTS: &[Part] = &[
     ("le", 1, &[[303.0, 584.0], [460.0, 614.0], [505.0, 596.0]], &[([467.0, 575.0], [530.0, 625.0])]),
@@ -713,7 +639,6 @@ const PARTS: &[Part] = &[
     ("lue", 2, &[[375.0, 399.0], [272.0, 206.0], [126.0, 79.0]], &[([400.0, 440.0], [318.0, 378.0])]),
 ];
 
-/// Checks `writing.json` against the stroke data and fills in the models.
 fn finish_writing(w: &mut Value, kept: &BTreeMap<char, Glyph>, cns: &CnsData, mainland: &BTreeMap<char, Glyph>) -> Res<()> {
     let mut set = BTreeSet::new();
     for e in items(w, "chars")? {
@@ -809,8 +734,6 @@ fn codes(seq: &[u8]) -> String {
     seq.iter().map(|n| char::from(b'0' + n)).collect()
 }
 
-/// Characters whose count of remaining strokes differs between CNS and Unihan, with the
-/// shape of the radical they contain. The CNS total minus that shape is used.
 const BY_SHAPE: &[(char, char)] = &[
     ('些', '二'),
     ('儲', '亻'),
@@ -832,8 +755,6 @@ const BY_SHAPE: &[(char, char)] = &[
     ('響', '音'),
 ];
 
-/// Fills in stroke counts and the character table of `radicals.json`. Returns the
-/// characters that could not be settled.
 fn finish_radicals(r: &mut Value, wanted: &BTreeSet<char>, cns: &CnsData, unihan: &Radicals) -> Res<String> {
     let count = |c: char| cns.chars.get(&c).map(|i| i.count).filter(|n| *n > 0);
     let mut shapes: Vec<Vec<u8>> = Vec::new();
@@ -858,8 +779,6 @@ fn finish_radicals(r: &mut Value, wanted: &BTreeSet<char>, cns: &CnsData, unihan
     let mut table = BTreeMap::new();
     let mut unsettled = String::new();
     for &c in wanted {
-        // Unihan files some characters under two radicals, for example 視 under 示 and 見.
-        // CNS says which of the two Taiwan uses.
         let found = cns.chars.get(&c).and_then(|info| {
             let all = unihan.get(&c)?;
             Some((info, *all.iter().find(|r| r.0 == info.radical)?))
@@ -868,8 +787,7 @@ fn finish_radicals(r: &mut Value, wanted: &BTreeSet<char>, cns: &CnsData, unihan
             unsettled.push(c);
             continue;
         };
-        // For a few characters, such as 嘴, the count in CNS is not the length of its own
-        // sequence. The sequence is right: the outlines agree with it.
+
         let total = match u8::try_from(info.seq.len()) {
             Ok(n) if n > 0 => n,
             _ => info.count,
@@ -890,11 +808,8 @@ fn finish_radicals(r: &mut Value, wanted: &BTreeSet<char>, cns: &CnsData, unihan
     Ok(unsettled)
 }
 
-/// Radical numbers and remaining strokes of each character, in the order of Unihan.
 type Radicals = BTreeMap<char, Vec<(u8, u8)>>;
 
-/// Radical and remaining strokes from Unihan, and the characters of the first three
-/// school grades, used only to choose common characters.
 fn load_unihan(paths: &Paths) -> Res<(Radicals, BTreeSet<char>)> {
     let code = |s: &str| u32::from_str_radix(s.strip_prefix("U+")?, 16).ok().and_then(char::from_u32);
     let mut radicals = BTreeMap::new();
@@ -905,7 +820,7 @@ fn load_unihan(paths: &Paths) -> Res<(Radicals, BTreeSet<char>)> {
         {
             let all = v.split(' ').filter_map(|v| {
                 let (r, n) = v.split_once('.')?;
-                // 王 is "96.-1": one stroke fewer than its radical 玉, and nothing beside it.
+
                 Some((r.parse().ok()?, n.parse::<i8>().ok()?.max(0).unsigned_abs()))
             });
             radicals.insert(c, all.collect());
@@ -921,7 +836,6 @@ fn load_unihan(paths: &Paths) -> Res<(Radicals, BTreeSet<char>)> {
     Ok((radicals, common))
 }
 
-/// Every character of the words in `packs/lexicon`, which are the words the applets show.
 fn lexicon_chars(paths: &Paths) -> Res<BTreeSet<char>> {
     let folder = paths.pack("lexicon");
     let mut out = BTreeSet::new();
@@ -935,7 +849,6 @@ fn lexicon_chars(paths: &Paths) -> Res<BTreeSet<char>> {
     Ok(out)
 }
 
-/// The change notice that the Arphic licence asks for, kept beside the files.
 fn readme(checked: &Checked, set: &BTreeSet<char>) -> String {
     let of = |f: fn(&Outcome) -> bool| -> String { checked.outcomes.iter().filter(|o| f(o.1)).map(|o| *o.0).collect() };
     let mut reordered = String::new();
@@ -992,7 +905,6 @@ fn readme(checked: &Checked, set: &BTreeSet<char>) -> String {
     )
 }
 
-/// Runs the command. `root` is the folder of the workspace.
 pub fn strokes(root: &Path) -> Res<()> {
     let paths = Paths { root: root.to_path_buf() };
     fetch(&paths)?;
@@ -1010,13 +922,8 @@ pub fn strokes(root: &Path) -> Res<()> {
 
     let (unihan, common) = load_unihan(&paths)?;
     let mut radicals = parse("radicals.json")?;
-    let wanted = set
-        .iter()
-        // Characters without usable outlines have a radical all the same.
-        .chain(common.iter().filter(|c| checked.outcomes.contains_key(c)))
-        .copied()
-        .chain(lexicon_chars(&paths)?)
-        .collect();
+    let wanted =
+        set.iter().chain(common.iter().filter(|c| checked.outcomes.contains_key(c))).copied().chain(lexicon_chars(&paths)?).collect();
     let unsettled = finish_radicals(&mut radicals, &wanted, &cns, &unihan)?;
 
     let words: Vec<&Value> = items(&writing, "chars")?.iter().filter(|e| e["w"].as_str().is_some_and(|w| !NOT_WORDS.contains(w))).collect();
@@ -1088,11 +995,10 @@ mod tests {
 
     #[test]
     fn the_entry_of_the_brush_is_ignored() {
-        // The first stroke of 手: a short slanted entry, then a flat left-falling stroke.
         let s = measure(&[[605.0, 843.0], [647.0, 778.0], [311.0, 690.0]]);
         assert_eq!(implied(&s), LEFT_FALLING);
         assert!(!fits(&s, BEND) && !fits(&s, HORIZONTAL) && !fits(&s, DOT));
-        // The third stroke of 沒 rises. CNS codes it as a dot.
+
         let s = measure(&[[145.0, 161.0], [171.0, 165.0], [205.0, 100.0], [340.0, 404.0]]);
         assert_eq!(exception(&s, DOT), Some("rising stroke coded as a dot"));
         assert!(!fits(&s, LEFT_FALLING) && !fits(&s, BEND) && !fits(&s, VERTICAL));
@@ -1176,8 +1082,6 @@ mod tests {
         }
     }
 
-    /// The rules and the region notes are shown together, so a rule must name the practice
-    /// characters that break it in Taiwan.
     #[test]
     fn rules_name_their_exceptions() {
         let w = pack("writing.json");
@@ -1196,7 +1100,7 @@ mod tests {
                 assert!(text(id).contains(c), "{id} does not mention {c}");
             }
         }
-        // The exceptions are what the data shows.
+
         let last = |c: &str| implied(&measure(glyph(c).medians.last().unwrap()));
         for c in ["我", "成", "找"] {
             assert_eq!(last(c), LEFT_FALLING, "{c}");
@@ -1212,7 +1116,6 @@ mod tests {
         }
     }
 
-    /// The region notes state both orders as codes and stroke numbers.
     #[test]
     fn region_notes_agree_with_the_strokes() {
         let w = pack("writing.json");
@@ -1252,7 +1155,7 @@ mod tests {
     fn paths_are_cut_and_moved() {
         let square = "M0,0L10,0L10,10L0,10Z";
         assert_eq!(map_path(square, |p| [p[0] + 1.0, p[1]]), "M1,0L11,0L11,10L1,10Z");
-        // The left side of the upward line x = 4.
+
         let half = clip(&flatten(square), [4.0, 0.0], [4.0, 10.0]);
         assert!(half.len() == 4 && half.iter().all(|p| p[0] <= 4.0));
         assert_eq!(flatten("M0,0Q5,10 10,0Z").len(), 6);
@@ -1268,9 +1171,7 @@ mod tests {
             ("都", 163, 8),
             ("這", 162, 7),
             ("水", 85, 0),
-            // One stroke fewer than its radical 玉.
             ("王", 96, 0),
-            // Unihan lists 示 first; Taiwan uses 見.
             ("視", 147, 5),
             ("嘴", 30, 13),
             ("初", 145, 2),

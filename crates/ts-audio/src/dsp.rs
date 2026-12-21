@@ -1,17 +1,12 @@
-//! Small filters and a noise source shared by the modules.
-
 use std::f32::consts::PI;
 
-/// A repeatable random source (xorshift). The seed is fixed by the caller so that a
-/// sound is the same every time it is made.
 pub(crate) struct Rng(u32);
 
 impl Rng {
     pub fn new(seed: u32) -> Self {
-        // Xorshift never leaves zero, so a zero seed is replaced.
         Rng(if seed == 0 { 0x9e37_79b9 } else { seed })
     }
-    /// Uniform from -1 to 1.
+
     pub fn uni(&mut self) -> f32 {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 17;
@@ -20,7 +15,6 @@ impl Rng {
     }
 }
 
-/// General second-order filter.
 #[derive(Clone, Copy, Default)]
 pub(crate) struct Biquad {
     b: [f32; 3],
@@ -30,14 +24,13 @@ pub(crate) struct Biquad {
 }
 
 impl Biquad {
-    /// Band-pass with unit gain at the centre.
     pub fn band(hz: f32, q: f32, rate: f32) -> Self {
         let w = 2.0 * PI * hz / rate;
         let al = w.sin() / (2.0 * q);
         let a0 = 1.0 + al;
         Biquad { b: [al / a0, 0.0, -al / a0], a: [-2.0 * w.cos() / a0, (1.0 - al) / a0], ..Self::default() }
     }
-    /// Low-pass with a flat pass band.
+
     pub fn low(hz: f32, rate: f32) -> Self {
         let w = 2.0 * PI * hz / rate;
         let al = w.sin() * std::f32::consts::FRAC_1_SQRT_2;
@@ -45,7 +38,7 @@ impl Biquad {
         let k = (1.0 - w.cos()) / 2.0 / a0;
         Biquad { b: [k, 2.0 * k, k], a: [-2.0 * w.cos() / a0, (1.0 - al) / a0], ..Self::default() }
     }
-    /// High-pass with a flat pass band.
+
     pub fn high(hz: f32, rate: f32) -> Self {
         let w = 2.0 * PI * hz / rate;
         let al = w.sin() * std::f32::consts::FRAC_1_SQRT_2;
@@ -61,7 +54,6 @@ impl Biquad {
     }
 }
 
-/// Root mean square, 0 for an empty slice.
 pub(crate) fn rms(v: &[f32]) -> f32 {
     if v.is_empty() {
         return 0.0;
@@ -69,7 +61,6 @@ pub(crate) fn rms(v: &[f32]) -> f32 {
     (v.iter().map(|x| x * x).sum::<f32>() / v.len() as f32).sqrt()
 }
 
-/// Scales so that the largest absolute value is `peak`. Silence is left alone.
 pub(crate) fn set_peak(v: &mut [f32], peak: f32) {
     let top = v.iter().fold(0.0f32, |m, x| m.max(x.abs()));
     if top > 1e-9 {
@@ -78,7 +69,6 @@ pub(crate) fn set_peak(v: &mut [f32], peak: f32) {
     }
 }
 
-/// Fades both ends to zero so that playback starts and stops without a click.
 pub(crate) fn fade(v: &mut [f32], n: usize) {
     let n = n.min(v.len() / 2);
     let len = v.len();
@@ -89,10 +79,8 @@ pub(crate) fn fade(v: &mut [f32], n: usize) {
     }
 }
 
-/// Smallest sample rate the generators accept.
 const MIN_RATE: f32 = 8_000.0;
 
-/// Replaces a rate that cannot be used (not finite, too low or too high) by a near one that can.
 pub(crate) fn safe_rate(rate: f32) -> f32 {
     if rate.is_finite() { rate.clamp(MIN_RATE, 192_000.0) } else { 48_000.0 }
 }

@@ -1,7 +1,3 @@
-//! The titles of all applets, for views that show results of other applets.
-//! A test compares the list with `catalog/applets.json`.
-
-/// The title that belongs to a slug.
 pub fn title(slug: &str) -> Option<&'static str> {
     TITLES.iter().find(|t| t.0 == slug).map(|t| t.1)
 }

@@ -1,12 +1,3 @@
-//! A round of items, one after another.
-//!
-//! ```ignore
-//! let ms = self.run.judge(cx, Mark::Right, "opt-2");
-//! cx.result(Scored::new(self.run.id()).right(true).ms(ms).word("桌子").skill(Skill::Recognise));
-//! // later, on "Next":
-//! self.run.next(cx, json!({}));
-//! ```
-
 use crate::feel;
 use ts_core::prelude::*;
 
@@ -14,7 +5,7 @@ use ts_core::prelude::*;
 #[serde(rename_all = "lowercase")]
 pub enum Mark {
     Right,
-    /// Right after a mistake or a hint.
+
     Half,
     Wrong,
     Skip,
@@ -23,29 +14,27 @@ pub enum Mark {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Stage {
-    /// The start screen.
     #[default]
     Idle,
-    /// Waiting for an answer.
+
     Ask,
-    /// The answer has been judged.
+
     Told,
     Done,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Run {
-    /// Ids of the items in the order they come.
     pub ids: Vec<String>,
-    /// One for each item that has been judged.
+
     pub marks: Vec<Mark>,
     pub stage: Stage,
-    /// Right answers in a row, now and at best.
+
     pub streak: u32,
     pub best: u32,
-    /// Milliseconds spent on judged items.
+
     pub spent: f64,
-    /// When the current item was shown.
+
     #[serde(skip)]
     shown: f64,
 }
@@ -54,24 +43,24 @@ impl Run {
     pub fn start(ids: Vec<String>, now: f64) -> Run {
         Run { stage: if ids.is_empty() { Stage::Done } else { Stage::Ask }, ids, shown: now, ..Run::default() }
     }
-    /// Call it in `Applet::init` for a round that was saved, so the time away does not count.
+
     pub fn resume(&mut self, now: f64) {
         self.shown = now;
     }
-    /// Index of the item on the screen.
+
     pub fn at(&self) -> usize {
         let judged = usize::from(self.stage == Stage::Told);
         (self.marks.len() - judged.min(self.marks.len())).min(self.ids.len().saturating_sub(1))
     }
-    /// Id of the item on the screen, or "" when there is none.
+
     pub fn id(&self) -> &str {
         self.ids.get(self.at()).map_or("", String::as_str)
     }
-    /// The result of the item on the screen, once it has been judged.
+
     pub fn told(&self) -> Option<Mark> {
         if self.stage == Stage::Told { self.marks.last().copied() } else { None }
     }
-    /// True when no item comes after this one.
+
     pub fn is_last(&self) -> bool {
         self.at() + 1 >= self.ids.len()
     }
@@ -105,8 +94,6 @@ impl Run {
         }
     }
 
-    /// Records the result of the item on the screen, with sound and movement on the element
-    /// `at`. Returns the milliseconds the item took. The applet sends `cx.result` itself.
     pub fn judge<M: 'static>(&mut self, cx: &mut Cx<M>, mark: Mark, at: &str) -> f64 {
         let ms = self.record(mark, cx.now);
         match mark {
@@ -117,8 +104,7 @@ impl Run {
         }
         ms
     }
-    /// Goes to the next item. After the last one the round is over: `applet:complete` is
-    /// sent with [`Run::summary`] and the fields of `extra`, and this returns true.
+
     pub fn next<M: 'static>(&mut self, cx: &mut Cx<M>, extra: Value) -> bool {
         if self.stage == Stage::Done {
             return true;
@@ -134,8 +120,7 @@ impl Run {
         feel::finish(cx, self.share());
         true
     }
-    /// Puts the item on the screen back in the line, `after` items later or at the end.
-    /// Call it after [`Run::judge`].
+
     pub fn again(&mut self, after: usize) {
         let id = self.id().to_string();
         let at = (self.marks.len() + after).min(self.ids.len());
@@ -145,12 +130,12 @@ impl Run {
     pub fn count(&self, m: Mark) -> usize {
         self.marks.iter().filter(|x| **x == m).count()
     }
-    /// Share of right answers, 0 to 1. An answer after a hint counts half.
+
     pub fn share(&self) -> f32 {
         let n = self.marks.iter().filter(|m| **m != Mark::Skip).count();
         if n == 0 { 0.0 } else { (self.count(Mark::Right) as f32 + 0.5 * self.count(Mark::Half) as f32) / n as f32 }
     }
-    /// Ids that were not right at first, each once, in order.
+
     pub fn missed(&self) -> Vec<&str> {
         let mut out: Vec<&str> = Vec::new();
         for (id, m) in self.ids.iter().zip(&self.marks) {
@@ -170,7 +155,6 @@ impl Run {
         })
     }
 
-    /// The line at the top: which item this is, the result of each, and the streak.
     pub fn strip<M>(&self) -> Node<M> {
         let n = self.ids.len();
         let mut right = self.count(Mark::Right);

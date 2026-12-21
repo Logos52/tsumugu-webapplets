@@ -1,95 +1,52 @@
-//! Tone changes in connected speech: from dictionary tones to spoken tones.
-//!
-//! References:
-//!
-//! * 一 and 不: the notes at the end of the entries 一 and 不 in the dictionary of the Taiwan
-//!   Ministry of Education (重編國語辭典修訂本). 一 is first tone when it is used alone or
-//!   stands at the end of a word or sentence, second tone before a fourth tone, and fourth
-//!   tone before a first, second or third tone. 不 is second tone before a fourth tone. The
-//!   same dictionary keeps the first tone in 第一, 一月, 一號, 一一 and 統一發票.
-//! * 一 between repeated verbs (看一看), 一 in counting, and third tones by word grouping: the
-//!   usual description in reference grammars of Mandarin, such as "A Grammar of Spoken
-//!   Chinese" (University of California Press, 1968).
-//!
-//! Not covered: a third tone before a neutral syllable that was once a third tone (想想). Its
-//! pronunciation depends on the word, and the dictionary tone is kept.
-
 use crate::script::is_han;
 use crate::syllable::Syl;
 
-/// The rule that changed a tone.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Rule {
-    /// A third tone before a third tone is spoken as a second tone.
     ThirdThird,
-    /// 一 took another tone.
+
     Yi,
-    /// 不 is spoken with a second tone before a fourth tone.
+
     Bu,
 }
 
-/// The dictionary tone and the spoken tone of one syllable.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Spoken {
     pub citation: u8,
     pub spoken: u8,
-    /// Set when a rule changed the tone.
+
     pub rule: Option<Rule>,
 }
 
-/// One syllable with its place in the phrase.
 struct Unit<'a> {
-    /// The character, when the word has one syllable for each character.
     ch: Option<char>,
     syl: &'a Syl,
     word: usize,
-    /// Place in the word, counted in syllables.
+
     at: usize,
-    /// Syllables in the word.
+
     len: usize,
 }
 
 const DIGITS: &str = "〇零一二三四五六七八九十";
-/// 一 after these belongs to the measure word that follows: 這一個, 另一次.
+
 const DETERMINERS: &str = "這那哪每某另同任上下前後有";
-/// Idioms in which 一 keeps its first tone or is always fourth tone, as that dictionary and its
-/// shorter edition (國語辭典簡編本) print them. 一 is a number beside 二 in the first three.
+
 const YI_FIRST: [&str; 3] = ["數一數二", "說一不二", "一不做"];
 const YI_FOURTH: &str = "一五一十";
-/// 不 stands for a foreign sound here, so it does not change.
+
 const BU_FIXED: &str = "甜不辣";
-/// 一 after these is the end of a smaller word, also inside a longer one: 統一發票.
+
 const FIXED_BEFORE_YI: &str = "統唯專單";
-/// Syllables that are often neutral and have a fourth tone in the dictionary. 一 and 不
-/// still change before them: 一個 is yí ge.
+
 const NEUTRAL_FROM_FOURTH: &str = "個是去上下過見不";
-/// In a word of three third tones that starts with one of these, the last two syllables form
-/// the group: 小老虎 is 小 + 老虎.
+
 const PREFIXES: &str = "小老紙母女很";
-/// Words of two syllables that start with a character of [`PREFIXES`]: 小組長 is 小組 + 長, and
-/// 李小姐 is 李 + 小姐.
+
 const PREFIX_WORDS: [&str; 17] = [
     "小組", "小姐", "小鬼", "小腿", "小米", "小丑", "小島", "小品", "小雨", "老虎", "老鼠", "老闆", "老手", "女子", "女友", "母語", "母女",
 ];
 
-/// Spoken tones for a phrase, one entry for each syllable.
-///
-/// Each item is a word with its dictionary reading. A word without syllables, such as a
-/// punctuation mark, is a pause: no rule works across it.
-///
-/// * 不 before a fourth tone is second tone (不是, 不要).
-/// * 一 before a fourth tone is second tone (一定), before a first, second or third tone it is
-///   fourth tone (一天, 一年, 一點). A neutral syllable that comes from a fourth tone counts as
-///   fourth (一個). 一 is neutral between two equal verbs (看一看). It keeps its first tone at
-///   the end of a word or phrase (統一, 星期一), next to another digit (一二三, 十一), after 第
-///   and 初, before 月 and 號, in 一日 after 月, and in 一樓 and 一年級, which name a position.
-/// * A third tone before a third tone is second tone. Three or more third tones in a row are
-///   grouped first. A word of two syllables is a group (很 + 勇敢), words of one syllable
-///   join in pairs from the right (我 + 很好, 我也 + 很好), and a word of three syllables is
-///   one group (展覽館) unless it starts with a prefix such as 小 (小 + 老虎) or ends with a
-///   word such as 小姐 (李 + 小姐). In a group every syllable but the last changes. The last one changes too when the next group still starts
-///   with a third tone (虎 in 老虎很勇敢, láohú hěn yónggǎn). The suffix ㄦ does not separate
-///   two third tones (哪兒有 is nár yǒu).
 pub fn apply(words: &[(String, Vec<Syl>)]) -> Vec<Spoken> {
     let mut out = Vec::new();
     for phrase in words.split(|(_, syls)| syls.is_empty()) {
@@ -120,7 +77,7 @@ fn apply_phrase(words: &[(String, Vec<Syl>)]) -> Vec<Spoken> {
             out[i] = Spoken { citation: u.syl.tone, spoken, rule: Some(rule) };
         }
     }
-    // The suffix ㄦ is part of the syllable before it, so 哪兒 and 有 are neighbours.
+
     let full: Vec<usize> = (0..units.len()).filter(|i| units[*i].syl.base != "r").collect();
     for run in full.chunk_by(|a, b| units[*a].syl.tone == 3 && units[*b].syl.tone == 3) {
         if run.len() > 1 {
@@ -134,7 +91,6 @@ fn apply_phrase(words: &[(String, Vec<Syl>)]) -> Vec<Spoken> {
     out
 }
 
-/// True when the character at `i` is part of `idiom` at this place in the phrase.
 fn inside(units: &[Unit], i: usize, idiom: &str) -> bool {
     let len = idiom.chars().count();
     (0..len).any(|before| {
@@ -144,7 +100,6 @@ fn inside(units: &[Unit], i: usize, idiom: &str) -> bool {
     })
 }
 
-/// The tone 一 and 不 react to.
 fn full_tone(u: &Unit) -> u8 {
     match u.ch {
         Some(c) if u.syl.tone == 5 && NEUTRAL_FROM_FOURTH.contains(c) => 4,
@@ -152,7 +107,6 @@ fn full_tone(u: &Unit) -> u8 {
     }
 }
 
-/// The spoken tone of the 一 at `i`.
 fn yi(units: &[Unit], i: usize) -> u8 {
     let here = &units[i];
     let ch = |j: Option<usize>| j.and_then(|j| units.get(j)).and_then(|u| u.ch);
@@ -174,7 +128,7 @@ fn yi(units: &[Unit], i: usize) -> u8 {
     if prev == Some('第') || (in_word && prev == Some('初')) {
         return 1;
     }
-    // 十一 and 二十一, but not 十 + 一起.
+
     if (among(prev, DIGITS) && (in_word || ends_word)) || among(next, DIGITS) {
         return 1;
     }
@@ -193,10 +147,9 @@ fn yi(units: &[Unit], i: usize) -> u8 {
             return 1;
         }
     } else if ends_word && among(prev, "期拜週") {
-        // 星期 + 一 as two words.
         return 1;
     }
-    // 看一看, but not the second 一 of 一天一天.
+
     if prev.is_some() && prev == next && ch(back(2)) != Some('一') {
         return 5;
     }
@@ -207,10 +160,7 @@ fn yi(units: &[Unit], i: usize) -> u8 {
     }
 }
 
-/// Which of two or more third tones in a row become second tones.
 fn third_tones(run: &[&Unit]) -> Vec<usize> {
-    // Lengths of the groups, left to right. Loose syllables wait until a longer word or the
-    // end of the run closes their row.
     let mut groups: Vec<usize> = Vec::new();
     let mut loose = 0;
     let close = |groups: &mut Vec<usize>, loose: &mut usize| {
@@ -250,7 +200,6 @@ fn third_tones(run: &[&Unit]) -> Vec<usize> {
     (0..run.len()).filter(|i| changed[*i]).collect()
 }
 
-/// For a word of three syllables: true when the last two form a group.
 fn starts_with_prefix(piece: &[&Unit]) -> bool {
     let (Some(a), Some(b), Some(c)) = (piece[0].ch, piece[1].ch, piece[2].ch) else {
         return false;
@@ -264,7 +213,6 @@ mod tests {
     use super::*;
     use crate::syllable::parse_pinyin;
 
-    /// Words as "字=pinyin", separated by spaces; "，" is a pause.
     fn spoken(s: &str) -> Vec<Spoken> {
         let words: Vec<_> = s
             .split(' ')
@@ -321,7 +269,6 @@ mod tests {
 
     #[test]
     fn no_third_tone_is_left_before_another() {
-        // Every way to cut five third tones into words.
         for cut in 0..16u32 {
             let mut words = vec![(String::new(), Vec::new())];
             for i in 0..5 {
@@ -350,7 +297,7 @@ mod tests {
         assert_eq!(tones("一百=yībǎi"), "43");
         assert_eq!(tones("一=yī 不=bù 小心=xiǎoxīn"), "2431");
         assert_eq!(spoken("一樣=yīyàng")[0].rule, Some(Rule::Yi));
-        // Another character with the same sound does not change.
+
         assert_eq!(tones("衣架=yījià"), "14");
     }
 
@@ -416,9 +363,9 @@ mod tests {
         assert_eq!(tones("看不見=kànbùjiàn"), "424");
         assert_eq!(tones("對=duì 不=bù 對=duì"), "424");
         assert_eq!(spoken("不會=bùhuì")[0], Spoken { citation: 4, spoken: 2, rule: Some(Rule::Bu) });
-        // A foreign word in characters: 甜不辣 is tempura.
+
         assert_eq!(tones("甜不辣=tiánbùlà"), "244");
-        // 布 has the sound of 不 and does not change.
+
         assert_eq!(tones("布料=bùliào"), "44");
     }
 

@@ -1,6 +1,3 @@
-//! Plays recordings, what the learner recorded, and the game sounds. Nothing here speaks by
-//! itself: the applets make no speech, and the speech of the device is not used.
-
 use super::js;
 use crate::app::{Play, Recording, Sfx, Sound};
 use js_sys::{Array, Float32Array, Promise};
@@ -17,7 +14,7 @@ const RATE: f32 = 24_000.0;
 pub struct Speaker {
     ctx: RefCell<Option<w::AudioContext>>,
     sfx: RefCell<HashMap<String, w::AudioBuffer>>,
-    /// Counts requests. A request that is no longer the newest stops by itself.
+
     turn: Cell<u32>,
     source: RefCell<Option<w::AudioBufferSourceNode>>,
     element: RefCell<Option<w::HtmlAudioElement>>,
@@ -122,7 +119,6 @@ impl Speaker {
         let no = || "Sound is not available in this browser.".to_string();
         let ctx = self.ctx().ok_or_else(no)?;
         if ctx.state() != w::AudioContextState::Running {
-            // Without a tap on the page first, this never ends, so it is not waited for long.
             if let Ok(p) = ctx.resume() {
                 let _ = JsFuture::from(Promise::race(&Array::of2(&p, &js::sleep(400.0)))).await;
             }
@@ -142,7 +138,6 @@ impl Speaker {
         Ok(())
     }
 
-    /// Plays what the learner recorded.
     pub fn play_back(self: &Rc<Self>, r: Recording, tell: Tell) {
         self.hush();
         let me = self.clone();
@@ -161,7 +156,6 @@ impl Speaker {
     }
 }
 
-/// A promise that ends with the event at the first of `good`, and fails at the first of `bad`.
 fn once(target: &w::EventTarget, good: &[&str], bad: &[&str]) -> Promise {
     Promise::new(&mut |yes, no| {
         let opts = js::object(&[("once", true.into())]);

@@ -1,12 +1,5 @@
-//! Characters that occur in Simplified text and not in ordinary Traditional text.
-//!
-//! Source: `data/dictionary/STCharacters.txt` of OpenCC
 //! (<https://github.com/BYVoid/OpenCC>), Apache License 2.0. The list holds the
-//! characters whose mapping there does not include the character itself. Characters
-//! that are normal in Taiwan (for example 床, 群, 峰, 秘, 庄, 炖) were removed. The
-//! four Simplified left-hand components 讠 饣 钅 纟 are in the source as well.
 
-/// Sorted by code point, without separators.
 pub(crate) const SIMPLIFIED_ONLY: &str = "\
     㐷㐽㑇㑈㑔㑩㓆㓥㓰㔉㖊㖞㘎㚯㛀㛟㛠㛣㛤㛿㟆㟜㟥㡎㤘㤽㥪㧏㧐㧑㧟㧰㨫㭎㭏㭣㭤㭴㱩㱮㲿㳔㳕㳠㳡㳢㳽㴋㶉㶶㶽㺍㻅㻏㻘䀥䁖䂵䃅䅉\
     䅟䅪䇲䉤䌶䌷䌸䌹䌺䌻䌼䌽䌾䌿䍀䍁䍠䎬䏝䑽䓓䓕䓖䓨䗖䘛䘞䙊䙌䙓䜣䜤䜥䜧䜩䝙䞌䞍䞎䞐䟢䢀䢁䢂䥺䥽䥾䥿䦀䦁䦂䦃䦅䦆䦶䦷䩄䭪䯃䯄\

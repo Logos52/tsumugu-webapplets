@@ -1,19 +1,15 @@
-//! How well one word is known, as a rung that moves one step at a time.
-
 use serde::{Deserialize, Serialize};
 
-/// What the learner has shown they can do with a word, lowest first.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Rung {
-    /// Has met the word.
     #[default]
     Seen,
-    /// Picks the meaning or the word from choices.
+
     Recognised,
-    /// Remembers the meaning or reading without choices.
+
     Recalled,
-    /// Uses the word in speech or writing of their own.
+
     Produced,
 }
 
@@ -35,56 +31,44 @@ impl Rung {
     }
 }
 
-/// One observation. The boolean says whether the answer was right.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Evidence {
-    /// The word was shown, with nothing to answer.
     Seen,
     Recognise(bool),
     Recall(bool),
     Produce(bool),
-    /// The tone was asked for. Affects only the tone side rung.
+
     Tone(bool),
-    /// The character was written by hand. Affects only the writing side rung.
+
     Write(bool),
 }
 
-/// What [`Ladder::apply`] changed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Change {
-    /// Nothing changed.
     Same,
-    /// Moved up to this rung.
+
     Up(Rung),
-    /// Moved down to this rung.
+
     Down(Rung),
-    /// The tone side rung was gained (true) or lost (false).
+
     Tone(bool),
-    /// The writing side rung was gained (true) or lost (false).
+
     Writing(bool),
 }
 
-/// The record for one word. A new record is at [`Rung::Seen`].
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Ladder {
     pub rung: Rung,
-    /// The last tone answer was right.
+
     pub tone: bool,
-    /// The last handwriting answer was right.
+
     pub writing: bool,
 }
 
 impl Ladder {
-    /// Updates the record with one observation.
-    ///
-    /// A right answer to a harder task than the current rung moves the word up one
-    /// rung, never two, because one right answer can be luck. A wrong answer moves
-    /// it down one rung when the task belongs to the current rung or a lower one.
-    /// A wrong answer to a harder task changes nothing, because the record never
-    /// said the learner could do that task.
     pub fn apply(&mut self, e: Evidence) -> Change {
         match e {
             Evidence::Seen => Change::Same,

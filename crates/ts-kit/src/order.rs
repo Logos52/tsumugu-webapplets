@@ -1,7 +1,3 @@
-//! The basic order of a Chinese sentence: subject and time, then place, manner, verb, object.
-//! Time may stand before or after the subject. Everything that says when, where and how comes
-//! before the verb.
-
 use ts_core::prelude::*;
 
 fn rank(r: Role) -> Option<u8> {
@@ -11,12 +7,11 @@ fn rank(r: Role) -> Option<u8> {
         Role::Manner => 2,
         Role::Verb => 3,
         Role::Object | Role::Complement => 4,
-        // Adverbs, particles, measure words and the rest have no fixed place in this rule.
+
         _ => return None,
     })
 }
 
-/// The first word that stands too late, and the rule it breaks. `None` when the order is right.
 pub fn misplaced(roles: &[Role]) -> Option<(usize, String)> {
     let mut last: Option<(u8, Role)> = None;
     for (i, r) in roles.iter().enumerate() {

@@ -1,43 +1,37 @@
-//! Short game sounds made from code. All are quiet (peak 0.35 or less) so that they stay
-//! behind speech, and all start and end in silence.
-
 use crate::dsp::{Biquad, Rng, fade, safe_rate, set_peak};
 use serde::{Deserialize, Serialize};
 use std::f32::consts::{PI, TAU};
 
-/// A game sound.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Sfx {
-    /// A button.
     Tap,
-    /// A tile is picked up.
+
     Pick,
-    /// A tile is put down.
+
     Drop,
-    /// A correct answer.
+
     Right,
-    /// A wrong answer: two low, soft notes.
+
     Wrong,
-    /// A correct answer inside a streak. The pitch rises with the length of the streak, up to 12.
+
     Combo(u8),
-    /// A level is done.
+
     Level,
-    /// A game is done.
+
     Finish,
-    /// A clock tick.
+
     Tick,
-    /// A card or panel moves.
+
     Whoosh,
 }
 
-/// One struck note with a soft start: a fundamental and a few quieter partials.
 struct Note {
     start: f32,
-    /// Pitch at the start and at the end.
+
     hz: (f32, f32),
     len: f32,
     gain: f32,
-    /// Level of each partial above the first, as (ratio, gain).
+
     partials: &'static [(f32, f32)],
 }
 
@@ -57,7 +51,7 @@ fn play(notes: &[Note], rate: f32) -> Vec<f32> {
             phase += (n.hz.0 + (n.hz.1 - n.hz.0) * x) / rate;
             let rise = (i as f32 / (0.005 * rate)).min(1.0);
             let body = (TAU * phase).sin() * (-4.5 * x).exp();
-            // Higher partials die away sooner, as in a struck bar.
+
             let top: f32 = n.partials.iter().map(|(r, g)| g * (TAU * phase * r).sin() * (-4.5 * x * r).exp()).sum();
             *o += n.gain * rise * (1.0 - x) * (body + top);
         }
@@ -65,15 +59,12 @@ fn play(notes: &[Note], rate: f32) -> Vec<f32> {
     out
 }
 
-/// Frequency of a step of the major pentatonic scale above C5. Any two steps sound well together.
 fn scale(step: u8) -> f32 {
     const STEPS: [f32; 5] = [0.0, 2.0, 4.0, 7.0, 9.0];
     let s = STEPS[usize::from(step % 5)] + 12.0 * f32::from(step / 5);
     523.25 * (s / 12.0).exp2()
 }
 
-/// Makes the samples of one sound, mono at `rate`. A rate outside 8000 to 192000 Hz is moved to
-/// the nearest limit.
 pub fn render(s: Sfx, rate: f32) -> Vec<f32> {
     let rate = safe_rate(rate);
     let note = |start, hz, len, gain, partials| Note { start, hz: (hz, hz), len, gain, partials };
@@ -83,10 +74,9 @@ pub fn render(s: Sfx, rate: f32) -> Vec<f32> {
         Sfx::Pick => (play(&[bend(440.0, 620.0, 0.09, SOFT)], rate), 0.24),
         Sfx::Drop => (play(&[bend(330.0, 190.0, 0.12, WOOD)], rate), 0.28),
         Sfx::Right => (play(&[note(0.0, scale(2), 0.22, 0.8, BELL), note(0.08, scale(5), 0.30, 1.0, BELL)], rate), 0.30),
-        // Low, nearly pure notes a whole tone apart. No buzz and no clash between them.
+
         Sfx::Wrong => (play(&[note(0.0, 247.0, 0.18, 1.0, SOFT), note(0.12, 220.0, 0.24, 0.9, SOFT)], rate), 0.20),
         Sfx::Combo(n) => {
-            // One octave below the other sounds, so that the longest streak is not shrill.
             let k = n.clamp(1, 12) - 1;
             (play(&[note(0.0, scale(k) / 2.0, 0.16, 0.7, BELL), note(0.06, scale(k + 2) / 2.0, 0.28, 1.0, BELL)], rate), 0.30)
         }
@@ -96,7 +86,7 @@ pub fn render(s: Sfx, rate: f32) -> Vec<f32> {
         }
         Sfx::Finish => {
             let mut n: Vec<Note> = [0, 2, 3].iter().enumerate().map(|(i, k)| note(i as f32 * 0.12, scale(*k), 0.4, 0.8, BELL)).collect();
-            // A chord at the end.
+
             n.extend([0, 2, 3, 5].iter().map(|k| note(0.38, scale(*k), 0.76, 0.55, BELL)));
             (play(&n, rate), 0.34)
         }
@@ -108,12 +98,11 @@ pub fn render(s: Sfx, rate: f32) -> Vec<f32> {
     v
 }
 
-/// Noise through a band that moves up and then down.
 fn whoosh(rate: f32) -> Vec<f32> {
     let n = (0.26 * rate) as usize;
     let mut rng = Rng::new(7);
     let mut out = vec![0.0f32; n];
-    // Fixed bands that fade in and out one after another: a moving filter without clicks.
+
     const BANDS: [f32; 7] = [500.0, 750.0, 1100.0, 1600.0, 1100.0, 750.0, 500.0];
     for (k, hz) in BANDS.iter().enumerate() {
         let centre = (k as f32 + 0.5) / BANDS.len() as f32;
@@ -143,7 +132,6 @@ mod tests {
         v
     }
 
-    /// Share of the energy above `hz`, from a high-pass filter.
     fn above(v: &[f32], hz: f32, rate: f32) -> f32 {
         let mut f = Biquad::high(hz, rate);
         let h: Vec<f32> = v.iter().map(|x| f.run(*x)).collect();
@@ -169,7 +157,6 @@ mod tests {
 
     #[test]
     fn a_longer_streak_is_higher() {
-        // Zero crossings of the whole sound follow its pitch.
         let pitch = |n| {
             let v = render(Sfx::Combo(n), 48_000.0);
             v.windows(2).filter(|w| w[0] < 0.0 && w[1] >= 0.0).count()
@@ -184,7 +171,7 @@ mod tests {
     fn wrong_is_softer_than_right() {
         let (w, r) = (render(Sfx::Wrong, 48_000.0), render(Sfx::Right, 48_000.0));
         assert!(rms(&w) < rms(&r));
-        // The ear is most sensitive above about 2000 Hz. Almost nothing lies above even 1000 Hz.
+
         assert!(above(&w, 1000.0, 48_000.0) < 0.01);
     }
 }

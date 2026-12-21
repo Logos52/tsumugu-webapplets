@@ -1,5 +1,3 @@
-//! Printable practice sheets, one SVG document for each page, with sizes in millimetres.
-
 use std::collections::BTreeSet;
 use std::fmt::Write;
 
@@ -10,22 +8,20 @@ use crate::grid::{GridKind, Weight, lines};
 use crate::path::number;
 use crate::{BOX, TOP};
 
-/// Empty space on every side of the paper, in millimetres.
 pub const MARGIN: f32 = 12.0;
-/// Space kept at the bottom, inside the margin, for the page number.
+
 const FOOTER: f32 = 7.0;
 const TITLE_SIZE: f32 = 6.0;
 const TITLE_LINE: f32 = 8.0;
 const LABEL_SIZE: f32 = 4.0;
 const LABEL_LINE: f32 = 5.5;
-/// Space below the title and below each character.
+
 const GAP: f32 = 4.0;
-/// Text longer than this many lines ends in an ellipsis, so that it cannot push the cells off
-/// the page.
+
 const MAX_LINES: usize = 4;
 const CELL: (f32, f32) = (8.0, 100.0);
 const MAX_ROWS: u32 = 100;
-/// Share of a cell left empty on each side of a character.
+
 const INSET: f32 = 0.06;
 
 const FONT: &str = "'TS Kai','BiauKai','DFKai-SB',serif";
@@ -34,18 +30,15 @@ const FAINT: &str = "#d4d4d4";
 const STEP_OLD: &str = "#bcbcbc";
 const STEP_NEW: &str = "#6a6a6a";
 
-/// Paper size, always upright.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Paper {
-    /// 210 x 297 mm.
     #[default]
     A4,
-    /// 215.9 x 279.4 mm.
+
     Letter,
 }
 
 impl Paper {
-    /// Width and height in millimetres.
     pub fn size(self) -> (f32, f32) {
         match self {
             Paper::A4 => (210.0, 297.0),
@@ -54,19 +47,16 @@ impl Paper {
     }
 }
 
-/// What the practice cells show.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Model {
-    /// The first cell shows the character and the others are empty.
     Solid,
-    /// The first cell shows the character and the others show it in light grey, for tracing.
+
     #[default]
     Faint,
-    /// Every cell is empty, for writing from memory.
+
     None,
 }
 
-/// The reading printed above each character.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Reading {
     #[default]
@@ -75,21 +65,20 @@ pub enum Reading {
     None,
 }
 
-/// Settings for a set of sheets.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SheetOpts {
     pub paper: Paper,
     pub grid: GridKind,
-    /// Width of a practice cell in millimetres, kept between 8 and 100.
+
     pub cell_mm: f32,
-    /// Rows of practice cells for each character, at least 1 and at most 100.
+
     pub rows: u32,
     pub model: Model,
-    /// Adds small boxes that show the character growing stroke by stroke, in grey.
+
     pub steps: bool,
-    /// Colours the solid character and its reading by tone. See [`tone_colour`].
+
     pub tone_colours: bool,
-    /// Printed at the top of every page. May be empty.
+
     pub title: String,
     pub reading: Reading,
 }
@@ -110,7 +99,6 @@ impl Default for SheetOpts {
     }
 }
 
-/// One character to practise.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct SheetItem {
     pub c: String,
@@ -118,12 +106,10 @@ pub struct SheetItem {
     pub zy: String,
     pub py: String,
     pub en: String,
-    /// 1 to 4, and 5 for the neutral tone.
+
     pub tone: u8,
 }
 
-/// The colour for a tone: 1 red, 2 orange, 3 green, 4 blue, and grey for the neutral tone. All
-/// are dark enough to read on white paper.
 pub fn tone_colour(tone: u8) -> &'static str {
     match tone {
         1 => "#c62828",
@@ -134,13 +120,12 @@ pub fn tone_colour(tone: u8) -> &'static str {
     }
 }
 
-/// One horizontal strip of a page.
 #[derive(Clone, Debug)]
 enum Band {
     Label(Vec<String>),
-    /// Strokes `from..to`, one box for each step.
+
     Steps(usize, usize),
-    /// A row of practice cells; true for the first row of the character.
+
     Cells(bool),
 }
 
@@ -168,7 +153,6 @@ fn band_height(band: &Band, cell: f32, step: f32) -> f32 {
 }
 
 fn how_many(width: f32, cell: f32) -> usize {
-    // The small addition keeps rounding from losing a cell that fits exactly.
     ((width / cell + 1e-3) as usize).max(1)
 }
 
@@ -203,12 +187,11 @@ fn layout(items: &[SheetItem], opts: &SheetOpts) -> Layout {
         let tall = |b: &Band| band_height(b, cell, step);
         let whole: f32 = bands.iter().map(tall).sum();
         let fits = |y: f32, h: f32| y + h <= bottom + 1e-2;
-        // A character stays on one page when a page is tall enough for it.
+
         let mut fresh = !fits(y, whole) && (fits(top, whole) || pages.is_empty());
         for i in 0..bands.len() {
             let mut need = tall(&bands[i]);
             if let (Band::Label(_), Some(next)) = (&bands[i], bands.get(i + 1)) {
-                // A label alone at the bottom of a page would be separated from its cells.
                 need += tall(next);
             }
             if fresh || !fits(y, need) {
@@ -244,8 +227,6 @@ fn reading_text(item: &SheetItem, reading: Reading) -> &str {
     }
 }
 
-/// A width for a character that is a little larger than in common fonts, because the font on
-/// the printing machine is not known.
 fn char_width(c: char) -> f32 {
     match c {
         '\u{2c0}'..='\u{2df}' | '\u{2e80}'.. => 1.0,
@@ -256,8 +237,6 @@ fn char_width(c: char) -> f32 {
     }
 }
 
-/// Splits text into lines that fit a width. Lines break at spaces and between Chinese
-/// characters; a longer word is split.
 fn wrap(text: &str, width: f32, size: f32) -> Vec<String> {
     let room = width / size;
     let measure = |s: &str| s.chars().map(char_width).sum::<f32>();
@@ -309,7 +288,6 @@ fn wrap(text: &str, width: f32, size: f32) -> Vec<String> {
     out
 }
 
-/// Text that is safe inside an SVG element or attribute.
 fn escape(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     for c in text.chars() {
@@ -326,27 +304,18 @@ fn escape(text: &str) -> String {
     out
 }
 
-/// An id made from the outlines (FNV-1a), so that pages shown in one HTML document can repeat
-/// an id only for the same drawing.
 fn model_id(data: &StrokeData) -> String {
     let bytes = data.strokes.iter().flat_map(|s| s.bytes().chain([0]));
     let hash = bytes.fold(0xcbf2_9ce4_8422_2325_u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3));
     format!("ink{hash:x}")
 }
 
-/// The pages of a set of sheets, each a complete SVG document. No items give no pages.
-///
-/// Each character has a label with its reading and meaning, then the steps when they are on,
-/// then its rows of cells. A character moves to the next page when it does not fit, and is
-/// split between rows only when it is taller than a page. Characters are drawn from their
-/// stroke outlines; `c` itself is never printed. A character without outlines has empty cells.
 pub fn pages(items: &[SheetItem], opts: &SheetOpts) -> Vec<String> {
     let plan = layout(items, opts);
     let count = plan.pages.len();
     (0..count).map(|i| page(items, opts, &plan, i, count)).collect()
 }
 
-// Writing to a String cannot fail, so the results of write! are ignored below.
 fn page(items: &[SheetItem], opts: &SheetOpts, plan: &Layout, index: usize, count: usize) -> String {
     let (w, h) = opts.paper.size();
     let mut out = String::new();
@@ -355,7 +324,7 @@ fn page(items: &[SheetItem], opts: &SheetOpts, plan: &Layout, index: usize, coun
         r##"<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}"><rect width="{w}" height="{h}" fill="#ffffff"/><defs>"##
     );
     let cell_grid = define_grid(&mut out, opts.grid, plan.cell);
-    // Blank cells as small as the step boxes are the same drawing, which needs only one id.
+
     let same = opts.grid == GridKind::Blank && plan.step == plan.cell;
     let step_grid = opts.steps.then(|| if same { cell_grid.clone() } else { define_grid(&mut out, GridKind::Blank, plan.step) });
     let mut seen = BTreeSet::new();
@@ -430,7 +399,7 @@ fn write_label(out: &mut String, label: &[String], top: f32, item: &SheetItem, o
     let sound = reading_text(item, opts.reading);
     for (i, line) in label.iter().enumerate() {
         let y = top + i as f32 * LABEL_LINE + LABEL_SIZE;
-        // Only the reading is coloured. It is always at the start of the first line.
+
         let body = match line.strip_prefix(sound) {
             Some(rest) if i == 0 && !sound.is_empty() => format!(r#"<tspan fill="{colour}">{}</tspan>{}"#, escape(sound), escape(rest)),
             _ => escape(line),
@@ -448,7 +417,6 @@ fn text(out: &mut String, x: f32, y: f32, size: f32, fill: &str, anchor: &str, b
     );
 }
 
-/// The transform from glyph coordinates to a cell, turning y to point down.
 fn fit(x: f32, y: f32, cell: f32) -> String {
     let s = cell * (1.0 - 2.0 * INSET) / BOX;
     let (x, y) = (x + cell * INSET, y + cell * INSET);
@@ -497,8 +465,6 @@ mod tests {
         }
     }
 
-    /// Every band must be inside the area between the title and the page number, and bands on
-    /// a page must not overlap.
     fn check(items: &[SheetItem], opts: &SheetOpts) -> Layout {
         let plan = layout(items, opts);
         let (w, h) = opts.paper.size();
@@ -538,13 +504,11 @@ mod tests {
 
     #[test]
     fn page_count_by_hand() {
-        // A4 has 297 - 24 - 7 = 266 mm. One character takes 5.5 + 2 * 20 = 45.5 mm, and 4 mm
-        // between characters: five take 243.5 mm, and a sixth needs 293 mm.
         let opts = SheetOpts { cell_mm: 20.0, steps: false, ..SheetOpts::default() };
         for (n, want) in [(0, 0), (1, 1), (5, 1), (6, 2), (10, 2), (11, 3)] {
             assert_eq!(pages(&vec![item(1); n], &opts).len(), want, "{n} characters");
         }
-        // The first page is never empty, also when a character is taller than a page.
+
         let tall = SheetOpts { rows: 30, ..opts };
         assert_eq!(layout(&[item(1)], &tall).pages[0].len(), 14);
         assert_eq!(pages(&[item(1)], &tall).len(), 3);
@@ -577,7 +541,7 @@ mod tests {
             let uses = svg.matches("translate(0 -900)").count();
             (uses, n(INK), n(FAINT), n(tone_colour(1)))
         };
-        // 186 mm holds ten cells of 18 mm.
+
         assert_eq!(count(Model::Faint, false), (20, 1, 19, 0));
         assert_eq!(count(Model::Solid, false), (1, 1, 0, 0));
         assert_eq!(count(Model::Solid, true), (1, 0, 0, 1));
@@ -594,7 +558,7 @@ mod tests {
         assert!(svg(Reading::Pinyin).contains("yī</tspan>  one"));
         let none = svg(Reading::None);
         assert!(!none.contains("ㄧ<") && !none.contains("yī") && none.contains(">one<"));
-        // The character itself is drawn, never printed from a font.
+
         assert!(!none.contains('一'));
     }
 }

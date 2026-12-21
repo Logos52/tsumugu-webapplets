@@ -1,5 +1,3 @@
-//! Short visual effects drawn over the applet.
-
 use super::js;
 use crate::app::Fx;
 use crate::rng::Rng;
@@ -20,7 +18,6 @@ fn ink_var(i: crate::draw::Ink) -> String {
     }
 }
 
-/// `layer` covers the applet and ignores the pointer. `n` makes each burst different.
 pub fn show(fx: &Fx, root: &w::ShadowRoot, layer: &w::Element, n: u64) {
     let (Fx::Stamp { at, .. } | Fx::Burst { at, .. } | Fx::Shake { at } | Fx::Pop { at } | Fx::Float { at, .. }) = fx;
     let Some(el) = root.get_element_by_id(at) else { return };
@@ -52,7 +49,6 @@ pub fn show(fx: &Fx, root: &w::ShadowRoot, layer: &w::Element, n: u64) {
             r#"{"duration":240,"easing":"cubic-bezier(.2,.9,.3,1.2)"}"#,
         ),
         Fx::Stamp { text, .. } => {
-            // It lands at the top right corner, so that it does not hide the answer.
             let (x, y) = (r.right() - o.left() - 14.0, r.top() - o.top() + 10.0);
             piece(
                 "seal",

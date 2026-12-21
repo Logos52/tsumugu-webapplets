@@ -1,10 +1,3 @@
-//! Every toneless syllable of Taiwan Mandarin with its zhuyin.
-//!
-//! Checked against the pinyin table of the Taiwan government character database
-//! (CNS11643, `CNS_pinyin_1.txt`). Three entries of that table are left out because no
-//! Mandarin word in use has them: ㄑ without a vowel, ㄈㄧㄠ and ㄍㄨㄜ.
-
-/// Pinyin and zhuyin, in zhuyin order.
 #[rustfmt::skip]
 pub(crate) const BASES: &[(&str, &str)] = &[
     ("ba", "ㄅㄚ"), ("bo", "ㄅㄛ"), ("bai", "ㄅㄞ"), ("bei", "ㄅㄟ"), ("bao", "ㄅㄠ"), ("ban", "ㄅㄢ"),

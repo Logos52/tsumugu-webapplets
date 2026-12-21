@@ -1,13 +1,5 @@
-//! Cuts the two fonts of the applets down to the characters that the packs and the
-//! programs use: `cargo xtask fonts <folder>`.
-//!
-//! The folder holds the original files, which are not in this repository:
-//!
 //! - `TW-Kai.ttf` from <https://data.cns11643.gov.tw/opendata/Fonts_Kai.zip>
 //! - `Andika-Regular.ttf` and `Andika-Bold.ttf` from <https://software.sil.org/andika/>
-//!
-//! The Kai font is written as several files. A browser loads only the files whose
-//! characters are on the page.
 
 use fontcull_klippa::{Plan, SubsetFlags, subset_font};
 use fontcull_read_fonts::collections::IntSet;
@@ -19,7 +11,6 @@ use ts_lang::script::is_han;
 
 const KAI: &str = "Characters selected from TW-Kai. Copyright Ministry of Digital Affairs, Taiwan; SIL Open Font License 1.1 chosen.";
 
-/// Han characters per file.
 const PER_FILE: usize = 110;
 
 pub fn fonts(root: &Path, args: &[String]) -> Result<(), String> {
@@ -47,13 +38,13 @@ pub fn fonts(root: &Path, args: &[String]) -> Result<(), String> {
             rest.insert(c);
         }
     }
-    // All of zhuyin, its tone marks and the common marks, whether or not a pack uses them yet.
+
     rest.extend(('\u{3105}'..='\u{3129}').chain("ˊˇˋ˙，。、；：？！「」『』（）…—～《》〈〉　".chars()));
     let missing: String = han.iter().map(|h| h.0).chain(rest.iter().copied()).filter(|c| !has.contains(*c as u32)).collect();
     if !missing.is_empty() {
         println!("not in TW-Kai, so the browser's own font shows them: {missing}");
     }
-    // The most used characters first, so that a page needs few files.
+
     han.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
     let mut groups: Vec<BTreeSet<char>> = vec![rest];
     for g in han.chunks(PER_FILE) {
@@ -64,7 +55,6 @@ pub fn fonts(root: &Path, args: &[String]) -> Result<(), String> {
         list.push(write(&out, &format!("kai-{i:02}.woff2"), "TS Kai", "400", &kai, &g, KAI)?);
     }
 
-    // The gallery shows one character of every applet. One small file holds them all.
     let marks: BTreeSet<char> =
         crate::site::catalog(root)?.iter().flat_map(|e| e.mark.chars()).chain(['練']).chain(groups[0].iter().copied()).collect();
     write(&out, "marks.woff2", "TS Marks", "400", &kai, &marks.into_iter().filter(|c| has.contains(*c as u32)).collect(), KAI)?;
@@ -90,7 +80,6 @@ pub fn fonts(root: &Path, args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-/// Zhuyin, tone marks and CJK punctuation. The Kai font draws them, so that they match.
 fn is_cjk(c: char) -> bool {
     matches!(c, '\u{3000}'..='\u{303f}' | '\u{3100}'..='\u{312f}' | '\u{31a0}'..='\u{31e3}' | '\u{ff00}'..='\u{ffef}' | 'ˊ' | 'ˇ' | 'ˋ' | '˙' | '…' | '—')
 }
@@ -99,7 +88,6 @@ fn read(p: &Path) -> Result<Vec<u8>, String> {
     fs::read(p).map_err(|e| format!("{}: {e}", p.display()))
 }
 
-/// Every character in the packs and programs, with how often it occurs.
 fn used(root: &Path) -> Result<BTreeMap<char, u32>, String> {
     let mut all = BTreeMap::new();
     let mut todo: Vec<PathBuf> =
@@ -107,7 +95,6 @@ fn used(root: &Path) -> Result<BTreeMap<char, u32>, String> {
     while let Some(p) = todo.pop() {
         let name = p.file_name().and_then(|n| n.to_str()).unwrap_or_default().to_string();
         if p.is_dir() {
-            // Stroke data is drawn from its own outlines, not from the font.
             if !matches!(name.as_str(), "strokes" | "target" | "tests") {
                 todo.extend(fs::read_dir(&p).map_err(|e| e.to_string())?.flatten().map(|e| e.path()));
             }
@@ -163,7 +150,7 @@ fn write(
     let named = rename(&small, family, weight, note)?;
     let woff = fontcull::compress_to_woff2(&named).map_err(|e| format!("{file}: {e}"))?;
     fs::write(out.join(file), &woff).map_err(|e| format!("{file}: {e}"))?;
-    // FNV-1a, so that a changed file gets a new address.
+
     let hash = woff.iter().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ u64::from(*b)).wrapping_mul(0x100_0000_01b3));
     println!("{file}: {} characters, {} bytes", chars.len(), woff.len());
     Ok(serde_json::json!({ "family": family, "file": format!("{file}?{:08x}", hash as u32), "weight": weight, "range": ranges(chars) }))
@@ -180,7 +167,6 @@ fn ranges(chars: &BTreeSet<char>) -> String {
     out.iter().map(|(a, b)| if a == b { format!("U+{a:X}") } else { format!("U+{a:X}-{b:X}") }).collect::<Vec<_>>().join(",")
 }
 
-/// Replaces the name table. The original copyright and licence lines stay.
 fn rename(font: &[u8], family: &str, weight: &str, note: &str) -> Result<Vec<u8>, String> {
     let u16_at = |b: &[u8], o: usize| -> usize { b.get(o..o + 2).map_or(0, |x| usize::from(u16::from_be_bytes([x[0], x[1]]))) };
     let u32_at = |b: &[u8], o: usize| -> usize { (u16_at(b, o) << 16) | u16_at(b, o + 2) };

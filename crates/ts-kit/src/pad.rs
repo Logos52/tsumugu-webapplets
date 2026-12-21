@@ -1,15 +1,3 @@
-//! Writing and drawing characters.
-//!
-//! - [`Glyph`] is one character with its strokes, ready to draw.
-//! - [`Glyphs`] finds glyphs by character.
-//! - [`Pad`] takes what the learner draws, by finger, mouse, pen or keyboard.
-//! - [`Player`] shows how a character is written.
-//! - [`Quiz`] checks stroke by stroke while the learner writes.
-//!
-//! A pad is a square of 1024 units, whatever its size on the screen, with y pointing down.
-//! Stroke data has y pointing up. [`full`] places stroke data over the whole pad, and every
-//! stroke that leaves this module is already in the units of the stroke data.
-
 use crate::run::Mark;
 use serde_json::value::RawValue;
 use std::cell::{OnceCell, RefCell};
@@ -21,15 +9,12 @@ use ts_ink::grid::{GridKind, Weight};
 use ts_ink::matcher::{CharGrader, Opts, StrokeVerdict, explain};
 use ts_packs::StrokeData;
 
-/// Width and height of a pad in its own units.
 pub const SIDE: f32 = 1024.0;
 
-/// Places stroke data over the whole pad.
 pub fn full() -> Xf {
     Xf::glyph(0.0, 0.0, SIDE)
 }
 
-/// The lines of a practice cell whose top left corner is at `x, y`.
 pub fn grid(kind: GridKind, x: f32, y: f32, side: f32) -> Vec<Draw> {
     let k = side / SIDE;
     ts_ink::grid::lines(kind, side)
@@ -44,9 +29,6 @@ pub fn grid(kind: GridKind, x: f32, y: f32, side: f32) -> Vec<Draw> {
         .collect()
 }
 
-// ---------------------------------------------------------------- one character
-
-/// A character with its strokes. Outlines are kept ready, so drawing it costs little.
 #[derive(Debug)]
 pub struct Glyph {
     pub c: String,
@@ -64,7 +46,6 @@ impl PartialEq for Glyph {
 }
 
 impl Glyph {
-    /// `None` when the data is damaged.
     pub fn new(c: &str, data: StrokeData) -> Option<Rc<Glyph>> {
         let fit = !data.strokes.is_empty() && data.strokes.len() == data.medians.len() && data.medians.iter().all(|m| m.len() > 1);
         fit.then(|| {
@@ -78,38 +59,37 @@ impl Glyph {
             })
         })
     }
-    /// How many strokes it has.
+
     pub fn count(&self) -> usize {
         self.outlines.len()
     }
-    /// The centre line of a stroke, in the units of the stroke data.
+
     pub fn median(&self, i: usize) -> &[Pt] {
         self.medians.get(i).map_or(&[], |m| m)
     }
     pub fn length(&self, i: usize) -> f32 {
         self.lengths.get(i).copied().unwrap_or(0.0)
     }
-    /// One stroke, counted from 0.
+
     pub fn stroke(&self, i: usize, at: Xf, ink: Ink) -> Draw {
         Draw::path(self.outlines.get(i).cloned().unwrap_or_default(), at, ink)
     }
-    /// The first `part` (0 to 1) of a stroke, as a brush would write it.
+
     pub fn part(&self, i: usize, part: f32, at: Xf, ink: Ink) -> Draw {
         match (self.outlines.get(i), self.medians.get(i)) {
             (Some(o), Some(m)) if part < 1.0 => Draw::Reveal { outline: o.clone(), median: m.clone(), at, ink, part: part.max(0.0) },
             _ => self.stroke(i, at, ink),
         }
     }
-    /// Several strokes in one colour. Indexes beyond the last stroke are left out.
+
     pub fn strokes(&self, range: Range<usize>, at: Xf, ink: Ink) -> Vec<Draw> {
         (range.start..range.end.min(self.count())).map(|i| self.stroke(i, at, ink)).collect()
     }
-    /// The whole character.
+
     pub fn all(&self, at: Xf, ink: Ink) -> Vec<Draw> {
         self.strokes(0..self.count(), at, ink)
     }
 
-    /// Where the number of each stroke goes: beside its start, away from other numbers.
     fn spots(&self) -> &[Pt] {
         self.spots.get_or_init(|| {
             let mut out: Vec<Pt> = vec![];
@@ -136,7 +116,7 @@ impl Glyph {
             out
         })
     }
-    /// The stroke numbers, from 1, beside the start of each stroke.
+
     pub fn numbers(&self, range: Range<usize>, at: Xf, ink: Ink) -> Vec<Draw> {
         let k = at.sx.abs();
         let spots = self.spots();
@@ -147,7 +127,7 @@ impl Glyph {
             })
             .collect()
     }
-    /// A dot where a stroke starts, and an arrow along it to where it ends.
+
     pub fn arrow(&self, i: usize, at: Xf, ink: Ink) -> Vec<Draw> {
         let Some(m) = self.medians.get(i) else { return vec![] };
         let k = at.sx.abs();
@@ -163,17 +143,12 @@ impl Glyph {
     }
 }
 
-// ---------------------------------------------------------------- finding characters
-
-/// Stroke data by character. The practice set is in the pack "strokes"; other characters have
-/// a file each, which is fetched when it is needed (list the pack "strokes/index" for that).
 pub struct Glyphs {
     raw: BTreeMap<String, Box<RawValue>>,
     ready: RefCell<BTreeMap<String, Option<Rc<Glyph>>>>,
     others: String,
 }
 
-/// The answer to [`Glyphs::fetch`].
 #[derive(Clone, Debug)]
 pub struct Fetched {
     pub c: String,
@@ -185,7 +160,7 @@ impl Glyphs {
         let others = if env.has_pack("strokes/index") { env.pack("strokes/index")? } else { String::new() };
         Ok(Glyphs { raw: env.pack("strokes")?, ready: RefCell::default(), others })
     }
-    /// A character that is here already.
+
     pub fn get(&self, c: &str) -> Option<Rc<Glyph>> {
         if let Some(g) = self.ready.borrow().get(c) {
             return g.clone();
@@ -194,22 +169,21 @@ impl Glyphs {
         self.ready.borrow_mut().insert(c.to_string(), g.clone());
         g
     }
-    /// True when the character belongs to the practice set.
+
     pub fn has(&self, c: &str) -> bool {
         self.raw.contains_key(c) || matches!(self.ready.borrow().get(c), Some(Some(_)))
     }
-    /// True when there is stroke data for it somewhere, here or in a file of its own.
+
     pub fn exists(&self, c: &str) -> bool {
         self.has(c) || !c.is_empty() && self.others.contains(c)
     }
-    /// Asks for the file of a character that is not in the practice set.
+
     pub fn fetch<M: 'static>(&self, c: &str, cx: &mut Cx<M>, wrap: impl Fn(Fetched) -> M + 'static) {
         let Some(code) = c.chars().next() else { return };
         let c = c.to_string();
         cx.fetch_pack(&format!("strokes/{:x}.json", code as u32), move |text| Some(wrap(Fetched { c: c.clone(), text })));
     }
-    /// Gives the character when it is here. Otherwise asks for its file, and the answer comes
-    /// as a message for [`Glyphs::take`].
+
     pub fn want<M: 'static>(&self, c: &str, cx: &mut Cx<M>, wrap: impl Fn(Fetched) -> M + 'static) -> Option<Rc<Glyph>> {
         let g = self.get(c);
         if g.is_none() {
@@ -217,8 +191,7 @@ impl Glyphs {
         }
         g
     }
-    /// Asks for every character of a round that is not here yet, so that the rest of the
-    /// round also works without a network.
+
     pub fn gather<'a, M: 'static>(
         &self,
         all: impl Iterator<Item = &'a str>,
@@ -229,7 +202,7 @@ impl Glyphs {
             self.fetch(c, cx, wrap.clone());
         }
     }
-    /// Keeps a character that has arrived.
+
     pub fn take(&self, f: Fetched) -> Result<Rc<Glyph>, Fault> {
         let name = format!("strokes of {}", f.c);
         let data: StrokeData = serde_json::from_str(&f.text?).map_err(|e| Fault::pack(&name, e))?;
@@ -237,9 +210,7 @@ impl Glyphs {
         self.ready.borrow_mut().insert(f.c, Some(g.clone()));
         Ok(g)
     }
-    /// Characters of the learner's words that can be written here, each in the shortest word
-    /// it occurs in. From the default list only the practice set is used, which is always
-    /// loaded; the learner's own list also gives characters whose strokes have to be fetched.
+
     pub fn practice(&self, env: &Env) -> Vec<Target> {
         let own = env.config.vocab.is_some();
         let mut out: Vec<Target> = vec![];
@@ -262,29 +233,23 @@ impl Glyphs {
     }
 }
 
-/// A character to write, in a word that gives its meaning and sound.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Target {
     pub c: String,
-    /// A word of the learner's list: `env.word(&t.word)`.
+
     pub word: String,
-    /// Place of the character in the word, counted from 0.
+
     pub place: usize,
 }
 
 impl Target {
-    /// Names the item in results and reviews, for example "館@圖書館".
     pub fn id(&self) -> String {
         format!("{}@{}", self.c, self.word)
     }
 }
 
-// ---------------------------------------------------------------- the pad
-
-/// A finished stroke of the learner.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Drawn {
-    /// In the units of the stroke data.
     pub pts: Vec<Pt>,
     outline: Rc<[Pt]>,
     pub ink: Ink,
@@ -310,7 +275,6 @@ pub enum PadMsg {
 
 #[derive(Clone, Debug, PartialEq)]
 struct Now {
-    /// The pointer that draws, or `None` for the keyboard.
     pointer: Option<i32>,
     pen: bool,
     dabs: Vec<Dab>,
@@ -322,7 +286,7 @@ impl Now {
             self.dabs.push(Dab { p: s.pt(), t: s.t, pressure: s.pressure, pen: self.pen });
         }
     }
-    /// A straight line to this point, at an even speed.
+
     fn line_to(&mut self, p: Pt) {
         let Some(l) = self.dabs.last().copied() else {
             self.dabs.push(Dab { p, t: 0.0, pressure: 0.5, pen: false });
@@ -335,20 +299,17 @@ impl Now {
     }
 }
 
-/// What the learner writes on. Everything works with a finger, a mouse, a pen and the
-/// keyboard: the arrow keys move the pen, Space sets a point, Enter ends the stroke and
-/// Escape drops it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Pad {
     pub strokes: Vec<Drawn>,
-    /// Report taps too. Otherwise a mark shorter than a dot is taken for a slip.
+
     pub taps: bool,
     pub style: Style,
     now: Option<Now>,
-    /// Where the keyboard pen is while the pad has the focus.
+
     pen: Option<Pt>,
     pen_shown: bool,
-    /// A pen has been used, so a touch is the hand resting on the screen.
+
     pen_used: bool,
 }
 
@@ -362,15 +323,14 @@ impl Default for Pad {
 const MIDDLE: Pt = [SIDE / 2.0, SIDE / 2.0];
 
 impl Pad {
-    /// True while a stroke is being drawn.
     pub fn is_drawing(&self) -> bool {
         self.now.is_some()
     }
-    /// All finished strokes, in the units of the stroke data.
+
     pub fn ink(&self) -> Vec<Vec<Pt>> {
         self.strokes.iter().map(|s| s.pts.clone()).collect()
     }
-    /// Strokes to keep with the applet's state.
+
     pub fn save(&self) -> Vec<Vec<[i16; 2]>> {
         self.strokes
             .iter()
@@ -414,7 +374,6 @@ impl Pad {
         Some(pts)
     }
 
-    /// Returns a stroke when one is finished. It has then been added to `strokes`.
     pub fn update<M: 'static>(&mut self, m: PadMsg, cx: &mut Cx<M>) -> Option<Vec<Pt>> {
         match m {
             PadMsg::Down(id, kind, s) => {
@@ -474,7 +433,6 @@ impl Pad {
         None
     }
 
-    /// The pad. `under` is drawn below the ink and `over` above it.
     pub fn view<M: Clone + 'static>(
         &self,
         open: bool,
@@ -545,24 +503,19 @@ impl Pad {
     }
 }
 
-// ---------------------------------------------------------------- showing how it is written
-
-/// Plays the strokes of a character in order. The learner sets the speed, so it also plays
-/// when the device asks for less motion.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Player {
     pub glyph: Rc<Glyph>,
     pub playing: bool,
-    /// 1 is normal speed.
+
     pub speed: f32,
-    /// Position in milliseconds at normal speed.
+
     at: f64,
     last: f64,
-    /// Start and end of every stroke.
+
     spans: Vec<(f64, f64)>,
 }
 
-/// Time between two strokes at normal speed, in milliseconds.
 const PAUSE: f64 = 260.0;
 
 impl Player {
@@ -578,7 +531,7 @@ impl Player {
             .collect();
         Player { glyph, playing: false, speed: 1.0, at: 0.0, last: 0.0, spans }
     }
-    /// Plays on from here, or from the start when it was at the end.
+
     pub fn play(&mut self, now: f64) {
         if self.finished() {
             self.at = 0.0;
@@ -589,7 +542,7 @@ impl Player {
     pub fn pause(&mut self) {
         self.playing = false;
     }
-    /// Shows the first `n` strokes and stops.
+
     pub fn show(&mut self, n: usize) {
         self.playing = false;
         self.at = match n {
@@ -600,20 +553,20 @@ impl Player {
     pub fn finished(&self) -> bool {
         self.spans.last().is_none_or(|s| self.at >= s.1)
     }
-    /// How many strokes are complete.
+
     pub fn done(&self) -> usize {
         self.spans.iter().take_while(|s| self.at >= s.1).count()
     }
-    /// How much of a stroke is drawn, 0 to 1.
+
     pub fn part(&self, i: usize) -> f32 {
         self.spans.get(i).map_or(0.0, |(a, b)| ((self.at - a) / (b - a)).clamp(0.0, 1.0) as f32)
     }
-    /// Returns true when it has just reached the end.
+
     pub fn tick(&mut self, now: f64) -> bool {
         if !self.playing {
             return false;
         }
-        // After a pause of the page, go on where it was.
+
         let dt = (now - self.last).clamp(0.0, 100.0);
         self.last = now;
         self.at += dt * f64::from(self.speed);
@@ -624,7 +577,7 @@ impl Player {
         }
         false
     }
-    /// The strokes as far as they are drawn. `now` is the colour of the stroke being written.
+
     pub fn draw(&self, at: Xf, ink: Ink, now: Ink) -> Vec<Draw> {
         (0..self.glyph.count())
             .filter_map(|i| match self.part(i) {
@@ -636,34 +589,27 @@ impl Player {
     }
 }
 
-// ---------------------------------------------------------------- writing with a check of every stroke
-
-/// How one stroke went.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Step {
-    /// What was wrong with each try before the stroke was right.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub wrong: Vec<ErrorType>,
-    /// The learner asked to see it, or it was shown after several wrong tries.
+
     #[serde(default)]
     pub shown: bool,
 }
 
-/// The strokes written so far, to keep with the applet's state.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Written {
     pub steps: Vec<Step>,
-    /// The stroke that comes next.
+
     #[serde(default)]
     pub now: Step,
 }
 
-/// What the learner's stroke was.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Did {
-    /// The stroke with this index is right.
     Right { stroke: usize },
-    /// The stroke with this index was expected. `say` tells the learner what is wrong.
+
     Wrong { stroke: usize, verdict: StrokeVerdict, say: String },
 }
 
@@ -677,11 +623,10 @@ fn kind(v: &StrokeVerdict) -> ErrorType {
 
 #[derive(Clone, Debug, PartialEq)]
 enum Motion {
-    /// A right stroke moves into its place.
     Settle { stroke: usize, from: Vec<Pt> },
-    /// A wrong stroke fades.
+
     Fade { outline: Rc<[Pt]> },
-    /// The next stroke is shown.
+
     Show { stroke: usize },
 }
 
@@ -695,15 +640,14 @@ impl Motion {
     }
 }
 
-/// What lies under the ink while the learner writes.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Under {
     pub grid: GridKind,
-    /// How strong the character to trace is, from 0 (hidden) to 1.
+
     pub model: f32,
-    /// Colour of the character to trace.
+
     pub ink: Ink,
-    /// Show where the next stroke starts and where it goes.
+
     pub arrow: bool,
     pub numbers: bool,
 }
@@ -714,34 +658,30 @@ impl Default for Under {
     }
 }
 
-/// Writing one character with a check of every stroke. A right stroke moves into its place;
-/// a wrong one fades, and after `help_after` wrong tries the stroke is shown.
 #[derive(Clone)]
 pub struct Quiz {
     pub glyph: Rc<Glyph>,
     pub pad: Pad,
     grader: CharGrader,
-    /// The strokes that are written.
+
     pub steps: Vec<Step>,
-    /// The stroke that comes next: its wrong tries, and whether it has been shown.
+
     pub now: Step,
     help_after: u32,
     motions: Vec<(f64, Motion)>,
 }
 
 impl Quiz {
-    /// `leniency` above 1 forgives more, below 1 less.
     pub fn new(glyph: Rc<Glyph>, leniency: f32) -> Quiz {
         let grader = CharGrader::new(glyph.data.clone(), Opts { leniency, ..Opts::default() });
         Quiz { glyph, pad: Pad::default(), grader, steps: vec![], now: Step::default(), help_after: 3, motions: vec![] }
     }
-    /// A stroke is shown by itself after this many wrong tries. 0 never shows it. The
-    /// default is 3.
+
     pub fn help_after(mut self, tries: u32) -> Quiz {
         self.help_after = tries;
         self
     }
-    /// Goes on with a character of which some strokes were already written.
+
     pub fn resume(mut self, w: Written) -> Quiz {
         for s in w.steps {
             if self.grader.force_next() {
@@ -754,34 +694,34 @@ impl Quiz {
     pub fn written(&self) -> Written {
         Written { steps: self.steps.clone(), now: self.now.clone() }
     }
-    /// The index of the stroke that comes next.
+
     pub fn next(&self) -> usize {
         self.steps.len()
     }
     pub fn done(&self) -> bool {
         self.steps.len() >= self.glyph.count()
     }
-    /// Strokes that were right at once and without help.
+
     pub fn clean(&self) -> usize {
         self.steps.iter().filter(|s| s.wrong.is_empty() && !s.shown).count()
     }
     fn all(&self) -> impl Iterator<Item = &Step> {
         self.steps.iter().chain([&self.now])
     }
-    /// Wrong tries, all strokes together.
+
     pub fn mistakes(&self) -> u32 {
         self.all().map(|s| s.wrong.len() as u32).sum()
     }
-    /// Strokes that had to be shown.
+
     pub fn helped(&self) -> u32 {
         self.all().filter(|s| s.shown).count() as u32
     }
-    /// What went wrong most often.
+
     pub fn error(&self) -> Option<ErrorType> {
         let of = |e: ErrorType| self.all().flat_map(|s| &s.wrong).filter(|w| **w == e).count();
         [ErrorType::Order, ErrorType::Direction, ErrorType::Shape].into_iter().filter(|e| of(*e) > 0).max_by_key(|e| of(*e))
     }
-    /// How the character went as a whole: right at once, right after mistakes, or only with help.
+
     pub fn mark(&self) -> Mark {
         match (self.helped(), self.mistakes()) {
             (0, 0) => Mark::Right,
@@ -789,8 +729,7 @@ impl Quiz {
             _ => Mark::Wrong,
         }
     }
-    /// Fills in a result for the whole character: right when no stroke had to be shown, the
-    /// most frequent mistake, and the grade of every stroke.
+
     pub fn report(&self, r: Scored) -> Scored {
         let mut r = r.right(self.helped() == 0).hints(self.helped()).skill(Skill::Write);
         if let Some(e) = self.error() {
@@ -798,7 +737,7 @@ impl Quiz {
         }
         r.with("mistakes", self.mistakes()).with("strokes", json!(self.steps))
     }
-    /// Shows the next stroke.
+
     pub fn show<M: 'static>(&mut self, cx: &mut Cx<M>) {
         if !self.done() {
             self.now.shown = true;
@@ -852,7 +791,6 @@ impl Quiz {
         self.motions.retain(|(from, m)| now - from < m.lasts());
     }
 
-    /// The pad with the strokes written so far.
     pub fn view<M: Clone + 'static>(
         &self,
         vx: &Vx,
