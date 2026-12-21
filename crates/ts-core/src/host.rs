@@ -9,6 +9,7 @@ use serde_json::{Value, json};
 use std::collections::{BTreeMap, VecDeque};
 use std::path::PathBuf;
 use std::rc::Rc;
+use std::sync::{Mutex, OnceLock};
 
 type M<A> = Root<<A as Applet>::Msg>;
 type Hear<E, N> = Rc<dyn Fn(E) -> Option<N>>;
@@ -290,10 +291,10 @@ impl<A: Applet> TestHost<A> {
                 }
             },
             Effect::FetchFile { path, on } => {
-                let m = match std::fs::read(root().join("packs").join(&path)) {
-                    Ok(b) if self.engine.online => Loaded::Done(Rc::new(b)),
-                    Ok(_) => Loaded::Failed(Fault::new(ErrorCode::NetworkNeeded, "there is no connection")),
-                    Err(_) => Loaded::Failed(Fault::pack(&path, "it is missing")),
+                let m = match pack_bytes(&path) {
+                    Some(b) if self.engine.online => Loaded::Done(b),
+                    Some(_) => Loaded::Failed(Fault::new(ErrorCode::NetworkNeeded, "there is no connection")),
+                    None => Loaded::Failed(Fault::pack(&path, "it is missing")),
                 };
                 self.hear(&on, m);
             }
@@ -902,7 +903,26 @@ pub fn root() -> PathBuf {
 }
 
 fn read_pack(path: &str) -> Option<String> {
-    std::fs::read_to_string(root().join("packs").join(path)).ok()
+    static CACHE: OnceLock<Mutex<BTreeMap<String, Option<String>>>> = OnceLock::new();
+    CACHE
+        .get_or_init(|| Mutex::new(BTreeMap::new()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .entry(path.to_string())
+        .or_insert_with(|| std::fs::read_to_string(root().join("packs").join(path)).ok())
+        .clone()
+}
+
+fn pack_bytes(path: &str) -> Option<Rc<Vec<u8>>> {
+    static CACHE: OnceLock<Mutex<BTreeMap<String, Option<Vec<u8>>>>> = OnceLock::new();
+    CACHE
+        .get_or_init(|| Mutex::new(BTreeMap::new()))
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .entry(path.to_string())
+        .or_insert_with(|| std::fs::read(root().join("packs").join(path)).ok())
+        .clone()
+        .map(Rc::new)
 }
 
 pub fn clip_ms(c: &Clip, rate: f32) -> f64 {

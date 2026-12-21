@@ -10,7 +10,8 @@ use ts_ink::{place, predict};
 use ts_packs::{StrokeData, StrokePack};
 
 fn pack() -> StrokePack {
-    serde_json::from_str(include_str!("data/strokes-sample.json")).expect("sample data")
+    static PACK: std::sync::OnceLock<StrokePack> = std::sync::OnceLock::new();
+    PACK.get_or_init(|| serde_json::from_str(include_str!("data/strokes-sample.json")).expect("sample data")).clone()
 }
 
 fn shifted(line: &[Pt], by: Pt) -> Vec<Pt> {

@@ -6,15 +6,19 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[features]
+default = []
+fonts = ["dep:fontcull", "dep:fontcull-klippa", "dep:fontcull-read-fonts", "dep:fontcull-skrifa"]
+
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
 ts-lang.workspace = true
 ts-packs.workspace = true
-fontcull = "=2.0.1"
-fontcull-klippa = "=0.1.2"
-fontcull-read-fonts = "0.38"
-fontcull-skrifa = "0.39"
+fontcull = { version = "=2.0.1", optional = true }
+fontcull-klippa = { version = "=0.1.2", optional = true }
+fontcull-read-fonts = { version = "0.38", optional = true }
+fontcull-skrifa = { version = "0.39", optional = true }
 flate2 = "1"
 tungstenite = { version = "0.30.0", default-features = false, features = ["handshake"] }
 

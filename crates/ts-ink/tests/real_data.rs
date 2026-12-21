@@ -14,9 +14,13 @@ const CHARS: [&str; 10] = ["必", "馬", "永", "我", "水", "人", "一", "小
 const SAME_BACKWARDS: [(&str, usize); 0] = [];
 
 fn pack() -> StrokePack {
-    let pack: StrokePack = serde_json::from_str(include_str!("data/strokes-sample.json")).expect("sample data");
-    assert!(CHARS.iter().all(|c| pack.contains_key(*c)) && pack.len() == CHARS.len());
-    pack
+    static PACK: std::sync::OnceLock<StrokePack> = std::sync::OnceLock::new();
+    PACK.get_or_init(|| {
+        let pack: StrokePack = serde_json::from_str(include_str!("data/strokes-sample.json")).expect("sample data");
+        assert!(CHARS.iter().all(|c| pack.contains_key(*c)) && pack.len() == CHARS.len());
+        pack
+    })
+    .clone()
 }
 
 struct Random(u64);
