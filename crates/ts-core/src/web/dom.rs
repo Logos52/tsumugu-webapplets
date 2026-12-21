@@ -193,29 +193,21 @@ impl Patch<'_> {
             HashMap::new()
         };
         let mut old: Vec<Option<Dom>> = dom.kids.drain(..).map(Some).collect();
-        let mut by_key: HashMap<String, usize> = HashMap::new();
-        let mut plain: Vec<usize> = Vec::new();
-        for (i, n) in a.iter().enumerate() {
-            match key(n) {
-                Some(k) => {
-                    by_key.insert(k.into_owned(), i);
-                }
-                None => plain.push(i),
-            }
-        }
-        plain.reverse();
+        let old_owned: Vec<Option<String>> = a.iter().map(|n| key(n).map(|k| k.into_owned())).collect();
+        let new_owned: Vec<Option<String>> = b.iter().map(|n| key(n).map(|k| k.into_owned())).collect();
+        let old_keys: Vec<Option<&str>> = old_owned.iter().map(|k| k.as_deref()).collect();
+        let new_keys: Vec<Option<&str>> = new_owned.iter().map(|k| k.as_deref()).collect();
         let mut kids: Vec<Dom> = Vec::with_capacity(b.len());
-        for n in b {
-            let from = match key(n) {
-                Some(k) => by_key.remove(&*k),
-                None => plain.pop(),
-            };
-            kids.push(match from.and_then(|i| old[i].take().map(|d| (i, d))) {
-                Some((i, mut d)) => {
-                    self.patch(&a[i], n, &mut d);
-                    d
-                }
-                None => self.create(n),
+        for (n, slot) in b.iter().zip(crate::reconcile::plan(&old_keys, &new_keys)) {
+            kids.push(match slot {
+                crate::reconcile::Slot::Keep(i) => match old.get_mut(i).and_then(Option::take) {
+                    Some(mut d) => {
+                        self.patch(&a[i], n, &mut d);
+                        d
+                    }
+                    None => self.create(n),
+                },
+                crate::reconcile::Slot::Fresh => self.create(n),
             });
         }
         for d in old.into_iter().flatten() {

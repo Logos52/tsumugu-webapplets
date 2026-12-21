@@ -7,6 +7,7 @@ pub mod engine;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod host;
 pub mod node;
+pub mod reconcile;
 pub mod rng;
 pub mod shell;
 pub mod store;

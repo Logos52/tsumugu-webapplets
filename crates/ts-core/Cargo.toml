@@ -6,6 +6,9 @@ license.workspace = true
 repository.workspace = true
 publish.workspace = true
 
+[dev-dependencies]
+proptest.workspace = true
+
 [dependencies]
 ts-packs.workspace = true
 ts-lang.workspace = true

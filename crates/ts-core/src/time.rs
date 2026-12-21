@@ -24,7 +24,17 @@ pub fn from_iso(s: &str) -> Option<f64> {
 /// Whole days since 1970 at the given offset from UTC in minutes. Two times on the same
 /// local day give the same number.
 pub fn day(ms: f64, offset_min: f64) -> i64 {
-    ((ms + offset_min * 60_000.0) / 86_400_000.0).floor() as i64
+    let x = (ms + offset_min * 60_000.0) / 86_400_000.0;
+    if !x.is_finite() {
+        return if x.is_sign_negative() {
+            i64::MIN
+        } else if x.is_sign_positive() {
+            i64::MAX - 719_468
+        } else {
+            0
+        };
+    }
+    (x.floor() as i64).min(i64::MAX - 719_468)
 }
 
 /// The local day in words: `17 Dec`.
@@ -80,5 +90,14 @@ mod tests {
     fn local_day() {
         let t = from_iso("2026-12-17T17:30:00.000Z").unwrap();
         assert_eq!(day(t, 0.0) + 1, day(t, 480.0));
+    }
+
+    #[test]
+    fn extreme_times_do_not_panic() {
+        for ms in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, f64::MAX, f64::MIN, -1.0] {
+            let _ = day(ms, 0.0);
+            assert!(!day_label(ms, 480.0).is_empty());
+            let _ = iso(ms);
+        }
     }
 }

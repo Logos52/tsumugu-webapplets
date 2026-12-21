@@ -878,7 +878,7 @@ impl<A: Applet> Rt<A> {
         let Some(list) = group(at) else { return false };
         let n = list.length() as i32;
         let Some(here) = (0..n).find(|i| list.get(*i as u32).as_ref() == Some(at.as_ref())) else { return false };
-        let to = here.saturating_add(step).clamp(0, n - 1);
+        let Some(to) = crate::reconcile::rove_to(here, n, step) else { return false };
         if let Some(e) = list.get(to as u32) {
             let _ = e.unchecked_ref::<w::HtmlElement>().focus();
         }
