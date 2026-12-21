@@ -45,6 +45,21 @@ pub fn rove_to(here: i32, len: i32, step: i32) -> Option<i32> {
     Some(here.saturating_add(step).clamp(0, len - 1))
 }
 
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    #[kani::proof]
+    fn rove_stays_inside_the_group() {
+        let here = kani::any::<i32>();
+        let len = kani::any::<i32>();
+        let step = kani::any::<i32>();
+        kani::assume(len > 0 && len <= 16 && here >= 0 && here < len);
+        let to = rove_to(here, len, step).unwrap();
+        assert!(to >= 0 && to < len);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
