@@ -386,6 +386,52 @@ fn round8(x: f64) -> f64 {
     js_round(x * 1e8) / 1e8
 }
 
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    #[kani::proof]
+    fn due_after_is_finite_when_now_is_finite() {
+        let scheduler = Scheduler { max_days: kani::any(), ..Scheduler::default() };
+        let now = kani::any::<f64>();
+        let delay = kani::any::<f64>();
+        kani::assume(now.is_finite());
+        assert!(scheduler.due_after(now, delay).is_finite());
+    }
+
+    #[kani::proof]
+    fn max_interval_is_finite_and_bounded() {
+        let scheduler = Scheduler { max_days: kani::any(), ..Scheduler::default() };
+        let days = scheduler.max_interval();
+        assert!(days.is_finite());
+        assert!((1.0..=DEFAULT_MAX_DAYS).contains(&days));
+    }
+
+    #[kani::proof]
+    fn memory_clamps_stability_and_difficulty() {
+        let card = Card { state: State::Review, stability: kani::any(), difficulty: kani::any(), ..Card::default() };
+        if let Some((stability, difficulty)) = card.memory() {
+            assert!(stability.is_finite() && (S_MIN..=S_MAX).contains(&stability));
+            assert!(difficulty.is_finite() && (1.0..=10.0).contains(&difficulty));
+        }
+    }
+
+    #[kani::proof]
+    fn default_next_keeps_finite_due_and_memory_bounds() {
+        let rating = match kani::any::<u8>() % 4 {
+            0 => Rating::Again,
+            1 => Rating::Hard,
+            2 => Rating::Good,
+            _ => Rating::Easy,
+        };
+        let card = Scheduler::default().next(&Card::default(), rating, 1_767_614_400_000.0, 0);
+        assert!(card.due.is_finite());
+        assert!(card.last.is_finite());
+        assert!(card.stability.is_finite() && (S_MIN..=S_MAX).contains(&card.stability));
+        assert!(card.difficulty.is_finite() && (1.0..=10.0).contains(&card.difficulty));
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

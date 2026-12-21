@@ -1,5 +1,7 @@
 /target
 /target-*
 /dist
+/verify/tla2tools.jar
+/verify/tla/states
 .DS_Store
 *.log

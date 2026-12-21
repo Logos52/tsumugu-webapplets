@@ -95,6 +95,14 @@ fn yes() -> bool {
     true
 }
 
+fn log_part_full(lines: usize) -> bool {
+    lines >= LOG_PART
+}
+
+fn log_should_drop_oldest(parts: usize) -> bool {
+    parts >= LOG_PARTS
+}
+
 impl Default for Prefs {
     fn default() -> Self {
         Prefs { ruby: None, theme: None, sound: true }
@@ -298,11 +306,11 @@ impl Store {
         let parts = self.log_parts();
         let mut key = parts.last().cloned().unwrap_or_else(|| self.key(&format!("{LOG}0001")));
         let mut body = self.0.kv.get(&key).unwrap_or_default();
-        if body.lines().count() >= LOG_PART {
+        if log_part_full(body.lines().count()) {
             let n: usize = key.rsplit('-').next().and_then(|s| s.parse().ok()).unwrap_or(0);
             key = self.key(&format!("{LOG}{:04}", n + 1));
             body.clear();
-            if parts.len() >= LOG_PARTS {
+            if log_should_drop_oldest(parts.len()) {
                 self.0.kv.remove(&parts[0]);
             }
         }
@@ -382,6 +390,37 @@ impl Store {
         }
         self.refresh();
         Ok(lines.len())
+    }
+}
+
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    #[kani::proof]
+    fn log_append_keeps_the_part_cap() {
+        let parts = kani::any::<u8>() as usize;
+        let last_lines = kani::any::<u8>() as usize;
+        kani::assume(parts <= LOG_PARTS);
+        let open = log_part_full(last_lines);
+        let drop = open && log_should_drop_oldest(parts);
+        let next = if parts == 0 {
+            1
+        } else if !open {
+            parts
+        } else if drop {
+            parts
+        } else {
+            parts + 1
+        };
+        assert!(next <= LOG_PARTS);
+        if drop {
+            assert_eq!(parts, LOG_PARTS);
+            assert_eq!(next, LOG_PARTS);
+        }
+        if !open {
+            assert!(!drop);
+        }
     }
 }
 
