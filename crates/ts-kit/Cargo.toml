@@ -16,3 +16,6 @@ ts-packs.workspace = true
 ts-sched.workspace = true
 serde.workspace = true
 serde_json = { workspace = true, features = ["raw_value"] }
+
+[dev-dependencies]
+proptest.workspace = true

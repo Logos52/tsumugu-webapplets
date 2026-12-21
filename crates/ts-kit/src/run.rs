@@ -76,10 +76,8 @@ impl Run {
         self.at() + 1 >= self.ids.len()
     }
 
-    /// Records the result of the item on the screen, with sound and movement on the element
-    /// `at`. Returns the milliseconds the item took. The applet sends `cx.result` itself.
-    pub fn judge<M: 'static>(&mut self, cx: &mut Cx<M>, mark: Mark, at: &str) -> f64 {
-        let ms = (cx.now - self.shown).max(0.0);
+    pub fn record(&mut self, mark: Mark, now: f64) -> f64 {
+        let ms = (now - self.shown).max(0.0);
         self.spent += ms;
         self.marks.push(mark);
         self.stage = Stage::Told;
@@ -87,29 +85,47 @@ impl Run {
             Mark::Right => {
                 self.streak += 1;
                 self.best = self.best.max(self.streak);
-                feel::right(cx, at, self.streak);
             }
-            Mark::Half => {
-                self.streak = 0;
-                feel::half(cx, at);
-            }
-            Mark::Wrong => {
-                self.streak = 0;
-                feel::wrong(cx, at);
-            }
-            Mark::Skip => self.streak = 0,
+            Mark::Half | Mark::Wrong | Mark::Skip => self.streak = 0,
+        }
+        ms
+    }
+
+    pub fn advance(&mut self, now: f64) -> bool {
+        if self.stage == Stage::Done {
+            return true;
+        }
+        if self.marks.len() < self.ids.len() {
+            self.stage = Stage::Ask;
+            self.shown = now;
+            false
+        } else {
+            self.stage = Stage::Done;
+            true
+        }
+    }
+
+    /// Records the result of the item on the screen, with sound and movement on the element
+    /// `at`. Returns the milliseconds the item took. The applet sends `cx.result` itself.
+    pub fn judge<M: 'static>(&mut self, cx: &mut Cx<M>, mark: Mark, at: &str) -> f64 {
+        let ms = self.record(mark, cx.now);
+        match mark {
+            Mark::Right => feel::right(cx, at, self.streak),
+            Mark::Half => feel::half(cx, at),
+            Mark::Wrong => feel::wrong(cx, at),
+            Mark::Skip => {}
         }
         ms
     }
     /// Goes to the next item. After the last one the round is over: `applet:complete` is
     /// sent with [`Run::summary`] and the fields of `extra`, and this returns true.
     pub fn next<M: 'static>(&mut self, cx: &mut Cx<M>, extra: Value) -> bool {
-        if self.marks.len() < self.ids.len() {
-            self.stage = Stage::Ask;
-            self.shown = cx.now;
+        if self.stage == Stage::Done {
+            return true;
+        }
+        if !self.advance(cx.now) {
             return false;
         }
-        self.stage = Stage::Done;
         let mut sum = self.summary();
         if let (Some(a), Value::Object(b)) = (sum.as_object_mut(), extra) {
             a.extend(b);
@@ -218,5 +234,25 @@ mod tests {
     fn an_empty_round_is_over_at_once() {
         let r = Run::start(vec![], 5.0);
         assert_eq!((r.stage, r.id(), r.at()), (Stage::Done, "", 0));
+    }
+
+    #[test]
+    fn a_round_ends_after_one_mark_for_each_item() {
+        for n in 1..6 {
+            let ids: Vec<String> = (0..n).map(|i| format!("w{i}")).collect();
+            let mut run = Run::start(ids, 0.0);
+            for i in 0..n {
+                assert_eq!(run.stage, Stage::Ask);
+                let mark = [Mark::Right, Mark::Half, Mark::Wrong, Mark::Skip][i % 4];
+                run.record(mark, 10.0 * i as f64);
+                assert_eq!(run.stage, Stage::Told);
+                assert_eq!(run.advance(20.0 * i as f64), i + 1 == n);
+            }
+            assert_eq!(run.stage, Stage::Done);
+            assert!(run.advance(100.0));
+            assert_eq!(run.marks.len(), n);
+            assert!((0.0..=1.0).contains(&run.share()));
+            assert!(run.best >= run.streak);
+        }
     }
 }

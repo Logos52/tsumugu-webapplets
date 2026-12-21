@@ -264,7 +264,7 @@ impl Scheduler {
         }
         if let Some((minutes, step)) = self.short_step(card, rating) {
             // Whole seconds, as in ts-fsrs.
-            next.due = now + (minutes * 60.0).round() * 1000.0;
+            next.due = self.due_after(now, (minutes * 60.0).round() * 1000.0);
             next.step = step;
             next.state = match card.state {
                 // A step of a day or more leaves the minute-by-minute phase.
@@ -298,8 +298,23 @@ impl Scheduler {
         };
         next.state = State::Review;
         next.step = 0;
-        next.due = now + days * DAY_MS;
+        next.due = self.due_after(now, days * DAY_MS);
         next
+    }
+
+    fn due_after(&self, now: f64, delay_ms: f64) -> f64 {
+        let due = now + delay_ms;
+        if due.is_finite() {
+            return due;
+        }
+        let capped = now + self.max_interval() * DAY_MS;
+        if capped.is_finite() {
+            capped
+        } else if now.is_finite() {
+            now
+        } else {
+            0.0
+        }
     }
 
     /// The wait in minutes and the next step index, or `None` when the next interval

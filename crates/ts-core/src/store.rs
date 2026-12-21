@@ -561,4 +561,23 @@ mod tests {
         }
         assert_eq!(s.own(), Some(json!(5)));
     }
+
+    #[test]
+    fn the_log_keeps_order_and_drops_the_oldest_part() {
+        let kv = Rc::new(Memory::default());
+        let s = store(&kv, "a");
+        for i in 0..250 {
+            s.append(&result(i));
+        }
+        let ids: Vec<usize> = s.log().iter().map(|r| r.item_id.parse().unwrap()).collect();
+        assert_eq!(ids, (0..250).collect::<Vec<_>>());
+        for i in 250..6100 {
+            s.append(&result(i));
+        }
+        let log = s.log();
+        assert_eq!(log.len(), 6000);
+        assert_eq!(log.first().unwrap().item_id, "100");
+        assert_eq!(log.last().unwrap().item_id, "6099");
+        assert!(kv.keys().iter().filter(|k| k.contains("shared-log-")).count() <= 60);
+    }
 }

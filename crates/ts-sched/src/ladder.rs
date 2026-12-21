@@ -116,6 +116,35 @@ impl Ladder {
     }
 }
 
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    #[kani::proof]
+    fn ladder_moves_at_most_one_rung() {
+        let rung = match kani::any::<u8>() % 4 {
+            0 => Rung::Seen,
+            1 => Rung::Recognised,
+            2 => Rung::Recalled,
+            _ => Rung::Produced,
+        };
+        let mut ladder = Ladder { rung, tone: kani::any(), writing: kani::any() };
+        let right = kani::any();
+        let evidence = match kani::any::<u8>() % 6 {
+            0 => Evidence::Seen,
+            1 => Evidence::Recognise(right),
+            2 => Evidence::Recall(right),
+            3 => Evidence::Produce(right),
+            4 => Evidence::Tone(right),
+            _ => Evidence::Write(right),
+        };
+        let before = ladder.rung;
+        ladder.apply(evidence);
+        let step = ladder.rung as i32 - before as i32;
+        assert!((-1..=1).contains(&step));
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

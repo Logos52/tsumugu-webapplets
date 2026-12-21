@@ -11,4 +11,8 @@ publish.workspace = true
 serde.workspace = true
 
 [dev-dependencies]
+proptest.workspace = true
 serde_json.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

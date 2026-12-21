@@ -41,6 +41,28 @@ impl Gaps {
     pub fn used(&self, word: usize) -> bool {
         !self.many.contains(&word) && self.fill.contains(&Some(word))
     }
+    fn fill_active(&mut self, word: usize) -> bool {
+        if self.active >= self.fill.len() || self.used(word) {
+            return false;
+        }
+        self.fill[self.active] = Some(word);
+        self.go_on();
+        true
+    }
+
+    fn drop_on(&mut self, gap: usize, word: usize) -> bool {
+        if gap >= self.fill.len() {
+            return false;
+        }
+        if !self.many.contains(&word) {
+            self.fill.iter_mut().filter(|f| **f == Some(word)).for_each(|f| *f = None);
+        }
+        self.fill[gap] = Some(word);
+        self.active = gap;
+        self.go_on();
+        true
+    }
+
     fn go_on(&mut self) {
         let n = self.fill.len();
         if let Some(i) = (0..n).map(|k| (self.active + k) % n.max(1)).find(|i| self.fill[*i].is_none()) {
@@ -58,24 +80,16 @@ impl Gaps {
                 }
             }
             GapsMsg::Word(w) => {
-                if let Some(g) = self.fill.get_mut(self.active) {
-                    *g = Some(w);
+                if self.fill_active(w) {
                     cx.sfx(Sfx::Drop);
-                    self.go_on();
                     let next = self.bank.iter().copied().find(|b| !self.used(*b));
                     if let (true, Some(n)) = (self.used(w), next) {
                         cx.focus(format!("word-{n}"));
                     }
                 }
             }
-            GapsMsg::Put(g, w) if g < self.fill.len() => {
-                if !self.many.contains(&w) {
-                    self.fill.iter_mut().filter(|f| **f == Some(w)).for_each(|f| *f = None);
-                }
-                self.fill[g] = Some(w);
-                self.active = g;
+            GapsMsg::Put(g, w) if self.drop_on(g, w) => {
                 cx.sfx(Sfx::Drop);
-                self.go_on();
             }
             GapsMsg::Out(w) => {
                 self.fill.iter_mut().filter(|f| **f == Some(w)).for_each(|f| *f = None);
@@ -154,5 +168,50 @@ impl Gaps {
                 n.class("still").disabled(true)
             }
         }))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_word_that_is_not_reusable_sits_in_at_most_one_gap() {
+        for gaps in 1..5 {
+            for words in 2..6 {
+                let mut board = Gaps::new(gaps, (0..words).collect());
+                for step in 0..24 {
+                    match step % 4 {
+                        0 => {
+                            board.fill_active(step % words);
+                        }
+                        1 => {
+                            board.drop_on(step % gaps, (step + 1) % words);
+                        }
+                        2 => {
+                            let g = step % gaps;
+                            if g < board.fill.len() {
+                                board.active = g;
+                                board.fill[g] = None;
+                            }
+                        }
+                        _ => {
+                            let word = step % words;
+                            for slot in &mut board.fill {
+                                if *slot == Some(word) {
+                                    *slot = None;
+                                }
+                            }
+                        }
+                    }
+                    let mut seen = vec![0; words];
+                    for word in board.fill.iter().flatten() {
+                        seen[*word] += 1;
+                        assert_eq!(seen[*word], 1, "{:?}", board.fill);
+                    }
+                    assert!(board.active < board.fill.len());
+                }
+            }
+        }
     }
 }
