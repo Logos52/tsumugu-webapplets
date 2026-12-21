@@ -1,8 +1,3 @@
-//! Builds applets and puts them in `dist/`: `cargo xtask build [applet …] [--play]`.
-//!
-//! Each applet is packaged by wasm-pack into one `.wasm` file and one loader, then made
-//! smaller by wasm-opt. `--play` skips the slow steps, for working on an applet.
-
 use crate::site::{Entry, catalog};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -10,14 +5,12 @@ use std::process::Command;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-/// An applet crate in `applets/`.
 #[derive(Clone, Debug)]
 pub struct Crate {
-    /// Number in the catalogue.
     pub no: u32,
     pub slug: String,
     pub dir: PathBuf,
-    /// Name of the crate, such as `a060-sentence-unjumble`.
+
     pub name: String,
 }
 
@@ -37,7 +30,6 @@ pub fn crates(root: &Path) -> Result<Vec<Crate>, String> {
     Ok(all)
 }
 
-/// The applets named in `args` by number, slug or crate name. All of them when none is named.
 pub fn chosen(root: &Path, args: &[String]) -> Result<Vec<Crate>, String> {
     let all = crates(root)?;
     let names: Vec<&String> = args.iter().filter(|a| !a.starts_with("--")).collect();
@@ -66,7 +58,7 @@ pub fn build(root: &Path, args: &[String]) -> Result<(), String> {
         return Err("there are no applets in applets/".into());
     }
     let profile = if play { "play" } else { "release" };
-    // One call for all crates uses every processor. wasm-pack then finds the work done.
+
     let mut cargo = Command::new("cargo");
     cargo.current_dir(root).args(["build", "--quiet", "--lib", "--target", "wasm32-unknown-unknown", "--profile", profile]);
     for c in &list {
@@ -97,7 +89,6 @@ pub fn build(root: &Path, args: &[String]) -> Result<(), String> {
     if errors.is_empty() { Ok(()) } else { Err(errors.join("\n")) }
 }
 
-/// Runs a program and gives back what it printed when it fails.
 pub fn run(c: &mut Command) -> Result<String, String> {
     let name = c.get_program().to_string_lossy().into_owned();
     let o = c.output().map_err(|e| format!("{name} could not be started: {e}"))?;
@@ -105,11 +96,9 @@ pub fn run(c: &mut Command) -> Result<String, String> {
     if o.status.success() { Ok(text) } else { Err(format!("{name} failed\n{text}")) }
 }
 
-/// Packs and fonts that all applets share.
 fn shared(root: &Path, out: &Path) -> Result<(), String> {
     for dir in ["packs", "fonts", "licenses"] {
         copy(&root.join(dir), &out.join(dir), &|p| {
-            // The parts are inputs of the packs, and the font list is inside the applets.
             let n = p.file_name().and_then(|n| n.to_str()).unwrap_or_default();
             !matches!(n, "lexicon" | "parts" | "fonts.json")
         })?;
@@ -133,7 +122,6 @@ pub fn copy(from: &Path, to: &Path, keep: &dyn Fn(&Path) -> bool) -> Result<(), 
     fs::write(to, new).map_err(|e| fail(to, e))
 }
 
-/// Packages one applet. Returns the size of its two files after gzip.
 fn package(c: &Crate, catalog: &[Entry], out: &Path, play: bool) -> Result<usize, String> {
     let dir = out.join(&c.slug);
     let tmp = out.join(".tmp").join(&c.slug);
@@ -178,8 +166,7 @@ fn package(c: &Crate, catalog: &[Entry], out: &Path, play: bool) -> Result<usize
     if !js.contains(&file) {
         return Err("the loader does not name the .wasm file".into());
     }
-    // The address changes with the program, so that a browser never mixes two versions.
-    // The last line starts the applet: the generated loader only offers a function for it.
+
     let js = format!("{}\n__wbg_init();\n", js.replace(&file, &format!("{file}?v={v}")).trim_end());
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     fs::write(dir.join(&file), &bytes).map_err(|e| e.to_string())?;
@@ -194,7 +181,6 @@ pub fn hash(b: &[u8]) -> u64 {
     b.iter().fold(0xcbf2_9ce4_8422_2325, |h, b| (h ^ u64::from(*b)).wrapping_mul(0x100_0000_01b3))
 }
 
-/// Size after `gzip -9`.
 pub fn gzip(b: &[u8]) -> Result<usize, String> {
     use flate2::{Compression, write::GzEncoder};
     use std::io::Write;
@@ -202,7 +188,6 @@ pub fn gzip(b: &[u8]) -> Result<usize, String> {
     z.write_all(b).and_then(|()| z.finish()).map(|v| v.len()).map_err(|e| e.to_string())
 }
 
-/// The applet's own page, which also serves inside a frame.
 fn page(c: &Crate, catalog: &[Entry], v: &str) -> Result<String, String> {
     let e = catalog.iter().find(|e| e.slug == c.slug).ok_or("the applet is not in catalog/applets.json")?;
     let (title, about, slug) = (&e.title, &e.about, &e.slug);

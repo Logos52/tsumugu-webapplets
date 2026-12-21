@@ -1,14 +1,3 @@
-//! What the learner has done, kept on the device.
-//!
-//! Every key starts with `tsumugu:{learnerId}:`. An applet's own state is under its slug.
-//! Records that several applets use are under `shared-…`:
-//!
-//! - `shared-log-0001` and so on: every scored action of every applet, 100 in each key
-//! - `shared-words`: status, mnemonic and reading choice for each word
-//! - `shared-srs`: review dates
-//! - `shared-cards`: cards the learner made
-//! - `shared-prefs`: reading aid, theme, sound
-
 use crate::types::{AppletResult, ErrorCode, Fault, Ruby, Theme};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Map, Value, json};
@@ -17,14 +6,13 @@ use std::collections::BTreeMap;
 use std::rc::Rc;
 pub use ts_sched::known::Status;
 
-/// A place to keep text under a key: the browser's storage, or memory in tests.
 pub trait Kv {
     fn get(&self, key: &str) -> Option<String>;
-    /// False when the text could not be kept.
+
     fn set(&self, key: &str, value: &str) -> bool;
     fn remove(&self, key: &str);
     fn keys(&self) -> Vec<String>;
-    /// False when nothing outlives the page, for example in a private window.
+
     fn lasting(&self) -> bool {
         true
     }
@@ -52,27 +40,25 @@ impl Kv for Memory {
     }
 }
 
-/// What is known about one word besides the dictionary.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct WordNote {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status: Option<Status>,
-    /// The learner's sound-alike keyword.
+
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub keyword: Option<String>,
-    /// The learner's picture or story for the word.
+
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mnemonic: Option<String>,
-    /// Reading aid for this word only.
+
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ruby: Option<Ruby>,
 }
 
-/// A card the learner made from a photo or from a sentence they met.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct OwnCard {
     pub id: String,
-    /// "photo" or "sentence".
+
     pub kind: String,
     pub w: String,
     #[serde(default)]
@@ -85,13 +71,13 @@ pub struct OwnCard {
     pub sentence: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sentence_en: Option<String>,
-    /// Title of the story or clip it came from.
+
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub source: Option<String>,
-    /// Seconds into the audio.
+
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub audio_at: Option<f64>,
-    /// ISO time.
+
     pub made: String,
 }
 
@@ -131,11 +117,10 @@ impl<T: Default> Default for Cached<T> {
     }
 }
 
-/// The results read so far, and the text each part of them came from.
 #[derive(Default)]
 struct Log {
     rows: Rc<Vec<AppletResult>>,
-    /// Key, text and number of results.
+
     parts: Vec<(String, String, usize)>,
     fresh: bool,
 }
@@ -150,7 +135,6 @@ struct Inner {
     log: RefCell<Log>,
 }
 
-/// The learner's records. Cloning gives another handle to the same records.
 #[derive(Clone)]
 pub struct Store(Rc<Inner>);
 
@@ -169,11 +153,11 @@ impl Store {
     fn key(&self, name: &str) -> String {
         format!("tsumugu:{}:{name}", self.0.learner)
     }
-    /// False when nothing outlives the page.
+
     pub fn lasting(&self) -> bool {
         self.0.kv.lasting()
     }
-    /// Forgets what was read, because another applet or tab wrote to the records.
+
     pub fn refresh(&self) {
         self.0.words.borrow_mut().fresh = false;
         self.0.srs.borrow_mut().fresh = false;
@@ -199,7 +183,6 @@ impl Store {
         name: &str,
         f: impl FnOnce(&mut T),
     ) -> bool {
-        // Read again first: another tab may have written since.
         cell.borrow_mut().fresh = false;
         let mut v = (*self.read(cell, name)).clone();
         f(&mut v);
@@ -212,7 +195,6 @@ impl Store {
         kept
     }
 
-    /// This applet's own saved state.
     pub fn own(&self) -> Option<Value> {
         serde_json::from_str(&self.0.kv.get(&self.key(self.0.slug))?).ok()
     }
@@ -239,8 +221,6 @@ impl Store {
         });
     }
 
-    /// Review dates. Keys name the item and what is recalled, for example `"桌子|meaning"`
-    /// or `"桌|write"`, so reading and writing are scheduled apart.
     pub fn reviews(&self) -> Rc<BTreeMap<String, ts_sched::fsrs::Card>> {
         self.read(&self.0.srs, "shared-srs")
     }
@@ -253,7 +233,7 @@ impl Store {
     pub fn cards(&self) -> Rc<Vec<OwnCard>> {
         self.read(&self.0.cards, "shared-cards")
     }
-    /// Adds a card, or replaces the one with the same id.
+
     pub fn put_card(&self, card: OwnCard) {
         self.change(&self.0.cards, "shared-cards", |v| match v.iter_mut().find(|c| c.id == card.id) {
             Some(c) => *c = card,
@@ -279,7 +259,7 @@ impl Store {
         k.sort();
         k
     }
-    /// Every scored action of every applet, oldest first.
+
     pub fn log(&self) -> Rc<Vec<AppletResult>> {
         let log = &mut *self.0.log.borrow_mut();
         if log.fresh {
@@ -287,11 +267,11 @@ impl Store {
         }
         let old = std::mem::take(&mut log.parts);
         let rows = Rc::make_mut(&mut log.rows);
-        // `at` results still hold. After the first part that changed, all are read again.
+
         let (mut at, mut holds) = (0, true);
         for (i, key) in self.log_parts().into_iter().enumerate() {
             let text = self.0.kv.get(&key).unwrap_or_default();
-            // A part only grows at its end.
+
             let (kept, from) = match old.get(i) {
                 Some((k, t, n)) if holds && *k == key && text.starts_with(t.as_str()) => (*n, t.len()),
                 _ => (0, 0),
@@ -333,7 +313,6 @@ impl Store {
         self.0.kv.set(&key, &body);
         let log = &mut *self.0.log.borrow_mut();
         match log.parts.last_mut() {
-            // The usual case: one more line in the part that is known already.
             Some((k, t, n))
                 if log.fresh
                     && *k == key
@@ -348,7 +327,6 @@ impl Store {
         }
     }
 
-    /// Everything of this learner as one JSON file.
     pub fn export(&self, now: f64) -> String {
         let start = self.key("");
         let mut data = Map::new();
@@ -372,8 +350,6 @@ impl Store {
         serde_json::to_string_pretty(&file).unwrap_or_default()
     }
 
-    /// Replaces this learner's records with those in an exported file.
-    /// The file is checked first, so a wrong file changes nothing.
     pub fn import(&self, text: &str) -> Result<usize, Fault> {
         let bad = |m: &str| Fault::new(ErrorCode::BadConfig, m);
         let v: Value = serde_json::from_str(text).map_err(|_| bad("This file is not JSON. Choose a file that was exported here."))?;
@@ -474,7 +450,6 @@ mod tests {
         assert_eq!(a.words().len(), 1);
     }
 
-    /// The log of `s` is what a store that never read before finds.
     fn same_log(kv: &Rc<Memory>, s: &Store) -> usize {
         assert_eq!(s.log(), store(kv, "fresh").log());
         s.log().len()
@@ -494,7 +469,7 @@ mod tests {
                 assert_eq!(same_log(&kv, &b), i + 1);
             }
         }
-        // An earlier part changes, then the last one goes, then all of them.
+
         let keys = a.log_parts();
         assert_eq!(keys.len(), 3);
         kv.set(&keys[0], &kv.get(&keys[1]).unwrap());

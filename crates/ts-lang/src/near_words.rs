@@ -1,23 +1,5 @@
-//! English words that are one or two typing errors away from another English word.
-//!
-//! `compare::gloss_match` uses the list to tell a typing error from a different word:
-//! "hose" typed for "house" is a word of its own, "huose" is not. It holds the words of
 //! SCOWL (<http://wordlist.aspell.net>), sizes 10 to 35, that could pass for a misspelling
-//! of one of the most common words (size 10) or of a word used in a gloss, and those of
-//! sizes 10 and 20 that could pass for a misspelling of each other. Words of size 35 that
-//! are one letter away from a word of size 20 are in it too. A word that only adds -s to
-//! another word is left out, and `compare` looks for it without the -s. Vulgar words are
-//! left out.
-//!
-//! SCOWL is Copyright 2000-2018 by Kevin Atkinson. Permission to use, copy, modify,
-//! distribute and sell these word lists, the associated scripts, the output created from the
-//! scripts, and its documentation for any purpose is hereby granted without fee, provided
-//! that the above copyright notice appears in all copies and that both that copyright notice
-//! and this permission notice appear in supporting documentation. Kevin Atkinson makes no
-//! representations about the suitability of this array for any purpose. It is provided "as
-//! is" without express or implied warranty.
 
-/// Sorted, separated by one space.
 pub(crate) const NEAR_WORDS: &str = "\
     abandon abandoned abbreviate abbreviated abbreviating abbreviation abide abiding abnormal \
     abnormally abode abolish abolished abolishes abolition abort aborted aborting abortion \

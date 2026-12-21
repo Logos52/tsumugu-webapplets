@@ -1,5 +1,3 @@
-//! Drives a Chromium browser over the DevTools protocol, and serves `dist/` to it.
-
 use serde_json::{Value, json};
 use std::collections::VecDeque;
 use std::fs;
@@ -11,7 +9,6 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 use tungstenite::{Message, WebSocket};
 
-/// Serves a folder on a free port until the program ends.
 pub fn serve(dir: PathBuf, port: u16) -> Result<u16, String> {
     let l = TcpListener::bind(("127.0.0.1", port)).map_err(|e| format!("port {port}: {e}"))?;
     let port = l.local_addr().map_err(|e| e.to_string())?.port();
@@ -93,7 +90,6 @@ fn decode(s: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
-/// Finds a Chromium browser: `TS_CHROME`, then one installed by Playwright, then Chrome.
 fn find() -> Result<PathBuf, String> {
     if let Some(p) = std::env::var_os("TS_CHROME") {
         return Ok(p.into());
@@ -136,7 +132,7 @@ pub struct Browser {
     ws: WebSocket<TcpStream>,
     id: u64,
     session: String,
-    /// Events that have arrived and nobody has taken yet.
+
     pub events: VecDeque<Value>,
     home: PathBuf,
 }
@@ -183,7 +179,7 @@ impl Browser {
                 break;
             }
         }
-        // Keep reading, or the browser stops when the pipe is full.
+
         std::thread::spawn(move || {
             let mut rest = [0u8; 4096];
             while lines.read(&mut rest).is_ok_and(|n| n > 0) {}
@@ -197,7 +193,6 @@ impl Browser {
         Ok(b)
     }
 
-    /// Opens a new, empty page with its own storage and makes it the current one.
     pub fn page(&mut self) -> Result<(), String> {
         self.session.clear();
         self.events.clear();
@@ -211,7 +206,6 @@ impl Browser {
         Ok(())
     }
 
-    /// Sends a command and waits for its answer.
     pub fn call(&mut self, method: &str, params: Value) -> Result<Value, String> {
         self.id += 1;
         let id = self.id;
@@ -245,7 +239,6 @@ impl Browser {
         }
     }
 
-    /// Evaluates JavaScript in the page and waits for a promise.
     pub fn eval(&mut self, js: &str) -> Result<Value, String> {
         let r = self.call("Runtime.evaluate", json!({ "expression": js, "awaitPromise": true, "returnByValue": true }))?;
         if let Some(e) = r.get("exceptionDetails") {
@@ -255,7 +248,6 @@ impl Browser {
         Ok(r["result"]["value"].clone())
     }
 
-    /// Waits until an expression is true.
     pub fn until(&mut self, js: &str, ms: u64) -> Result<(), String> {
         let end = Instant::now() + Duration::from_millis(ms);
         loop {
@@ -296,7 +288,7 @@ impl Browser {
         let p = json!({ "type": kind, "x": x, "y": y, "button": if down { "left" } else { "none" }, "buttons": i32::from(kind != "mouseReleased"), "clickCount": i32::from(down) });
         self.call("Input.dispatchMouseEvent", p).map(|_| ())
     }
-    /// Moves with the button held down.
+
     pub fn drag_to(&mut self, x: f64, y: f64) -> Result<(), String> {
         self.call("Input.dispatchMouseEvent", json!({ "type": "mouseMoved", "x": x, "y": y, "button": "left", "buttons": 1 })).map(|_| ())
     }
@@ -361,7 +353,6 @@ impl Browser {
         fs::write(to, b).map_err(|e| format!("{}: {e}", to.display()))
     }
 
-    /// Errors that the page has reported since the last call.
     pub fn errors(&mut self) -> Vec<String> {
         let mut out = Vec::new();
         self.events.retain(|e| {

@@ -6,7 +6,6 @@ use ts_kit::prelude::*;
 
 type Host = TestHost<App>;
 
-/// The centre line of a stroke, on the pad.
 fn stroke(h: &Host, i: usize) -> Vec<[f32; 2]> {
     let g = h.app().quiz.as_ref().unwrap().glyph.clone();
     g.median(i).iter().map(|p| full().apply(*p)).collect()
@@ -14,7 +13,7 @@ fn stroke(h: &Host, i: usize) -> Vec<[f32; 2]> {
 fn next(h: &Host) -> usize {
     h.app().quiz.as_ref().unwrap().next()
 }
-/// Writes the stroke that comes next.
+
 fn write_one(h: &mut Host) {
     let pts = stroke(h, next(h));
     h.draw("pad", &pts);
@@ -24,7 +23,7 @@ fn write_rest(h: &mut Host) {
         write_one(h);
     }
 }
-/// A short line in a corner, which is no stroke of any character.
+
 fn wrong(h: &mut Host) {
     h.draw("pad", &[[20.0, 1000.0], [60.0, 1004.0], [110.0, 996.0]]);
 }
@@ -52,7 +51,6 @@ fn shared() {
     shared_checks::<App>(play);
 }
 
-/// Only the grid and the learner's own strokes are drawn, never the character.
 #[test]
 fn no_outline_is_shown() {
     let mut h = Host::new();
@@ -82,7 +80,7 @@ fn two_misses_show_only_the_next_stroke() {
     wrong(&mut h);
     assert_eq!(h.state(), "hint");
     h.wait(600.0);
-    // The stroke to write, pale and then in colour. Nothing else of the character.
+
     assert_eq!(h.canvas("pad").ops.len(), before + 2);
     h.wait(1500.0);
     assert_eq!(h.canvas("pad").ops.len(), before, "the hint goes away again");
@@ -102,6 +100,10 @@ fn strokes_are_graded_and_logged() {
     assert_eq!(strokes[0].get("wrong"), None);
     assert_eq!(r.correct, Some(true), "no stroke had to be shown");
     assert_eq!(r.error_type, Some(ErrorType::Shape));
+    let written = h.app().item().c.clone();
+    let around = h.app().item().word.clone();
+    assert_eq!(r.note("word"), Some(written.as_str()), "handwriting is logged by character");
+    assert_eq!(r.note("in"), Some(around.as_str()), "the word around the character is kept");
     h.key("Enter");
     h.click("Show the next stroke");
     write_rest(&mut h);
@@ -150,7 +152,6 @@ fn a_reload_keeps_the_strokes() {
     assert_eq!(h.state(), "mistake");
 }
 
-/// The arrow keys, Space and Enter are enough to write a stroke.
 #[test]
 fn a_stroke_with_the_keyboard() {
     let mut h = Host::new();

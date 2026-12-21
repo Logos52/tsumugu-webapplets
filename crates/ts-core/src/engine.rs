@@ -1,7 +1,3 @@
-//! Runs one applet without a browser: configuration, loading, messages, routing of
-//! events, saving, and the frame around the applet (title bar, settings, dictionary card,
-//! error screen). The browser runtime and the test host both drive this.
-
 use crate::app::*;
 use crate::node::*;
 use crate::rng::Rng;
@@ -13,32 +9,28 @@ use std::cell::Cell;
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
-/// A message for the applet or for the frame around it.
 #[derive(Clone)]
 pub enum Root<M> {
     App(M),
     Shell(ShellMsg),
 }
 
-/// What the platform has to do.
 pub enum Out<M> {
     Ready,
-    /// `applet:error`
+
     Error(Fault),
     Effect(Effect<M>),
-    /// Load the packs again and start from the beginning.
+
     Restart,
 }
 
 pub enum Phase<A> {
-    /// Waiting for a configuration.
     Idle,
     Loading,
     Fail(Fault),
     Live(Box<A>),
 }
 
-/// A pack to load: its name, and the host's own address or JSON when it gave one.
 #[derive(Clone, Debug, PartialEq)]
 pub struct PackWanted {
     pub name: String,
@@ -99,8 +91,6 @@ impl<A: Applet> Engine<A> {
         }
     }
 
-    /// Takes the host's configuration and says which packs to load. On a bad
-    /// configuration the applet shows the reason and the list is empty.
     pub fn configure(&mut self, json: &str) -> (Vec<PackWanted>, Outs<A>) {
         self.save();
         match Config::parse(json) {
@@ -115,7 +105,6 @@ impl<A: Applet> Engine<A> {
         }
     }
 
-    /// Starts loading again with the same configuration.
     pub fn load(&mut self) -> Vec<PackWanted> {
         self.phase = Phase::Loading;
         self.env = None;
@@ -137,7 +126,6 @@ impl<A: Applet> Engine<A> {
         names.into_iter().map(|n| PackWanted { name: n.into(), given: self.config.packs.get(n).cloned() }).collect()
     }
 
-    /// The packs have arrived, or one could not be loaded.
     pub fn start(&mut self, packs: Result<BTreeMap<String, Rc<str>>, Fault>, now: f64) -> Outs<A> {
         let built = packs.and_then(|p| Env::new(A::META, self.config.clone(), p));
         let env = match built {
@@ -175,7 +163,6 @@ impl<A: Applet> Engine<A> {
         cx
     }
 
-    /// Collects what a handler asked for.
     fn finish(&mut self, mut cx: Cx<A::Msg>) -> Outs<A> {
         self.rng = cx.rng.clone();
         let wrap: Rc<dyn Fn(A::Msg) -> R<A>> = Rc::new(Root::App);
@@ -214,7 +201,6 @@ impl<A: Applet> Engine<A> {
                     out.extend(self.with_app(now, |a, cx| a.card(&ev, cx)));
                 }
                 if did.erase {
-                    // Dropped before the store is cleared, so nothing is written back.
                     self.phase = Phase::Loading;
                     self.saved.clear();
                     store.clear_own();
@@ -236,7 +222,7 @@ impl<A: Applet> Engine<A> {
     pub fn tick(&mut self, now: f64) -> Outs<A> {
         self.with_app(now, A::tick)
     }
-    /// Another applet or tab wrote to the records.
+
     pub fn store_changed(&mut self, now: f64) -> Outs<A> {
         if let Some(s) = &self.store {
             s.refresh();
@@ -244,7 +230,6 @@ impl<A: Applet> Engine<A> {
         self.with_app(now, A::store_changed)
     }
 
-    /// The value of `data-state`.
     pub fn state(&self) -> &'static str {
         match &self.phase {
             Phase::Idle => "idle",
@@ -254,7 +239,6 @@ impl<A: Applet> Engine<A> {
         }
     }
 
-    /// Writes the applet's state when it has changed. True when it wrote.
     pub fn save(&mut self) -> bool {
         let (Phase::Live(a), Some(store)) = (&self.phase, &self.store) else { return false };
         let raw = a.save().to_string();
@@ -294,8 +278,6 @@ impl<A: Applet> Engine<A> {
         n
     }
 
-    /// Finds what an event means. `path` gives the child index at every level from the top
-    /// of the tree to the element the event happened on.
     pub fn route(&self, tree: &Node<R<A>>, path: &[usize], kind: On, ev: &Event) -> Vec<R<A>> {
         let chain = chain(tree, path);
         let picked = self.shell.picked.as_deref();
@@ -311,9 +293,8 @@ impl<A: Applet> Engine<A> {
                 let target = chain.last();
                 let bar_or_enter = (ev.key == "Enter" || ev.key == " ") && !ev.command && !ev.repeat;
                 if let (true, Some(e)) = (bar_or_enter, target) {
-                    // Space picks a tile up even when pressing it does something else.
                     let tile = ev.key == " " && e.get("data-drag").is_some() && !e.is_disabled();
-                    // A place that is not a button itself takes the tile that is in the hand.
+
                     let place = picked.is_some() && e.get("data-zone").is_some() && !e.is_pressable();
                     match (tile, picked) {
                         (true, None) => return vec![Root::Shell(ShellMsg::Pick(e.get("data-drag").unwrap_or_default().to_string()))],
@@ -329,7 +310,7 @@ impl<A: Applet> Engine<A> {
                 if ev.command || ev.repeat || !allowed {
                     return vec![];
                 }
-                // While a panel or card is open, only its own keys work.
+
                 let top = find(tree, &|e| e.get("data-layer").is_some()).unwrap_or(tree);
                 match find(top, &|e| e.get("data-hotkey").is_some_and(|k| k.eq_ignore_ascii_case(&ev.key)) && !e.is_disabled()) {
                     Some(Node::El(e)) => click(&[e], picked, ev),
@@ -347,7 +328,6 @@ impl<A: Applet> Engine<A> {
     }
 }
 
-/// The elements from the top of the tree down to the one at `path`.
 pub fn chain<'a, M>(tree: &'a Node<M>, path: &[usize]) -> Vec<&'a El<M>> {
     let mut out = Vec::new();
     let mut at = tree;
@@ -360,7 +340,6 @@ pub fn chain<'a, M>(tree: &'a Node<M>, path: &[usize]) -> Vec<&'a El<M>> {
     out
 }
 
-/// First node in reading order that fits.
 pub fn find<'a, M>(n: &'a Node<M>, fits: &dyn Fn(&El<M>) -> bool) -> Option<&'a Node<M>> {
     let e = n.el()?;
     if fits(e) {
@@ -385,7 +364,6 @@ fn key<M: Clone>(chain: &[&El<Root<M>>], ev: &Event) -> Option<Root<M>> {
 
 fn click<M: Clone>(chain: &[&El<Root<M>>], picked: Option<&str>, ev: &Event) -> Vec<Root<M>> {
     if let Some(p) = picked {
-        // A tile is in the hand, so the place that was pressed gets it, whatever else is there.
         let mut on: Option<&str> = None;
         for e in chain.iter().rev() {
             if let Some(d) = e.get("data-drag") {
@@ -435,12 +413,10 @@ fn click<M: Clone>(chain: &[&El<Root<M>>], picked: Option<&str>, ev: &Event) -> 
     }
 }
 
-/// Payloads of the tiles inside an element, in reading order.
 fn drags<M>(e: &El<M>) -> Vec<&str> {
     e.kids.iter().filter_map(Node::el).flat_map(|k| k.get("data-drag").into_iter().chain(drags(k)).collect::<Vec<_>>()).collect()
 }
 
-/// Shows which draggable is picked up and where it can go.
 fn mark_picked<M>(n: &mut Node<M>, picked: &str) {
     let Node::El(e) = n else { return };
     if let Some(d) = e.get("data-drag") {

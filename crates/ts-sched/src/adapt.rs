@@ -1,67 +1,34 @@
-//! Estimates the chance of a right answer and picks an item near a target chance.
-//!
-//! The estimate is logistic: the learner's general strength, plus the strength of the
-//! skill the question needs (a tone, a character, any string), plus the strength of
-//! the item, passed through `1 / (1 + e^-x)`. Each answer moves all three strengths
-//! toward the result. A strength moves in large steps while it has few answers and in
-//! smaller steps later. Between answers, what was learned about a skill or an item
-//! fades toward its starting value, because the learner forgets and because old
-//! answers say less about today.
-//!
-//! The starting strength of an item is the negative of its difficulty. When a pool
-//! mixes easy and hard items, call [`Model::set_difficulty`] for each of them first.
-//! Without it every unseen item gets the same estimate, and the model can tell them
-//! apart only after the learner has answered them.
-//!
-//! [`Model::pick`] can stay near its target only while the pool has suitable items. When
-//! practice has made most items easy, add new ones to the candidates.
-
 use crate::DAY_MS;
 use crate::rng::Rng;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, VecDeque};
 
-/// The chance of a right answer to aim for: hard enough to teach, easy enough to go on.
 pub const TARGET: f64 = 0.8;
 
-/// How many of the last answered items [`Model::pick`] avoids.
 const AVOID: usize = 3;
 
-/// Strengths and difficulties stay within this distance of 0, so that a long run of
-/// equal answers cannot make the model slow to change its estimate.
 const LIMIT: f64 = 6.0;
 
-/// How quickly one kind of strength changes.
 struct Pace {
-    /// Step size for the first answer.
     first: f64,
-    /// How fast the step shrinks as answers add up.
+
     settle: f64,
-    /// The step never gets smaller than this.
+
     least: f64,
-    /// Days until half of the learned change is gone.
+
     half_life: f64,
 }
 
-// These values were chosen by simulation. Larger item steps move many items away from
-// the target at once and leave none near it; smaller ones learn too little from an answer.
-const GENERAL: Pace = Pace {
-    first: 0.8,
-    settle: 0.25,
-    least: 0.02,
-    // General ability hardly fades within a course of study.
-    half_life: 365.0,
-};
+const GENERAL: Pace = Pace { first: 0.8, settle: 0.25, least: 0.02, half_life: 365.0 };
 const SKILL: Pace = Pace { first: 0.3, settle: 0.2, least: 0.04, half_life: 30.0 };
 const ITEM: Pace = Pace { first: 0.2, settle: 0.1, least: 0.05, half_life: 7.0 };
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 struct Strength {
-    /// Value before any answer.
     start: f64,
-    /// Change from `start` as of `at`.
+
     change: f64,
-    /// Time of the last answer, in milliseconds since 1970.
+
     at: f64,
     answers: u32,
 }
@@ -81,48 +48,39 @@ impl Strength {
     }
 }
 
-/// An item that could be asked, with the skill it would test.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Candidate<'a> {
     pub item: &'a str,
     pub skill: &'a str,
 }
 
-/// The learner model. Save it with serde to keep it between visits.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Model {
     general: Strength,
     skills: BTreeMap<String, Strength>,
     items: BTreeMap<String, Strength>,
-    /// The last answered items, newest first.
+
     recent: VecDeque<String>,
 }
 
 impl Model {
-    /// A model of a learner about whom nothing is known.
     pub fn new() -> Self {
         Self::default()
     }
 
-    /// Sets how hard an item is before any answer. 0 gives a new learner an even chance.
-    /// -1.4 gives a chance of about 0.8, and 1.4 about 0.2. Values from -4 to 4 cover
-    /// very easy to very hard. What was learned from earlier answers is kept.
     pub fn set_difficulty(&mut self, item: &str, difficulty: f64) {
         if difficulty.is_finite() {
             self.items.entry(item.to_string()).or_default().start = -difficulty.clamp(-LIMIT, LIMIT);
         }
     }
 
-    /// The chance, from 0 to 1, that the learner answers this item right at `now`
-    /// (milliseconds since 1970). Unknown items and skills count as average.
     pub fn predict(&self, item: &str, skill: &str, now: f64) -> f64 {
         let skill = self.skills.get(skill).map_or(0.0, |s| s.at(now, &SKILL));
         let item = self.items.get(item).map_or(0.0, |s| s.at(now, &ITEM));
         logistic(self.general.at(now, &GENERAL) + skill + item)
     }
 
-    /// Updates the model with an answer given at `now`.
     pub fn answer(&mut self, item: &str, skill: &str, correct: bool, now: f64) {
         let error = f64::from(u8::from(correct)) - self.predict(item, skill, now);
         self.general.learn(error, now, &GENERAL);
@@ -136,14 +94,9 @@ impl Model {
         self.recent.truncate(AVOID);
     }
 
-    /// The index of the candidate whose predicted chance is nearest `target`
-    /// (usually [`TARGET`]), or `None` when there are no candidates.
-    ///
-    /// The last three answered items are left out. When nothing else is left, the ones
-    /// answered longest ago come back first. `seed` decides between equal candidates.
     pub fn pick(&self, candidates: &[Candidate], now: f64, target: f64, seed: u64) -> Option<usize> {
         let target = if target.is_finite() { target } else { TARGET };
-        // Position among the recent items, or AVOID when it is not one of them.
+
         let age = |c: &Candidate| {
             let place = self.recent.iter().take(AVOID).position(|r| r == c.item);
             place.unwrap_or(AVOID)
@@ -166,7 +119,6 @@ fn logistic(x: f64) -> f64 {
 mod tests {
     use super::*;
 
-    /// 2026-01-05 12:00 UTC.
     const T0: f64 = 1_767_614_400_000.0;
     const TONES: [&str; 4] = ["tone 1", "tone 2", "tone 3", "tone 4"];
     const ABILITIES: [f64; 3] = [-1.5, 0.0, 1.5];
@@ -174,16 +126,15 @@ mod tests {
     const ANSWERS: usize = 400;
     const WARM_UP: usize = 15;
 
-    /// A learner whose true chance of a right answer is hidden from the model.
     struct Learner {
         ability: f64,
-        /// True strength of each skill, relative to ability.
+
         skills: [f64; 4],
-        /// True difficulty of each item.
+
         difficulty: Vec<f64>,
-        /// What practice has added to each item, and when.
+
         practice: Vec<(f64, f64)>,
-        /// What one more answer adds to an item.
+
         gain: f64,
     }
 
@@ -202,16 +153,12 @@ mod tests {
         }
     }
 
-    /// What the model expected and what was true, for one answer.
     struct Step {
         predicted: f64,
         truth: f64,
         difficulty: f64,
     }
 
-    /// 400 answers, 20 a day, from a pool of 60 items labelled from very easy to very
-    /// hard. The true difficulty differs from the label by up to 1, because real labels
-    /// are estimates.
     fn simulate(ability: f64, gain: f64, seed: u64) -> Vec<Step> {
         let mut rng = Rng::new(seed);
         let names: Vec<String> = (0..POOL).map(|i| format!("word {i}")).collect();
@@ -219,8 +166,6 @@ mod tests {
         let mut learner =
             Learner { ability, skills: [0; 4].map(|_| rng.f64() - 0.5), difficulty: Vec::new(), practice: vec![(0.0, T0); POOL], gain };
         for (i, name) in names.iter().enumerate() {
-            // 7 and 60 have no common factor, so every label is used once and each
-            // tone gets easy and hard items.
             let label = -4.0 + 8.0 * ((i * 7 % POOL) as f64 + 0.5) / POOL as f64;
             model.set_difficulty(name, label);
             learner.difficulty.push(label + rng.f64() + rng.f64() - 1.0);
@@ -253,7 +198,6 @@ mod tests {
 
     #[test]
     fn predicted_chance_stays_between_070_and_090_after_the_warm_up() {
-        // With a gain above 0 the learner improves on each item that is practised.
         for gain in [0.0, 0.15, 0.3] {
             for ability in ABILITIES {
                 for seed in 0..20 {
@@ -272,7 +216,6 @@ mod tests {
 
     #[test]
     fn predictions_agree_with_the_hidden_chance() {
-        // The band test alone would pass for a model that always predicts 0.8.
         let mut difficulty = Vec::new();
         for ability in ABILITIES {
             let steps: Vec<Step> = (0..20).flat_map(|seed| simulate(ability, 0.0, seed).into_iter().skip(WARM_UP)).collect();
@@ -282,7 +225,7 @@ mod tests {
             assert!(square.sqrt() < 0.08, "ability {ability}: {}", square.sqrt());
             difficulty.push(mean(steps.iter().map(|s| s.difficulty)));
         }
-        // Each step in ability is 1.5, and the chosen items get harder to match.
+
         assert!(difficulty[1] - difficulty[0] > 1.2, "{difficulty:?}");
         assert!(difficulty[2] - difficulty[1] > 1.2, "{difficulty:?}");
     }
@@ -291,7 +234,7 @@ mod tests {
     fn learner_who_improves_with_practice_is_not_overrated() {
         for ability in ABILITIES {
             let steps: Vec<Step> = (0..20).flat_map(|seed| simulate(ability, 0.15, seed).into_iter().skip(WARM_UP)).collect();
-            // The model follows the improvement with a delay, so it expects a little less.
+
             let bias = mean(steps.iter().map(|s| s.truth - s.predicted));
             assert!((0.0..0.12).contains(&bias), "ability {ability}: {bias}");
         }
@@ -309,7 +252,7 @@ mod tests {
         let now = T0 + 300_000.0;
         assert!(m.predict("買", "tone 3", now) < 0.35);
         assert!(m.predict("賣", "tone 4", now) > 0.65);
-        // A word not seen before is judged by its skill.
+
         assert!(m.predict("馬", "tone 3", now) < m.predict("罵", "tone 4", now) - 0.1);
     }
 

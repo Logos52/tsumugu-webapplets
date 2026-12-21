@@ -1,20 +1,11 @@
-//! SplitMix64 random numbers.
-//!
-//! The generator uses integer arithmetic only, so the same seed gives the same
-//! numbers on every platform, including 32-bit wasm. It is not suitable for
-//! anything that must be hard to predict.
-
-/// A seeded random number generator.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Rng(u64);
 
 impl Rng {
-    /// A generator that always produces the same numbers for the same seed.
     pub fn new(seed: u64) -> Self {
         Rng(seed)
     }
 
-    /// The next 64 random bits.
     pub fn next_u64(&mut self) -> u64 {
         self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
         let mut z = self.0;
@@ -23,14 +14,12 @@ impl Rng {
         z ^ (z >> 31)
     }
 
-    /// A whole number from 0 up to but not including `n`. Returns 0 when `n` is 0.
     pub fn below(&mut self, n: usize) -> usize {
         if n == 0 {
             return 0;
         }
         let n = n as u64;
-        // 2^64 is rarely a multiple of n. Rejecting the first (2^64 mod n) low
-        // products makes every result equally likely.
+
         let reject = n.wrapping_neg() % n;
         loop {
             let wide = u128::from(self.next_u64()) * u128::from(n);
@@ -40,25 +29,20 @@ impl Rng {
         }
     }
 
-    /// A number from 0 up to but not including 1.
     pub fn f64(&mut self) -> f64 {
-        // An f64 holds 53 significant bits.
         (self.next_u64() >> 11) as f64 / (1u64 << 53) as f64
     }
 
-    /// Puts the items in random order.
     pub fn shuffle<T>(&mut self, items: &mut [T]) {
         for i in (1..items.len()).rev() {
             items.swap(i, self.below(i + 1));
         }
     }
 
-    /// One item at random, or `None` when there are none.
     pub fn pick<'a, T>(&mut self, items: &'a [T]) -> Option<&'a T> {
         items.get(self.below(items.len()))
     }
 
-    /// `k` different indexes below `n`, in random order. Returns all `n` when `k` is larger.
     pub fn sample(&mut self, n: usize, k: usize) -> Vec<usize> {
         let mut all: Vec<usize> = (0..n).collect();
         let k = k.min(n);
@@ -77,7 +61,6 @@ mod tests {
 
     #[test]
     fn matches_the_published_splitmix64_numbers() {
-        // Test values given for SplitMix64 with seed 1234567 on rosettacode.org.
         let mut rng = Rng::new(1_234_567);
         let got: Vec<u64> = (0..5).map(|_| rng.next_u64()).collect();
         assert_eq!(
@@ -95,7 +78,7 @@ mod tests {
     #[test]
     fn derived_values_are_fixed_for_a_seed() {
         let mut rng = Rng::new(1_234_567);
-        // These values were worked out by a separate program in another language.
+
         assert_eq!(rng.below(10), 3);
         assert_eq!(rng.f64(), 0.173_644_096_670_912_63);
 

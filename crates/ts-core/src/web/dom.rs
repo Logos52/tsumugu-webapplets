@@ -1,5 +1,3 @@
-//! Changes the page to match a tree of [`Node`].
-
 use super::js;
 use super::paint::Surface;
 use crate::node::{El, Node, On};
@@ -7,7 +5,6 @@ use std::collections::HashMap;
 use wasm_bindgen::JsCast;
 use web_sys as w;
 
-/// The page element behind each node of the tree, with the same shape as the tree.
 pub struct Dom {
     pub node: w::Node,
     pub kids: Vec<Dom>,
@@ -16,15 +13,14 @@ pub struct Dom {
 
 const SVG: &str = "http://www.w3.org/2000/svg";
 
-/// What a patch needs to know and what it found out.
 pub struct Patch<'a> {
     pub doc: &'a w::Document,
-    /// The learner is in the middle of an input-method composition: leave text fields alone.
+
     pub composing: bool,
     pub changed: bool,
-    /// Reduced motion: lists are reordered without sliding.
+
     pub still: bool,
-    /// A tile that was just dropped, and where the learner let go of it.
+
     pub dropped: Option<(String, (f64, f64))>,
 }
 
@@ -58,7 +54,6 @@ impl Patch<'_> {
             surface = Some(Surface::new(el.unchecked_ref(), c));
         }
         if e.handler(On::Down).is_some() {
-            // The finger draws or drags; it does not scroll the page.
             let _ = el.unchecked_ref::<w::HtmlElement>().style().set_property("touch-action", "none");
         }
         let kids = if let Some(m) = &e.markup {
@@ -74,7 +69,7 @@ impl Patch<'_> {
                 })
                 .collect()
         };
-        // After the children, so that a select already has its options.
+
         if let Some(v) = &e.value {
             set_value(&el, v);
         }
@@ -137,8 +132,6 @@ impl Patch<'_> {
             self.changed |= s.update(c);
         }
         if b.markup.is_none() {
-            // Tiles that moved from one place to another slide there. The page is measured
-            // only when a tile really moved.
             let fly = !self.still && b.get("data-fly").is_some() && places(&a.kids) != places(&b.kids);
             let before = if fly { corners(el) } else { HashMap::new() };
             self.kids(&a.kids, &b.kids, dom, b.get("data-flip").is_some() && !self.still);
@@ -185,7 +178,7 @@ impl Patch<'_> {
             }
             return;
         }
-        // Reuse elements by key, so that a moved tile stays the same tile.
+
         self.changed = true;
         let before: HashMap<String, (f64, f64)> = if flip {
             a.iter().zip(&dom.kids).filter_map(|(n, d)| Some((key(n)?.into_owned(), corner(&d.node)?))).collect()
@@ -229,7 +222,6 @@ impl Patch<'_> {
     }
 }
 
-/// Moves an element from where it was to where it is now.
 fn slide(e: &w::Element, from: Option<(f64, f64)>) {
     if let (Some((x, y)), Some((nx, ny))) = (from, corner(e))
         && ((x - nx).abs() > 1.0 || (y - ny).abs() > 1.0)
@@ -242,7 +234,6 @@ fn slide(e: &w::Element, from: Option<(f64, f64)>) {
     }
 }
 
-/// Which tile lies in which zone, in order.
 fn places<M>(kids: &[Node<M>]) -> Vec<&str> {
     fn walk<'a, M>(kids: &'a [Node<M>], out: &mut Vec<&'a str>) {
         for e in kids.iter().filter_map(Node::el) {
@@ -273,14 +264,12 @@ fn corner(n: &w::Node) -> Option<(f64, f64)> {
     Some((r.left(), r.top()))
 }
 
-/// Goes through the style object, which a strict content policy allows.
 fn set_style(el: &w::Element, css: &str) {
     el.unchecked_ref::<w::HtmlElement>().style().set_css_text(css);
 }
 
 pub fn get_value(el: &w::Element) -> Option<String> {
     if let Some(i) = el.dyn_ref::<w::HtmlInputElement>() {
-        // A file field has no text to set.
         return (i.type_() != "file").then(|| i.value());
     }
     if let Some(i) = el.dyn_ref::<w::HtmlTextAreaElement>() {
@@ -300,8 +289,6 @@ fn set_value(el: &w::Element, v: &str) {
 }
 
 impl Dom {
-    /// The child indexes that lead from here to `target`. It stops early at markup whose
-    /// inside is not part of the tree.
     pub fn path_to(&self, target: &w::Node) -> Option<Vec<usize>> {
         let mut up = vec![target.clone()];
         while up[up.len() - 1] != self.node {

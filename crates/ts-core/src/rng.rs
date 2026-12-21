@@ -1,5 +1,3 @@
-//! A small repeatable random generator (SplitMix64).
-
 #[derive(Clone, Debug)]
 pub struct Rng(u64);
 
@@ -14,11 +12,11 @@ impl Rng {
         z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
         z ^ (z >> 31)
     }
-    /// 0 up to but not including `n`. Returns 0 when `n` is 0.
+
     pub fn below(&mut self, n: usize) -> usize {
         if n == 0 { 0 } else { (self.next_u64() % n as u64) as usize }
     }
-    /// 0.0 up to but not including 1.0.
+
     pub fn f64(&mut self) -> f64 {
         (self.next_u64() >> 11) as f64 / (1u64 << 53) as f64
     }
@@ -34,13 +32,13 @@ impl Rng {
     pub fn pick<'a, T>(&mut self, v: &'a [T]) -> Option<&'a T> {
         if v.is_empty() { None } else { v.get(self.below(v.len())) }
     }
-    /// `k` different items in random order, or all of them when there are fewer.
+
     pub fn sample<T: Clone>(&mut self, v: &[T], k: usize) -> Vec<T> {
         let mut idx: Vec<usize> = (0..v.len()).collect();
         self.shuffle(&mut idx);
         idx.into_iter().take(k).map(|i| v[i].clone()).collect()
     }
-    /// Shuffles until the order differs from the one given, when that is possible.
+
     pub fn scramble<T: Clone + PartialEq>(&mut self, v: &[T]) -> Vec<T> {
         let mut out = v.to_vec();
         if v.iter().all(|x| *x == v[0]) {

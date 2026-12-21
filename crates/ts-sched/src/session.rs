@@ -1,11 +1,6 @@
-//! Successive relearning: an item stays in the session until it has been right
-//! a set number of times.
-
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
 
-/// How many other items come before a missed item returns, when there are that many.
-/// With an immediate repeat the answer would still be on the learner's mind.
 const MISS_GAP: usize = 2;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -22,51 +17,41 @@ impl<T> Entry<T> {
     }
 }
 
-/// What an answer did to the item at the front.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Outcome {
-    /// The item reached its target and left the queue.
     Met,
-    /// The answer was right, but the item needs more right answers.
+
     Again,
-    /// The answer was wrong, and the item will return.
+
     Missed,
 }
 
-/// Counts for a progress display.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Progress {
-    /// Items that met their target.
     pub met: usize,
-    /// All items in the session.
+
     pub items: usize,
-    /// Right answers that count toward targets.
+
     pub right: u32,
-    /// Right answers needed to meet every target.
+
     pub needed: u32,
-    /// Wrong answers.
+
     pub misses: u32,
 }
 
-/// One session over a list of items.
-///
-/// Right answers add up. A miss does not remove the ones already given.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Relearn<T> {
     entries: Vec<Entry<T>>,
-    /// Indexes into `entries`, next item first. An index appears at most once.
+
     queue: VecDeque<usize>,
 }
 
 impl<T> Relearn<T> {
-    /// A session in which every item has the same target, usually 1 or 3.
-    /// A target of 0 counts as 1.
     pub fn new(items: impl IntoIterator<Item = T>, target: u32) -> Self {
         Self::with_targets(items.into_iter().map(|item| (item, target)))
     }
 
-    /// A session with a target for each item, for example 3 for new words and 1 for old ones.
     pub fn with_targets(items: impl IntoIterator<Item = (T, u32)>) -> Self {
         let entries: Vec<_> =
             items.into_iter().map(|(value, target)| Entry { value, target: target.max(1), right: 0, misses: 0 }).collect();
@@ -74,16 +59,10 @@ impl<T> Relearn<T> {
         Relearn { entries, queue }
     }
 
-    /// The item to ask now, or `None` when the session is over.
     pub fn peek(&self) -> Option<&T> {
         self.queue.front().and_then(|&i| self.entries.get(i)).map(|e| &e.value)
     }
 
-    /// Records the answer to the item from [`peek`](Self::peek) and moves on.
-    /// Returns `None` when the session is already over.
-    ///
-    /// An item that needs more right answers goes to the back of the queue. A missed
-    /// item returns after two other items, or after all the others when fewer remain.
     pub fn answer(&mut self, correct: bool) -> Option<Outcome> {
         let index = self.queue.pop_front()?;
         let entry = self.entries.get_mut(index)?;
@@ -101,12 +80,10 @@ impl<T> Relearn<T> {
         }
     }
 
-    /// True when no item is left to ask.
     pub fn is_done(&self) -> bool {
         self.peek().is_none()
     }
 
-    /// Counts so far.
     pub fn progress(&self) -> Progress {
         let mut p = Progress { items: self.entries.len(), ..Progress::default() };
         for e in &self.entries {
@@ -118,18 +95,14 @@ impl<T> Relearn<T> {
         p
     }
 
-    /// Items that met their target, in the order they were given.
     pub fn met(&self) -> Vec<&T> {
         self.select(true)
     }
 
-    /// Items that have not met their target, in the order they were given.
-    /// These belong in the next session.
     pub fn unmet(&self) -> Vec<&T> {
         self.select(false)
     }
 
-    /// Ends the session now and returns the unmet items for the next one.
     pub fn finish_early(&mut self) -> Vec<&T> {
         self.queue.clear();
         self.unmet()
@@ -200,7 +173,7 @@ mod tests {
             let mut rng = Rng::new(seed);
             let target = if seed % 2 == 0 { 1 } else { 3 };
             let mut s = Relearn::new(WORDS, target);
-            // For each missed word: the other words asked since the miss.
+
             let mut since: Vec<(&str, Vec<&str>)> = Vec::new();
             let mut steps = 0;
             while let Some(&word) = s.peek() {

@@ -1,84 +1,46 @@
-//! Operations on points and polylines.
-//!
-//! The curve normalisation and the Fréchet distance follow Hanzi Writer
-//! (`src/geometry.ts`), used under this licence:
-//!
-//! The MIT License (MIT)
-//!
-//! Copyright (c) 2014 David Chanin
-//!
-//! Permission is hereby granted, free of charge, to any person obtaining a copy of
-//! this software and associated documentation files (the "Software"), to deal in
-//! the Software without restriction, including without limitation the rights to
-//! use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-//! the Software, and to permit persons to whom the Software is furnished to do so,
-//! subject to the following conditions:
-//!
-//! The above copyright notice and this permission notice shall be included in all
-//! copies or substantial portions of the Software.
-//!
-//! THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-//! IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-//! FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-//! COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-//! IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-//! CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
 use crate::Pt;
 
-/// `a - b`.
 pub fn sub(a: Pt, b: Pt) -> Pt {
     [a[0] - b[0], a[1] - b[1]]
 }
 
-/// `a + b`.
 pub fn add(a: Pt, b: Pt) -> Pt {
     [a[0] + b[0], a[1] + b[1]]
 }
 
-/// `a` multiplied by `k`.
 pub fn scale(a: Pt, k: f32) -> Pt {
     [a[0] * k, a[1] * k]
 }
 
-/// The point `t` of the way from `a` to `b`.
 pub fn lerp(a: Pt, b: Pt, t: f32) -> Pt {
     [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 }
 
-/// Dot product.
 pub fn dot(a: Pt, b: Pt) -> f32 {
     a[0] * b[0] + a[1] * b[1]
 }
 
-/// The z part of the cross product. Positive when `b` is counter-clockwise from `a` with y up.
 pub fn cross(a: Pt, b: Pt) -> f32 {
     a[0] * b[1] - a[1] * b[0]
 }
 
-/// Length of a vector.
 pub fn magnitude(a: Pt) -> f32 {
     dot(a, a).sqrt()
 }
 
-/// The vector with length 1, or `[0, 0]` for a vector without a direction.
 pub fn unit(a: Pt) -> Pt {
     let m = magnitude(a);
     if m > 0.0 { scale(a, 1.0 / m) } else { [0.0, 0.0] }
 }
 
-/// Distance between two points.
 pub fn distance(a: Pt, b: Pt) -> f32 {
     magnitude(sub(a, b))
 }
 
-/// Length of a polyline.
 pub fn length(points: &[Pt]) -> f32 {
     points.windows(2).map(|w| distance(w[0], w[1])).sum()
 }
 
-/// `n` points at equal distances along the polyline. The first and last points are kept.
-/// An empty line gives an empty result; a line without length gives `n` copies of its start.
 pub fn resample(points: &[Pt], n: usize) -> Vec<Pt> {
     let (Some(&first), Some(&last)) = (points.first(), points.last()) else {
         return Vec::new();
@@ -110,7 +72,6 @@ pub fn resample(points: &[Pt], n: usize) -> Vec<Pt> {
     out
 }
 
-/// Removes points that lie within `tolerance` of the simplified line (Ramer-Douglas-Peucker).
 pub fn simplify(points: &[Pt], tolerance: f32) -> Vec<Pt> {
     if points.len() < 3 {
         return points.to_vec();
@@ -136,9 +97,6 @@ pub fn simplify(points: &[Pt], tolerance: f32) -> Vec<Pt> {
     points.iter().zip(&keep).filter_map(|(p, k)| k.then_some(*p)).collect()
 }
 
-/// Moves the mean of the points to the origin and scales so that the first and last points
-/// are, as a root mean square, at distance 1 from it. Resample first so that the mean does
-/// not depend on drawing speed. When both ends are at the mean the farthest point sets the scale.
 pub fn normalize(points: &[Pt]) -> Vec<Pt> {
     let (Some(&first), Some(&last)) = (points.first(), points.last()) else {
         return Vec::new();
@@ -154,7 +112,6 @@ pub fn normalize(points: &[Pt]) -> Vec<Pt> {
     points.iter().map(|p| scale(sub(*p, mean), k)).collect()
 }
 
-/// The mean of the points, or the origin when there are none.
 pub fn mean(points: &[Pt]) -> Pt {
     if points.is_empty() {
         return [0.0, 0.0];
@@ -163,8 +120,6 @@ pub fn mean(points: &[Pt]) -> Pt {
     scale(sum, 1.0 / points.len() as f32)
 }
 
-/// Discrete Fréchet distance between two polylines. It compares the curves in drawing order,
-/// so a reversed curve is far from the original. Infinite when either line is empty.
 pub fn frechet(a: &[Pt], b: &[Pt]) -> f32 {
     if a.is_empty() || b.is_empty() {
         return f32::INFINITY;
@@ -188,25 +143,19 @@ pub fn frechet(a: &[Pt], b: &[Pt]) -> f32 {
     prev[b.len() - 1]
 }
 
-/// The vector of every segment. Segments without length are left out.
 pub fn directions(points: &[Pt]) -> Vec<Pt> {
     points.windows(2).map(|w| sub(w[1], w[0])).filter(|v| magnitude(*v) > 0.0).collect()
 }
 
-/// Cosine of the angle between two vectors: 1 for the same direction, -1 for opposite
-/// directions, and 0 when either has no length.
 pub fn cosine(a: Pt, b: Pt) -> f32 {
     let m = magnitude(a) * magnitude(b);
     if m > 0.0 { (dot(a, b) / m).clamp(-1.0, 1.0) } else { 0.0 }
 }
 
-/// Whether the point is inside the polygons taken together, by the non-zero rule.
-/// Each polygon is closed from its last point to its first.
 pub fn in_polygons(p: Pt, polygons: &[Vec<Pt>]) -> bool {
     polygons.iter().map(|poly| winding(p, poly)).sum::<i32>() != 0
 }
 
-/// Whether the point is inside one polygon, by the non-zero rule.
 pub fn in_polygon(p: Pt, polygon: &[Pt]) -> bool {
     winding(p, polygon) != 0
 }
@@ -225,7 +174,6 @@ fn winding(p: Pt, polygon: &[Pt]) -> i32 {
     w
 }
 
-/// Distance from a point to the segment from `a` to `b`.
 pub fn segment_distance(p: Pt, a: Pt, b: Pt) -> f32 {
     let ab = sub(b, a);
     let len2 = dot(ab, ab);
@@ -233,7 +181,6 @@ pub fn segment_distance(p: Pt, a: Pt, b: Pt) -> f32 {
     distance(p, lerp(a, b, t))
 }
 
-/// Distance from a point to the nearest place on a polyline. Infinite for an empty line.
 pub fn polyline_distance(p: Pt, line: &[Pt]) -> f32 {
     match line {
         [] => f32::INFINITY,
@@ -242,7 +189,6 @@ pub fn polyline_distance(p: Pt, line: &[Pt]) -> f32 {
     }
 }
 
-/// Distance from a point to a filled shape: 0 inside it, otherwise the distance to its edge.
 pub fn shape_distance(p: Pt, polygons: &[Vec<Pt>]) -> f32 {
     if in_polygons(p, polygons) {
         return 0.0;
@@ -256,7 +202,6 @@ pub fn shape_distance(p: Pt, polygons: &[Vec<Pt>]) -> f32 {
         .fold(f32::INFINITY, f32::min)
 }
 
-/// An axis-aligned box.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Bbox {
     pub min: Pt,
@@ -264,23 +209,19 @@ pub struct Bbox {
 }
 
 impl Bbox {
-    /// Width of the box.
     pub fn width(&self) -> f32 {
         self.max[0] - self.min[0]
     }
 
-    /// Height of the box.
     pub fn height(&self) -> f32 {
         self.max[1] - self.min[1]
     }
 
-    /// Centre of the box.
     pub fn centre(&self) -> Pt {
         lerp(self.min, self.max, 0.5)
     }
 }
 
-/// The smallest box around the points, or `None` when there are none.
 pub fn bbox(points: &[Pt]) -> Option<Bbox> {
     let first = *points.first()?;
     let start = Bbox { min: first, max: first };
@@ -291,8 +232,6 @@ pub fn bbox(points: &[Pt]) -> Option<Bbox> {
     )
 }
 
-/// Corners of a stroke, found after removing small curves. Returns the simplified points and,
-/// for each inner point, how far the line turns there in degrees (0 to 180).
 pub(crate) fn corners(points: &[Pt]) -> (Vec<Pt>, Vec<f32>) {
     let tolerance = (length(points) * 0.03).max(10.0);
     let line = simplify(points, tolerance);
@@ -300,7 +239,6 @@ pub(crate) fn corners(points: &[Pt]) -> (Vec<Pt>, Vec<f32>) {
     (line, turns)
 }
 
-/// The final short segment of a stroke that turns back sharply, as a vector.
 pub(crate) fn end_hook(points: &[Pt]) -> Option<Pt> {
     let (line, turns) = corners(points);
     let turn = *turns.last()?;
@@ -322,7 +260,7 @@ mod tests {
         assert_eq!(r, vec![[0.0, 0.0], [5.0, 0.0], [10.0, 0.0], [10.0, 5.0], [10.0, 10.0]]);
         assert_eq!(resample(&[], 5), Vec::<Pt>::new());
         assert_eq!(resample(&[[3.0, 4.0]], 3), vec![[3.0, 4.0]; 3]);
-        // Repeated points do not disturb the spacing.
+
         let same = [[0.0, 0.0], [0.0, 0.0], [10.0, 0.0], [10.0, 0.0], [10.0, 10.0]];
         assert_eq!(resample(&same, 5), r);
     }
@@ -398,13 +336,12 @@ mod tests {
 
     #[test]
     fn hooks_are_found_only_at_sharp_ends() {
-        // 小, stroke 1: 豎鉤.
         let hook = [[475.0, 778.0], [534.0, 727.0], [530.0, 97.0], [505.0, 25.0], [359.0, 112.0]];
         let tail = end_hook(&hook).expect("a hook");
         assert!(tail[0] < 0.0 && tail[1] > 0.0);
-        // 人, stroke 1: 撇.
+
         assert!(end_hook(&[[474.0, 748.0], [516.0, 688.0], [402.0, 406.0], [68.0, 94.0]]).is_none());
-        // 水, stroke 2: 橫撇 ends in a long stroke, which is not a hook.
+
         let turn = [[146.0, 491.0], [225.0, 484.0], [368.0, 513.0], [400.0, 490.0], [254.0, 234.0], [110.0, 110.0]];
         assert!(end_hook(&turn).is_none());
     }

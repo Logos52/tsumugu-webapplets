@@ -1,6 +1,3 @@
-//! The frame every applet has: title bar, how to play, settings, dictionary card,
-//! spoken messages, and the error and loading screens.
-
 use crate::app::*;
 use crate::engine::Root;
 use crate::node::*;
@@ -14,24 +11,24 @@ pub enum ShellMsg {
     Help,
     Settings,
     Close,
-    /// The Escape key: puts down what is picked up, else closes the card or panel.
+
     Escape,
     Ruby(Ruby),
     Theme(Theme),
     Sound(bool),
     Export,
-    /// The text of the chosen file.
+
     Import(String),
-    /// Erase this applet's progress. The first press asks again.
+
     Erase,
     Card(WordTap),
     CardSay,
     CardStatus(Status),
-    /// `None` goes back to the general choice.
+
     CardRuby(Option<Ruby>),
     Pick(String),
     Unpick,
-    /// Load the applet again after an error.
+
     Retry,
 }
 
@@ -47,16 +44,16 @@ enum Open {
 #[derive(Default)]
 pub struct Shell {
     pub prefs: Prefs,
-    /// Set by the host page or by the learner in this session. It goes before `prefs`.
+
     ruby: Option<Ruby>,
     theme: Option<Theme>,
     pub picked: Option<String>,
     open: Open,
-    /// Where the focus was before a panel opened.
+
     back: Option<String>,
     sure: bool,
     note: String,
-    /// The last spoken message. The number makes a repeated message count as new.
+
     said: (String, u32),
 }
 
@@ -82,15 +79,15 @@ impl Shell {
     pub fn announce(&mut self, s: String) {
         self.said = (s, self.said.1 + 1);
     }
-    /// The last message for the screen reader.
+
     pub fn said(&self) -> &str {
         &self.said.0
     }
-    /// Nothing is open and nothing is picked up.
+
     pub fn is_calm(&self) -> bool {
         self.open == Open::Nothing && self.picked.is_none()
     }
-    /// The word whose dictionary card is open.
+
     pub fn card_word(&self) -> Option<&str> {
         match &self.open {
             Open::Card(t) => Some(&t.w),
@@ -333,7 +330,6 @@ impl Shell {
             .aria(format!("Dictionary: {}", t.w))
             .kids([
                 div().class("card-top").kids([
-                    // Small enough that a long word stays on one line beside the two buttons.
                     zh::cells(&t.w, &syl, show).style(format!(
                         "--cell:{:.0}px",
                         ((wide - 124.0) / (t.w.chars().count() as f32 * if show == Ruby::Zhuyin { 1.46 } else { 1.0 })).clamp(30.0, 54.0)
@@ -402,7 +398,6 @@ fn help(meta: &Meta) -> Node<ShellMsg> {
     ])
 }
 
-/// A row of buttons of which one is on.
 fn choice<const N: usize>(title: &'static str, of: [(&'static str, bool, ShellMsg); N]) -> Node<ShellMsg> {
     div().class("set").kids([
         h3(title),
@@ -410,7 +405,6 @@ fn choice<const N: usize>(title: &'static str, of: [(&'static str, bool, ShellMs
     ])
 }
 
-/// Small line drawings for controls. They are decoration: the button carries the name.
 pub fn icon<M>(name: &str) -> Node<M> {
     let d: &'static str = match name {
         "help" => "M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5M12 17.5v.1",

@@ -17,3 +17,6 @@ fontcull-read-fonts = "0.38"
 fontcull-skrifa = "0.39"
 flate2 = "1"
 tungstenite = { version = "0.30.0", default-features = false, features = ["handshake"] }
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -1,6 +1,3 @@
-//! Chinese text on the screen: characters with zhuyin beside them or pinyin above them,
-//! words that open the dictionary card, and the practice-book cells used for a word in focus.
-
 use crate::app::{Env, Vx, Word};
 use crate::node::*;
 use crate::types::Ruby;
@@ -8,14 +5,12 @@ use ts_lang::script::is_han;
 use ts_lang::syllable::Syl;
 use ts_packs::Tok;
 
-/// Characters with their reading. With [`Ruby::None`] it is plain text.
 pub fn chars<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
     let han = w.chars().filter(|c| is_han(*c)).count();
     if ruby == Ruby::None || syl.is_empty() {
         return span().class("cs").text(w.to_string());
     }
     if han != syl.len() {
-        // The reading cannot be split over the characters, so it is shown for the whole word.
         let all = syl.iter().map(|s| if ruby == Ruby::Pinyin { s.pinyin() } else { s.zhuyin() }).collect::<Vec<_>>().join(" ");
         return span()
             .class("cs")
@@ -37,7 +32,6 @@ pub fn chars<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
     }))
 }
 
-/// One syllable of zhuyin set vertically, with the tone mark at its right.
 pub fn zhuyin<M>(s: &Syl) -> Node<M> {
     let (letters, tone) = s.zhuyin_parts();
     let dot = tone == Some('˙');
@@ -52,14 +46,10 @@ pub fn zhuyin<M>(s: &Syl) -> Node<M> {
         })
 }
 
-/// A word in focus: one practice-book cell per character, with the reading in the narrow
-/// column at its right, as in a Taiwanese exercise book. `ruby` is usually `vx.ruby`.
 pub fn cells<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
     cells_gap(w, syl, ruby, usize::MAX)
 }
 
-/// The same with an empty cell in place of the character at index `gap`, which the learner
-/// has to write or name. Its reading stays.
 pub fn cells_gap<M>(w: &str, syl: &[Syl], ruby: Ruby, gap: usize) -> Node<M> {
     let han = w.chars().filter(|c| is_han(*c)).count();
     let aligned = han == syl.len();
@@ -80,7 +70,6 @@ pub fn cells_gap<M>(w: &str, syl: &[Syl], ruby: Ruby, gap: usize) -> Node<M> {
     row.zh()
 }
 
-/// Running text made of words.
 pub struct Line<'a> {
     toks: &'a [Tok],
     ruby: Option<Ruby>,
@@ -90,34 +79,32 @@ pub struct Line<'a> {
     mark: Option<&'a dyn Fn(usize) -> &'static str>,
 }
 
-/// A sentence whose words open the dictionary card. See [`Line`] for the options.
 pub fn line(toks: &[Tok]) -> Line<'_> {
     Line { toks, ruby: None, tap: true, gloss: true, id: "", mark: None }
 }
 
 impl<'a> Line<'a> {
-    /// Reading aid for this text, whatever the learner's general choice is.
     pub fn ruby(mut self, r: Ruby) -> Self {
         self.ruby = Some(r);
         self
     }
-    /// Words cannot be tapped. Use it inside buttons and while the meaning is asked for.
+
     pub fn plain(mut self) -> Self {
         self.tap = false;
         self
     }
-    /// The meaning is the answer, so it is not read out and the card is not offered.
+
     pub fn no_gloss(mut self) -> Self {
         self.gloss = false;
         self.tap = false;
         self
     }
-    /// Gives each word an id `{prefix}-{index}`.
+
     pub fn ids(mut self, prefix: &'a str) -> Self {
         self.id = prefix;
         self
     }
-    /// Extra class names for the word at an index, or "".
+
     pub fn mark(mut self, f: &'a dyn Fn(usize) -> &'static str) -> Self {
         self.mark = Some(f);
         self
@@ -126,13 +113,11 @@ impl<'a> Line<'a> {
     pub fn view<M>(&self, vx: &Vx) -> Node<M> {
         let mut out = span().class("line").zh();
         if self.tap {
-            // One stop for the Tab key; the arrow keys move between the words.
             out = out.attr("data-roving", "");
         }
         let mut first = true;
         let mut i = 0;
         while i < self.toks.len() {
-            // A word and the marks after it stay on one line.
             let start = i;
             i += 1;
             while i < self.toks.len() && self.toks[i].is_punct() {
@@ -185,8 +170,6 @@ impl<'a> Line<'a> {
     }
 }
 
-/// English text with Chinese in it, such as "sentences with 把". The Chinese is marked as
-/// Chinese, so that it gets its own font and a screen reader reads it with the right voice.
 pub fn mixed<M>(text: &str) -> Node<M> {
     let han = |c: char| ts_lang::script::is_han(c) || ('\u{3100}'..='\u{312f}').contains(&c);
     let mut out = span();
@@ -201,17 +184,14 @@ pub fn mixed<M>(text: &str) -> Node<M> {
     out
 }
 
-/// Chinese with its English gloss under it, for options and cards. Not tappable.
 pub fn pair<M>(vx: &Vx, toks: &[Tok], en: &str) -> Node<M> {
     span().class("pair").kid(line(toks).plain().view(vx)).kid(span().class("en").text(en.to_string()))
 }
 
-/// A word of the learner's list in running size, with the general reading aid.
 pub fn word<M>(w: &Word, ruby: Ruby) -> Node<M> {
     chars(&w.w, &w.syl, ruby).zh()
 }
 
-/// Syllables of characters, from the dictionary.
 pub fn syl(env: &Env, w: &str) -> Vec<Syl> {
     env.lex.syllables(&Tok::new(w))
 }

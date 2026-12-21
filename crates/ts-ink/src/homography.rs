@@ -1,15 +1,7 @@
-//! The projective map between two four-cornered shapes, for straightening a photographed page.
-//!
-//! A map is nine numbers in rows: `[a, b, c, d, e, f, g, h, i]` sends `(x, y)` to
-//! `((ax + by + c) / w, (dx + ey + f) / w)` with `w = gx + hy + i`.
-
 use crate::Pt;
 
 type M = [f64; 9];
 
-/// The map that sends each `src` corner to the `dst` corner with the same index. Corners go
-/// around the shape in either direction. Returns `None` when a shape has corners that are not
-/// finite, nearly on one line, or not in order around a convex shape.
 pub fn from_corners(src: [Pt; 4], dst: [Pt; 4]) -> Option<[f32; 9]> {
     if !is_sound(&src) || !is_sound(&dst) {
         return None;
@@ -18,7 +10,6 @@ pub fn from_corners(src: [Pt; 4], dst: [Pt; 4]) -> Option<[f32; 9]> {
     to_f32(&map)
 }
 
-/// Sends a point through the map. `None` when the point has no finite image.
 pub fn apply(h: &[f32; 9], p: Pt) -> Option<Pt> {
     let h = h.map(f64::from);
     let (x, y) = (f64::from(p[0]), f64::from(p[1]));
@@ -31,13 +22,10 @@ pub fn apply(h: &[f32; 9], p: Pt) -> Option<Pt> {
     (q[0].is_finite() && q[1].is_finite()).then_some(q)
 }
 
-/// The map in the other direction, or `None` when there is none.
 pub fn invert(h: &[f32; 9]) -> Option<[f32; 9]> {
     to_f32(&inverse(&h.map(f64::from))?)
 }
 
-/// Every three neighbouring corners must turn the same way, and each turn must have an area
-/// that is not tiny compared with the whole shape.
 fn is_sound(c: &[Pt; 4]) -> bool {
     if c.iter().flatten().any(|v| !v.is_finite()) {
         return false;
@@ -56,7 +44,6 @@ fn is_sound(c: &[Pt; 4]) -> bool {
     turns.iter().all(|t| *t > least) || turns.iter().all(|t| *t < -least)
 }
 
-/// The map from the unit square to a four-cornered shape.
 fn from_square(q: &[Pt; 4]) -> Option<M> {
     let q = q.map(|p| [f64::from(p[0]), f64::from(p[1])]);
     let d1 = [q[1][0] - q[2][0], q[1][1] - q[2][1]];
@@ -109,8 +96,6 @@ fn inverse(m: &M) -> Option<M> {
     Some(adjoint.map(|v| v / det))
 }
 
-/// A map keeps its meaning when every number is multiplied by the same amount. The last number
-/// is made 1 when it is large enough to divide by; otherwise the largest number is made 1.
 fn to_f32(m: &M) -> Option<[f32; 9]> {
     let largest = m.iter().fold(0.0_f64, |a, v| a.max(v.abs()));
     if !largest.is_finite() || largest == 0.0 {
@@ -140,7 +125,6 @@ mod tests {
 
     #[test]
     fn straight_lines_stay_straight_and_diagonals_cross() {
-        // The centre of the page is where its diagonals cross, also in the photo.
         let h = from_corners(PAGE, PHOTO).expect("a sound page");
         let c = apply(&h, [500.0, 700.0]).expect("finite");
         for (a, b) in [(0, 2), (1, 3)] {

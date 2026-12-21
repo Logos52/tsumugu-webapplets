@@ -1,9 +1,3 @@
-//! What an applet is made of: the [`Applet`] trait, the things it reads ([`Env`], [`Vx`])
-//! and the things it asks for ([`Cx`]).
-//!
-//! An applet never touches the browser. It asks for a sound, a timer or a result event
-//! through [`Cx`], and the runtime does it. In tests the same requests are recorded.
-
 use crate::draw::Ink;
 use crate::node::{Node, Rect, Str};
 use crate::rng::Rng;
@@ -20,94 +14,86 @@ use ts_packs::{LexEntry, Tok};
 
 pub use ts_audio::sfx::Sfx;
 
-/// Fixed facts about an applet. `catalog/applets.json` holds the same facts, and a test
-/// compares the two.
 #[derive(Clone, Copy, Debug)]
 pub struct Meta {
-    /// 1 to 114.
     pub no: u16,
-    /// Part of the address and of the element name: `tsumugu-applet-{slug}`.
+
     pub slug: &'static str,
     pub title: &'static str,
-    /// One or two sentences that say what to do.
+
     pub how: &'static str,
-    /// Data packs it cannot start without. `lexicon` and `vocab` are always loaded.
+
     pub packs: &'static [&'static str],
-    /// Every value `Applet::state` can return.
+
     pub states: &'static [&'static str],
-    /// A caution shown under "How to play", or "".
+
     pub note: &'static str,
 }
 
 pub trait Applet: Sized + 'static {
     type Msg: Clone + 'static;
     const META: Meta;
-    /// Styles for this applet only. Shared styles are in `ts-core/src/style.css`.
+
     const CSS: &'static str = "";
 
-    /// Builds the applet from its packs. `saved` is what [`Applet::save`] returned last time.
-    /// Return an error when a pack is missing or unusable: the learner sees the reason.
     fn init(cx: &mut Cx<Self::Msg>, saved: Option<Value>) -> Result<Self, Fault>;
-    /// Reacts to one message.
+
     fn update(&mut self, msg: Self::Msg, cx: &mut Cx<Self::Msg>);
-    /// Describes the screen. It must not change anything.
+
     fn view(&self, vx: &Vx) -> Node<Self::Msg>;
-    /// The current state, one of `META.states`. Shown on the element as `data-state`.
+
     fn state(&self) -> &'static str;
-    /// What to keep for next time. Called after changes; the text is written only when it differs.
+
     fn save(&self) -> Value;
-    /// True while [`Applet::tick`] should run before every frame.
+
     fn animating(&self) -> bool {
         false
     }
     fn tick(&mut self, _cx: &mut Cx<Self::Msg>) {}
-    /// Another applet or tab changed the learner's records.
+
     fn store_changed(&mut self, _cx: &mut Cx<Self::Msg>) {}
-    /// The dictionary card opened, closed, or changed something about a word.
+
     fn card(&mut self, _what: &CardEvent, _cx: &mut Cx<Self::Msg>) {}
 }
 
-/// What happened on the dictionary card, which every applet shares.
 #[derive(Clone, Debug, PartialEq)]
 pub enum CardEvent {
     Opened(String),
     Closed,
-    /// The learner set the word to new, learning or known.
+
     Status(String, crate::store::Status),
-    /// The learner changed the reading aid of this word only.
+
     Reading(String, Ruby),
 }
 
-/// A tap on a word in running text.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct WordTap {
     pub w: String,
-    /// The element's `id`, when it has one.
+
     pub id: String,
-    /// Meaning and reading in this sentence, when they differ from the dictionary.
+
     pub en: Option<String>,
     pub zy: Option<String>,
     pub py: Option<String>,
-    /// Where the word is on the screen.
+
     pub rect: Rect,
     pub room: (f32, f32),
 }
 
-/// A word of the learner's list with everything an applet needs filled in.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Word {
     pub id: String,
     pub w: String,
     pub syl: Vec<Syl>,
-    /// Zhuyin, syllables separated by a space.
+
     pub zy: String,
-    /// Pinyin with tone marks, syllables separated by a space.
+
     pub py: String,
     pub en: String,
     pub pos: String,
     pub mw: Vec<String>,
     pub tags: Vec<String>,
-    /// 1 to 3.
+
     pub level: u8,
     pub lesson: Option<LessonRef>,
     pub audio: Vec<AudioRef>,
@@ -117,23 +103,22 @@ impl Word {
     pub fn has_tag(&self, t: &str) -> bool {
         self.tags.iter().any(|x| x == t)
     }
-    /// Tones 1 to 4, or 5 for neutral.
+
     pub fn tones(&self) -> Vec<u8> {
         self.syl.iter().map(|s| s.tone).collect()
     }
-    /// The reading in the script asked for. Zhuyin when none is asked for.
+
     pub fn reading(&self, r: Ruby) -> &str {
         if r == Ruby::Pinyin { &self.py } else { &self.zy }
     }
 }
 
-/// Everything an applet can read that does not change while it runs.
 pub struct Env {
     pub meta: Meta,
     pub config: Config,
-    /// The learner's word list, ready to use. Words without a known reading are left out.
+
     pub words: Vec<Word>,
-    /// Words of the list that had no reading anywhere.
+
     pub left_out: Vec<String>,
     pub lex: Lexicon,
     packs: BTreeMap<String, Rc<str>>,
@@ -141,7 +126,6 @@ pub struct Env {
 }
 
 impl Env {
-    /// Puts the packs together. `packs` holds the JSON text of each pack by name.
     pub fn new(meta: Meta, config: Config, packs: BTreeMap<String, Rc<str>>) -> Result<Env, Fault> {
         let parse = |name: &str| -> Result<Option<Vec<LexEntry>>, Fault> {
             match packs.get(name) {
@@ -181,7 +165,6 @@ impl Env {
         Ok(Env { meta, config, words, left_out, lex: Lexicon::new(entries), packs, by_word })
     }
 
-    /// Reads a data pack into its type.
     pub fn pack<T: DeserializeOwned>(&self, name: &str) -> Result<T, Fault> {
         let t = self.packs.get(name).ok_or_else(|| Fault::pack(name, "it is missing"))?;
         serde_json::from_str(t).map_err(|e| Fault::pack(name, e))
@@ -189,38 +172,36 @@ impl Env {
     pub fn has_pack(&self, name: &str) -> bool {
         self.packs.contains_key(name)
     }
-    /// An applet setting from the host page's `options`, or `or` when it is absent.
+
     pub fn option<T: DeserializeOwned>(&self, name: &str, or: T) -> T {
         self.config.option(name).unwrap_or(or)
     }
-    /// The entry of the learner's list for these characters.
+
     pub fn word(&self, w: &str) -> Option<&Word> {
         self.by_word.get(w).map(|i| &self.words[*i])
     }
-    /// Meaning of a word of a sentence: its own gloss there, or the dictionary's.
+
     pub fn gloss(&self, t: &Tok) -> String {
         t.en.clone().or_else(|| self.lex.get(&t.w).map(|e| e.en.clone())).unwrap_or_default()
     }
-    /// Tones as spoken, one entry per syllable, after tone sandhi across the phrase.
+
     pub fn spoken(&self, toks: &[Tok]) -> Vec<ts_lang::sandhi::Spoken> {
         ts_lang::sandhi::apply(&self.lex.words_for_sandhi(toks))
     }
-    /// The recording of these characters, when the list has them as a word with a recording.
+
     pub fn clip(&self, toks: &[Tok]) -> Option<Clip> {
         self.clip_word(self.word(&ts_packs::text(toks))?)
     }
-    /// The recording of a word of the list. The applets make no speech, so a word without a
-    /// recording is never spoken, and its play button is left out.
+
     pub fn clip_word(&self, w: &Word) -> Option<Clip> {
         w.audio.first().map(|a| Clip { text: w.w.clone(), url: a.url.clone() })
     }
-    /// Splits text into words with the dictionary.
+
     pub fn toks(&self, text: &str) -> Vec<Tok> {
         self.lex.segment(text).into_iter().map(|s| Tok::new(s.w)).collect()
     }
 }
 
-/// Completes a word of the list: reading from the list, else from the dictionary.
 fn fill(it: &VocabItem, known: &BTreeMap<String, LexEntry>) -> Option<Word> {
     let lex = known.get(&it.hanzi);
     let syl = it
@@ -247,9 +228,6 @@ fn fill(it: &VocabItem, known: &BTreeMap<String, LexEntry>) -> Option<Word> {
     })
 }
 
-// ---------------------------------------------------------------- sound
-
-/// A recording, and what is said in it.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Clip {
     pub text: String,
@@ -259,9 +237,9 @@ pub struct Clip {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Play {
     pub clips: Vec<Clip>,
-    /// 1.0 is normal speed. Pitch stays the same.
+
     pub rate: f32,
-    /// Silence between clips in milliseconds.
+
     pub gap: f32,
 }
 
@@ -280,15 +258,13 @@ impl Play {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Sound {
-    /// Sound is coming out.
     Started,
-    /// Clip number `n` of the request is now playing.
+
     At(usize),
     Ended,
     Failed(String),
 }
 
-/// What the learner recorded.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Recording {
     pub rate: f32,
@@ -303,9 +279,8 @@ impl Recording {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Mic {
-    /// The microphone is open and recording has begun.
     Recording,
-    /// Loudness, 0 to 1, several times a second.
+
     Level(f32),
     Done(Recording),
     Denied,
@@ -315,19 +290,16 @@ pub enum Mic {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Heard {
     Listening,
-    /// What has been recognised so far.
+
     Partial(String),
     Final(String),
     NoSpeech,
     Denied,
-    /// The browser has no speech recognition.
+
     Unsupported,
     Network,
 }
 
-// ---------------------------------------------------------------- pictures
-
-/// Pixels, four bytes each: red, green, blue, opacity.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Image {
     pub w: u32,
@@ -337,50 +309,26 @@ pub struct Image {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Photo {
-    /// The camera is on; `<video data-camera>` shows it.
     Open,
     Taken(Image),
     Denied,
     Unsupported(String),
 }
 
-// ---------------------------------------------------------------- effects
-
-/// Short visual effects. They are skipped when the learner asked for reduced motion.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Fx {
-    /// The teacher's red seal lands on the element.
-    Stamp {
-        at: String,
-        text: &'static str,
-    },
-    /// Small pieces fly out of the element.
-    Burst {
-        at: String,
-        ink: Ink,
-    },
-    Shake {
-        at: String,
-    },
-    Pop {
-        at: String,
-    },
-    /// A short text floats up from the element.
-    Float {
-        at: String,
-        text: String,
-        ink: Ink,
-    },
+    Stamp { at: String, text: &'static str },
+
+    Burst { at: String, ink: Ink },
+    Shake { at: String },
+    Pop { at: String },
+
+    Float { at: String, text: String, ink: Ink },
 }
 
-/// Progress of a large file, see [`Cx::fetch_file`].
 #[derive(Clone, Debug, PartialEq)]
 pub enum Loaded {
-    /// Bytes so far, and all bytes when the server says how many (otherwise 0).
-    Part {
-        got: usize,
-        of: usize,
-    },
+    Part { got: usize, of: usize },
     Done(Rc<Vec<u8>>),
     Failed(Fault),
 }
@@ -390,13 +338,12 @@ type OnFn<E, M> = Rc<dyn Fn(E) -> Option<M>>;
 #[cfg(target_arch = "wasm32")]
 type WithPage<M> = Box<dyn FnOnce(&crate::web::Port<M>)>;
 
-/// A request to the runtime. Applets use the methods of [`Cx`].
 pub enum Effect<M> {
     Result(AppletResult),
     Complete(Value),
-    /// Tell the host page about a problem. The applet goes on.
+
     Report(Fault),
-    /// Stop and show the reason.
+
     Fail(Fault),
     Announce(String),
     Focus(String),
@@ -415,7 +362,7 @@ pub enum Effect<M> {
         on: OnFn<Sound, M>,
     },
     Hush,
-    /// Opens the microphone ahead of time, so recording can begin at once.
+
     OpenMic {
         on: OnFn<Mic, M>,
     },
@@ -436,7 +383,7 @@ pub enum Effect<M> {
         on: OnFn<Photo, M>,
     },
     StopCamera,
-    /// Lets the learner choose a photo.
+
     PickPhoto {
         max_side: u32,
         on: OnFn<Photo, M>,
@@ -459,7 +406,7 @@ pub enum Effect<M> {
         mime: &'static str,
         bytes: Rc<Vec<u8>>,
     },
-    /// Other applets should read the records again.
+
     Tell,
     #[cfg(target_arch = "wasm32")]
     Web(WithPage<M>),
@@ -509,7 +456,6 @@ impl<M: 'static> Effect<M> {
     }
 }
 
-/// A scored action on its way to the host page. Build it with [`Scored::new`].
 #[derive(Clone, Debug, Default)]
 pub struct Scored {
     pub item: String,
@@ -529,7 +475,7 @@ impl Scored {
         self.correct = Some(yes);
         self
     }
-    /// What kind of mistake it was. Leave it out when the answer was right.
+
     pub fn error(mut self, e: impl Into<Option<ErrorType>>) -> Scored {
         self.error = e.into();
         self
@@ -546,11 +492,11 @@ impl Scored {
         self.ms = Some(ms.round());
         self
     }
-    /// The word or character the action was about, in characters. Other applets use it.
+
     pub fn word(self, w: &str) -> Scored {
         self.with("word", w)
     }
-    /// The kind of knowledge the action showed. Other applets use it.
+
     pub fn skill(self, s: Skill) -> Scored {
         let v = serde_json::to_value(s).unwrap_or(Value::Null);
         self.with("skill", v)
@@ -561,17 +507,16 @@ impl Scored {
     }
 }
 
-/// What an applet can ask for while it handles a message.
 pub struct Cx<M> {
     pub env: Rc<Env>,
     pub store: Store,
-    /// Milliseconds since 1970, with fractions. Use it for dates and for durations.
+
     pub now: f64,
-    /// Minutes to add to UTC to get local time.
+
     pub offset_min: f64,
     pub rng: Rng,
     pub online: bool,
-    /// The learner asked for reduced motion.
+
     pub still: bool,
     pub ruby: Ruby,
     out: Vec<Effect<M>>,
@@ -589,7 +534,6 @@ impl<M: 'static> Cx<M> {
         self.out.push(e);
     }
 
-    /// Runs a part that has its own message type. Its requests come back as `wrap(message)`.
     pub fn part<P: 'static, R>(&mut self, wrap: impl Fn(P) -> M + 'static, f: impl FnOnce(&mut Cx<P>) -> R) -> R {
         let mut c: Cx<P> = Cx {
             env: self.env.clone(),
@@ -610,7 +554,6 @@ impl<M: 'static> Cx<M> {
         r
     }
 
-    /// Records one scored action and sends exactly one `applet:result`.
     pub fn result(&mut self, s: Scored) {
         let r = AppletResult {
             applet: self.env.meta.slug.into(),
@@ -628,27 +571,27 @@ impl<M: 'static> Cx<M> {
         self.out.push(Effect::Result(r));
         self.out.push(Effect::Tell);
     }
-    /// Sends `applet:complete`. `summary` is a JSON object, for example `{"right": 8, "misses": 2}`.
+
     pub fn complete(&mut self, summary: Value) {
         self.out.push(Effect::Complete(summary));
     }
-    /// Tells the host page about a problem and goes on.
+
     pub fn report(&mut self, code: ErrorCode, message: impl Into<String>) {
         self.out.push(Effect::Report(Fault::new(code, message)));
     }
-    /// Stops the applet and shows why.
+
     pub fn fail(&mut self, f: Fault) {
         self.out.push(Effect::Fail(f));
     }
-    /// Speaks a short message through the screen reader.
+
     pub fn announce(&mut self, s: impl Into<String>) {
         self.out.push(Effect::Announce(s.into()));
     }
-    /// Moves the keyboard focus to the element with this id once the screen has changed.
+
     pub fn focus(&mut self, id: impl Into<String>) {
         self.out.push(Effect::Focus(id.into()));
     }
-    /// Sends `msg` after `ms` milliseconds. Returns a number for [`Cx::cancel`].
+
     pub fn after(&mut self, ms: f64, msg: M) -> u32 {
         let id = self.ids.get() + 1;
         self.ids.set(id);
@@ -658,34 +601,33 @@ impl<M: 'static> Cx<M> {
     pub fn cancel(&mut self, id: u32) {
         self.out.push(Effect::Cancel(id));
     }
-    /// Plays recordings. A new request stops the one before it.
+
     pub fn play(&mut self, what: Play, on: impl Fn(Sound) -> Option<M> + 'static) {
         self.out.push(Effect::Play { what, on: Rc::new(on) });
     }
-    /// Plays one recording and needs no answer.
+
     pub fn say(&mut self, clip: Clip) {
         self.play(Play::one(clip), |_| None);
     }
-    /// Plays the learner's own recording.
+
     pub fn play_back(&mut self, what: Recording, on: impl Fn(Sound) -> Option<M> + 'static) {
         self.out.push(Effect::PlayBack { what, on: Rc::new(on) });
     }
-    /// Stops all sound.
+
     pub fn hush(&mut self) {
         self.out.push(Effect::Hush);
     }
     pub fn open_mic(&mut self, on: impl Fn(Mic) -> Option<M> + 'static) {
         self.out.push(Effect::OpenMic { on: Rc::new(on) });
     }
-    /// Records until [`Cx::stop_recording`] or `max_ms`, then sends [`Mic::Done`].
+
     pub fn record(&mut self, max_ms: f64, on: impl Fn(Mic) -> Option<M> + 'static) {
         self.out.push(Effect::Record { max_ms, on: Rc::new(on) });
     }
     pub fn stop_recording(&mut self) {
         self.out.push(Effect::StopRecord);
     }
-    /// Starts the browser's speech recognition. Tell the learner first that the browser may
-    /// send the sound to its maker's server.
+
     pub fn listen(&mut self, on: impl Fn(Heard) -> Option<M> + 'static) {
         self.out.push(Effect::Listen { on: Rc::new(on) });
     }
@@ -695,7 +637,7 @@ impl<M: 'static> Cx<M> {
     pub fn camera(&mut self, on: impl Fn(Photo) -> Option<M> + 'static) {
         self.out.push(Effect::Camera { on: Rc::new(on) });
     }
-    /// Takes a still from the camera. The longer side has at most `max_side` pixels.
+
     pub fn snap(&mut self, max_side: u32, on: impl Fn(Photo) -> Option<M> + 'static) {
         self.out.push(Effect::Snap { max_side, on: Rc::new(on) });
     }
@@ -705,16 +647,15 @@ impl<M: 'static> Cx<M> {
     pub fn pick_photo(&mut self, max_side: u32, on: impl Fn(Photo) -> Option<M> + 'static) {
         self.out.push(Effect::PickPhoto { max_side, on: Rc::new(on) });
     }
-    /// Reads a file from `/packs`, for example `"strokes/684c.json"`.
+
     pub fn fetch_pack(&mut self, path: &str, on: impl Fn(Result<String, Fault>) -> Option<M> + 'static) {
         self.out.push(Effect::Fetch { url: format!("pack:{path}"), body: None, on: Rc::new(on) });
     }
-    /// Reads a large binary file from `/packs` and keeps it in the browser, so that the next
-    /// visit needs no connection.
+
     pub fn fetch_file(&mut self, path: &str, on: impl Fn(Loaded) -> Option<M> + 'static) {
         self.out.push(Effect::FetchFile { path: path.into(), on: Rc::new(on) });
     }
-    /// Sends JSON to an address the host page configured. Never call it with any other address.
+
     pub fn post(&mut self, url: &str, body: String, on: impl Fn(Result<String, Fault>) -> Option<M> + 'static) {
         self.out.push(Effect::Fetch { url: url.into(), body: Some(body), on: Rc::new(on) });
     }
@@ -724,53 +665,50 @@ impl<M: 'static> Cx<M> {
     pub fn fx(&mut self, f: Fx) {
         self.out.push(Effect::Fx(f));
     }
-    /// Vibrates a phone for `ms` milliseconds, where the browser allows it.
+
     pub fn buzz(&mut self, ms: u32) {
         self.out.push(Effect::Buzz(ms));
     }
-    /// Opens the print dialog. Elements with the class `noprint` are left out.
+
     pub fn print(&mut self) {
         self.out.push(Effect::Print);
     }
     pub fn download(&mut self, name: impl Into<String>, mime: &'static str, bytes: Vec<u8>) {
         self.out.push(Effect::Download { name: name.into(), mime, bytes: Rc::new(bytes) });
     }
-    /// Says that shared records changed, so other applets on the page read them again.
-    /// [`Cx::result`] does this by itself.
+
     pub fn tell(&mut self) {
         self.out.push(Effect::Tell);
     }
-    /// Direct access to the page, for the few applets that need WebGL.
+
     #[cfg(target_arch = "wasm32")]
     pub fn web(&mut self, f: impl FnOnce(&crate::web::Port<M>) + 'static) {
         self.out.push(Effect::Web(Box::new(f)));
     }
 }
 
-/// What a view can read.
 pub struct Vx<'a> {
     pub env: &'a Env,
     pub store: &'a Store,
     pub now: f64,
     pub offset_min: f64,
-    /// The reading aid the learner chose.
+
     pub ruby: Ruby,
     pub prefs: Prefs,
-    /// Payload of the draggable that is picked up.
+
     pub picked: Option<&'a str>,
     pub still: bool,
     pub online: bool,
-    /// Width of the applet on the page in pixels.
+
     pub width: f32,
     pub notes: Rc<BTreeMap<String, WordNote>>,
 }
 
 impl Vx<'_> {
-    /// Reading aid for one word: the learner's choice for that word, or the general one.
     pub fn ruby_for(&self, w: &str) -> Ruby {
         self.notes.get(w).and_then(|n| n.ruby).unwrap_or(self.ruby)
     }
-    /// "Aligned with … Book 1, Lesson 2 …", the only way a lesson may be named.
+
     pub fn citation(l: LessonRef) -> Str {
         format!(
             "Aligned with A Course in Contemporary Chinese, Book {}, Lesson {}. Not affiliated with or endorsed by NTNU Mandarin Training Center or Linking Publishing.",

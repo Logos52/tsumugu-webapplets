@@ -1,5 +1,3 @@
-//! Checks on wrong input and on drawings that are close to the limits of each test.
-
 use ts_ink::Pt;
 use ts_ink::brush::{Dab, StrokeKind, Style, classify, model_dabs, ribbon};
 use ts_ink::geom::{add, lerp, resample, sub};
@@ -27,7 +25,6 @@ fn ends(line: &[Pt]) -> (Pt, Pt) {
     (line[0], line[line.len() - 1])
 }
 
-/// A line with a wave to both sides, each a quarter of the distance between its ends.
 fn wave(line: &[Pt]) -> Vec<Pt> {
     let (a, b) = ends(line);
     let side = [-(b[1] - a[1]) / 4.0, (b[0] - a[0]) / 4.0];
@@ -47,13 +44,12 @@ fn a_large_wave_is_not_a_straight_stroke() {
 
 #[test]
 fn a_straight_line_is_not_a_stroke_with_a_corner() {
-    // The 豎曲 of 七 in Taiwan print: down, then right, without a hook.
     let qi = only(&[[430.0, 800.0], [430.0, 160.0], [500.0, 110.0], [860.0, 110.0]]);
     let (a, b) = ends(&qi.medians[0]);
     let o = Opts::default();
     assert_eq!(grade_stroke(&qi.medians[0], &qi, 0, &o), StrokeVerdict::Correct);
     assert_eq!(grade_stroke(&resample(&[a, b], 40), &qi, 0, &o), StrokeVerdict::WrongShape);
-    // Every hook and corner in the sample.
+
     for (c, data) in &pack() {
         for (i, line) in data.medians.iter().enumerate() {
             if matches!(classify(line), StrokeKind::Hook | StrokeKind::Turn) {
@@ -67,7 +63,6 @@ fn a_straight_line_is_not_a_stroke_with_a_corner() {
 
 #[test]
 fn a_falling_stroke_may_be_written_straight() {
-    // A beginner writes 撇, 捺 and 提 with less curve than the printed form.
     let pack = pack();
     for (c, i) in [("人", 0), ("大", 1), ("人", 1), ("我", 3), ("必", 4)] {
         let data = &pack[c];
@@ -79,7 +74,6 @@ fn a_falling_stroke_may_be_written_straight() {
 
 #[test]
 fn a_short_level_stroke_is_not_a_slanted_one() {
-    // The third stroke of 馬 is a short 橫. Turned by 45 degrees it is 提 or 點.
     let pack = pack();
     let data = &pack["馬"];
     let (a, b) = ends(&data.medians[2]);
@@ -97,7 +91,6 @@ fn a_short_level_stroke_is_not_a_slanted_one() {
 
 #[test]
 fn a_later_stroke_a_little_off_its_place_is_still_the_wrong_order() {
-    // Strokes 2, 3 and 4 of 馬 are three 橫, one above the other.
     let pack = pack();
     let data = &pack["馬"];
     let o = Opts::default();
@@ -141,8 +134,6 @@ fn numbers_out_of_range_are_errors_and_not_infinity() {
 
 #[test]
 fn a_tilted_ellipse_has_the_right_points() {
-    // Half of an ellipse with radii 50 and 20, turned by 90 degrees: from the top to the bottom
-    // of its long axis. Its widest point is 20 to the side of the centre.
     let line = &parse("M0 0A50 20 90 0 1 0 100", 0.05).expect("valid")[0];
     let most = line.iter().map(|p| p[0]).fold(0.0, f32::max);
     assert!((most - 20.0).abs() < 0.1, "{most}");

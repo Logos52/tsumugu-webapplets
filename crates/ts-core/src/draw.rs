@@ -1,29 +1,24 @@
-//! Drawing on a canvas, described as data. An applet returns a list of drawing steps
-//! from its view; the runtime repaints only when the list changes. Because it is data,
-//! a test can read it.
-
 use crate::node::Str;
 use std::rc::Rc;
 use ts_packs::Role;
 
 pub type Pt = [f32; 2];
 
-/// Colours come from the theme, so a theme change repaints the canvas.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Ink {
     Fg,
     Muted,
     Faint,
-    /// Hairlines and grid lines.
+
     Line,
     Surface,
     Accent,
     Ok,
     Bad,
     Warn,
-    /// The green of a practice grid.
+
     Grid,
-    /// The red of a teacher's seal and of characters to trace.
+
     Seal,
     Role(Role),
     Rgb(u8, u8, u8),
@@ -33,9 +28,9 @@ pub enum Ink {
 pub enum Font {
     Ui,
     Zh,
-    /// The regular-script model font.
+
     Kai,
-    /// A font family registered by the applet.
+
     Named(&'static str),
 }
 
@@ -46,7 +41,6 @@ pub enum Align {
     Right,
 }
 
-/// Scale, then move. `y` may be negative to flip.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Xf {
     pub sx: f32,
@@ -57,7 +51,7 @@ pub struct Xf {
 
 impl Xf {
     pub const ID: Xf = Xf { sx: 1.0, sy: 1.0, tx: 0.0, ty: 0.0 };
-    /// Places a 1024-unit stroke glyph (y up) into a square box.
+
     pub fn glyph(x: f32, y: f32, size: f32) -> Xf {
         let s = size / 1024.0;
         Xf { sx: s, sy: -s, tx: x, ty: y + 900.0 * s }
@@ -72,56 +66,16 @@ impl Xf {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Draw {
-    /// An SVG path.
-    Path {
-        d: Rc<str>,
-        at: Xf,
-        fill: Option<Ink>,
-        stroke: Option<(Ink, f32)>,
-        alpha: f32,
-    },
-    /// Shows `part` (0 to 1) of a stroke: the outline is filled along its centre line.
-    Reveal {
-        outline: Rc<str>,
-        median: Rc<[Pt]>,
-        at: Xf,
-        ink: Ink,
-        part: f32,
-    },
-    Line {
-        pts: Rc<[Pt]>,
-        ink: Ink,
-        width: f32,
-        alpha: f32,
-        dash: Option<(f32, f32)>,
-    },
-    /// A filled polygon.
-    Shape {
-        pts: Rc<[Pt]>,
-        ink: Ink,
-        alpha: f32,
-    },
-    Dot {
-        at: Pt,
-        r: f32,
-        ink: Ink,
-        alpha: f32,
-    },
-    Text {
-        at: Pt,
-        text: Str,
-        size: f32,
-        ink: Ink,
-        font: Font,
-        align: Align,
-        alpha: f32,
-    },
-    /// A photo, drawn into the box `x, y, w, h`.
-    Image {
-        img: crate::app::Image,
-        at: [f32; 4],
-        alpha: f32,
-    },
+    Path { d: Rc<str>, at: Xf, fill: Option<Ink>, stroke: Option<(Ink, f32)>, alpha: f32 },
+
+    Reveal { outline: Rc<str>, median: Rc<[Pt]>, at: Xf, ink: Ink, part: f32 },
+    Line { pts: Rc<[Pt]>, ink: Ink, width: f32, alpha: f32, dash: Option<(f32, f32)> },
+
+    Shape { pts: Rc<[Pt]>, ink: Ink, alpha: f32 },
+    Dot { at: Pt, r: f32, ink: Ink, alpha: f32 },
+    Text { at: Pt, text: Str, size: f32, ink: Ink, font: Font, align: Align, alpha: f32 },
+
+    Image { img: crate::app::Image, at: [f32; 4], alpha: f32 },
 }
 
 impl Draw {
@@ -143,7 +97,7 @@ impl Draw {
     pub fn text(at: Pt, text: impl Into<Str>, size: f32, ink: Ink) -> Draw {
         Draw::Text { at, text: text.into(), size, ink, font: Font::Ui, align: Align::Center, alpha: 1.0 }
     }
-    /// Sets how solid the step is, 0 to 1.
+
     pub fn alpha(mut self, a: f32) -> Draw {
         match &mut self {
             Draw::Path { alpha, .. }
@@ -170,8 +124,6 @@ impl Draw {
     }
 }
 
-/// A canvas in logical units. It scales to the width it is given, and pointer
-/// positions on it arrive in the same logical units.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Canvas {
     pub w: f32,

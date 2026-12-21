@@ -1,7 +1,3 @@
-//! `cargo xtask site`: the pages around the applets. It writes the gallery and the page with the
-//! reasons and sources into `dist/`, and the table of applets into `README.md`. Everything comes
-//! from `catalog/`. The pages hold no scripts. With `--complete` a missing applet is an error.
-
 use crate::build;
 use serde::Deserialize;
 use std::collections::BTreeMap;
@@ -19,16 +15,16 @@ pub struct Entry {
     pub title: String,
     pub section: String,
     pub group: String,
-    /// What the learner does, in one or two sentences.
+
     pub about: String,
-    /// The character on the start screen and its reading.
+
     pub mark: String,
     pub mark_zy: String,
-    /// "study" or "practice".
+
     pub evidence: String,
     pub why: String,
     pub sources: Vec<String>,
-    /// A short remark for the gallery, such as "Needs a microphone".
+
     #[serde(default)]
     pub label: Option<String>,
 }
@@ -75,7 +71,7 @@ pub fn site(root: &Path, args: &[String]) -> Result<(), String> {
     put("index.html", gallery(&all, &missing))?;
     put("why.html", why(&all, &refs))?;
     put("404.html", lost())?;
-    // GitHub Pages must not treat the files as a Jekyll site.
+
     put(".nojekyll", String::new())?;
     readme(root, &all)?;
     println!("{} applets in {}", all.len() - missing.len(), out.join("index.html").display());
@@ -94,7 +90,6 @@ fn esc(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;")
 }
 
-/// Entries in runs that share a key, in the order of the catalogue.
 fn runs<'a>(all: &[&'a Entry], key: fn(&'a Entry) -> &'a str) -> Vec<(&'a str, Vec<&'a Entry>)> {
     let mut out: Vec<(&str, Vec<&Entry>)> = Vec::new();
     for &e in all {
@@ -106,9 +101,7 @@ fn runs<'a>(all: &[&'a Entry], key: fn(&'a Entry) -> &'a str) -> Vec<(&'a str, V
     out
 }
 
-/// A character in a practice cell with its zhuyin, as in a Taiwanese exercise book.
 fn cell(mark: &str, zy: &str) -> String {
-    // The neutral-tone dot stands above the letters, the other marks beside the last one.
     let (dot, body) = zy.strip_prefix('˙').map_or(("", zy), |r| ("˙", r));
     let tone = body.chars().last().filter(|c| "ˊˇˋ".contains(*c));
     let letters = body.trim_end_matches(['ˊ', 'ˇ', 'ˋ']);
@@ -152,7 +145,7 @@ fn gallery(all: &[Entry], missing: &[&str]) -> String {
         }
         body.push_str("</div></section>\n");
     }
-    // Only applets that can be used at once.
+
     let first: Vec<String> = ["guided-tracing", "sentence-unjumble", "four-way-match-board", "write-from-memory"]
         .iter()
         .filter_map(|slug| all.iter().find(|e| e.slug == *slug && e.label.is_none() && !missing.contains(slug)))
@@ -262,8 +255,6 @@ fn page(title: &str, about: &str, style: &str, body: &str) -> String {
 
 const CSS: &str = include_str!("site.css");
 
-/// Fills the two parts of `README.md` that change with every applet: the pictures with the
-/// state of the project, and the list of all applets.
 fn readme(root: &Path, all: &[Entry]) -> Result<(), String> {
     let path = root.join("README.md");
     let old = fs::read_to_string(&path).map_err(|e| format!("README.md: {e}"))?;
@@ -274,7 +265,6 @@ fn readme(root: &Path, all: &[Entry]) -> Result<(), String> {
     if new == old { Ok(()) } else { fs::write(&path, new).map_err(|e| e.to_string()) }
 }
 
-/// Replaces what stands between `<!-- name: … -->` and `<!-- /name -->`.
 fn between(text: &str, name: &str, new: &str) -> Result<String, String> {
     let (open, close) = (format!("<!-- {name}: written by cargo xtask site -->\n"), format!("<!-- /{name} -->"));
     let (Some(a), Some(z)) = (text.find(&open), text.find(&close)) else {
@@ -287,7 +277,6 @@ fn thumb(e: &Entry) -> String {
     format!("docs/thumbs/{}.webp", e.slug)
 }
 
-/// How far an applet is.
 fn stage(e: &Entry, there: bool) -> &'static str {
     match (there, e.label.as_deref()) {
         (false, _) => "not finished",
@@ -296,7 +285,6 @@ fn stage(e: &Entry, there: bool) -> &'static str {
     }
 }
 
-/// One sentence on the state of the project, then the pictures, seven in a row.
 fn glance(all: &[Entry], there: impl Fn(&Entry) -> bool, drawn: impl Fn(&Entry) -> bool) -> String {
     let count = |what: &str| all.iter().filter(|e| stage(e, there(e)) == what).count();
     let (ready, waiting, open) = (count("ready"), count("needs recordings"), count("not finished"));
@@ -331,7 +319,6 @@ fn glance(all: &[Entry], there: impl Fn(&Entry) -> bool, drawn: impl Fn(&Entry) 
     t + "</table>\n"
 }
 
-/// Every applet with what the learner does in it, in the order of the catalogue.
 fn list(all: &[Entry], there: impl Fn(&Entry) -> bool) -> String {
     let mut t = String::new();
     let all: Vec<&Entry> = all.iter().collect();
@@ -380,6 +367,16 @@ mod tests {
         let t = list(&all, there);
         assert!(t.contains(&format!("| 1 | [Title 1]({HOME}slug-1/) | About. | ready |")), "{t}");
         assert!(t.contains("| About. | needs recordings |") && t.contains("| 3 | Title 3 | About. | not finished |"), "{t}");
+    }
+
+    #[test]
+    fn the_gallery_marks_applets_that_are_not_built() {
+        let all = [entry(1, None), entry(2, None)];
+        let html = gallery(&all, &["slug-2"]);
+        assert!(html.contains(r#"<a class="item" href="./slug-1/">"#), "{html}");
+        assert!(html.contains("Not ready yet"), "{html}");
+        assert!(!html.contains(r#"href="./slug-2/""#), "{html}");
+        assert!(html.contains(r#"<span class="item">"#), "{html}");
     }
 
     #[test]

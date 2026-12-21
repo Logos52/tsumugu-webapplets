@@ -1,18 +1,12 @@
-//! Gaps in a text, filled from a bank of words that all gaps share.
-//!
-//! One gap is active. A tap on a word puts it into the active gap, and the next empty gap
-//! becomes active. Words can also be dragged into any gap.
-
 use crate::tiles::Face;
 use ts_core::prelude::*;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Gaps {
-    /// For each gap, the word of the bank in it.
     pub fill: Vec<Option<usize>>,
-    /// Words of the bank in the order shown.
+
     pub bank: Vec<usize>,
-    /// Words that can be used more than once.
+
     #[serde(default)]
     pub many: Vec<usize>,
     pub active: usize,
@@ -20,13 +14,12 @@ pub struct Gaps {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum GapsMsg {
-    /// Makes a gap active. A full gap gives its word back.
     Gap(usize),
-    /// Puts a word into the active gap.
+
     Word(usize),
-    /// Puts a word into this gap.
+
     Put(usize, usize),
-    /// Takes a word out of its gap.
+
     Out(usize),
 }
 
@@ -37,7 +30,7 @@ impl Gaps {
     pub fn is_full(&self) -> bool {
         self.fill.iter().all(Option::is_some)
     }
-    /// True when the word is in a gap and cannot be used again.
+
     pub fn used(&self, word: usize) -> bool {
         !self.many.contains(&word) && self.fill.contains(&Some(word))
     }
@@ -100,8 +93,6 @@ impl Gaps {
         }
     }
 
-    /// One gap, to place inside the text. `face` shows the word in it; its mark tells whether
-    /// it is right. `name` says which gap it is, for example "Gap 2".
     pub fn gap<M: Clone + 'static>(
         &self,
         g: usize,
@@ -144,7 +135,6 @@ impl Gaps {
             .on_click(wrap(GapsMsg::Gap(g)))
     }
 
-    /// The bank. Used words leave an empty place.
     pub fn bank_view<M: Clone + 'static>(
         &self,
         open: bool,

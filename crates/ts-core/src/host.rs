@@ -1,18 +1,3 @@
-//! Plays an applet in a test, without a browser.
-//!
-//! [`TestHost`] loads the real data packs, shows the applet's screen as a tree, presses
-//! controls by their visible name, types, draws, drags, waits, and records every event the
-//! applet sends. Sound, recording and timers run on a clock that the test moves.
-//!
-//! ```ignore
-//! let mut h = TestHost::<App>::new();
-//! h.click("Start");
-//! h.type_into("Your answer", "ma3");
-//! h.click("Check");
-//! assert_eq!(h.state(), "correct");
-//! assert_eq!(h.results().len(), 1);
-//! ```
-
 use crate::app::*;
 use crate::engine::{Engine, Out, Phase, Root, chain, find};
 use crate::node::*;
@@ -27,10 +12,9 @@ use std::rc::Rc;
 
 type M<A> = Root<<A as Applet>::Msg>;
 type Hear<E, N> = Rc<dyn Fn(E) -> Option<N>>;
-/// A request to the network: address, what was sent, and who waits for the answer.
+
 type Asked<N> = (String, Option<String>, Hear<Result<String, Fault>, N>);
 
-/// Thursday 17 December 2026, 10:00 in Taipei.
 pub const START: f64 = 1_797_472_800_000.0;
 
 enum Due<N> {
@@ -38,39 +22,36 @@ enum Due<N> {
     Sound(Sound, Hear<Sound, N>),
 }
 
-/// One thing the learner did, and what was true after it. The browser check repeats these
-/// steps with real input and compares.
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct Step {
-    /// click, type, set, key, drag, draw, wait, other or device.
     pub act: &'static str,
-    /// Child indexes from the top of the applet's screen to the element.
+
     #[serde(skip_serializing_if = "Option::is_none")]
     pub path: Option<Path>,
-    /// The element's spoken name, for messages.
+
     #[serde(skip_serializing_if = "String::is_empty")]
     pub name: String,
-    /// What was typed or chosen, or what the device did.
+
     #[serde(skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub key: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub code: String,
-    /// The zone a tile was dropped on, and the position in it.
+
     #[serde(skip_serializing_if = "Option::is_none")]
     pub to: Option<Path>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub index: Option<usize>,
-    /// A drawn stroke, in the units of `size`.
+
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub points: Vec<[f32; 2]>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub size: Option<[f32; 2]>,
-    /// For a wait: milliseconds.
+
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ms: Option<f64>,
-    /// For `other`: the result that another applet logged.
+
     #[serde(skip_serializing_if = "Option::is_none")]
     pub result: Option<Value>,
     pub state: &'static str,
@@ -94,24 +75,22 @@ pub struct TestHost<A: Applet> {
     results: Vec<AppletResult>,
     completes: Vec<Value>,
     errors: Vec<Fault>,
-    /// Everything played, in order.
+
     pub played: Vec<Play>,
     pub played_back: usize,
     pub sfx: Vec<Sfx>,
     pub fx: Vec<Fx>,
     pub downloads: Vec<(String, Rc<Vec<u8>>)>,
     pub printed: usize,
-    /// Addresses asked for outside the data packs. It must stay empty unless the test
-    /// configured an address.
+
     pub network: Vec<String>,
     broken_packs: BTreeMap<String, Option<String>>,
-    /// What was done so far.
+
     pub steps: Vec<Step>,
-    /// Checks the screen against the shared rules after every step. On by default.
+
     pub strict: bool,
 }
 
-/// A place on the screen: the indexes that lead to it.
 pub type Path = Vec<usize>;
 
 impl<A: Applet> Default for TestHost<A> {
@@ -121,19 +100,14 @@ impl<A: Applet> Default for TestHost<A> {
 }
 
 impl<A: Applet> TestHost<A> {
-    /// Starts the applet with its default data, as on its own page.
     pub fn new() -> Self {
         Self::with(json!({}))
     }
 
-    /// Starts the applet with a configuration, for example
-    /// `json!({"ruby": "pinyin", "options": {"target": 3}})`. Random choices repeat between
-    /// runs; give another `seed` for other choices.
     pub fn with(config: Value) -> Self {
         Self::build(config, BTreeMap::new())
     }
 
-    /// Starts with one pack replaced by `text`, or missing when `text` is `None`.
     pub fn with_pack(name: &str, text: Option<&str>) -> Self {
         Self::build(json!({}), BTreeMap::from([(name.to_string(), text.map(str::to_string))]))
     }
@@ -208,7 +182,6 @@ impl<A: Applet> TestHost<A> {
         self.take(out);
     }
 
-    /// Closes the page and opens it again. The records stay; everything else is gone.
     pub fn reload(&mut self) {
         self.engine.save();
         let mut e = Engine::new(self.kv.clone(), 7);
@@ -224,7 +197,6 @@ impl<A: Applet> TestHost<A> {
         self.boot();
     }
 
-    /// Another applet logs a result, on the same device.
     pub fn other_result(&mut self, applet: &'static str, s: Scored) {
         let r = AppletResult {
             applet: applet.into(),
@@ -348,14 +320,10 @@ impl<A: Applet> TestHost<A> {
         self.take(out);
     }
 
-    /// Gives the applet a message directly. Prefer [`TestHost::click`] and the like.
     pub fn msg(&mut self, m: A::Msg) {
         self.send(Root::App(m));
     }
 
-    // ------------------------------------------------------------ time
-
-    /// Lets time pass: timers fire, sounds end, animations run.
     pub fn wait(&mut self, ms: f64) {
         self.run(ms);
         match self.steps.last_mut() {
@@ -390,7 +358,6 @@ impl<A: Applet> TestHost<A> {
         self.now = end;
     }
 
-    /// Waits until nothing is playing and no timer is left, at most `max_ms`.
     pub fn settle(&mut self, max_ms: f64) {
         let end = self.now + max_ms;
         while self.now < end && (!self.due.is_empty() || self.engine.animating()) {
@@ -398,14 +365,11 @@ impl<A: Applet> TestHost<A> {
         }
     }
 
-    /// Moves the date forward, as if the learner came back later, and loads the page again.
     pub fn days_later(&mut self, days: f64) {
         self.engine.save();
         self.now += days * 86_400_000.0;
         self.reload();
     }
-
-    // ------------------------------------------------------------ what is on the screen
 
     pub fn view(&self) -> Node<M<A>> {
         self.engine.view(self.now)
@@ -437,21 +401,21 @@ impl<A: Applet> TestHost<A> {
     pub fn ready(&self) -> usize {
         self.ready
     }
-    /// The last message spoken to a screen reader.
+
     pub fn said(&self) -> String {
         self.engine.shell.said().to_string()
     }
-    /// The word whose dictionary card is open.
+
     pub fn card(&self) -> Option<String> {
         self.engine.shell.card_word().map(str::to_string)
     }
-    /// All text of the stage, the part between the title bar and the edge, in reading order.
+
     pub fn text(&self) -> String {
         let t = self.view();
         let stage = find(&t, &|e| e.get("id") == Some("ts-stage")).expect("no stage");
         text_of(stage)
     }
-    /// All text of the whole applet, title bar, card and panels included.
+
     pub fn all_text(&self) -> String {
         text_of(&self.view())
     }
@@ -461,23 +425,23 @@ impl<A: Applet> TestHost<A> {
     pub fn has_id(&self, id: &str) -> bool {
         self.by_id(id).is_some()
     }
-    /// Text inside the element with this id.
+
     pub fn text_in(&self, id: &str) -> String {
         let t = self.view();
         find(&t, &|e| e.get("id") == Some(id)).map(text_of).unwrap_or_else(|| panic!("no element with id {id:?}"))
     }
-    /// An attribute of the element with this id. `class` works too.
+
     pub fn attr(&self, id: &str, name: &str) -> Option<String> {
         let t = self.view();
         let e = find(&t, &|e| e.get("id") == Some(id)).and_then(Node::el).unwrap_or_else(|| panic!("no element with id {id:?}"));
         if name == "class" { Some(e.class.clone()) } else { e.get(name).map(str::to_string) }
     }
-    /// Names of every control that can be pressed or filled in, in reading order.
+
     pub fn controls(&self) -> Vec<String> {
         let t = self.view();
         all(&t).iter().filter(|(_, e)| is_control(e) && !e.is_disabled()).map(|(_, e)| name_of(e)).collect()
     }
-    /// The drawing steps of the canvas with this id.
+
     pub fn canvas(&self, id: &str) -> crate::draw::Canvas {
         let t = self.view();
         find(&t, &|e| e.get("id") == Some(id))
@@ -491,7 +455,6 @@ impl<A: Applet> TestHost<A> {
         all(&t).into_iter().find(|(_, e)| e.get("id") == Some(id)).map(|(p, _)| p)
     }
 
-    /// Finds a control by name: exactly, else the only one that contains the text.
     fn control(&self, name: &str) -> Path {
         let t = self.view();
         let list: Vec<(Path, String, bool)> =
@@ -515,9 +478,6 @@ impl<A: Applet> TestHost<A> {
         }
     }
 
-    // ------------------------------------------------------------ what the learner does
-
-    /// Notes what is true after the last step.
     #[track_caller]
     fn did(&mut self) {
         let (state, results, completes) = (self.state(), self.results.len(), self.completes.len());
@@ -535,9 +495,6 @@ impl<A: Applet> TestHost<A> {
         chain(&t, p).last().map(|e| name_of(e)).unwrap_or_default()
     }
 
-    /// Writes the steps so far to `{name}.json` beside the applet's `Cargo.toml`.
-    /// `cargo xtask check` repeats them in a browser with the mouse, with a finger and with
-    /// the keyboard alone.
     pub fn keep(&self, name: &str) {
         let dir = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").expect("run with cargo test"));
         let steps: Vec<String> =
@@ -558,8 +515,7 @@ impl<A: Applet> TestHost<A> {
         self.engine.save();
         self.keep_focus();
     }
-    /// When the focused control is gone or switched off, the focus goes to the element that
-    /// asks for it with `data-focus`, else to the applet itself. The browser runtime does the same.
+
     fn keep_focus(&mut self) {
         let Some(id) = self.focus.clone() else { return };
         let t = self.view();
@@ -574,12 +530,11 @@ impl<A: Applet> TestHost<A> {
         self.go_to(Some(id));
     }
 
-    /// Presses the control with this name: its `aria-label`, or else its text.
     pub fn click(&mut self, name: &str) {
         let p = self.control(name);
         self.press_at(&p);
     }
-    /// Presses the element with this id.
+
     pub fn click_id(&mut self, id: &str) {
         let p = self.by_id(id).unwrap_or_else(|| panic!("no element with id {id:?}. State {}", self.state()));
         self.press_at(&p);
@@ -599,14 +554,14 @@ impl<A: Applet> TestHost<A> {
         }
         self.fire(p, On::Click, Event { rect, room, ..Event::default() });
     }
-    /// Taps a word in running text, which opens its dictionary card.
+
     pub fn tap_word(&mut self, w: &str) {
         let t = self.view();
         let p = all(&t).into_iter().find(|(_, e)| e.get("data-word") == Some(w)).map(|(p, _)| p);
         let p = p.unwrap_or_else(|| panic!("the word {w:?} cannot be tapped. State {}", self.state()));
         self.press_at(&p);
     }
-    /// Replaces the text of the field with this label.
+
     pub fn type_into(&mut self, label: &str, value: &str) {
         let p = self.control(label);
         let t = self.view();
@@ -615,7 +570,7 @@ impl<A: Applet> TestHost<A> {
         self.fire(&p, On::Input, Event { value: value.into(), ..Event::default() });
         self.did();
     }
-    /// Changes a checkbox, slider or list.
+
     pub fn set(&mut self, label: &str, value: &str) {
         let p = self.control(label);
         let checked = value == "true";
@@ -623,11 +578,11 @@ impl<A: Applet> TestHost<A> {
         self.fire(&p, On::Change, Event { value: value.into(), checked, ..Event::default() });
         self.did();
     }
-    /// Presses a key. It goes to the focused element, or to the applet when nothing has focus.
+
     pub fn key(&mut self, key: &str) {
         self.key_code(key, "");
     }
-    /// Presses a physical key, for example `key_code("ㄆ", "KeyQ")`.
+
     pub fn key_code(&mut self, key: &str, code: &str) {
         let p = self.focus.clone().and_then(|id| self.by_id(&id)).or_else(|| self.by_id("ts-stage")).unwrap_or_default();
         let tree = self.view();
@@ -638,17 +593,16 @@ impl<A: Applet> TestHost<A> {
         self.steps.push(Step { act: "key", path: Some(p.clone()), key: key.into(), code: code.into(), ..Step::default() });
         self.fire(&p, On::Key, ev);
         if pressable && (key == "Enter" || key == " " && !tile) {
-            // A browser presses a focused button on these keys. Space on a tile picks it up.
             self.press(&p);
         }
         self.did();
     }
-    /// Moves the focus to the element with this id.
+
     pub fn focus(&mut self, id: &str) {
         assert!(self.has_id(id), "no element with id {id:?}");
         self.go_to(Some(id.into()));
     }
-    /// Moves the focus and tells both elements, as a browser does.
+
     fn go_to(&mut self, id: Option<String>) {
         if self.focus == id {
             return;
@@ -663,7 +617,7 @@ impl<A: Applet> TestHost<A> {
     pub fn focused(&self) -> Option<&str> {
         self.focus.as_deref()
     }
-    /// Drags something onto a zone. `index` is the position in the zone.
+
     pub fn drag(&mut self, payload: &str, zone: &str, index: usize) {
         let t = self.view();
         let from = all(&t).into_iter().find(|(_, e)| e.get("data-drag") == Some(payload)).map(|(p, _)| p);
@@ -681,8 +635,7 @@ impl<A: Applet> TestHost<A> {
         self.fire(&p, On::Drop, Event { payload: payload.into(), index, ..Event::default() });
         self.did();
     }
-    /// Moves a tile with the keyboard alone: Space on it, then Enter on the tile that should
-    /// follow it, or on the zone itself to put it at the end.
+
     pub fn carry(&mut self, payload: &str, zone: &str, index: usize) {
         let id_of = |h: &Self, path: &Path| {
             let t = h.view();
@@ -708,7 +661,7 @@ impl<A: Applet> TestHost<A> {
         self.go_to(Some(id));
         self.key("Enter");
     }
-    /// Payloads of everything that can be dragged.
+
     pub fn drags(&self) -> Vec<String> {
         let t = self.view();
         all(&t).iter().filter_map(|(_, e)| e.get("data-drag").map(str::to_string)).collect()
@@ -717,7 +670,7 @@ impl<A: Applet> TestHost<A> {
         let t = self.view();
         all(&t).iter().filter_map(|(_, e)| e.get("data-zone").map(str::to_string)).collect()
     }
-    /// Draws one stroke on the canvas with this id, in the canvas's own units.
+
     pub fn draw(&mut self, id: &str, pts: &[[f32; 2]]) {
         self.draw_with(id, pts, PointerKind::Mouse, 0.5);
     }
@@ -734,7 +687,7 @@ impl<A: Applet> TestHost<A> {
         self.pointer(id, On::Up, pts[pts.len() - 1], kind, pressure);
         self.did();
     }
-    /// The logical size of the canvas with this id, or of the canvas inside the element.
+
     fn canvas_size(&self, id: &str) -> Option<[f32; 2]> {
         let t = self.view();
         let n = find(&t, &|e| e.get("id") == Some(id))?;
@@ -752,9 +705,6 @@ impl<A: Applet> TestHost<A> {
         }
     }
 
-    // ------------------------------------------------------------ what the device does
-
-    /// The microphone hands over what was recorded.
     pub fn recorded(&mut self, samples: Vec<f32>, rate: f32) {
         let on = self.mic.take().expect("the applet is not recording");
         self.device("recorded");
@@ -782,7 +732,7 @@ impl<A: Applet> TestHost<A> {
         self.hear(&on, e);
         self.did();
     }
-    /// Answers the oldest request to an address outside the data packs. Returns what was sent.
+
     pub fn answer(&mut self, r: Result<&str, Fault>) -> Option<String> {
         let (_, body, on) = self.waiting.pop_front().expect("the applet did not ask the network");
         self.hear(&on, r.map(str::to_string));
@@ -792,9 +742,6 @@ impl<A: Applet> TestHost<A> {
         self.engine.online = yes;
     }
 
-    // ------------------------------------------------------------ checks every applet must pass
-
-    /// The exported records of this learner.
     pub fn export(&self) -> String {
         self.store().export(self.now)
     }
@@ -802,9 +749,6 @@ impl<A: Applet> TestHost<A> {
         self.send(Root::Shell(ShellMsg::Import(text.into())));
     }
 
-    /// Checks the current screen against the shared rules and returns what is wrong:
-    /// every control has a name, ids are used once, pictures have a text, Chinese is marked
-    /// as Chinese and is Traditional, and the state is one the applet declared.
     pub fn audit(&self) -> Vec<String> {
         let t = self.view();
         let mut bad = Vec::new();
@@ -863,7 +807,6 @@ impl<A: Applet> TestHost<A> {
         bad
     }
 
-    /// Fails the test when [`TestHost::audit`] finds anything.
     #[track_caller]
     pub fn check_screen(&self) {
         let bad = self.audit();
@@ -871,17 +814,11 @@ impl<A: Applet> TestHost<A> {
     }
 }
 
-/// The shared checks that need no browser. Call it once from each applet's tests.
-///
-/// `play` plays the applet from its start screen to its end, as a learner would, with clicks,
-/// keys, typing, drags and strokes. Its steps are written to `play.json` for the browser check.
 #[track_caller]
 pub fn shared_checks<A: Applet>(play: impl Fn(&mut TestHost<A>)) {
     shared_checks_with(json!({}), play);
 }
 
-/// A configuration with the first `n` words of `packs/vocab.json`, each with a recording: a
-/// twentieth of a second of silence. For the tests of exercises with sound.
 pub fn recorded(n: usize) -> Value {
     let url = format!("data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA{}", "gICA".repeat(133));
     let mut list: Value = serde_json::from_str(&read_pack("vocab.json").expect("packs/vocab.json")).expect("vocab.json is JSON");
@@ -893,8 +830,6 @@ pub fn recorded(n: usize) -> Value {
     json!({ "vocab": list })
 }
 
-/// A configuration with the words of `packs/vocab.json` and none of their recordings. For the
-/// tests of what an exercise does without sound.
 pub fn unrecorded() -> Value {
     let mut list: Value = serde_json::from_str(&read_pack("vocab.json").expect("packs/vocab.json")).expect("vocab.json is JSON");
     for w in list["items"].as_array_mut().expect("the list has items") {
@@ -905,13 +840,12 @@ pub fn unrecorded() -> Value {
     json!({ "vocab": list })
 }
 
-/// Like [`shared_checks`], with a configuration for the session that is played.
 pub fn shared_checks_with<A: Applet>(config: Value, play: impl Fn(&mut TestHost<A>)) {
     let m = A::META;
     assert!((1..=114).contains(&m.no));
     assert!(!m.slug.is_empty() && m.slug.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-'), "slug {:?}", m.slug);
     assert!(m.states.contains(&"error") && m.states.contains(&"idle"), "META.states needs idle and error");
-    // The catalog says the same.
+
     let cat: Value = serde_json::from_str(&std::fs::read_to_string(root().join("catalog/applets.json")).expect("catalog/applets.json"))
         .expect("the catalog is JSON");
     let row = cat["applets"]
@@ -920,13 +854,13 @@ pub fn shared_checks_with<A: Applet>(config: Value, play: impl Fn(&mut TestHost<
         .unwrap_or_else(|| panic!("applet {} is not in the catalog", m.no));
     assert_eq!(row["slug"], m.slug, "slug in the catalog");
     assert_eq!(row["title"], m.title, "title in the catalog");
-    // With a valid configuration it is ready.
+
     let h = TestHost::<A>::new();
     assert_eq!(h.errors(), &[], "no applet:error at the start");
     assert_eq!(h.ready(), 1, "applet:ready is sent once");
     h.check_screen();
     assert!(h.network.is_empty(), "requests outside the data packs: {:?}", h.network);
-    // A missing or broken pack gives a readable error, never an empty screen.
+
     for p in m.packs.iter().chain(&["lexicon"]) {
         for broken in [None, Some("{"), Some("[]")] {
             let h = TestHost::<A>::with_pack(p, broken);
@@ -942,7 +876,7 @@ pub fn shared_checks_with<A: Applet>(config: Value, play: impl Fn(&mut TestHost<
     }
     let h = TestHost::<A>::with(json!({"locale": "xx"}));
     assert_eq!(h.errors()[0].code, ErrorCode::BadConfig);
-    // A whole session. The state then goes through a reload and through the exported file.
+
     let mut h = TestHost::<A>::with(config.clone());
     play(&mut h);
     assert!(h.errors().is_empty(), "applet:error during play: {:?}", h.errors());
@@ -963,7 +897,6 @@ pub fn shared_checks_with<A: Applet>(config: Value, play: impl Fn(&mut TestHost<
     assert_eq!(other.store().own(), own, "an exported file brings the state back");
 }
 
-/// The repository folder.
 pub fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
@@ -972,12 +905,10 @@ fn read_pack(path: &str) -> Option<String> {
     std::fs::read_to_string(root().join("packs").join(path)).ok()
 }
 
-/// About how long a recording takes.
 pub fn clip_ms(c: &Clip, rate: f32) -> f64 {
     280.0 * c.text.chars().count().max(1) as f64 / f64::from(rate.max(0.1))
 }
 
-/// Every element with the path that leads to it, in reading order.
 pub fn all<N>(n: &Node<N>) -> Vec<(Path, &El<N>)> {
     fn go<'a, N>(n: &'a Node<N>, at: &mut Path, out: &mut Vec<(Path, &'a El<N>)>) {
         if let Node::El(e) = n {
@@ -1002,7 +933,6 @@ fn holds_control<N>(n: &Node<N>) -> bool {
     n.el().is_some_and(|e| is_control(e) || e.kids.iter().any(holds_control))
 }
 
-/// Text in reading order. Parts hidden from screen readers are left out.
 pub fn text_of<N>(n: &Node<N>) -> String {
     match n {
         Node::Empty => String::new(),
@@ -1026,7 +956,6 @@ pub fn text_of<N>(n: &Node<N>) -> String {
     }
 }
 
-/// The name a screen reader gives a control.
 pub fn name_of<N>(e: &El<N>) -> String {
     if let Some(a) = e.get("aria-label") {
         return a.to_string();
@@ -1055,7 +984,6 @@ fn unmarked<N>(n: &Node<N>, marked: bool) -> Vec<String> {
 
 impl<A: Applet> Drop for TestHost<A> {
     fn drop(&mut self) {
-        // A test that plays an applet must not leave it asking for anything undeclared.
         if !std::thread::panicking()
             && !self.network.is_empty()
             && self.config.get("options").is_none()
@@ -1069,9 +997,40 @@ impl<A: Applet> Drop for TestHost<A> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::json;
 
-    /// The owner of this project wants no speech made while an applet runs: neither by the
-    /// applets nor by the device. Every voice is a recording.
+    struct Quiet;
+
+    impl Applet for Quiet {
+        type Msg = ();
+        const META: Meta = Meta { no: 0, slug: "quiet", title: "Quiet", how: "Wait.", packs: &[], states: &["idle", "error"], note: "" };
+        fn init(_: &mut Cx<()>, _: Option<Value>) -> Result<Self, Fault> {
+            Ok(Quiet)
+        }
+        fn update(&mut self, _: (), _: &mut Cx<()>) {}
+        fn view(&self, _: &Vx) -> Node<()> {
+            div().text("quiet")
+        }
+        fn state(&self) -> &'static str {
+            "idle"
+        }
+        fn save(&self) -> Value {
+            json!({})
+        }
+    }
+
+    #[test]
+    fn another_applets_result_is_kept_in_the_shared_log() {
+        let mut h = TestHost::<Quiet>::new();
+        h.strict = false;
+        h.other_result("listen-and-pick", Scored::new("w1").right(true).word("我"));
+        let log = h.store().log();
+        assert_eq!(log.len(), 1);
+        assert_eq!(log[0].applet, "listen-and-pick");
+        assert_eq!(log[0].note("word"), Some("我"));
+        assert!(h.steps.iter().any(|s| s.act == "other" && s.name == "listen-and-pick"));
+    }
+
     #[test]
     fn nothing_uses_the_speech_of_the_device() {
         fn look(dir: &std::path::Path, found: &mut Vec<String>) {

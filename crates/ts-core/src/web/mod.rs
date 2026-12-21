@@ -1,5 +1,3 @@
-//! Runs an applet in a browser.
-
 mod dom;
 mod drag;
 mod element;
@@ -30,7 +28,6 @@ pub use {js_sys, wasm_bindgen, web_sys};
 const CSS: &str = include_str!("../style.css");
 const FONTS: &str = include_str!("../../../../fonts/fonts.json");
 
-/// Defines the applet's element. Called once when the module loads.
 pub fn register<A: Applet>() {
     std::panic::set_hook(Box::new(|info| {
         js::log_error(&info.to_string());
@@ -42,7 +39,6 @@ pub fn register<A: Applet>() {
     element::define(&format!("tsumugu-applet-{}", A::META.slug), |host, early| Rt::<A>::begin(host, early));
 }
 
-/// Shows that the applet broke. Everything in Rust has stopped, so this only writes text.
 fn stopped(host: &w::HtmlElement, slug: &str) {
     let text = "This applet stopped because of an error in its program. Reload the page to go on. Your progress is kept.";
     if let Some(r) = host.shadow_root()
@@ -55,7 +51,6 @@ fn stopped(host: &w::HtmlElement, slug: &str) {
     emit(host, "applet:error", &json!({"applet": slug, "code": "unsupported", "message": text}));
 }
 
-/// Fonts must be added to the page: browsers ignore font rules inside a shadow root.
 fn load_fonts() {
     let base = folder("fonts/");
     let fonts: Vec<BTreeMap<String, String>> = serde_json::from_str(FONTS).unwrap_or_default();
@@ -74,12 +69,10 @@ fn load_fonts() {
     }
 }
 
-/// Address of a folder beside the applet's own folder, such as `packs/`.
 fn folder(name: &str) -> String {
     w::Url::new_with_base(&format!("../{name}"), &js::module_url()).map(|u| u.href()).unwrap_or_else(|_| format!("../{name}"))
 }
 
-/// The version mark of this build, so that a new build does not read old files.
 fn version() -> String {
     js::module_url().split_once('?').map(|(_, q)| format!("?{q}")).unwrap_or_default()
 }
@@ -101,7 +94,6 @@ fn emit(host: &w::HtmlElement, name: &str, detail: &Value) {
     }
 }
 
-/// Lets an applet reach the page for work the runtime does not do, such as WebGL.
 pub struct Port<M> {
     send: Rc<dyn Fn(M)>,
     root: w::ShadowRoot,
@@ -131,7 +123,7 @@ type AfterPaint<A> = Vec<Effect<Root<<A as Applet>::Msg>>>;
 struct Rt<A: Applet> {
     host: w::HtmlElement,
     root: w::ShadowRoot,
-    /// Holds the applet's screen.
+
     mount: w::Element,
     layer: w::Element,
     engine: RefCell<Engine<A>>,
@@ -147,20 +139,20 @@ struct Rt<A: Applet> {
     observer: RefCell<Option<Observer>>,
     frame_fn: RefCell<Option<OnFrame>>,
     frame_due: Cell<bool>,
-    /// The tree is being changed. Events the change itself causes are ignored.
+
     busy: Cell<bool>,
     dead: Cell<bool>,
     composing: Cell<bool>,
-    /// Number of the current start. Packs that arrive for an older start are dropped.
+
     start_no: Cell<u32>,
     config: RefCell<JsValue>,
     timers: RefCell<HashMap<u32, i32>>,
     focus: RefCell<Option<String>>,
     after: RefCell<AfterPaint<A>>,
     drag: RefCell<Option<drag::Drag>>,
-    /// The tile that was dropped since the last frame, and where.
+
     dropped: RefCell<Option<(String, (f64, f64))>>,
-    /// The element that a pressed pointer belongs to, with its place on the page.
+
     held: RefCell<HashMap<i32, (Vec<usize>, w::DomRect)>>,
     swallow_click: Cell<bool>,
     save_due: Cell<bool>,
@@ -277,7 +269,6 @@ impl<A: Applet> Rt<A> {
         if !early.is_undefined() {
             rt.start(&to_json(&early));
         } else if doc.ready_state() == "loading" {
-            // The element's own JSON child has not been read by the browser yet.
             let me = rt.clone();
             let l = Listener::new(&doc, "DOMContentLoaded", move |_| me.start_from_page());
             rt.listeners.borrow_mut().push(l);
@@ -295,7 +286,6 @@ impl<A: Applet> Rt<A> {
         self.start(&child.and_then(|c| c.text_content()).unwrap_or_default());
     }
 
-    /// Takes a configuration and loads the packs it needs.
     fn start(self: &Rc<Self>, json: &str) {
         self.quiet();
         {
@@ -323,7 +313,6 @@ impl<A: Applet> Rt<A> {
         }
         let me = self.clone();
         spawn_local(async move {
-            // Asked for all at once; waited for one after the other.
             let jobs: Vec<_> = wanted
                 .iter()
                 .map(|p| match &p.given {
@@ -354,8 +343,6 @@ impl<A: Applet> Rt<A> {
             me.schedule();
         });
     }
-
-    // ------------------------------------------------------------ messages
 
     fn post(self: &Rc<Self>, msgs: Vec<Root<A::Msg>>) {
         if self.dead.get() {
@@ -436,7 +423,6 @@ impl<A: Applet> Rt<A> {
                 }
             }
             Effect::Play { mut what, on } => {
-                // A recording named without a whole address is a file in packs/.
                 let packs = folder("packs/");
                 for c in &mut what.clips {
                     if let Ok(u) = w::Url::new_with_base(&c.url, &packs) {
@@ -483,7 +469,7 @@ impl<A: Applet> Rt<A> {
             }
             Effect::Print => {
                 let me = self.clone();
-                // After the next frame, so that the sheet on the page is the current one.
+
                 js::later(60.0, move || {
                     let _ = &me;
                     let _ = js::win().print();
@@ -498,12 +484,11 @@ impl<A: Applet> Rt<A> {
                 }
             }
             e @ (Effect::Fx(_) | Effect::Web(_)) => self.after.borrow_mut().push(e),
-            // The engine keeps these to itself.
+
             Effect::Report(_) | Effect::Fail(_) | Effect::Announce(_) => {}
         }
     }
 
-    /// Stops sound, recording, the camera and all timers.
     fn quiet(&self) {
         self.speaker.hush();
         self.recorder.close();
@@ -514,7 +499,6 @@ impl<A: Applet> Rt<A> {
         }
     }
 
-    /// The element is gone for good: lets go of everything that would keep it alive.
     fn close(&self) {
         self.listeners.borrow_mut().clear();
         if let Some((o, _)) = self.observer.borrow_mut().take() {
@@ -522,8 +506,6 @@ impl<A: Applet> Rt<A> {
         }
         self.start_no.set(self.start_no.get() + 1);
     }
-
-    // ------------------------------------------------------------ drawing the screen
 
     fn schedule(&self) {
         if !self.dead.get()
@@ -606,13 +588,13 @@ impl<A: Applet> Rt<A> {
         let focus = |e: &w::Element| {
             let _ = e.unchecked_ref::<w::HtmlElement>().focus();
         };
-        // Taken out first: moving the focus sends events, which may ask for another focus.
+
         let wanted = self.focus.borrow_mut().take();
         if let Some(e) = wanted.and_then(|id| self.root.get_element_by_id(&id)) {
             focus(&e);
             return;
         }
-        // The focused control is gone or switched off: keep the keyboard inside the applet.
+
         let lost = before.is_some_and(|b| !b.is_connected() || b.has_attribute("disabled"));
         if lost {
             let next = self.root.query_selector("[data-layer] [data-focus], [data-focus], #ts-stage").ok().flatten();
@@ -621,8 +603,6 @@ impl<A: Applet> Rt<A> {
             }
         }
     }
-
-    // ------------------------------------------------------------ events
 
     fn listen(self: &Rc<Self>) {
         let mut all = Vec::new();
@@ -642,7 +622,6 @@ impl<A: Applet> Rt<A> {
         on(m, "change", |me, e| me.on_field(&e, On::Change));
         on(m, "keydown", |me, e| me.on_key(e.unchecked_ref(), None));
         on(m, "keyup", |_, e| {
-            // Space picked the tile up when the key went down, so it must not press it as well.
             let on_tile = e.target().and_then(|t| t.dyn_into::<w::Element>().ok()).is_some_and(|t| t.has_attribute("data-drag"));
             if on_tile && js::get(&e, "key").as_string().as_deref() == Some(" ") {
                 e.prevent_default();
@@ -695,13 +674,12 @@ impl<A: Applet> Rt<A> {
                 me.schedule();
             }
         });
-        // Pointer moves during a drag also count outside the applet.
+
         on(&win, "pointermove", |me, e| me.drag_move(e.unchecked_ref()));
         on(&win, "pointerup", |me, e| me.drag_end(e.unchecked_ref(), true));
         on(&win, "pointercancel", |me, e| me.drag_end(e.unchecked_ref(), false));
         on(&win, "message", |me, e| me.on_message(&e));
         on(&doc, "keydown", |me, e| {
-            // On its own page the applet takes keys even when nothing in it has the focus.
             let at_page =
                 e.target().is_some_and(|t| t.dyn_ref::<w::Element>().is_some_and(|t| matches!(t.tag_name().as_str(), "BODY" | "HTML")));
             if at_page && me.host.has_attribute("standalone") {
@@ -755,7 +733,6 @@ impl<A: Applet> Rt<A> {
         self.schedule();
     }
 
-    /// A configuration sent by the page that holds this one in a frame.
     fn on_message(self: &Rc<Self>, e: &w::Event) {
         let win = js::win();
         let up: JsValue = win.parent().ok().flatten().map_or(JsValue::NULL, Into::into);
@@ -778,7 +755,6 @@ impl<A: Applet> Rt<A> {
         self.dom.try_borrow().ok()?.path_to(n)
     }
 
-    /// Finds out what an event means and acts on it. True when it meant something.
     fn fire(self: &Rc<Self>, path: &[usize], kind: On, ev: &Event, at: f64) -> bool {
         if self.busy.get() {
             return false;
@@ -834,7 +810,6 @@ impl<A: Applet> Rt<A> {
     }
 
     fn on_key(self: &Rc<Self>, e: &w::KeyboardEvent, at: Option<w::Element>) {
-        // An input method is still putting a character together.
         if e.is_composing() || e.key_code() == 229 {
             return;
         }
@@ -857,7 +832,7 @@ impl<A: Applet> Rt<A> {
             e.prevent_default();
             return;
         }
-        // Words in a text are buttons by role only, so the browser does not press them.
+
         let pressed = (ev.key == "Enter" || ev.key == " ") && !ev.command;
         if pressed && target.get_attribute("role").as_deref() == Some("button") && target.tag_name() != "BUTTON" {
             let ev = Event { rect: self.rect(&target), room: self.room(), ..Event::default() };
@@ -866,7 +841,6 @@ impl<A: Applet> Rt<A> {
         }
     }
 
-    /// Arrow keys move between the words of a text, or between the controls of a group.
     fn rove(&self, at: &w::Element, key: &str) -> bool {
         let step: i32 = match key {
             "ArrowRight" | "ArrowDown" => 1,
@@ -899,7 +873,7 @@ impl<A: Applet> Rt<A> {
             return;
         }
         let Some(path) = self.path(e) else { return };
-        // Only when the pointer crosses the edge of the element that asked.
+
         let inside = {
             let tree = self.tree.borrow();
             let c = chain(&tree, &path);
@@ -933,7 +907,7 @@ impl<A: Applet> Rt<A> {
             drop(tree);
             let _ = el.set_pointer_capture(id);
             self.held.borrow_mut().insert(id, (at, el.get_bounding_client_rect()));
-            // Keeps the browser from selecting text or dragging an image while drawing.
+
             e.prevent_default();
         }
         let Some((path, rect)) = self.held.borrow().get(&id).cloned() else { return };
@@ -949,7 +923,7 @@ impl<A: Applet> Rt<A> {
             t: js::stamp(p.time_stamp()),
             pressure: p.pressure(),
         };
-        // The browser joins several positions into one event; all of them are wanted here.
+
         let mut at: Vec<Sample> = if kind == On::Move {
             js::call(e, "getCoalescedEvents", &[])
                 .map(|l| js_sys::Array::from(&l).iter().map(|p| sample(p.unchecked_ref())).collect())
@@ -970,8 +944,6 @@ impl<A: Applet> Rt<A> {
         self.fire(&path, kind, &ev, e.time_stamp());
     }
 
-    /// Width and height of an element in its own units: a canvas's logical size, an SVG's
-    /// view box, or pixels.
     fn units(&self, path: &[usize], el: &w::Element, rect: &w::DomRect) -> (f64, f64) {
         let tree = self.tree.borrow();
         let c = chain(&tree, path);
@@ -988,7 +960,6 @@ impl<A: Applet> Rt<A> {
     }
 }
 
-/// The words or controls that stand in one `data-roving` group with this element.
 fn group(at: &w::Element) -> Option<w::NodeList> {
     let all = at.closest("[data-roving]").ok()??;
     let kind = if at.has_attribute("data-word") {
@@ -999,7 +970,6 @@ fn group(at: &w::Element) -> Option<w::NodeList> {
     all.query_selector_all(kind).ok().filter(|_| at.matches(kind).unwrap_or(false))
 }
 
-/// The Tab key stops once in a group: at the control that had the focus last.
 fn one_stop(at: &w::Element) {
     let Some(list) = group(at) else { return };
     for i in 0..list.length() {
@@ -1027,7 +997,6 @@ fn mirror(el: &w::HtmlElement, name: &str, v: &str) {
     }
 }
 
-/// Puts style text into a shadow root without an inline `<style>`, which strict pages forbid.
 fn style(root: &w::ShadowRoot, css: &[&str]) {
     let text = css.concat();
     let sheet = js::get(&js::win(), "CSSStyleSheet")
@@ -1043,7 +1012,6 @@ fn style(root: &w::ShadowRoot, css: &[&str]) {
     }
 }
 
-/// Reads a file of this site. Tries twice, because phones lose the connection for a moment.
 async fn fetch(url: String) -> Result<String, String> {
     let mut last = String::new();
     for wait in [0.0, 700.0] {
@@ -1075,14 +1043,13 @@ async fn send(url: &str, body: Option<String>) -> Result<String, String> {
     t.as_string().ok_or_else(|| "it is not text".into())
 }
 
-/// Reads a large file, first from the browser's own store, else from this site.
 async fn file(url: &str, tell: &Rc<dyn Fn(Loaded)>) -> Result<Vec<u8>, String> {
     let bytes = async |r: &JsValue| -> Option<Vec<u8>> {
         let b = JsFuture::from(js::call(r, "arrayBuffer", &[])?.dyn_into::<js_sys::Promise>().ok()?).await.ok()?;
         Some(js_sys::Uint8Array::new(&b).to_vec())
     };
     let promise = async |v: Option<JsValue>| JsFuture::from(v?.dyn_into::<js_sys::Promise>().ok()?).await.ok();
-    // Absent on pages without https; the browser's normal cache is then the only one.
+
     let caches = js::get(&js::win(), "caches");
     let store = if caches.is_undefined() { None } else { promise(js::call(&caches, "open", &["tsumugu".into()])).await };
     if let Some(s) = &store

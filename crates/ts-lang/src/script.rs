@@ -1,9 +1,6 @@
-//! Telling characters apart by script.
-
 use crate::simplified_chars::SIMPLIFIED_ONLY;
 use std::sync::OnceLock;
 
-/// True for a Chinese character, 〇 included. Punctuation, kana and zhuyin are not.
 pub fn is_han(c: char) -> bool {
     matches!(c,
         '\u{3400}'..='\u{4dbf}'
@@ -13,9 +10,6 @@ pub fn is_han(c: char) -> bool {
         | '〇')
 }
 
-/// The characters of `text` that belong to Simplified writing and never occur in ordinary
-/// Traditional text, each once, in the order they appear. Characters that both scripts use,
-/// such as 后, 里, 台, 干, 面, 只, 系 and 云, are not reported.
 pub fn simplified_only(text: &str) -> Vec<char> {
     static SORTED: OnceLock<Vec<char>> = OnceLock::new();
     let list = SORTED.get_or_init(|| SIMPLIFIED_ONLY.chars().collect());

@@ -12,3 +12,6 @@ ts-packs.workspace = true
 
 [dev-dependencies]
 proptest.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"

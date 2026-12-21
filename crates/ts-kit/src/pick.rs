@@ -1,10 +1,6 @@
-//! Choosing what comes up: words for a session, and answers that are easy to mix up.
-
 use std::collections::BTreeMap;
 use ts_core::prelude::*;
 
-/// How a word went in this applet so far: right answers minus twice the wrong ones, over the
-/// last answers. Words that were never asked are not in the map.
 pub fn record(store: &Store, applet: &str) -> BTreeMap<String, i32> {
     let mut out: BTreeMap<String, Vec<bool>> = BTreeMap::new();
     for r in store.log().iter().filter(|r| r.applet == applet) {
@@ -15,8 +11,6 @@ pub fn record(store: &Store, applet: &str) -> BTreeMap<String, i32> {
     out.into_iter().map(|(w, v)| (w, v.iter().rev().take(5).map(|c| if *c { 1 } else { -2 }).sum())).collect()
 }
 
-/// Words for a session of `n`. Words that went badly in this applet come first, then new
-/// ones from easy to hard, then the ones that went well. The order in the session is mixed.
 pub fn words<M: 'static>(cx: &mut Cx<M>, n: usize, fits: impl Fn(&Word) -> bool) -> Vec<Word> {
     let past = record(&cx.store, cx.env.meta.slug);
     let env = cx.env.clone();
@@ -39,7 +33,6 @@ pub fn words<M: 'static>(cx: &mut Cx<M>, n: usize, fits: impl Fn(&Word) -> bool)
     out
 }
 
-/// How much two words sound alike, 0 to 1: the same syllables with other tones are closest.
 pub fn sounds_alike(a: &[Syl], b: &[Syl]) -> f32 {
     if a.len() != b.len() || a.is_empty() {
         return 0.0;
@@ -58,13 +51,10 @@ pub fn sounds_alike(a: &[Syl], b: &[Syl]) -> f32 {
     a.iter().zip(b).map(|(x, y)| one(x, y)).sum::<f32>() / a.len() as f32
 }
 
-/// True when the two words share a tone or an initial in the same place.
 pub fn shares_tone_or_initial(a: &[Syl], b: &[Syl]) -> bool {
     a.iter().zip(b).any(|(x, y)| x.tone == y.tone || (!x.initial().is_empty() && x.initial() == y.initial()))
 }
 
-/// Where wrong answers come from: the learner's list, and the dictionary when the list is
-/// too short to choose from.
 fn pool(env: &Env) -> Vec<Word> {
     let mut all = env.words.clone();
     if all.len() < 12 {
@@ -83,9 +73,6 @@ fn pool(env: &Env) -> Vec<Word> {
     all
 }
 
-/// Wrong answers for `w` that sound close to it. Words that share its tone or initial come
-/// first, the closest ones with some chance. None has the same sound, the same characters or
-/// the same meaning.
 pub fn confusable(rng: &mut Rng, env: &Env, w: &Word, n: usize) -> Vec<Word> {
     let pool = pool(env);
     let mut all: Vec<(bool, f32, &Word)> = pool
@@ -100,7 +87,6 @@ pub fn confusable(rng: &mut Rng, env: &Env, w: &Word, n: usize) -> Vec<Word> {
     distinct(all.into_iter().map(|(_, _, o)| o), n)
 }
 
-/// Wrong answers for `w` by meaning: the same kind of word first, never the same meaning.
 pub fn others(rng: &mut Rng, env: &Env, w: &Word, n: usize) -> Vec<Word> {
     let pool = pool(env);
     let mut all: Vec<(f32, &Word)> = pool
@@ -129,7 +115,6 @@ fn distinct<'a>(from: impl Iterator<Item = &'a Word>, n: usize) -> Vec<Word> {
     out
 }
 
-/// True when two glosses share a whole meaning, for example "to see; to look" and "to look".
 pub fn same_meaning(a: &str, b: &str) -> bool {
     let parts = |s: &str| -> Vec<String> {
         let s: String = s.split('(').enumerate().map(|(i, p)| if i == 0 { p } else { p.split_once(')').map_or("", |x| x.1) }).collect();
@@ -142,7 +127,6 @@ pub fn same_meaning(a: &str, b: &str) -> bool {
     parts(a).iter().any(|p| b.contains(p))
 }
 
-/// Mixes the right answer into the wrong ones. Returns the list and where the right one is.
 pub fn mix<T>(rng: &mut Rng, right: T, wrong: Vec<T>) -> (Vec<T>, usize) {
     let mut all = wrong;
     rng.shuffle(&mut all);

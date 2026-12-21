@@ -1,6 +1,3 @@
-//! Every part inside the real frame, used by mouse, by dragging and by keyboard alone.
-//! The test host checks names, sizes of the tree and focus after every step.
-
 use ts_core::host::TestHost;
 use ts_ink::grid::GridKind;
 use ts_kit::bins::Bin;
@@ -125,7 +122,7 @@ fn host(part: &str) -> TestHost<Parts> {
 #[test]
 fn tiles_by_tap_drag_and_keyboard() {
     let mut h = host("tiles");
-    // The bank shows 喝 我 茶 喜歡.
+
     h.click_id("tile-0");
     h.click_id("tile-1");
     assert_eq!(h.app().tiles.row, [0, 1]);
@@ -133,19 +130,19 @@ fn tiles_by_tap_drag_and_keyboard() {
     assert_eq!(h.app().tiles.row, [0, 2, 1]);
     h.drag("2", "bank", 0);
     assert_eq!(h.app().tiles.row, [0, 1]);
-    // Numbers press the tiles of the bank, Backspace takes the last one back.
+
     h.key("1");
     h.key("3");
     assert_eq!(h.app().tiles.row, [0, 1, 2, 3]);
     h.key("Backspace");
     assert_eq!(h.app().tiles.row, [0, 1, 2]);
-    // The arrow keys move a tile and the focus stays on it.
+
     h.focus("tile-2");
     h.key("ArrowLeft");
     h.key("ArrowLeft");
     assert_eq!(h.app().tiles.row, [2, 0, 1]);
     assert_eq!(h.focused(), Some("tile-2"));
-    // Space picks a tile up, Enter puts it before the tile that has the focus.
+
     h.carry("3", "row", 1);
     assert_eq!(h.app().tiles.row, [2, 3, 0, 1]);
     h.carry("3", "bank", 9);
@@ -166,7 +163,7 @@ fn a_list_is_rearranged() {
     h.key("ArrowUp");
     h.key("ArrowUp");
     assert_eq!(h.app().tiles.row, [3, 1, 2, 0]);
-    // Without dragging: press a tile, then press the tile it should stand before.
+
     h.click_id("tile-0");
     h.click_id("tile-1");
     assert_eq!(h.app().tiles.row, [3, 0, 1, 2]);
@@ -209,6 +206,17 @@ fn gaps_fill_in_turn() {
 }
 
 #[test]
+fn a_used_gap_word_cannot_be_placed_again() {
+    let mut h = host("gaps");
+    h.key("1");
+    assert_eq!(h.app().gaps.fill, [Some(0), None]);
+    assert!(h.app().gaps.used(0));
+    h.key("1");
+    assert_eq!(h.app().gaps.fill.iter().filter(|slot| **slot == Some(0)).count(), 1);
+    assert_eq!(h.app().gaps.fill, [Some(0), None]);
+}
+
+#[test]
 fn columns_join_from_either_side() {
     let mut h = host("columns");
     h.click_id("left-0");
@@ -237,7 +245,6 @@ fn typed_with_the_zhuyin_keys() {
     assert_eq!(h.app().typed.text, "he1");
 }
 
-/// A stroke as the learner would draw it, in the units of the pad.
 fn stroke(h: &TestHost<Parts>, i: usize) -> Vec<[f32; 2]> {
     h.app().quiz.glyph.median(i).iter().map(|p| ts_kit::pad::full().apply(*p)).collect()
 }
@@ -292,7 +299,6 @@ fn after_three_misses_the_stroke_is_shown() {
     assert!(h.said().contains("Showing stroke 1"), "{}", h.said());
 }
 
-/// Reviews of one word are dated apart, and come back with the word and what is asked.
 #[test]
 fn reviews_have_their_own_dates() {
     use std::rc::Rc;

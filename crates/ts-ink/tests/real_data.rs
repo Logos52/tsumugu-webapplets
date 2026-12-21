@@ -1,5 +1,3 @@
-//! Checks on real characters from `tests/data/strokes-sample.json`.
-
 use ts_ink::Pt;
 use ts_ink::brush::{StrokeKind, Style, classify, model_dabs, ribbon};
 use ts_ink::geom::{bbox, in_polygon, length, resample};
@@ -13,8 +11,6 @@ use ts_packs::{StrokeData, StrokePack};
 
 const CHARS: [&str; 10] = ["必", "馬", "永", "我", "水", "人", "一", "小", "心", "大"];
 
-/// Strokes whose reversed form is almost the same line, so that direction cannot be judged.
-/// No stroke of the ten characters is like that.
 const SAME_BACKWARDS: [(&str, usize); 0] = [];
 
 fn pack() -> StrokePack {
@@ -23,7 +19,6 @@ fn pack() -> StrokePack {
     pack
 }
 
-/// A small repeatable generator (xorshift), so that a failure can be repeated.
 struct Random(u64);
 
 impl Random {
@@ -39,15 +34,13 @@ impl Random {
     }
 }
 
-/// The line as a hand would draw it: points at uneven distances, each up to `wobble` units
-/// away from the line in x and in y.
 fn by_hand(line: &[Pt], wobble: f32, r: &mut Random) -> Vec<Pt> {
     let fine = resample(line, 200);
     let mut out = Vec::new();
     let mut at = 0.0;
     while at < 199.0 {
         out.push(fine[at as usize]);
-        // Slow at first and fast later, or the other way, with events at regular times.
+
         at += r.between(0.5, 14.0);
     }
     out.push(fine[199]);
@@ -96,8 +89,6 @@ fn a_careful_hand_is_correct() {
 
 #[test]
 fn the_largest_allowed_shift_or_size_is_correct() {
-    // 51.2 units are 5 percent of the box. The size changes around the centre of the box, as
-    // when the whole character is written a little smaller or larger.
     let mut r = Random(77);
     let mut failed = Vec::new();
     each_stroke(|c, i, line, data| {
@@ -143,10 +134,10 @@ fn a_reversed_stroke_is_the_wrong_direction() {
 fn pie_upwards_and_ti_leftwards_are_the_wrong_direction() {
     let pack = pack();
     let o = Opts::default();
-    // 大, stroke 2 is 撇, drawn here from the lower left to the top.
+
     let pie = [[140.0, 45.0], [330.0, 170.0], [430.0, 330.0], [480.0, 560.0], [470.0, 800.0]];
     assert_eq!(grade_stroke(&pie, &pack["大"], 1, &o), StrokeVerdict::WrongDirection);
-    // 我, stroke 4 is 提, drawn here from right to left.
+
     let ti = [[480.0, 330.0], [300.0, 255.0], [100.0, 200.0]];
     assert_eq!(grade_stroke(&ti, &pack["我"], 3, &o), StrokeVerdict::WrongDirection);
 }
@@ -194,13 +185,13 @@ fn dots_accept_small_marks_but_not_long_or_level_ones() {
     let data = &pack["永"];
     let o = Opts::default();
     let grade = |line: &[Pt]| grade_stroke(line, data, 0, &o);
-    // A short press, half as long as the model.
+
     assert_eq!(grade(&[[455.0, 800.0], [525.0, 750.0]]), StrokeVerdict::Correct);
     assert_eq!(grade(&[[525.0, 750.0], [455.0, 800.0]]), StrokeVerdict::WrongDirection);
-    // A 提 and a 撇 in the same place.
+
     assert_eq!(grade(&[[410.0, 740.0], [570.0, 830.0]]), StrokeVerdict::WrongShape);
     assert_eq!(grade(&[[560.0, 840.0], [440.0, 720.0]]), StrokeVerdict::WrongShape);
-    // The right direction, but three times as long.
+
     assert_eq!(grade(&[[280.0, 930.0], [700.0, 630.0]]), StrokeVerdict::WrongShape);
     assert_eq!(grade(&[[490.0, 780.0], [492.0, 778.0]]), StrokeVerdict::WrongShape);
 }
@@ -228,21 +219,18 @@ fn a_whole_character_written_freely() {
         assert!(grade_character(&neat, data, &Opts::default()).perfect(), "{c}");
 
         for i in 0..n {
-            // One stroke missing.
             let mut less = neat.clone();
             less.remove(i);
             let report = grade_character(&less, data, &Opts::default());
             assert_eq!(report.strokes[i].outcome, Outcome::Missing, "{c} {i}");
             assert_eq!((report.correct(), report.extra.len()), (n - 1, 0), "{c} {i}");
 
-            // One stroke backwards.
             let mut turned = neat.clone();
             turned[i].reverse();
             let report = grade_character(&turned, data, &Opts::default());
             assert_eq!(report.strokes[i].outcome, Outcome::WrongDirection, "{c} {i}");
             assert_eq!(report.correct(), n - 1, "{c} {i}");
 
-            // One stroke drawn first.
             if i > 1 {
                 let mut early = neat.clone();
                 let stroke = early.remove(i);
@@ -254,7 +242,6 @@ fn a_whole_character_written_freely() {
             }
         }
 
-        // An extra stroke, the same as the last one but drawn again.
         let mut more = neat.clone();
         more.push(data.medians[n - 1].clone());
         let report = grade_character(&more, data, &Opts::default());
@@ -267,7 +254,7 @@ fn a_whole_character_written_freely() {
 fn a_badly_shaped_stroke_is_still_paired() {
     let data = &pack()["大"];
     let mut strokes = data.medians.clone();
-    // The 捺 of 大 written as a wave.
+
     strokes[2] = vec![[485.0, 430.0], [760.0, 420.0], [560.0, 120.0], [950.0, 45.0]];
     let report = grade_character(&strokes, data, &Opts::default());
     assert_eq!(report.strokes[2].outcome, Outcome::WrongShape);
@@ -312,7 +299,7 @@ fn brush_ribbons_cover_the_model_line() {
         let dabs = model_dabs(line, classify(line));
         let shape = ribbon(&dabs, &style);
         assert!(shape.iter().flatten().all(|v| v.is_finite()));
-        // No holes: without any pressure the line still has a radius of 0.4 * 60 / 2 = 12 units.
+
         for d in &dabs[1..dabs.len() - 1] {
             for k in 0..8 {
                 let (sin, cos) = (k as f32 * 0.785).sin_cos();
@@ -394,7 +381,7 @@ fn sheets_are_complete_documents() {
             let open = svg.matches(&format!("<{tag}>")).count() + svg.matches(&format!("<{tag} ")).count();
             assert_eq!(open, svg.matches(&format!("</{tag}>")).count(), "{tag}");
         }
-        // Everything that is used is defined on the same page.
+
         for part in svg.split("href=\"#").skip(1) {
             let id = part.split('"').next().expect("an id");
             assert!(svg.contains(&format!(r#" id="{id}""#)), "{id}");

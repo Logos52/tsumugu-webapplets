@@ -1,5 +1,3 @@
-//! Keeps records in the browser's local storage.
-
 use super::js;
 use crate::store::{Kv, Memory};
 use std::rc::Rc;
@@ -23,8 +21,6 @@ impl Kv for Local {
     }
 }
 
-/// Local storage, or memory where the browser refuses it, as in some private windows
-/// and embedded frames.
 pub fn open() -> Rc<dyn Kv> {
     thread_local!(static KV: Rc<dyn Kv> = {
         let local = js::win().local_storage().ok().flatten().filter(|s| {

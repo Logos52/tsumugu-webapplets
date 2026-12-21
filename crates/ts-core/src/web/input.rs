@@ -1,5 +1,3 @@
-//! Microphone, speech recognition, camera and photo files.
-
 use super::js;
 use crate::app::{Heard, Image, Mic, Photo, Recording};
 use js_sys::{Array, Function, Promise};
@@ -43,7 +41,7 @@ impl Recorder {
         if let Some(s) = self.stream.borrow().clone().filter(live) {
             return Ok(s);
         }
-        // The browser's clean-up filters bend the pitch of the voice, so they are off.
+
         let s = media(js::parse(r#"{"audio":{"echoCancellation":false,"noiseSuppression":false,"autoGainControl":false}}"#)).await?;
         *self.stream.borrow_mut() = Some(s.clone());
         Ok(s)
@@ -63,7 +61,7 @@ impl Recorder {
         let turn = self.turn.get() + 1;
         self.turn.set(turn);
         let me = self.clone();
-        // Made while the tap is being handled, so that the browser allows it.
+
         if self.ctx.borrow().is_none() {
             *self.ctx.borrow_mut() = w::AudioContext::new().ok();
         }
@@ -72,7 +70,7 @@ impl Recorder {
                 Ok(r) => tell(Mic::Done(r)),
                 Err(e) => tell(e),
             }
-            // The browser shows that the microphone is in use, so it is let go after a while.
+
             let _ = JsFuture::from(js::sleep(15_000.0)).await;
             if me.turn.get() == turn {
                 me.close();
@@ -157,13 +155,10 @@ fn stop_tracks(s: &w::MediaStream) {
     }
 }
 
-// ---------------------------------------------------------------- speech recognition
-
 #[derive(Default)]
 pub struct Ear(RefCell<Option<JsValue>>);
 
 impl Ear {
-    /// Starts the browser's speech recognition for Taiwan Mandarin.
     pub fn listen(&self, tell: Rc<dyn Fn(Heard)>) {
         self.stop();
         let win: JsValue = js::win().into();
@@ -179,7 +174,7 @@ impl Ear {
         let on = |name: &str, f: Box<dyn FnMut(JsValue)>| {
             let c = Closure::<dyn FnMut(JsValue)>::wrap(f);
             js::set(&r, name, c.as_ref());
-            // The recogniser lives as long as the page needs it, and so does its handler.
+
             c.forget();
         };
         {
@@ -247,13 +242,10 @@ impl Ear {
     }
 }
 
-/// True when the browser offers speech recognition.
 pub fn can_listen() -> bool {
     let win: JsValue = js::win().into();
     js::get(&win, "SpeechRecognition").is_function() || js::get(&win, "webkitSpeechRecognition").is_function()
 }
-
-// ---------------------------------------------------------------- pictures
 
 #[derive(Default)]
 pub struct Eye {
@@ -284,7 +276,7 @@ impl Eye {
             stop_tracks(&s);
         }
     }
-    /// Shows the camera in every `<video data-camera>`.
+
     pub fn attach(&self, root: &w::ShadowRoot) {
         let Some(s) = self.stream.borrow().clone() else { return };
         let Ok(Some(v)) = root.query_selector("video[data-camera]") else { return };
@@ -305,7 +297,6 @@ impl Eye {
     }
 }
 
-/// Reads pixels from a video, an image or a bitmap, made smaller when needed.
 fn pixels(from: &JsValue, w0: u32, h0: u32, max_side: u32) -> Option<Image> {
     if w0 == 0 || h0 == 0 {
         return None;
@@ -321,7 +312,6 @@ fn pixels(from: &JsValue, w0: u32, h0: u32, max_side: u32) -> Option<Image> {
     Some(Image { w: wd as u32, h: hg as u32, rgba: Rc::new(d.data().0) })
 }
 
-/// Opens the file dialog and reads the chosen photo.
 pub fn pick_photo(max_side: u32, tell: TellPhoto) {
     let Ok(el) = js::doc().create_element("input") else { return };
     let el: w::HtmlInputElement = el.unchecked_into();

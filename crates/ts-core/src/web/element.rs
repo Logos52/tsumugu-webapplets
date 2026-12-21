@@ -1,9 +1,3 @@
-//! Defines the custom element `<tsumugu-applet-…>` from Rust.
-//!
-//! A custom element needs a class that extends `HTMLElement`, and wasm-bindgen cannot
-//! export one. A `Proxy` around a bound copy of `HTMLElement` is a constructor too: its
-//! `construct` trap makes a real element, and traps on its methods receive `this`.
-
 use super::js;
 use js_sys::{Array, Function, Object, Proxy, Reflect};
 use std::cell::RefCell;
@@ -12,13 +6,12 @@ use std::rc::Rc;
 use wasm_bindgen::prelude::*;
 use web_sys as w;
 
-/// One element on the page, whatever applet it runs.
 pub trait Instance {
     fn set_config(&self, v: JsValue);
     fn config(&self) -> JsValue;
-    /// The element left the page.
+
     fn suspend(&self);
-    /// The element came back.
+
     fn resume(&self);
     fn host(&self) -> w::HtmlElement;
 }
@@ -35,7 +28,6 @@ fn of(el: &JsValue) -> Option<Rc<dyn Instance>> {
     ALL.with_borrow(|m| m.get(&id).cloned())
 }
 
-/// Elements of this module that are on the page now.
 pub fn hosts() -> Vec<w::HtmlElement> {
     ALL.try_with(|a| a.try_borrow().map(|m| m.values().map(|i| i.host()).collect()).unwrap_or_default()).unwrap_or_default()
 }
@@ -67,7 +59,7 @@ pub fn define(tag: &str, make: impl Fn(w::HtmlElement, JsValue) -> Rc<dyn Instan
                 i.resume();
                 return JsValue::UNDEFINED;
             }
-            // A page may have set `config` before this module was loaded.
+
             let own = js::has_own(&this, "config");
             let early = if own { js::get(&this, "config") } else { JsValue::UNDEFINED };
             if own {
@@ -111,7 +103,6 @@ pub fn define(tag: &str, make: impl Fn(w::HtmlElement, JsValue) -> Rc<dyn Instan
                 match of(&this) {
                     Some(i) => i.set_config(args.get(0)),
                     None => {
-                        // Not on the page yet: keep it on the element until it is.
                         let d = js::object(&[("configurable", true.into()), ("writable", true.into()), ("value", args.get(0))]);
                         js::define(&this, "config", &d);
                     }

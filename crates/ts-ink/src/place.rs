@@ -1,27 +1,20 @@
-//! Where drawn strokes sit against the lines of the practice grid.
-
 use ts_packs::StrokeData;
 
 use crate::geom::{cross, distance, resample, sub, unit};
 use crate::grid::GridKind;
 use crate::{BOX, CENTRE, Pt};
 
-/// How far a point may be from its place, in units, measured from a grid line. 60 units are
-/// about 6 percent of the box.
 pub const LINE_TOLERANCE: f32 = 60.0;
-/// How far the centre of a stroke may be from its place in any direction.
+
 pub const CENTRE_TOLERANCE: f32 = 90.0;
 
-/// The place of one stroke.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Placement {
-    /// Index of the stroke, counted from 0.
     pub stroke: usize,
-    /// How far the centre of the drawn stroke is from the centre of the model's stroke, in
-    /// units: positive is to the right and up.
+
     pub off: Pt,
     pub ok: bool,
-    /// One English sentence for the learner.
+
     pub note: String,
 }
 
@@ -29,12 +22,11 @@ struct Guide {
     name: &'static str,
     through: Pt,
     along: Pt,
-    /// Words for a point that is too far on the positive and on the negative side.
+
     sides: [&'static str; 2],
 }
 
 impl Guide {
-    /// Distance from the line, positive to the left of its direction.
     fn side(&self, p: Pt) -> f32 {
         cross(unit(self.along), sub(p, self.through))
     }
@@ -52,7 +44,7 @@ fn guides(kind: GridKind) -> Vec<Guide> {
             level("the upper horizontal line", CENTRE[1] + third),
             level("the lower horizontal line", CENTRE[1] - third),
         ],
-        // A learner can still judge by the middle of a box without lines.
+
         GridKind::Tian | GridKind::Blank => {
             vec![vertical("the vertical centre line", CENTRE[0]), level("the horizontal centre line", CENTRE[1])]
         }
@@ -65,14 +57,6 @@ fn guides(kind: GridKind) -> Vec<Guide> {
     }
 }
 
-/// Compares the place of each drawn stroke with the model. `strokes[i]` is the drawing of model
-/// stroke `i` in glyph coordinates; leave it empty when the stroke was not drawn, and it is left
-/// out of the result.
-///
-/// For the start, the middle and the end of a stroke, the grid line nearest to the model's
-/// point is found, and the distances of the model's point and the drawn point to that line are
-/// compared. The stroke is in place when these differ by at most [`LINE_TOLERANCE`] and the
-/// centre is within [`CENTRE_TOLERANCE`]. The note names the largest difference.
 pub fn check(strokes: &[Vec<Pt>], data: &StrokeData, kind: GridKind) -> Vec<Placement> {
     let guides = guides(kind);
     strokes
@@ -133,7 +117,6 @@ fn toward(off: Pt) -> &'static str {
 mod tests {
     use super::*;
 
-    /// 小: the 豎鉤 is on the vertical centre line.
     fn xiao() -> StrokeData {
         StrokeData {
             strokes: vec![String::new(); 3],
@@ -175,7 +158,6 @@ mod tests {
 
     #[test]
     fn a_move_along_the_line_is_still_seen() {
-        // 一 moved along the horizontal centre line keeps its distance from that line.
         let d = StrokeData { strokes: vec![String::new()], medians: vec![vec![[150.0, 388.0], [874.0, 388.0]]] };
         let p = check(&[moved(&d.medians[0], [-120.0, 0.0])], &d, GridKind::Tian);
         assert!(!p[0].ok);
@@ -186,7 +168,6 @@ mod tests {
 
     #[test]
     fn diagonals_are_used_on_the_mi_grid() {
-        // A 捺 along the diagonal from the upper left, moved to the upper right.
         let d = StrokeData { strokes: vec![String::new()], medians: vec![vec![[612.0, 288.0], [812.0, 88.0]]] };
         let p = check(&[moved(&d.medians[0], [50.0, 50.0])], &d, GridKind::Mi);
         assert!(!p[0].ok);

@@ -1,13 +1,6 @@
-//! Model tone shapes on the five-level scale, and comparison of a learner's pitch with them.
-//!
-//! Level 5 is the top of a speaker's normal range and level 1 the bottom. Tones are numbered
-//! 1 to 4. Every other number is taken as the neutral tone, usually written 5. The tones are
-//! the tones as spoken: the caller applies tone sandhi first (你好 is 2 then 3).
-
 use crate::pitch::Contour;
 use serde::{Deserialize, Serialize};
 
-/// The tones on each side of a syllable. Nothing on a side means the word ends there.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Position {
     pub prev: Option<u8>,
@@ -15,40 +8,31 @@ pub struct Position {
 }
 
 impl Position {
-    /// A syllable said by itself.
     pub const ALONE: Position = Position { prev: None, next: None };
 }
 
-/// One syllable of a word model.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Segment {
-    /// `x` is on the axis of the whole word, from `start` to `end`. `y` is the level, 1 to 5.
     pub pts: Vec<[f32; 2]>,
-    /// Where the syllable starts in the word, 0 to 1.
+
     pub start: f32,
-    /// Where the syllable ends in the word, 0 to 1.
+
     pub end: f32,
     pub neutral: bool,
 }
 
-/// Points in each model curve.
 const STEPS: usize = 21;
-/// Length of a neutral syllable beside a full one.
+
 const NEUTRAL_LEN: f32 = 0.5;
 
 fn is_neutral(t: u8) -> bool {
     !(1..=4).contains(&t)
 }
 
-/// Goes from 0 to 1 with a level start and end.
 fn ease(x: f32) -> f32 {
     0.5 - 0.5 * (std::f32::consts::PI * x.clamp(0.0, 1.0)).cos()
 }
 
-/// Shape of one tone: `x` from 0 to 1, `y` from 1 to 5. Tone 1 is 55, tone 2 is 35, tone 4 is 51.
-/// Tone 3 is 214 at the end of a word and 21 before another syllable. The neutral tone is level,
-/// at a height set by the tone before it: 2 after tone 1, 3 after tone 2, 4 after tone 3, 1 after
-/// tone 4. With no tone before it, or another neutral tone, it is at 3 or 2.
 pub fn tone(t: u8, position: Position) -> Vec<[f32; 2]> {
     let y = |x: f32| match t {
         1 => 5.0,
@@ -74,7 +58,6 @@ pub fn tone(t: u8, position: Position) -> Vec<[f32; 2]> {
         .collect()
 }
 
-/// Model of a whole word. A neutral syllable is half as long as a full one.
 pub fn word(tones: &[u8]) -> Vec<Segment> {
     let len = |t: u8| if is_neutral(t) { NEUTRAL_LEN } else { 1.0 };
     let total: f32 = tones.iter().map(|t| len(*t)).sum();
@@ -103,22 +86,14 @@ fn spread(v: &[f32]) -> f32 {
     mean(v.iter().map(|x| (x - m) * (x - m))).sqrt()
 }
 
-/// A curve whose pitch varies less than this (standard deviation, semitones) is treated as
-/// level. Without the limit the small wobble of a level tone would be stretched over the scale.
 const LEVEL_SPREAD: f32 = 1.0;
 
-/// Puts a learner's curve on the five-level axis of the models. The curve is centred on level 3
-/// and scaled by its own standard deviation, so speakers with a wide and a narrow range look
-/// alike. The result stays within 1 to 5. A level curve comes out at level 3, because one curve
-/// alone does not show how high it is in the speaker's range; [`normalise_to`] moves it beside a model.
 pub fn normalise(learner: &Contour) -> Vec<[f32; 2]> {
     let y: Vec<f32> = learner.pts.iter().map(|p| p[1]).collect();
     let (m, sd) = (mean(y.iter().copied()), spread(&y).max(LEVEL_SPREAD));
     learner.pts.iter().map(|p| [p[0], (3.0 + 1.25 * (p[1] - m) / sd).clamp(1.0, 5.0)]).collect()
 }
 
-/// Puts a learner's curve on the same axis as `model`: same mean level and, when the model is not
-/// level, same spread. Use it to draw both curves on one chart.
 pub fn normalise_to(learner: &Contour, model: &[Segment]) -> Vec<[f32; 2]> {
     fit(learner, model).map_or_else(
         || normalise(learner),
@@ -126,7 +101,6 @@ pub fn normalise_to(learner: &Contour, model: &[Segment]) -> Vec<[f32; 2]> {
     )
 }
 
-/// Points both curves are sampled at before they are compared.
 const GRID: usize = 60;
 
 fn model_at(model: &[Segment], x: f32) -> Option<(f32, usize)> {
@@ -134,7 +108,6 @@ fn model_at(model: &[Segment], x: f32) -> Option<(f32, usize)> {
     Some((sample(&model[i].pts, x)?, i))
 }
 
-/// Straight-line value of a curve at `x`.
 fn sample(pts: &[[f32; 2]], x: f32) -> Option<f32> {
     let (first, last) = (pts.first()?, pts.last()?);
     if x <= first[0] {
@@ -149,23 +122,19 @@ fn sample(pts: &[[f32; 2]], x: f32) -> Option<f32> {
     Some(last[1])
 }
 
-/// A learner's curve laid along a model by time warping.
 struct Fit {
-    /// Matched points: learner's `x`, learner's level, model level, model syllable.
     pairs: Vec<(f32, f32, f32, usize)>,
-    /// Root mean square difference between the curves, in levels.
+
     off: f32,
-    /// Mean distance of the model from its own centre, in levels.
+
     model_spread: f32,
     centre: f32,
     gain: f32,
     mid: f32,
 }
 
-/// Largest shift in time, as a share of the word.
 const BAND: f32 = 0.12;
-/// Cost of a shift by the whole word, in levels. Without it the warping could squeeze a wrong
-/// part of a curve until it no longer counts.
+
 const SHIFT_COST: f32 = 3.0;
 
 fn fit(learner: &Contour, model: &[Segment]) -> Option<Fit> {
@@ -173,7 +142,7 @@ fn fit(learner: &Contour, model: &[Segment]) -> Option<Fit> {
         return None;
     }
     let at = |i: usize| i as f32 / (GRID - 1) as f32;
-    // Inside a gap there is no pitch. Those points keep their place in time and match any level.
+
     let l: Vec<(f32, Option<f32>)> = (0..GRID)
         .map(at)
         .map(|x| (x, if learner.gaps.iter().any(|g| x > g[0] && x < g[1]) { None } else { sample(&learner.pts, x) }))
@@ -186,16 +155,9 @@ fn fit(learner: &Contour, model: &[Segment]) -> Option<Fit> {
     let my: Vec<f32> = m.iter().map(|p| p.1).collect();
     let (mid, mut centre) = (mean(ly.iter().copied()), mean(my.iter().copied()));
     let msd = spread(&my);
-    let gain = if msd > 0.3 {
-        // Five levels take between 5 and 16 semitones in real speakers. Outside that the curve
-        // has the wrong amount of movement, and stretching it would hide the mistake.
-        (msd / spread(&ly).max(1e-3)).clamp(0.25, 0.8)
-    } else {
-        // A level model has no spread to match. A speaker's five levels cover about an octave.
-        0.4
-    };
+    let gain = if msd > 0.3 { (msd / spread(&ly).max(1e-3)).clamp(0.25, 0.8) } else { 0.4 };
     let mut pairs = warp(&l, &m, mid, centre, gain)?;
-    // The first pass fixes the timing. The second uses it to place the learner's height.
+
     centre += mean(pairs.iter().map(|p| p.2 - p.1));
     pairs = warp(&l, &m, mid, centre, gain)?;
     let c = mean(my.iter().copied());
@@ -211,7 +173,6 @@ fn fit(learner: &Contour, model: &[Segment]) -> Option<Fit> {
 
 type Pairs = Vec<(f32, f32, f32, usize)>;
 
-/// Dynamic time warping of the learner's points on the model's points.
 fn warp(l: &[(f32, Option<f32>)], m: &[(f32, f32, usize)], mid: f32, centre: f32, gain: f32) -> Option<Pairs> {
     let w = m.len();
     let y = |i: usize| l[i].1.map(|y| centre + gain * (y - mid));
@@ -220,7 +181,7 @@ fn warp(l: &[(f32, Option<f32>)], m: &[(f32, f32, usize)], mid: f32, centre: f32
     for i in 0..l.len() {
         for j in 0..w {
             let dx = (l[i].0 - m[j].0).abs();
-            // The corners are always allowed: the ends of the curves belong together.
+
             if dx > BAND && !(i == 0 && j == 0) && !(i + 1 == l.len() && j + 1 == w) {
                 continue;
             }
@@ -257,15 +218,7 @@ fn warp(l: &[(f32, Option<f32>)], m: &[(f32, f32, usize)], mid: f32, centre: f32
     if out.is_empty() { None } else { Some(out) }
 }
 
-/// How well a learner's curve matches a model: 1 is the same shape, 0 is nothing alike. Timing may
-/// differ a little, and the speaker's own pitch height and range do not matter. A curve with fewer
-/// than three points gives 0.
-///
-/// A single level syllable scores well against tone 1 at any height, because one syllable does not
-/// show where the speaker's range lies.
 pub fn similarity(learner: &Contour, model: &[Segment]) -> f32 {
-    // The error is weighed against the movement in the model: half a level matters more in
-    // tone 2 than in tone 4.
     fit(learner, model).map_or(0.0, |f| (-(f.off / f.model_spread.clamp(0.5, 1.0) / 0.7).powi(2)).exp())
 }
 
@@ -277,7 +230,6 @@ enum Shape {
     Dip,
 }
 
-/// Shape of a run of points, given the smallest change that counts.
 fn shape(y: &[f32], least: f32) -> Shape {
     let n = y.len();
     let k = (n / 5).max(1);
@@ -294,8 +246,6 @@ fn shape(y: &[f32], least: f32) -> Shape {
     }
 }
 
-/// True when a curve that goes down and then up is a second tone. Many speakers start the second
-/// tone with a small early dip. In a third tone the low point comes later and lies deeper.
 fn early_dip(y: &[f32]) -> bool {
     let (at, low) = y.iter().copied().enumerate().fold((0, f32::INFINITY), |m, p| if p.1 < m.1 { p } else { m });
     let (down, up) = (y[0] - low, y[y.len() - 1] - low);
@@ -311,20 +261,18 @@ fn syllable_name(i: usize, count: usize) -> String {
     }
 }
 
-/// One plain line of advice about the syllable that is furthest from the model, for example
-/// "Your second syllable rises; it should fall from high to low."
 pub fn describe(learner: &Contour, model: &[Segment]) -> String {
     let Some(f) = fit(learner, model) else {
         return "There was not enough voice to compare. Say it again, a little longer.".into();
     };
-    // (size of the error, advice)
+
     let mut worst: Option<(f32, String)> = None;
     for (i, s) in model.iter().enumerate() {
         let part: Vec<&(f32, f32, f32, usize)> = f.pairs.iter().filter(|p| p.3 == i).collect();
         let (Some(a), Some(b)) = (part.first(), part.last()) else {
             continue;
         };
-        // The ends of a syllable are pulled towards its neighbours, so they are left out.
+
         let trim = if model.len() > 1 { 0.12 * (b.0 - a.0) } else { 0.0 };
         let raw: Vec<f32> = learner.pts.iter().filter(|p| p[0] >= a.0 + trim && p[0] <= b.0 - trim).map(|p| p[1]).collect();
         if raw.len() < 3 || s.pts.is_empty() {
@@ -334,7 +282,7 @@ pub fn describe(learner: &Contour, model: &[Segment]) -> String {
         let y: Vec<f32> = s.pts.iter().map(|p| p[1]).collect();
         let want = shape(&y, 1.2);
         let high = mean(y.iter().copied());
-        // Levels from the highest to the lowest point, on the scale that fits the whole word.
+
         let drop = f.gain * (raw.iter().copied().fold(f32::MIN, f32::max) - raw.iter().copied().fold(f32::MAX, f32::min));
         let after_low = i > 0 && model[i - 1].pts.last().is_some_and(|p| p[1] < 2.2);
         let starts_low = f.centre + f.gain * (mean(raw[..raw.len().div_ceil(4)].iter().copied()) - f.mid) < 2.0;
@@ -348,10 +296,9 @@ pub fn describe(learner: &Contour, model: &[Segment]) -> String {
         };
         let low = want == Shape::Level && high < 2.0;
         let fits = match want {
-            // A neutral syllable is too short to have a shape worth judging; only a large movement counts.
             _ if s.neutral => heard == Shape::Level || shape(&raw, 4.0) == Shape::Level,
             Shape::Rise => heard == Shape::Rise || (heard == Shape::Dip && early_dip(&raw)),
-            // After a low ending the voice is already down, so only the rise is left to hear.
+
             Shape::Dip => heard == Shape::Dip || (heard == Shape::Rise && after_low && starts_low),
             Shape::Fall => heard == Shape::Fall && drop > 1.3,
             Shape::Level if low => heard == Shape::Level || (heard == Shape::Fall && drop < 2.0),
@@ -360,7 +307,6 @@ pub fn describe(learner: &Contour, model: &[Segment]) -> String {
         let height = mean(part.iter().map(|p| p.1 - p.2));
         let share = (b.0 - a.0) / (s.end - s.start).max(1e-3);
         let does = match heard {
-            // The direction is right, so the advice has to name the size of the movement.
             Shape::Fall if want == Shape::Fall => "falls only a little",
             Shape::Fall if low => "falls from too high",
             Shape::Level => "stays level",
@@ -400,7 +346,6 @@ mod tests {
         (v[0][1], v[v.len() - 1][1])
     }
 
-    /// A learner who follows `tones` with `per` semitones for each level, plus a small wobble.
     fn learner(tones: &[u8], per: f32) -> Contour {
         let mut pts: Vec<[f32; 2]> = word(tones).iter().flat_map(|s| s.pts.clone()).collect();
         pts.iter_mut().enumerate().for_each(|(i, p)| p[1] = p[1] * per + 0.15 * (i as f32 * 1.7).sin());
@@ -433,13 +378,12 @@ mod tests {
 
     #[test]
     fn word_places_syllables_in_order() {
-        // 桌子: tone 1 and neutral.
         let w = word(&[1, 5]);
         assert!(w[1].neutral && !w[0].neutral);
         assert!((w[0].end - 2.0 / 3.0).abs() < 1e-6 && w[0].end == w[1].start && w[1].end == 1.0);
         assert_eq!(w[1].pts[0][0], w[1].start);
         assert_eq!(w[1].pts[0][1], 2.0);
-        // 老師: the third tone stays low before another syllable.
+
         assert_eq!(ends(&word(&[3, 1])[0].pts), (2.0, 1.0));
         assert!(word(&[]).is_empty());
     }
@@ -449,7 +393,7 @@ mod tests {
         let (a, b) = (normalise(&learner(&[4], 1.0)), normalise(&learner(&[4], 3.5)));
         assert!(a.iter().zip(&b).all(|(p, q)| (p[1] - q[1]).abs() < 0.3));
         assert!(a[0][1] > 4.5 && a[a.len() - 1][1] < 1.5);
-        // A level tone stays level.
+
         assert!(normalise(&learner(&[1], 2.0)).iter().all(|p| (p[1] - 3.0).abs() < 0.4));
     }
 
@@ -457,7 +401,7 @@ mod tests {
     fn normalise_to_puts_the_curve_on_the_model() {
         let near = normalise_to(&learner(&[1], 2.0), &word(&[1]));
         assert!(near.iter().all(|p| (p[1] - 5.0).abs() < 0.3));
-        // Too little voice still gives something to draw.
+
         let two = Contour { pts: vec![[0.0, 0.0], [1.0, 0.0]], ..Contour::default() };
         assert_eq!(normalise_to(&two, &word(&[1])).len(), 2);
     }
@@ -507,7 +451,7 @@ mod tests {
     #[test]
     fn describe_names_the_syllable_and_the_fix() {
         let d = |said: &[u8], asked: &[u8]| describe(&learner(said, 2.5), &word(asked));
-        // 學校 said with a rising second syllable.
+
         assert_eq!(d(&[2, 2], &[2, 4]), "Your second syllable rises; it should fall from high to low.");
         assert_eq!(d(&[4], &[1]), "Your syllable falls; it should stay high and level.");
         assert_eq!(d(&[1], &[2]), "Your syllable stays level; it should rise from the middle to high.");
@@ -532,7 +476,7 @@ mod tests {
             describe(&learner(&[3], 2.5), &word(&[2])),
             "Your syllable goes down and then up; it should rise from the middle to high."
         );
-        // A second tone with the small early dip that many speakers have.
+
         let mut l = learner(&[2], 2.5);
         l.pts.iter_mut().filter(|p| p[0] < 0.3).for_each(|p| p[1] -= 2.0 * (p[0] / 0.3 * std::f32::consts::PI).sin());
         assert_eq!(describe(&l, &word(&[2])), "Your tone has the right shape.");
@@ -540,7 +484,6 @@ mod tests {
 
     #[test]
     fn describe_weighs_the_size_of_a_fall() {
-        // 大家 (4 1) with a low first syllable, and 老師 (3 1) with a high fall.
         assert_eq!(
             describe(&learner(&[3, 1], 2.5), &word(&[4, 1])),
             "Your first syllable falls only a little; it should fall from high to low."
@@ -553,7 +496,6 @@ mod tests {
 
     #[test]
     fn describe_accepts_a_third_tone_that_starts_at_the_bottom() {
-        // 漢語 (4 3): the voice is already low when the second syllable starts.
         let mut l = learner(&[4, 3], 2.5);
         let low = l.pts.iter().map(|p| p[1]).fold(f32::INFINITY, f32::min);
         l.pts.iter_mut().filter(|p| (0.5..0.72).contains(&p[0])).for_each(|p| p[1] = low);
@@ -562,7 +504,6 @@ mod tests {
 
     #[test]
     fn describe_notices_a_low_first_tone() {
-        // 今天 (1 1) with the second syllable at the bottom of the range.
         let mut l = learner(&[1, 1], 2.5);
         l.pts.iter_mut().filter(|p| p[0] > 0.5).for_each(|p| p[1] -= 8.0);
         let text = describe(&l, &word(&[1, 1]));

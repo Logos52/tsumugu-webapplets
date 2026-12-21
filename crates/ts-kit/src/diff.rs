@@ -1,5 +1,3 @@
-//! Shows which part of a typed answer was wrong.
-
 use ts_core::prelude::*;
 use ts_lang::compare::{Edit, SylDiff, diff_chars, diff_words};
 
@@ -8,7 +6,6 @@ fn piece<M>(class: &str, said: &str, shown: String) -> Node<M> {
     span().class(class).kid(text(shown)).kid(name)
 }
 
-/// The learner's syllables, wrong parts marked. With a wrong tone only the tone is named.
 pub fn syllables<M>(d: &[SylDiff], zhuyin: bool) -> Node<M> {
     let show = |s: &Syl| if zhuyin { s.zhuyin() } else { s.pinyin() };
     span().class("diff").class_if(zhuyin, "zh").attr_if(zhuyin, "lang", "zh-Hant-TW").kids(d.iter().map(|x| match x {
@@ -20,7 +17,6 @@ pub fn syllables<M>(d: &[SylDiff], zhuyin: bool) -> Node<M> {
     }))
 }
 
-/// Typed characters against the right ones.
 pub fn chars<M>(want: &str, got: &str) -> Node<M> {
     edits(diff_chars(&ts_packs::strip(want), &ts_packs::strip(got)).into_iter().map(|e| match e {
         Edit::Same(c) => Edit::Same(c.to_string()),
@@ -30,7 +26,6 @@ pub fn chars<M>(want: &str, got: &str) -> Node<M> {
     }))
 }
 
-/// Typed words against the right ones, word by word.
 pub fn words<M>(want: &[String], got: &[String]) -> Node<M> {
     edits(diff_words(want, got).into_iter())
 }
@@ -44,13 +39,11 @@ fn edits<M>(d: impl Iterator<Item = Edit<String>>) -> Node<M> {
     }))
 }
 
-/// True when the typed sentence is one of the accepted ones, punctuation and spaces aside.
 pub fn accepted(typed: &str, accept: &[String]) -> bool {
     let t = ts_packs::strip(typed);
     !t.is_empty() && accept.iter().any(|a| ts_packs::strip(a) == t)
 }
 
-/// The accepted answer that is nearest to what was typed, to compare against.
 pub fn nearest<'a>(typed: &str, accept: &'a [String]) -> &'a str {
     let t = ts_packs::strip(typed);
     let cost = |a: &str| diff_chars(&ts_packs::strip(a), &t).iter().filter(|e| !matches!(e, Edit::Same(_))).count();

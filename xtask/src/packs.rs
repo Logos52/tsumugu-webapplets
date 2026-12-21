@@ -1,8 +1,3 @@
-//! `cargo xtask packs`: merges the lexicon files and checks every data pack.
-//!
-//! A problem that would show a learner something wrong, or make an applet fail, is an error.
-//! Missing files, and words that have no entry of their own, are warnings.
-
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
 use serde_json::Value;
@@ -15,9 +10,6 @@ use ts_lang::script::{is_han, simplified_only};
 use ts_lang::syllable::Syl;
 use ts_packs::*;
 
-// ---------------------------------------------------------------- shapes of this command
-
-/// `vocab.json`. Its field names follow the format students export.
 #[derive(Deserialize)]
 struct VocabPack {
     items: Vec<VocabItem>,
@@ -25,7 +17,7 @@ struct VocabPack {
 
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
-#[allow(dead_code)] // Every field is listed so that a wrong type in any of them is reported.
+#[allow(dead_code)]
 struct VocabItem {
     id: String,
     hanzi: String,
@@ -44,7 +36,6 @@ struct VocabItem {
     audio: Vec<AudioRef>,
 }
 
-/// One file of `packs/strokes/`.
 #[derive(Deserialize)]
 struct StrokeFile {
     c: String,
@@ -52,7 +43,6 @@ struct StrokeFile {
     data: StrokeData,
 }
 
-/// Everything in `packs/`. A pack is `None` when its file is missing or cannot be read.
 #[derive(Default)]
 struct Packs {
     lexicon: Option<Vec<LexEntry>>,
@@ -73,9 +63,9 @@ struct Packs {
     pictures: Option<PicturePack>,
     objects: Option<ObjectPack>,
     lessons: Option<LessonPack>,
-    /// Characters of `packs/strokes/`.
+
     stroke_files: StrokePack,
-    /// `packs/strokes/index.json`: one string with every character that has stroke data.
+
     stroke_index: Option<String>,
 }
 
@@ -100,9 +90,6 @@ impl Report {
     }
 }
 
-// ---------------------------------------------------------------- command
-
-/// Runs the command. `args` may hold `--stats`.
 pub fn packs(root: &Path, args: &[String]) -> Result<(), String> {
     if let Some(other) = args.iter().find(|a| *a != "--stats") {
         return Err(format!("unknown option {other}\nusage: cargo xtask packs [--stats]"));
@@ -151,7 +138,6 @@ pub fn packs(root: &Path, args: &[String]) -> Result<(), String> {
     if errors == 0 { Ok(()) } else { Err(format!("the packs have {errors} errors")) }
 }
 
-/// The JSON files of a folder, by name without ".json". A missing folder has none.
 fn read_folder(folder: &Path) -> Result<BTreeMap<String, String>, String> {
     let mut out = BTreeMap::new();
     if !folder.is_dir() {
@@ -170,11 +156,6 @@ fn read_folder(folder: &Path) -> Result<BTreeMap<String, String>, String> {
     Ok(out)
 }
 
-// ---------------------------------------------------------------- lexicon
-
-/// Joins the lexicon files into one list, sorted by word. Two readings or glosses for one word
-/// are an error, because applets look a word up by its characters alone. A part of speech or
-/// measure words that only one file gives are kept.
 fn merge(parts: &BTreeMap<String, String>, report: &mut Report) -> Vec<LexEntry> {
     let mut words: BTreeMap<String, (LexEntry, String)> = BTreeMap::new();
     for (name, text) in parts {
@@ -219,14 +200,11 @@ fn merge(parts: &BTreeMap<String, String>, report: &mut Report) -> Vec<LexEntry>
     words.into_values().map(|(e, _)| e).collect()
 }
 
-/// One entry on each line, so that a change to a word is a change to one line.
 fn write_lexicon(entries: &[LexEntry]) -> Result<String, String> {
     let lines: Result<Vec<String>, _> = entries.iter().map(serde_json::to_string).collect();
     let lines = lines.map_err(|e| format!("lexicon.json: {e}"))?;
     Ok(format!("[\n{}\n]\n", lines.join(",\n")))
 }
-
-// ---------------------------------------------------------------- loading
 
 fn load(files: &BTreeMap<String, String>, report: &mut Report) -> Packs {
     fn read<T: DeserializeOwned>(
@@ -284,7 +262,7 @@ fn load(files: &BTreeMap<String, String>, report: &mut Report) -> Packs {
         if !known.contains(name) {
             report.warn(&file, "", "this file name is not a known pack, so only its text was checked");
         }
-        // The outlines in strokes.json are long and hold no text; its keys are checked later.
+
         if name != "strokes"
             && let Ok(v) = serde_json::from_str::<Value>(text)
         {
@@ -310,9 +288,6 @@ fn stroke_files(files: &BTreeMap<String, String>, report: &mut Report) -> Stroke
     out
 }
 
-/// Parts of Traditional characters that have the same shape as a Simplified character: 尔 in
-/// 你, 亲 in 新, 从 in 坐, 开 in 形, and the radicals 儿 无 气 网 隶. They are allowed in the packs
-/// that take characters apart, and nowhere else.
 const PART_SHAPES: &str = "尔亲从开号亏杀圣复离宁声无气网儿广厂关与业隶";
 const SHAPE_PACKS: [&str; 5] = ["components.json", "radicals.json", "writing.json", "strokes.json", "strokes/"];
 
@@ -324,7 +299,6 @@ fn simplified_in(file: &str, text: &str) -> Vec<char> {
     found
 }
 
-/// Looks for Simplified characters in every string and key. `id` is the nearest id above.
 fn find_simplified(file: &str, id: &str, v: &Value, report: &mut Report) {
     let mut text = |s: &str| {
         let found = simplified_in(file, s);
@@ -341,7 +315,6 @@ fn find_simplified(file: &str, id: &str, v: &Value, report: &mut Report) {
             let own = ["id", "w", "c", "hanzi"].iter().find_map(|k| map.get(*k)?.as_str());
             let id = own.filter(|_| id.is_empty() || map.contains_key("id")).unwrap_or(id);
             for (k, v) in map {
-                // Entries keyed by id, as in pictures and scene nodes, are named by their key.
                 let id = if id.is_empty() && v.is_object() { k } else { id };
                 find_simplified(file, id, v, report);
             }
@@ -350,10 +323,6 @@ fn find_simplified(file: &str, id: &str, v: &Value, report: &mut Report) {
     }
 }
 
-// ---------------------------------------------------------------- recordings
-
-/// Checks every `audio` list in every pack. A recording names its speaker, and a `url` that is
-/// not a whole address must be a file in `packs/`.
 fn recordings(folder: &Path, files: &BTreeMap<String, String>, report: &mut Report) {
     fn walk(v: &Value, file: &str, id: &str, folder: &Path, report: &mut Report) {
         match v {
@@ -389,8 +358,6 @@ fn recordings(folder: &Path, files: &BTreeMap<String, String>, report: &mut Repo
         }
     }
 }
-
-// ---------------------------------------------------------------- checks
 
 fn check(p: &Packs, report: &mut Report) {
     let mut c = Checker {
@@ -428,10 +395,10 @@ struct Checker<'a> {
     lexicon: Option<Lexicon>,
     patterns: Option<BTreeSet<&'a str>>,
     report: &'a mut Report,
-    /// The file and the item that are being checked.
+
     file: &'static str,
     id: String,
-    /// Plain words of the current file without a lexicon entry.
+
     no_entry: BTreeSet<String>,
 }
 
@@ -445,7 +412,6 @@ impl Checker<'_> {
         self.id.clear();
     }
 
-    /// Reports the words that were collected with [`Self::plain_word`].
     fn close(&mut self) {
         self.id.clear();
         let words = std::mem::take(&mut self.no_entry);
@@ -466,7 +432,6 @@ impl Checker<'_> {
         self.report.warn(self.file, &self.id, text);
     }
 
-    /// An id must be present and used once.
     fn unique<'b>(&mut self, what: &str, ids: impl IntoIterator<Item = &'b str>) {
         let mut seen = BTreeSet::new();
         for id in ids {
@@ -497,7 +462,6 @@ impl Checker<'_> {
         i < len
     }
 
-    /// Indexes into a sentence: in range, each once, and not on punctuation.
     fn marks(&mut self, what: &str, list: &[usize], t: &[Tok]) {
         if list.is_empty() {
             self.error(format!("{what} is empty"));
@@ -527,7 +491,7 @@ impl Checker<'_> {
 
     fn lesson(&mut self, lesson: Option<LessonRef>) {
         let Some(l) = lesson else { return };
-        // The series has six books. How many lessons a book has is not checked.
+
         if !(1..=6).contains(&l.book) || l.lesson == 0 {
             self.error(format!("there is no book {} lesson {}", l.book, l.lesson));
         }
@@ -547,7 +511,6 @@ impl Checker<'_> {
         }
     }
 
-    /// A word that is stored as a plain string and may be shown with its reading.
     fn plain_word(&mut self, w: &str) {
         if w.trim().is_empty() {
             self.error("a word is empty");
@@ -558,8 +521,6 @@ impl Checker<'_> {
         }
     }
 
-    /// Both readings of a word: they can be read, agree, fit the characters and are written in
-    /// the form the applets expect.
     fn reading(&mut self, w: &str, zy: &str, py: &str, strict: bool) -> Option<Vec<Syl>> {
         let bopomofo = |s: &str| s.chars().any(|c| ('ㄅ'..='ㄩ').contains(&c));
         let han: Vec<char> = w.chars().filter(|c| is_han(*c)).collect();
@@ -576,7 +537,7 @@ impl Checker<'_> {
             self.error(format!("the zhuyin \"{zy}\" and the pinyin \"{py}\" of {w} do not agree"));
             return None;
         }
-        // The suffix ㄦ is a syllable of its own here, so 這兒 has two for two characters.
+
         if z.len() != han.len() {
             let (n, m) = (z.len(), han.len());
             self.error(format!("the reading of {w} has {n} syllables for {m} characters"));
@@ -607,22 +568,20 @@ impl Checker<'_> {
         if e.en.trim().is_empty() {
             self.error(format!("{} has no gloss", e.w));
         }
-        // A part may look like a Simplified character, but a word to learn may not.
+
         if SHAPE_PACKS.contains(&self.file) && !simplified_only(&e.w).is_empty() {
             self.error(format!("{} is written with a Simplified character", e.w));
         }
         self.reading(&e.w, &e.zy, &e.py, true);
     }
 
-    /// Every word has a reading and a gloss, from the lexicon or of its own.
     fn toks(&mut self, what: &str, t: &[Tok]) {
         if t.is_empty() {
             self.error(format!("{what} is empty"));
         }
         for tok in t {
             let mark = |c: char| PUNCT.contains(c);
-            // Typed answers lose their punctuation, so such a word could never be matched, and
-            // a word that is marked as punctuation is left out of every check and answer.
+
             if tok.is_punct() && !tok.w.chars().all(mark) {
                 self.error(format!("{} in {what} has the role punct but is a word", tok.w));
             } else if !tok.is_punct() && tok.w.chars().any(mark) {
@@ -640,7 +599,6 @@ impl Checker<'_> {
                 self.error(format!("{} in {what} is not in the lexicon and does not carry its own zy, py and en", tok.w));
             }
             if tok.zy.is_some() != tok.py.is_some() {
-                // One half of a reading would be shown beside the other half of the entry.
                 self.error(format!("{} in {what} must carry both zy and py, or neither", tok.w));
             } else if let (Some(zy), Some(py)) = (&tok.zy, &tok.py) {
                 self.reading(&tok.w, zy, py, true);
@@ -648,7 +606,6 @@ impl Checker<'_> {
         }
     }
 
-    /// Accepted answers are compared with stripped text, so a mark in one could never match.
     fn accepted(&mut self, what: &str, accept: &[String], show: &[Tok]) {
         if accept.is_empty() {
             self.error(format!("{what} is empty"));
@@ -664,8 +621,6 @@ impl Checker<'_> {
             self.error(format!("the shown answer \"{shown}\" is not in {what}"));
         }
     }
-
-    // ------------------------------------------------------------ one function for each pack
 
     fn lexicon(&mut self) {
         let Some(entries) = &self.p.lexicon else {
@@ -747,7 +702,6 @@ impl Checker<'_> {
         }
         self.close();
         if !topics.is_empty() {
-            // A tag may name a topic, so an unknown one cannot be told from a misspelled id.
             self.warn(format!("tags that are not pattern ids: {}", join(topics)));
         }
     }
@@ -947,7 +901,6 @@ impl Checker<'_> {
                     self.error(format!("the error at {} has no accepted replacement", e.at));
                 }
                 for a in &e.accept {
-                    // An empty string stands for deleting the word.
                     if strip(a) != *a {
                         self.error(format!("the accepted answer \"{a}\" has punctuation or spaces"));
                     }
@@ -996,7 +949,6 @@ impl Checker<'_> {
         }
     }
 
-    /// A sentence with one blank and options to fill it.
     fn blank_item(&mut self, t: &[Tok], blank: usize, options: &[String], answer: usize) {
         self.toks("t", t);
         self.marks("blank", &[blank], t);
@@ -1062,7 +1014,7 @@ impl Checker<'_> {
                 self.toks("add", std::slice::from_ref(&s.add));
                 self.toks("t", &s.t);
                 let spelled = |t: &[Tok]| -> Vec<String> { t.iter().filter(|t| !t.is_punct()).map(|t| t.w.clone()).collect() };
-                // What is added may be several words of the new sentence: 在 and 公園.
+
                 let (old, new) = (spelled(before), bare(&s.t));
                 self.gaps(&s.gaps, old.len());
                 let reached = s
@@ -1237,7 +1189,7 @@ impl Checker<'_> {
                 open.extend(n.choices.iter().map(|c| c.to.as_str()));
             }
         }
-        // Work back from the endings to find the nodes from which one can be reached.
+
         let mut ends: BTreeSet<&str> = s.nodes.iter().filter(|(_, n)| n.choices.is_empty()).map(|(k, _)| k.as_str()).collect();
         loop {
             let more: Vec<&str> = s
@@ -1318,7 +1270,7 @@ impl Checker<'_> {
         self.open("components.json");
         self.unique("part", pack.parts.iter().map(|p| p.c.as_str()));
         self.unique("character", pack.chars.iter().map(|c| c.c.as_str()));
-        // 氵 and 水 are one part, so a circle through either shape is found.
+
         let mut whole: BTreeMap<&str, &str> = BTreeMap::new();
         for p in &pack.parts {
             whole.insert(&p.c, &p.c);
@@ -1328,7 +1280,7 @@ impl Checker<'_> {
         }
         for p in &pack.parts {
             self.at(&p.c);
-            // Some parts are never used alone and have no reading.
+
             if !p.zy.is_empty() || !p.py.is_empty() {
                 self.reading(&p.c, &p.zy, &p.py, true);
             }
@@ -1405,7 +1357,6 @@ impl Checker<'_> {
         }
     }
 
-    /// The index names every character in strokes.json and in strokes/, and no others.
     fn stroke_index(&mut self) {
         let (Some(index), Some(pack)) = (&self.p.stroke_index, &self.p.strokes) else {
             return;
@@ -1423,7 +1374,6 @@ impl Checker<'_> {
         }
     }
 
-    /// The character has stroke data, and every index is one of its strokes.
     fn drawn(&mut self, what: &str, c: &str, strokes: &[usize]) {
         let data = self.p.strokes.as_ref().and_then(|s| s.get(c));
         let Some(data) = data.or_else(|| self.p.stroke_files.get(c)) else {
@@ -1563,19 +1513,13 @@ impl Checker<'_> {
     }
 }
 
-// ---------------------------------------------------------------- helpers
-
-/// The Kangxi radicals in order.
 const KANGXI: &str = "一丨丶丿乙亅二亠人儿入八冂冖冫几凵刀力勹匕匚匸十卜卩厂厶又口囗土士夂夊夕大女子宀寸小尢尸屮山巛工己巾干幺广廴廾弋弓彐彡彳心戈戶手支攴文斗斤方无日曰月木欠止歹殳毋比毛氏气水火爪父爻爿片牙牛犬玄玉瓜瓦甘生用田疋疒癶白皮皿目矛矢石示禸禾穴立竹米糸缶网羊羽老而耒耳聿肉臣自至臼舌舛舟艮色艸虍虫血行衣襾見角言谷豆豕豸貝赤走足身車辛辰辵邑酉釆里金長門阜隶隹雨靑非面革韋韭音頁風飛食首香馬骨高髟鬥鬯鬲鬼魚鳥鹵鹿麥麻黃黍黑黹黽鼎鼓鼠鼻齊齒龍龜龠";
 
-/// The number of a Kangxi radical, 1 to 214.
 fn kangxi(c: char) -> Option<u8> {
-    // Taiwan writes radical 174 as 青.
     let c = if c == '青' { '靑' } else { c };
     (1..).zip(KANGXI.chars()).find(|(_, r)| *r == c).map(|(n, _)| n)
 }
 
-/// Circles in a graph, each as the names along the way with the first one repeated at the end.
 fn cycles(graph: &BTreeMap<String, Vec<String>>) -> Vec<Vec<String>> {
     fn visit<'g>(
         graph: &'g BTreeMap<String, Vec<String>>,
@@ -1606,7 +1550,6 @@ fn cycles(graph: &BTreeMap<String, Vec<String>>) -> Vec<Vec<String>> {
     out
 }
 
-/// What each loaded pack holds, for `--stats`.
 fn stats(p: &Packs) -> Vec<(&'static str, String)> {
     let mut out = Vec::new();
     macro_rules! count {
@@ -1655,7 +1598,6 @@ mod tests {
         json!({"w": w, "zy": zy, "py": join(syls.iter().map(Syl::pinyin)), "en": "a word"})
     }
 
-    /// A small set of packs without a single error.
     fn good() -> Files {
         let words = [
             ("我", "ㄨㄛˇ"),
@@ -1929,14 +1871,12 @@ mod tests {
         assert_eq!(lines(&r.warnings), [""; 0]);
     }
 
-    /// Changes one value of the good packs and expects the error that names it.
     #[test]
     fn each_broken_rule_is_reported() {
         let long = |v: &Value, n: usize| json!(vec![v.clone(); n]);
         let good = good();
         let at = |file: &str, path: &str| good[file].pointer(path).unwrap().clone();
         let cases: Vec<(&str, &str, Value, &str)> = vec![
-            // Words and readings.
             ("lexicon", "/0/zy", json!("ㄨㄛ?"), "[我] the zhuyin \"ㄨㄛ?\" of 我 cannot be read"),
             ("lexicon", "/0/py", json!("wo?"), "the pinyin \"wo?\" of 我 cannot be read"),
             ("lexicon", "/0/py", json!("wò"), "do not agree"),
@@ -1949,7 +1889,6 @@ mod tests {
             ("lexicon", "/0/en", json!("这"), "lexicon.json [我] Simplified characters 这"),
             ("vocab", "/items/0/pinyin", json!("wǒ men"), "vocab.json [我] the zhuyin"),
             ("vocab", "/items/0/id", json!(3), "vocab.json [] does not have the expected shape"),
-            // Sentences.
             ("sentences", "/sentences/0/t/1/w", json!("後天"), "[a1] 後天 in t is not in the lexicon"),
             ("sentences", "/sentences/0/t/1", json!({"w": "明天", "r": "time", "zy": "ㄇㄧㄥˊ ㄊㄧㄢ"}), "must carry both zy and py"),
             ("sentences", "/sentences/0/t/1", json!({"w": "明天", "r": "time", "zy": "ㄇㄧㄥˊ ㄊㄧㄢ", "py": "míng tián"}), "do not agree"),
@@ -1969,7 +1908,6 @@ mod tests {
             ("sentences", "/passages/0/lines", long(&at("sentences", "/passages/0/lines/0"), 2), "there are 2 lines"),
             ("sentences", "/senses/0/uses", long(&at("sentences", "/senses/0/uses/0"), 6), "there are 6 uses, and there must be 3 to 5"),
             ("sentences", "/senses/0/uses/0/sense", json!(2), "sense is 2"),
-            // Stories.
             ("stories", "/stories/0/source", json!("textbook"), "must be \"original\""),
             ("stories", "/stories/0/questions", json!([]), "there are 0 questions"),
             ("stories", "/stories/0/questions/0/answer", json!(2), "answer is 2"),
@@ -1983,7 +1921,6 @@ mod tests {
             ("stories", "/stories/0/events/0/picture", json!("cat"), "the picture \"cat\" is not in pictures.json"),
             ("stories", "/stories/0/statements/0/t/0", json!("你"), "not in vocab.json: 你"),
             ("stories", "/paragraphs/0/lines", long(&at("stories", "/paragraphs/0/lines/0"), 3), "there are 3 lines"),
-            // Patterns.
             ("patterns", "/patterns/0/wrong_rules", json!(["a", "b"]), "there are 2 wrong_rules, and there must be 3"),
             ("patterns", "/patterns/0/examples", long(&at("patterns", "/patterns/0/examples/0"), 3), "there are 3 examples"),
             ("patterns", "/patterns/0/examples/0/slot", json!([0, 1]), "slot has 2 places for the 3 words"),
@@ -1992,7 +1929,6 @@ mod tests {
             ("patterns", "/patterns/0/contrast", json!(["nope"]), "contrast names the pattern \"nope\""),
             ("patterns", "/patterns/0/needs", json!(["bei"]), "form a circle: ba → bei → ba"),
             ("patterns", "/patterns/0/lesson", json!({"book": 7, "lesson": 1}), "no book 7 lesson 1"),
-            // Grammar.
             ("grammar", "/cues/0/pattern", json!("nope"), "[c1] pattern names the pattern \"nope\""),
             ("grammar", "/cues/0/cue", json!([4]), "cue is 4"),
             ("grammar", "/cues/0/options", json!(["a", "a"]), "the option \"a\" is used more than once"),
@@ -2017,7 +1953,6 @@ mod tests {
             ("grammar", "/faded/0/items/0/steps/0/wrong", json!(["你", "我"]), "the choice \"我\" is used more than once"),
             ("grammar", "/skills/0/hints", json!(["1", "2"]), "there are 2 hints"),
             ("grammar", "/complements/targets/0/parts", json!(["喝", "得", "飽"]), "飽 in 喝得飽 is neither"),
-            // Drills.
             ("drills", "/substitution/0/slot", json!(3), "slot is 3"),
             ("drills", "/substitution/0/cues/0/picture", json!("cat"), "the picture \"cat\""),
             ("drills", "/expansion/0/steps/0/gaps", json!([3]), "gap 3 is outside a sentence of 2 words"),
@@ -2028,7 +1963,6 @@ mod tests {
             ("drills", "/explorers/0/views/1/set", json!([2]), "set is 2"),
             ("drills", "/explorers/0/views/1/set", json!([0]), "set [0] has more than one view"),
             ("drills", "/explorers/0/views", json!([at("drills", "/explorers/0/views/0")]), "1 of 2 combinations"),
-            // Measure words, collocations, scenes.
             ("classifiers", "/nouns/0/accept", json!(["張"]), "the measure word 張 is not in classifiers"),
             ("classifiers", "/nouns/0/picture", json!("cat"), "[書] the picture \"cat\""),
             ("collocations", "/verbs/0/wrong", json!({"茶": "x"}), "茶 is listed as an object and as wrong"),
@@ -2038,13 +1972,11 @@ mod tests {
             ("scenes", "/scenes/0/nodes/a/choices/0/to", json!("a"), "no ending can be reached from node a"),
             ("scenes", "/scenes/0/nodes/b/ending", json!(null), "node b has no choices and no ending"),
             ("scenes", "/scenes/0/nodes/a/ending", json!("x"), "node a has an ending and also choices"),
-            // Sounds.
             ("sounds", "/minimal/0/contrast", json!("n / l"), "do not show the contrast \"n / l\""),
             ("sounds", "/minimal/1/contrast", json!("tone"), "do not show the contrast \"tone\""),
             ("sounds", "/pairs/12/spoken", json!([3, 3]), "[水果] spoken is [3, 3], but the tone rules give [2, 3]"),
             ("sounds", "/pairs/0/citation", json!([1, 2]), "citation is [1, 2], but the reading has [1, 1]"),
             ("sounds", "/pairs", json!([at("sounds", "/pairs/0")]), "no word for the tones 1+2"),
-            // Characters.
             ("components", "/chars/0/radical", json!("氵"), "\"氵\" is not one of the 214"),
             ("components", "/chars/1/parts", json!([{"c": "清", "role": "form", "note": "x"}]), "parts of each other: 清 → 青 → 清"),
             ("components", "/series/0/members/1/regular", json!(true), "regular is true for 睛"),
@@ -2057,7 +1989,6 @@ mod tests {
             ("radicals", "/radicals/1/c", json!("二"), "number 2 at place 2 is not this Kangxi radical"),
             ("radicals", "/radicals", json!([at("radicals", "/radicals/0")]), "there are 1 radicals"),
             ("radicals", "/chars/清", json!([215, 8]), "the radical number 215"),
-            // Pictures, objects, lessons.
             ("pictures", "/pictures/cha/svg", json!("<svg viewBox=\"0 0 1 1\"><script></script></svg>"), "svg contains <script"),
             ("pictures", "/prompts/0/picture", json!("cat"), "[h1] the picture \"cat\""),
             ("objects", "/objects/0/phrase_zy", json!("ㄧˋ ㄅㄣˇ ㄕㄨ"), "do not agree"),
@@ -2070,7 +2001,7 @@ mod tests {
             let place = files.get_mut(file).unwrap();
             match place.pointer_mut(path) {
                 Some(v) => *v = value,
-                // A field that is left out of the good packs, such as a lesson.
+
                 None => {
                     let (parent, key) = path.rsplit_once('/').unwrap();
                     place.pointer_mut(parent).unwrap()[key] = value;

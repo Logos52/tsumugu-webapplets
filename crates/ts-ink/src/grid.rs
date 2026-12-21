@@ -1,28 +1,22 @@
-//! Lines of the practice grids.
-
 use serde::{Deserialize, Serialize};
 
 use crate::Pt;
 
-/// The practice grids used in Taiwan workbooks.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum GridKind {
-    /// 田字格: a centre cross.
     #[default]
     Tian,
-    /// 米字格: a centre cross and both diagonals.
+
     Mi,
-    /// 九宮格: three columns and three rows.
+
     Jiu,
-    /// A box without inner lines.
+
     Blank,
 }
 
 impl GridKind {
-    /// Every kind, in the order for a menu.
     pub const ALL: [GridKind; 4] = [Self::Tian, Self::Mi, Self::Jiu, Self::Blank];
 
-    /// The Chinese name.
     pub fn name(self) -> &'static str {
         match self {
             Self::Tian => "田字格",
@@ -33,16 +27,13 @@ impl GridKind {
     }
 }
 
-/// How strongly a line should be drawn.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Weight {
-    /// The border of the box.
     Main,
-    /// A line inside the box, usually drawn thin or dashed.
+
     Guide,
 }
 
-/// One straight line of a grid.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Line {
     pub a: Pt,
@@ -50,7 +41,6 @@ pub struct Line {
     pub weight: Weight,
 }
 
-/// The lines of a grid in a square from `[0, 0]` to `[size, size]`. The four border lines come first.
 pub fn lines(kind: GridKind, size: f32) -> Vec<Line> {
     let s = size;
     let main = |a, b| Line { a, b, weight: Weight::Main };

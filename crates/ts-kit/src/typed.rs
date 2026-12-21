@@ -1,18 +1,15 @@
-//! A typed answer: a text field, and a zhuyin keyboard on the screen for learners whose
-//! device has none.
-
 use ts_core::prelude::*;
 use ts_lang::keyboard::{Composer, ROWS};
 
 #[derive(Clone, Debug, Default)]
 pub struct Typed {
     pub text: String,
-    /// The zhuyin keyboard is open.
+
     pub keys: bool,
-    /// On a narrow screen the keyboard has two pages. True shows the second one.
+
     finals: bool,
     composer: Composer,
-    /// The text before the syllable that is being put together.
+
     before: String,
 }
 
@@ -22,20 +19,19 @@ pub enum TypedMsg {
     Key(char),
     Back,
     Page,
-    /// Opens or closes the zhuyin keyboard.
+
     Keys,
 }
 
-/// How the field looks.
 #[derive(Clone, Debug, Default)]
 pub struct Look {
     pub label: Str,
     pub hint: Str,
-    /// The answer is in characters or zhuyin, so the field uses the Chinese font.
+
     pub zh: bool,
-    /// Offer the zhuyin keyboard.
+
     pub keys: bool,
-    /// Several lines.
+
     pub long: bool,
     pub off: bool,
     pub mark: Option<bool>,
@@ -65,7 +61,7 @@ impl Look {
         self.off = yes;
         self
     }
-    /// After checking: colours the field green or red.
+
     pub fn mark(mut self, ok: Option<bool>) -> Self {
         self.mark = ok;
         self
@@ -76,7 +72,7 @@ impl Typed {
     pub fn is_empty(&self) -> bool {
         self.text.trim().is_empty()
     }
-    /// Empties the field for the next item. The keyboard stays open when it was open.
+
     pub fn clear(&mut self) {
         *self = Typed { keys: self.keys, ..Typed::default() };
     }
@@ -93,7 +89,6 @@ impl Typed {
                 }
                 match self.composer.push(c) {
                     Some(s) => {
-                        // First tone has no mark, so a space keeps the syllables apart.
                         self.before.push_str(&s);
                         self.before.push(' ');
                         self.composer.clear();
@@ -151,18 +146,15 @@ impl Typed {
     }
 }
 
-/// State of the on-screen keyboard.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Keys {
-    /// Which page a narrow screen shows: true for finals and tones.
     pub finals: bool,
-    /// The key to press next, shown in colour.
+
     pub hint: Option<char>,
-    /// A key that is down on the real keyboard.
+
     pub down: Option<char>,
 }
 
-/// Narrower than this, the standard layout would have keys smaller than a finger.
 const STANDARD: f32 = 560.0;
 
 fn name_of(c: char) -> String {
@@ -176,8 +168,6 @@ fn name_of(c: char) -> String {
     }
 }
 
-/// The zhuyin keyboard. A wide screen shows the standard Taiwan layout with the Latin letter
-/// of each key; a narrow one shows initials first, then finals and tones, with large keys.
 pub fn keyboard<M: Clone + 'static>(vx: &Vx, keys: &Keys, wrap: impl Fn(TypedMsg) -> M + Clone + 'static) -> Node<M> {
     let key = |c: char, cap: Option<char>| {
         let tone = matches!(c, ' ' | 'ˊ' | 'ˇ' | 'ˋ' | '˙');

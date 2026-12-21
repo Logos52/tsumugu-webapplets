@@ -33,3 +33,35 @@ fn extreme_times_do_not_panic() {
         let _ = iso(ms);
     }
 }
+
+fn channel(hex: &str, at: usize) -> f64 {
+    u8::from_str_radix(&hex[at..at + 2], 16).unwrap() as f64
+}
+
+fn linear(c: f64) -> f64 {
+    let c = c / 255.0;
+    if c <= 0.04045 { c / 12.92 } else { ((c + 0.055) / 1.055).powf(2.4) }
+}
+
+fn luminance(hex: &str) -> f64 {
+    let hex = hex.trim_start_matches('#');
+    0.2126 * linear(channel(hex, 0)) + 0.7152 * linear(channel(hex, 2)) + 0.0722 * linear(channel(hex, 4))
+}
+
+fn contrast(a: &str, b: &str) -> f64 {
+    let (l1, l2) = (luminance(a), luminance(b));
+    let (hi, lo) = if l1 > l2 { (l1, l2) } else { (l2, l1) };
+    (hi + 0.05) / (lo + 0.05)
+}
+
+#[test]
+fn raised_blue_and_green_keep_body_contrast() {
+    let css = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/style.css")).unwrap();
+    assert!(css.contains("--accent: var(--ts-accent, #096a86);"));
+    assert!(css.contains("--ok: var(--ts-ok, #176a40);"));
+    assert!(!css.contains("#0b7391"));
+    assert!(!css.contains("#1b7548"));
+    assert!(contrast("#096a86", "#f5f6f8") >= 4.5, "{}", contrast("#096a86", "#f5f6f8"));
+    assert!(contrast("#176a40", "#f5f6f8") >= 4.5, "{}", contrast("#176a40", "#f5f6f8"));
+    assert!(css.contains(".noprint { display: none !important; }"));
+}

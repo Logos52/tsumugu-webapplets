@@ -1,8 +1,5 @@
-//! Which words are known, how much of a text they cover, and level summaries.
-
 use serde::{Deserialize, Serialize};
 
-/// The learner's mark on a word.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Status {
@@ -12,12 +9,10 @@ pub enum Status {
     Known,
 }
 
-/// The share of tokens that are known, from 0 to 1. Returns 0 when there are no tokens.
 pub fn coverage(known: usize, all: usize) -> f64 {
     if all == 0 { 0.0 } else { known.min(all) as f64 / all as f64 }
 }
 
-/// Word counts by status. Each occurrence of a word counts.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Tally {
     pub new: usize,
@@ -26,19 +21,15 @@ pub struct Tally {
 }
 
 impl Tally {
-    /// All words counted.
     pub fn all(&self) -> usize {
         self.new + self.learning + self.known
     }
 
-    /// The share of words that are known, from 0 to 1.
     pub fn coverage(&self) -> f64 {
         coverage(self.known, self.all())
     }
 }
 
-/// Counts the words of a text by status. Tokens with no letter, character or digit,
-/// such as 。 and 「, are skipped.
 pub fn tally<'a>(tokens: impl IntoIterator<Item = &'a str>, status: impl Fn(&str) -> Status) -> Tally {
     let mut t = Tally::default();
     for token in tokens {
@@ -53,31 +44,23 @@ pub fn tally<'a>(tokens: impl IntoIterator<Item = &'a str>, status: impl Fn(&str
     t
 }
 
-/// A summary of recent answers on one topic.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum Level {
-    /// No answers yet.
     #[default]
     NotStarted,
-    /// Fewer than 3 answers, or a score below 0.6.
+
     Attempted,
-    /// At least 3 answers and a score of 0.6 or more.
+
     Familiar,
-    /// At least 5 answers and a score of 0.8 or more.
+
     Proficient,
-    /// At least 8 answers, a score of 0.9 or more, no hints, and the last 3 answers right.
+
     Mastered,
 }
 
-/// Only this many of the newest answers count, so early mistakes stop counting.
 pub const RECENT: usize = 10;
 
-/// The level shown by recent answers.
-///
-/// `results` holds right and wrong answers, oldest first; the last [`RECENT`] count.
-/// `hints` is how many of those answers were given after a hint. The score is
-/// (right answers - hints / 2) / answers. The thresholds are on [`Level`].
 pub fn level_from(results: &[bool], hints: u32) -> Level {
     let recent = &results[results.len().saturating_sub(RECENT)..];
     let n = recent.len();
@@ -85,7 +68,7 @@ pub fn level_from(results: &[bool], hints: u32) -> Level {
         return Level::NotStarted;
     }
     let right = recent.iter().filter(|&&r| r).count() as i64;
-    // Counted in twentieths of an answer so that the thresholds are exact.
+
     let score = 20 * right - 10 * i64::from(hints);
     let at_least = |tenths: i64| score >= 2 * tenths * n as i64;
     if n >= 8 && at_least(9) && hints == 0 && recent.iter().rev().take(3).all(|&r| r) {

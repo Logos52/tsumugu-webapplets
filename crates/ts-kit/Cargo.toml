@@ -19,3 +19,6 @@ serde_json = { workspace = true, features = ["raw_value"] }
 
 [dev-dependencies]
 proptest.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"

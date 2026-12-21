@@ -1,16 +1,11 @@
-//! The standard Taiwan zhuyin layout (大千) on a US keyboard, and a composer that collects
-//! key presses into a syllable.
-
 use crate::syllable::parse_zhuyin;
 
-/// One key of the layout.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Key {
-    /// `KeyboardEvent.code`, such as "KeyQ", "Digit1" or "Semicolon".
     pub code: &'static str,
-    /// The character on the US key, in lower case.
+
     pub latin: char,
-    /// A zhuyin letter, a tone mark (ˊ ˇ ˋ ˙), or a space for the first tone.
+
     pub zhuyin: char,
 }
 
@@ -18,7 +13,6 @@ const fn key(code: &'static str, latin: char, zhuyin: char) -> Key {
     Key { code, latin, zhuyin }
 }
 
-/// The four rows of the layout, top to bottom, each from left to right.
 pub const ROWS: [&[Key]; 4] = [
     &[
         key("Digit1", '1', 'ㄅ'),
@@ -71,8 +65,6 @@ pub const ROWS: [&[Key]; 4] = [
     ],
 ];
 
-/// The space bar, which types the first tone. It is apart from [`ROWS`] so that the rows can
-/// be drawn as they are.
 pub const SPACE: Key = key("Space", ' ', ' ');
 
 fn keys() -> impl Iterator<Item = &'static Key> {
@@ -80,28 +72,20 @@ fn keys() -> impl Iterator<Item = &'static Key> {
     ROWS.into_iter().flatten().chain(BAR)
 }
 
-/// The zhuyin symbol for a `KeyboardEvent.code`. "Space" gives a space, the first tone.
 pub fn from_code(code: &str) -> Option<char> {
     keys().find(|k| k.code == code).map(|k| k.zhuyin)
 }
 
-/// The zhuyin symbol for the character a US keyboard types with that key.
 pub fn from_latin(c: char) -> Option<char> {
     let c = c.to_ascii_lowercase();
     keys().find(|k| k.latin == c).map(|k| k.zhuyin)
 }
 
-/// Collects zhuyin symbols into one syllable, as Taiwan input methods do.
-///
-/// Every symbol has a place: initial, medial (ㄧ ㄨ ㄩ) or final. A symbol replaces the one
-/// already in its place, so the typing order does not matter. A tone finishes the syllable.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Composer {
-    /// Symbols in typing order, at most one for each place.
     typed: Vec<char>,
 }
 
-/// 0 for an initial, 1 for a medial, 2 for a final.
 fn place(c: char) -> Option<usize> {
     match c {
         'ㄅ'..='ㄙ' => Some(0),
@@ -112,15 +96,10 @@ fn place(c: char) -> Option<usize> {
 }
 
 impl Composer {
-    /// An empty composer.
     pub fn new() -> Self {
         Self::default()
     }
 
-    /// Takes a zhuyin letter or a tone (a space or ˉ is the first tone). A tone returns the
-    /// finished syllable in dictionary form, "ㄇㄚˇ" or "˙ㄇㄚ", and empties the composer.
-    /// When the letters are not a Mandarin syllable, the tone is ignored and the letters stay,
-    /// so that they can be corrected. Any other character is ignored.
     pub fn push(&mut self, c: char) -> Option<String> {
         if let Some(p) = place(c) {
             self.typed.retain(|t| place(*t) != Some(p));
@@ -134,7 +113,7 @@ impl Composer {
             'ˊ' | 'ˇ' | 'ˋ' => format!("{letters}{c}"),
             _ => return None,
         };
-        // Letters that can only be read as two syllables, such as ㄧㄟ, are refused as well.
+
         if parse_zhuyin(&reading)?.len() != 1 {
             return None;
         }
@@ -142,24 +121,20 @@ impl Composer {
         Some(reading)
     }
 
-    /// Removes the symbol typed last. Returns false when there was none.
     pub fn backspace(&mut self) -> bool {
         self.typed.pop().is_some()
     }
 
-    /// The letters so far, in writing order.
     pub fn text(&self) -> String {
         let mut letters = self.typed.clone();
         letters.sort_by_key(|c| place(*c));
         letters.into_iter().collect()
     }
 
-    /// True when nothing is typed.
     pub fn is_empty(&self) -> bool {
         self.typed.is_empty()
     }
 
-    /// Drops what was typed.
     pub fn clear(&mut self) {
         self.typed.clear();
     }
@@ -193,7 +168,6 @@ mod tests {
 
     #[test]
     fn types_words_as_on_a_taiwan_keyboard() {
-        // 你好, 台灣, 桌子, 兒
         let mut c = Composer::new();
         assert_eq!(type_keys(&mut c, "su3cl3"), ["ㄋㄧˇ", "ㄏㄠˇ"]);
         assert_eq!(type_keys(&mut c, "w96j0 "), ["ㄊㄞˊ", "ㄨㄢ"]);

@@ -1,34 +1,29 @@
-//! Outlines of pen and brush lines with changing width, and the kind of a stroke.
-
 use serde::{Deserialize, Serialize};
 
 use crate::Pt;
 use crate::geom::{add, corners, cosine, cross, directions, distance, dot, end_hook, length, lerp, magnitude, resample, scale, sub, unit};
 
-/// One recorded position of the pen.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Dab {
     pub p: Pt,
-    /// Time in milliseconds from any fixed start.
+
     pub t: f64,
-    /// Pressure from 0 to 1, as reported by the device.
+
     pub pressure: f32,
-    /// True when the device is a pen that measures pressure.
+
     pub pen: bool,
 }
 
-/// How a ribbon looks. Lengths are in the same unit as the points.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Style {
-    /// Width at middle pressure.
     pub size: f32,
-    /// 0 keeps the width constant; 1 lets it change from almost nothing to twice `size`.
+
     pub thinning: f32,
-    /// 0 follows the points exactly; values up to 1 follow them more loosely.
+
     pub smoothing: f32,
-    /// Length over which the line grows to its full width. 0 gives a round start.
+
     pub taper_start: f32,
-    /// Length over which the line narrows to a point. 0 gives a round end.
+
     pub taper_end: f32,
 }
 
@@ -38,25 +33,17 @@ impl Default for Style {
     }
 }
 
-/// The speed, in line widths per millisecond, that gives the middle width.
 const MIDDLE_SPEED: f32 = 0.04;
-/// Pressure that changes less than this is a device that always reports the same number.
+
 const STEADY: f32 = 0.02;
 
 #[derive(Clone, Copy)]
 struct Sample {
     p: Pt,
-    /// 0 is thin and 1 is thick.
+
     weight: f32,
 }
 
-/// The closed outline of a line through the points. Fill it with the non-zero rule, because
-/// the outline can cross itself at a sharp corner.
-///
-/// The width follows `pressure` when every point comes from a pen and the pressure varies.
-/// Otherwise it follows speed: slow is thick and fast is thin. Without usable times the width
-/// is constant. Points that are not finite are skipped. One point gives a disc. No points, or a
-/// size that is not above 0, give an empty outline.
 pub fn ribbon(dabs: &[Dab], style: &Style) -> Vec<Pt> {
     let size = style.size;
     if !size.is_finite() || size <= 0.0 {
@@ -67,7 +54,7 @@ pub fn ribbon(dabs: &[Dab], style: &Style) -> Vec<Pt> {
         return Vec::new();
     };
     let smoothing = style.smoothing.clamp(0.0, 1.0);
-    // The second limit keeps a hairline over a long way from becoming a very large outline.
+
     let way: f32 = dabs.windows(2).map(|w| distance(w[0].p, w[1].p)).sum();
     let spacing = (size * 0.15).max(way / 5000.0);
     let samples = samples(&dabs, size, smoothing);
@@ -83,7 +70,7 @@ pub fn ribbon(dabs: &[Dab], style: &Style) -> Vec<Pt> {
     }
 
     let total: f32 = samples.windows(2).map(|w| distance(w[0].p, w[1].p)).sum();
-    // Tapers longer than the line would leave no full width anywhere.
+
     let (mut head, mut tail) = (style.taper_start.max(0.0), style.taper_end.max(0.0));
     if head + tail > total {
         let k = total / (head + tail);
@@ -98,7 +85,6 @@ pub fn ribbon(dabs: &[Dab], style: &Style) -> Vec<Pt> {
         }
         let grow = |from_end: f32, taper: f32| {
             if taper > 0.0 {
-                // A sine-like curve: the sides leave the point quickly and join the body smoothly.
                 let t = (from_end / taper).clamp(0.0, 1.0);
                 t * (2.0 - t)
             } else {
@@ -115,7 +101,6 @@ fn samples(dabs: &[Dab], size: f32, smoothing: f32) -> Vec<Sample> {
     let (low, high) = pressures().fold((f32::INFINITY, f32::NEG_INFINITY), |(l, h), p| (l.min(p), h.max(p)));
     let by_pressure = dabs.iter().all(|d| d.pen && d.pressure.is_finite()) && high - low > STEADY;
 
-    // Points closer together than this have no useful direction.
     let step = (size * 0.08).max(1e-3);
     let mut out: Vec<Sample> = Vec::with_capacity(dabs.len());
     let follow = 1.0 - smoothing * 0.75;
@@ -137,9 +122,9 @@ fn samples(dabs: &[Dab], size: f32, smoothing: f32) -> Vec<Sample> {
         } else {
             0.5
         };
-        // Real pressure is already smooth. Speed from single events is not.
+
         weight += (target - weight) * if by_pressure { 0.8 } else { 0.35 };
-        // The last point is kept exactly, so that the line ends where the pen ended.
+
         let next = if is_end { d.p } else { lerp(at, d.p, follow) };
         if distance(next, at) >= step * 0.25 {
             at = next;
@@ -148,15 +133,11 @@ fn samples(dabs: &[Dab], size: f32, smoothing: f32) -> Vec<Sample> {
         last = *d;
     }
     if !by_pressure && out.len() > 1 {
-        // The first point has no speed of its own.
         out[0].weight = out[1].weight;
     }
     out
 }
 
-/// Replaces corners with curves. `share` gives, for the cosine of the turn at a point, how much
-/// of the neighbouring segments is curved: 0 keeps the corner and 1 curves them up to their
-/// middle. The curve stays inside the corner, so it cannot overshoot.
 fn round_corners(line: &[Sample], spacing: f32, share: impl Fn(f32) -> f32) -> Vec<Sample> {
     let mix = |a: Sample, b: Sample, t: f32| Sample { p: lerp(a.p, b.p, t), weight: a.weight + (b.weight - a.weight) * t };
     let mut out = Vec::with_capacity(line.len());
@@ -182,8 +163,6 @@ fn round_corners(line: &[Sample], spacing: f32, share: impl Fn(f32) -> f32) -> V
     out
 }
 
-/// Adds points so that no segment is longer than `spacing`. Tapers need several points to
-/// look curved.
 fn subdivide(line: &[Sample], spacing: f32) -> Vec<Sample> {
     let mut out = Vec::with_capacity(line.len());
     out.extend(line.first().copied());
@@ -194,7 +173,7 @@ fn subdivide(line: &[Sample], spacing: f32) -> Vec<Sample> {
             out.push(Sample { p: lerp(w[0].p, w[1].p, t), weight: w[0].weight + (w[1].weight - w[0].weight) * t });
         }
     }
-    // Two equal points have no direction between them.
+
     out.dedup_by(|b, a| distance(a.p, b.p) <= spacing * 1e-3);
     out
 }
@@ -209,7 +188,6 @@ fn turn(v: Pt, angle: f32) -> Pt {
     [v[0] * c - v[1] * s, v[0] * s + v[1] * c]
 }
 
-/// Points on the arc from `c + from` turned by `angle`, without the two ends.
 fn arc(out: &mut Vec<Pt>, c: Pt, from: Pt, angle: f32) {
     let steps = (angle.abs() / 0.3).ceil() as usize;
     for i in 1..steps {
@@ -236,9 +214,7 @@ fn outline(samples: &[Sample], radii: &[f32]) -> Vec<Pt> {
             right.push(sub(s.p, n));
             continue;
         }
-        // The bend is tighter than the line is wide. The outer side becomes an arc. The inner
-        // side goes through the middle of the line, so that no part of the outline runs
-        // backwards; with the non-zero rule a backward part could leave a hole.
+
         left.push(add(s.p, n0));
         right.push(sub(s.p, n0));
         if angle > 0.0 {
@@ -264,30 +240,25 @@ fn outline(samples: &[Sample], radii: &[f32]) -> Vec<Pt> {
     out
 }
 
-/// The basic kinds of stroke.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum StrokeKind {
-    /// 點
     Dot,
-    /// 橫
+
     Horizontal,
-    /// 豎
+
     Vertical,
-    /// 撇
+
     LeftFalling,
-    /// 捺
+
     RightFalling,
-    /// 提
+
     Rising,
-    /// Any stroke that ends in 鉤.
+
     Hook,
-    /// A stroke with a corner and no hook, such as 橫折 or 橫撇.
+
     Turn,
 }
 
-/// The kind of a stroke from its centre line in glyph coordinates.
-///
-/// Only the line is known, not its thickness, so a short 豎 or a short 捺 counts as a dot.
 pub fn classify(median: &[Pt]) -> StrokeKind {
     let (line, turns) = corners(median);
     let total = length(&line);
@@ -298,7 +269,7 @@ pub fn classify(median: &[Pt]) -> StrokeKind {
         return StrokeKind::Hook;
     }
     let steps = directions(&line);
-    // A brush often starts with a short press in another direction, which is not a corner.
+
     let mut from = 0;
     let mut press = 0.0;
     for step in &steps[..steps.len() - 1] {
@@ -328,7 +299,6 @@ pub fn classify(median: &[Pt]) -> StrokeKind {
     }
 }
 
-/// Pressure along a stroke, as pairs of position (0 to 1) and pressure (0 to 1).
 fn profile(kind: StrokeKind, corner: f32, lifts: bool) -> Vec<(f32, f32)> {
     let end = if lifts { 0.05 } else { 0.7 };
     match kind {
@@ -354,7 +324,6 @@ fn at(keys: &[(f32, f32)], s: f32) -> f32 {
     keys.last().map_or(0.5, |k| k.1)
 }
 
-/// Where the last sharp corner is, as a share of the length, and the direction after it.
 fn last_corner(median: &[Pt]) -> Option<(f32, Pt)> {
     let (line, turns) = corners(median);
     let i = turns.iter().rposition(|t| *t >= 50.0)? + 1;
@@ -362,9 +331,6 @@ fn last_corner(median: &[Pt]) -> Option<(f32, Pt)> {
     Some((share, sub(line[line.len() - 1], line[i])))
 }
 
-/// A model stroke as pen positions with the pressure of a brush: it presses, gets lighter, and
-/// presses or lifts at the end as the kind of stroke asks. Times start at 0 and the pen moves
-/// more slowly where it presses harder. The positions are in the coordinates of `median`.
 pub fn model_dabs(median: &[Pt], kind: StrokeKind) -> Vec<Dab> {
     let total = length(median);
     if median.is_empty() || !total.is_finite() {
@@ -375,8 +341,7 @@ pub fn model_dabs(median: &[Pt], kind: StrokeKind) -> Vec<Dab> {
     let share = corner.map_or(0.8, |c| c.0.clamp(0.05, 0.95));
     let lifts = corner.is_some_and(|(_, after)| after[0] < 0.0);
     let keys = profile(kind, share, lifts);
-    // Centre lines have few points. Gentle bends are made into curves, and sharp corners keep
-    // most of their shape.
+
     let sparse: Vec<Sample> = median.iter().map(|p| Sample { p: *p, weight: 0.0 }).collect();
     let curved: Vec<Pt> = round_corners(&sparse, 4.0, |cos| if cos > 0.5 { 0.95 } else { 0.15 }).iter().map(|s| s.p).collect();
     let total = length(&curved);
@@ -387,7 +352,6 @@ pub fn model_dabs(median: &[Pt], kind: StrokeKind) -> Vec<Dab> {
         .map(|(i, p)| {
             let pressure = at(&keys, i as f32 / (n - 1) as f32);
             if i > 0 {
-                // Units per millisecond.
                 let speed = 1.6 - pressure;
                 t += f64::from(total / (n - 1) as f32 / speed);
             }
@@ -405,7 +369,6 @@ mod tests {
         (0..=20).map(|i| Dab { p: [i as f32 * 10.0, 100.0], t: i as f64 * step_ms, pressure: pressure(i), pen }).collect()
     }
 
-    /// Height of the outline at an x position, measured in small steps.
     fn width_at(shape: &[Pt], x: f32) -> f32 {
         (0..4000).filter(|i| in_polygon([x, *i as f32 * 0.05], shape)).count() as f32 * 0.05
     }
@@ -427,11 +390,11 @@ mod tests {
         let rising = |i: usize| i as f32 / 20.0;
         let pen = ribbon(&line(10.0, true, rising), &style());
         assert!(width_at(&pen, 170.0) > width_at(&pen, 30.0) * 1.8);
-        // A mouse reports pressure too, but it is not used.
+
         let mouse = ribbon(&line(10.0, false, rising), &style());
         let same = ribbon(&line(10.0, false, |_| 0.5), &style());
         assert_eq!(mouse, same);
-        // A pen with constant pressure falls back to speed.
+
         assert_eq!(ribbon(&line(10.0, true, |_| 0.5), &style()), same);
     }
 
@@ -444,7 +407,7 @@ mod tests {
             assert!((width_at(&shape, x) - 20.0).abs() < 0.2);
             assert!((width_at(&still, x) - 20.0).abs() < 0.2);
         }
-        // Round ends reach half a width past the line.
+
         let b = bbox(&shape).expect("points");
         assert!((b.min[0] + 10.0).abs() < 0.3 && (b.max[0] - 210.0).abs() < 0.3);
     }
@@ -476,7 +439,6 @@ mod tests {
 
     #[test]
     fn a_sharp_corner_has_no_gap() {
-        // 橫折: right, then down.
         let d: Vec<Dab> = [[0.0, 0.0], [50.0, 0.0], [100.0, 0.0], [100.0, 50.0], [100.0, 100.0]]
             .iter()
             .map(|p| Dab { p: *p, t: 0.0, pressure: 0.5, pen: false })

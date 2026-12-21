@@ -1,6 +1,3 @@
-//! Dragging with mouse, finger or pen. The same tiles and zones also work with taps and
-//! with the keyboard; that part is in the engine.
-
 use super::{Rt, js};
 use crate::app::Applet;
 use crate::engine::Root;
@@ -14,20 +11,18 @@ pub struct Drag {
     pointer: i32,
     payload: String,
     el: w::HtmlElement,
-    /// Where the pointer went down, and where it took hold inside the tile.
+
     from: (f64, f64),
     grip: (f64, f64),
-    /// The copy that follows the pointer, once the pointer has moved far enough.
+
     ghost: Option<w::HtmlElement>,
     over: Option<(w::Element, usize)>,
     caret: Option<w::HtmlElement>,
 }
 
-/// How far the pointer moves before a press becomes a drag.
 const START: f64 = 7.0;
 
 impl<A: Applet> Rt<A> {
-    /// True when the pointer went down on a tile.
     pub(super) fn drag_start(&self, e: &w::PointerEvent) -> bool {
         let Some(t) = e.target().and_then(|t| t.dyn_into::<w::Element>().ok()) else { return false };
         let Ok(Some(el)) = t.closest("[data-drag]") else { return false };
@@ -76,7 +71,6 @@ impl<A: Applet> Rt<A> {
             lifted = Some(d.payload.clone());
         }
         if let Some(g) = &d.ghost {
-            // The layer is fixed to the applet, not to the window.
             let o = self.layer.get_bounding_client_rect();
             let (x, y) = (p.0 - d.grip.0 - o.left(), p.1 - d.grip.1 - o.top());
             let _ = g.style().set_property("transform", &format!("translate3d({x:.1}px,{y:.1}px,0) scale(1.04) rotate(-1.2deg)"));
@@ -99,7 +93,7 @@ impl<A: Applet> Rt<A> {
             }
             d.over = over;
         }
-        // Scroll when the tile is held near the edge of the window.
+
         let win = js::win();
         let h = win.inner_height().ok().and_then(|h| h.as_f64()).unwrap_or(0.0);
         if h > 0.0 && (p.1 < 44.0 || p.1 > h - 44.0) {
@@ -127,7 +121,7 @@ impl<A: Applet> Rt<A> {
             c.remove();
         }
         let Some(g) = d.ghost else { return };
-        // The browser also reports a click at the end of a drag.
+
         self.swallow_click.set(true);
         let me = self.clone();
         js::later(0.0, move || me.swallow_click.set(false));
@@ -141,7 +135,7 @@ impl<A: Applet> Rt<A> {
                 return;
             }
         }
-        // Not on a zone: the tile goes back to its place.
+
         let (r, o) = (d.el.get_bounding_client_rect(), self.layer.get_bounding_client_rect());
         let now = g.style().get_property_value("transform").unwrap_or_default();
         js::animate(
@@ -167,10 +161,9 @@ fn tiles(zone: &w::Element, without: &str) -> Vec<w::DomRect> {
         .collect()
 }
 
-/// How many tiles of the zone lie before the point, in reading order.
 fn index_at(zone: &w::Element, payload: &str, p: (f64, f64)) -> usize {
     let list = tiles(zone, payload);
-    // In a column every tile starts at the same left edge, so the height decides.
+
     let column = list.len() > 1 && list.windows(2).all(|w| w[1].top() >= w[0].bottom() - 2.0);
     list.iter()
         .filter(|r| {
@@ -183,7 +176,6 @@ fn index_at(zone: &w::Element, payload: &str, p: (f64, f64)) -> usize {
         .count()
 }
 
-/// A bar that shows where the tile will go.
 fn caret(zone: &w::Element, layer: &w::Element, payload: &str, n: usize) -> Option<w::HtmlElement> {
     if !zone.has_attribute("data-ordered") {
         return None;

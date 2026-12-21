@@ -1,6 +1,3 @@
-//! Times as milliseconds since 1970, and as ISO text.
-
-/// `2026-12-17T08:30:00.000Z`
 pub fn iso(ms: f64) -> String {
     let ms = ms.max(0.0) as i64;
     let (days, rest) = (ms.div_euclid(86_400_000), ms.rem_euclid(86_400_000));
@@ -9,7 +6,6 @@ pub fn iso(ms: f64) -> String {
     format!("{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}.{:03}Z", s / 3600, s / 60 % 60, s % 60, rest % 1000)
 }
 
-/// Reads what [`iso`] writes. `None` for anything else.
 pub fn from_iso(s: &str) -> Option<f64> {
     let n = |a: usize, b: usize| s.get(a..b)?.parse::<i64>().ok();
     let b = s.as_bytes();
@@ -21,8 +17,6 @@ pub fn from_iso(s: &str) -> Option<f64> {
     Some((((days * 24 + n(11, 13)?) * 60 + n(14, 16)?) * 60 + n(17, 19)?) as f64 * 1000.0 + ms as f64)
 }
 
-/// Whole days since 1970 at the given offset from UTC in minutes. Two times on the same
-/// local day give the same number.
 pub fn day(ms: f64, offset_min: f64) -> i64 {
     let x = (ms + offset_min * 60_000.0) / 86_400_000.0;
     if !x.is_finite() {
@@ -37,14 +31,12 @@ pub fn day(ms: f64, offset_min: f64) -> i64 {
     (x.floor() as i64).min(i64::MAX - 719_468)
 }
 
-/// The local day in words: `17 Dec`.
 pub fn day_label(ms: f64, offset_min: f64) -> String {
     const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     let (_, m, d) = civil(day(ms, offset_min));
     format!("{d} {}", MONTHS[(m - 1) as usize])
 }
 
-/// Days to year, month, day. Howard Hinnant's public-domain `civil_from_days`.
 fn civil(z: i64) -> (i64, i64, i64) {
     let z = z + 719_468;
     let era = z.div_euclid(146_097);
