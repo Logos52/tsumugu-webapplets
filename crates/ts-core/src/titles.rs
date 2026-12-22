@@ -85,7 +85,7 @@ const TITLES: [(&str, &str); 114] = [
     ("stroke-order-rules", "Stroke-order rule cards"),
     ("next-stroke-prediction", "Next-stroke prediction"),
     ("stroke-error-replay", "Stroke-order error replay"),
-    ("taiwan-stroke-order-note", "Taiwan stroke-order note"),
+    ("traditional-stroke-order-note", "Traditional stroke-order note"),
     ("stroke-type-drill", "Stroke-type drill"),
     ("guided-tracing", "Guided tracing"),
     ("fading-trace", "Fading trace"),
