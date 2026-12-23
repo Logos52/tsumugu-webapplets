@@ -326,12 +326,11 @@ impl App {
 const CSS: &str = "
 .scene.top { padding-top: 24px; }
 .meaning { max-width: 32ch; font-size: 22px; line-height: 1.3; text-wrap: balance; }
-.board { --word: 27px; --high: 52px; --side: 13px; display: grid; grid-auto-rows: 1fr; gap: 14px; width: 100%; }
+.board { --word: 27px; --high: 52px; --side: 13px; --gap: 18px 10px; --room: 16px 40px 20px 12px; gap: 14px; }
 .board:has(> .told) { grid-auto-rows: auto; }
 .board .tile { min-width: var(--high); min-height: var(--high); padding-inline: var(--side); font-size: var(--word); }
-.board .rail {
-  position: relative; gap: 18px 10px; min-height: calc(var(--high) + 39px); padding: 16px 40px 20px 12px; border-radius: 8px;
-}
+.board > .rail { position: relative; min-height: calc(var(--high) + 39px); border-radius: 8px; }
+.board > .bank { padding-inline: 26px; }
 .board .closing {
   position: absolute; right: 7px; bottom: 20px; display: grid; place-items: center; width: 27px; height: var(--high); font-size: 27px;
 }
