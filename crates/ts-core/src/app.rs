@@ -4,13 +4,14 @@ use crate::rng::Rng;
 use crate::store::{Prefs, Store, WordNote};
 use crate::types::*;
 use serde::de::DeserializeOwned;
+use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
-use std::cell::Cell;
-use std::collections::BTreeMap;
+use std::cell::{Cell, RefCell};
+use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 use ts_lang::lexicon::Lexicon;
 use ts_lang::syllable::{self, Syl};
-use ts_packs::{LexEntry, Tok};
+use ts_packs::{CueItem, LexEntry, Line, Sentence, Tok, TonePairWord};
 
 pub use ts_audio::sfx::Sfx;
 
@@ -123,10 +124,32 @@ pub struct Env {
     pub lex: Lexicon,
     packs: BTreeMap<String, Rc<str>>,
     by_word: BTreeMap<String, usize>,
+    reach: Rc<Reach>,
+}
+
+#[derive(Debug, Default)]
+pub struct Reach {
+    offline: Cell<bool>,
+    loaded: RefCell<BTreeSet<String>>,
+}
+
+impl Reach {
+    pub fn online(&self) -> bool {
+        !self.offline.get()
+    }
+    pub fn set_online(&self, yes: bool) {
+        self.offline.set(!yes);
+    }
+    pub fn has(&self, url: &str) -> bool {
+        url.starts_with("data:") || self.loaded.borrow().contains(url)
+    }
+    pub fn add(&self, url: &str) {
+        self.loaded.borrow_mut().insert(url.to_string());
+    }
 }
 
 impl Env {
-    pub fn new(meta: Meta, config: Config, packs: BTreeMap<String, Rc<str>>) -> Result<Env, Fault> {
+    pub fn new(meta: Meta, config: Config, packs: BTreeMap<String, Rc<str>>, reach: Rc<Reach>) -> Result<Env, Fault> {
         let parse = |name: &str| -> Result<Option<Vec<LexEntry>>, Fault> {
             match packs.get(name) {
                 Some(t) => serde_json::from_str(t).map(Some).map_err(|e| Fault::pack(name, e)),
@@ -162,7 +185,7 @@ impl Env {
             }
         }
         let by_word = words.iter().enumerate().map(|(i, w)| (w.w.clone(), i)).collect();
-        Ok(Env { meta, config, words, left_out, lex: Lexicon::new(entries), packs, by_word })
+        Ok(Env { meta, config, words, left_out, lex: Lexicon::new(entries), packs, by_word, reach })
     }
 
     pub fn pack<T: DeserializeOwned>(&self, name: &str) -> Result<T, Fault> {
@@ -194,7 +217,15 @@ impl Env {
     }
 
     pub fn clip_word(&self, w: &Word) -> Option<Clip> {
-        w.audio.first().map(|a| Clip { text: w.w.clone(), url: a.url.clone() })
+        self.say(Voice::default(), w)
+    }
+
+    pub fn say(&self, voice: Voice, what: &impl Spoken) -> Option<Clip> {
+        let fits = |a: &&AudioRef| !voice.for_tones || !TONES_NOT_CHECKED_BY_EAR.contains(&a.speaker.as_str());
+        let all: Vec<&AudioRef> = what.audio().iter().filter(fits).collect();
+        let (before, from) = all.split_at(voice.turn % all.len().max(1));
+        let a = from.iter().chain(before).find(|a| self.reach.online() || self.reach.has(&a.url))?;
+        Some(Clip { text: what.text(), url: a.url.clone() })
     }
 
     pub fn toks(&self, text: &str) -> Vec<Tok> {
@@ -232,6 +263,52 @@ fn fill(it: &VocabItem, known: &BTreeMap<String, LexEntry>) -> Option<Word> {
 pub struct Clip {
     pub text: String,
     pub url: String,
+}
+
+pub trait Spoken {
+    fn text(&self) -> String;
+    fn audio(&self) -> &[AudioRef];
+}
+
+macro_rules! spoken {
+    ($($of:ty, $me:ident => $text:expr;)*) => {
+        $(impl Spoken for $of {
+            fn text(&self) -> String {
+                let $me = self;
+                $text
+            }
+            fn audio(&self) -> &[AudioRef] {
+                &self.audio
+            }
+        })*
+    };
+}
+spoken! {
+    Word, me => me.w.clone();
+    LexEntry, me => me.w.clone();
+    TonePairWord, me => me.w.clone();
+    Sentence, me => ts_packs::text(&me.t);
+    Line, me => ts_packs::text(&me.t);
+    CueItem, me => ts_packs::text(&me.t);
+}
+
+const TONES_NOT_CHECKED_BY_EAR: [&str; 2] = ["阿迪", "金多恩"];
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Voice {
+    turn: usize,
+    for_tones: bool,
+}
+
+impl Voice {
+    pub const COUNT: usize = 6;
+
+    pub fn turn(n: usize) -> Voice {
+        Voice { turn: n, for_tones: false }
+    }
+    pub fn for_tones(n: usize) -> Voice {
+        Voice { turn: n, for_tones: true }
+    }
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -362,6 +439,7 @@ pub enum Effect<M> {
         on: OnFn<Sound, M>,
     },
     Hush,
+    Preload(Vec<Clip>),
 
     OpenMic {
         on: OnFn<Mic, M>,
@@ -430,6 +508,7 @@ impl<M: 'static> Effect<M> {
             Effect::Play { what, on: g } => Effect::Play { what, on: on(g, f) },
             Effect::PlayBack { what, on: g } => Effect::PlayBack { what, on: on(g, f) },
             Effect::Hush => Effect::Hush,
+            Effect::Preload(c) => Effect::Preload(c),
             Effect::OpenMic { on: g } => Effect::OpenMic { on: on(g, f) },
             Effect::Record { max_ms, on: g } => Effect::Record { max_ms, on: on(g, f) },
             Effect::StopRecord => Effect::StopRecord,
@@ -616,6 +695,9 @@ impl<M: 'static> Cx<M> {
 
     pub fn hush(&mut self) {
         self.out.push(Effect::Hush);
+    }
+    pub fn preload(&mut self, clips: impl IntoIterator<Item = Clip>) {
+        self.out.push(Effect::Preload(clips.into_iter().collect()));
     }
     pub fn open_mic(&mut self, on: impl Fn(Mic) -> Option<M> + 'static) {
         self.out.push(Effect::OpenMic { on: Rc::new(on) });

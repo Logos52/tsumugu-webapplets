@@ -148,6 +148,8 @@ struct Rt<A: Applet> {
     config: RefCell<JsValue>,
     timers: RefCell<HashMap<u32, i32>>,
     focus: RefCell<Option<String>>,
+    origin: RefCell<Option<w::Element>>,
+    pressed: Cell<bool>,
     after: RefCell<AfterPaint<A>>,
     drag: RefCell<Option<drag::Drag>>,
 
@@ -247,6 +249,8 @@ impl<A: Applet> Rt<A> {
             config: RefCell::new(early.clone()),
             timers: RefCell::default(),
             focus: RefCell::default(),
+            origin: RefCell::default(),
+            pressed: Cell::default(),
             after: RefCell::default(),
             drag: RefCell::default(),
             dropped: RefCell::default(),
@@ -291,7 +295,7 @@ impl<A: Applet> Rt<A> {
         {
             let mut e = self.engine.borrow_mut();
             e.offset_min = -js_sys::Date::new_0().get_timezone_offset();
-            e.online = js::win().navigator().on_line();
+            e.reach.set_online(js::win().navigator().on_line());
             e.still = media("(prefers-reduced-motion: reduce)");
             e.width = self.mount.client_width() as f32;
         }
@@ -392,7 +396,6 @@ impl<A: Applet> Rt<A> {
     }
 
     fn effect(self: &Rc<Self>, e: Effect<Root<A::Msg>>) {
-        let online = self.engine.borrow().online;
         match e {
             Effect::Result(r) => emit(&self.host, "applet:result", &serde_json::to_value(r).unwrap_or(Value::Null)),
             Effect::Complete(v) => {
@@ -433,6 +436,16 @@ impl<A: Applet> Rt<A> {
             }
             Effect::PlayBack { what, on } => self.speaker.play_back(what, self.sender(on)),
             Effect::Hush => self.speaker.hush(),
+            Effect::Preload(clips) => {
+                let reach = self.engine.borrow().reach.clone();
+                let packs = folder("packs/");
+                for c in clips.into_iter().filter(|_| reach.online()) {
+                    let reach = reach.clone();
+                    if let Ok(u) = w::Url::new_with_base(&c.url, &packs) {
+                        self.speaker.preload(u.href(), move || reach.add(&c.url));
+                    }
+                }
+            }
             Effect::OpenMic { on } => self.recorder.prepare(self.sender(on)),
             Effect::Record { max_ms, on } => self.recorder.record(max_ms, self.sender(on)),
             Effect::StopRecord => self.recorder.stop(),
@@ -501,6 +514,7 @@ impl<A: Applet> Rt<A> {
 
     fn close(&self) {
         self.listeners.borrow_mut().clear();
+        self.speaker.forget();
         if let Some((o, _)) = self.observer.borrow_mut().take() {
             o.disconnect();
         }
@@ -589,8 +603,19 @@ impl<A: Applet> Rt<A> {
             let _ = e.unchecked_ref::<w::HtmlElement>().focus();
         };
 
+        let in_layer = |e: &w::Element| e.closest("[data-layer]").is_ok_and(|l| l.is_some());
         let wanted = self.focus.borrow_mut().take();
-        if let Some(e) = wanted.and_then(|id| self.root.get_element_by_id(&id)) {
+        let to = match wanted.as_deref() {
+            Some("") => self.origin.borrow_mut().take().filter(|e| e.is_connected()),
+            Some(id) => self.root.get_element_by_id(id),
+            None => None,
+        };
+        if let Some(e) = to {
+            if in_layer(&e)
+                && let Some(from) = before.filter(|b| !in_layer(b))
+            {
+                *self.origin.borrow_mut() = Some(from);
+            }
             focus(&e);
             return;
         }
@@ -660,7 +685,7 @@ impl<A: Applet> Rt<A> {
         });
         for k in ["online", "offline"] {
             on(&win, k, |me, _| {
-                me.engine.borrow_mut().online = js::win().navigator().on_line();
+                me.engine.borrow().reach.set_online(js::win().navigator().on_line());
                 me.schedule();
             });
         }
@@ -778,7 +803,20 @@ impl<A: Applet> Rt<A> {
         (self.mount.client_width() as f32, self.mount.client_height() as f32)
     }
 
+    fn first_press(self: &Rc<Self>) {
+        if self.pressed.replace(true) || !self.engine.borrow().shell.prefs.sound {
+            return;
+        }
+        let me = self.clone();
+        js::after_the_next_frame(move || {
+            if !me.dead.get() {
+                js::measured("tsumugu:open-sound", || me.speaker.open());
+            }
+        });
+    }
+
     fn on_click(self: &Rc<Self>, e: &w::Event) {
+        self.first_press();
         if self.swallow_click.replace(false) {
             e.prevent_default();
             return;
@@ -813,6 +851,7 @@ impl<A: Applet> Rt<A> {
         if e.is_composing() || e.key_code() == 229 {
             return;
         }
+        self.first_press();
         let target = at.or_else(|| e.target().and_then(|t| t.dyn_into::<w::Element>().ok()));
         let Some(target) = target else { return };
         let ev = Event {

@@ -5,7 +5,7 @@ use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::rc::Rc;
 use wasm_bindgen::prelude::*;
-use wasm_bindgen_futures::{JsFuture, spawn_local};
+use wasm_bindgen_futures::{JsFuture, future_to_promise, spawn_local};
 use web_sys as w;
 
 const RATE: f32 = 24_000.0;
@@ -18,6 +18,7 @@ pub struct Speaker {
     turn: Cell<u32>,
     source: RefCell<Option<w::AudioBufferSourceNode>>,
     element: RefCell<Option<w::HtmlAudioElement>>,
+    files: RefCell<HashMap<String, Promise>>,
 }
 
 type Tell = Rc<dyn Fn(Sound)>;
@@ -39,25 +40,36 @@ impl Speaker {
         Some(ctx)
     }
 
+    pub fn open(&self) {
+        let _ = self.ctx();
+    }
+
     fn buffer(ctx: &w::AudioContext, samples: &[f32], rate: f32) -> Option<w::AudioBuffer> {
         let b = ctx.create_buffer(1, samples.len().max(1) as u32, rate).ok()?;
         b.copy_to_channel_with_f32_array(&Float32Array::from(samples), 0).ok()?;
         Some(b)
     }
 
-    pub fn sfx(&self, s: Sfx) {
-        let Some(ctx) = self.ctx() else { return };
+    pub fn sfx(self: &Rc<Self>, s: Sfx) {
         let key = format!("{s:?}");
         let have = self.sfx.borrow().get(&key).cloned();
-        let Some(b) = have.or_else(|| {
-            let b = Self::buffer(&ctx, &ts_audio::sfx::render(s, RATE), RATE)?;
-            self.sfx.borrow_mut().insert(key, b.clone());
-            Some(b)
-        }) else {
-            return;
-        };
+        if let Some(b) = have {
+            return self.sound(&b);
+        }
+        let me = self.clone();
+        js::after_the_next_frame(move || {
+            let made = me.ctx().and_then(|ctx| Self::buffer(&ctx, &ts_audio::sfx::render(s, RATE), RATE));
+            if let Some(b) = made {
+                me.sound(&b);
+                me.sfx.borrow_mut().insert(key, b);
+            }
+        });
+    }
+
+    fn sound(&self, b: &w::AudioBuffer) {
+        let Some(ctx) = self.ctx() else { return };
         if let Ok(src) = ctx.create_buffer_source() {
-            src.set_buffer(Some(&b));
+            src.set_buffer(Some(b));
             let _ = src.connect_with_audio_node(&ctx.destination());
             let _ = src.start();
         }
@@ -74,6 +86,35 @@ impl Speaker {
         }
     }
 
+    pub fn preload(&self, url: String, ready: impl FnOnce() + 'static) {
+        if !can_fetch(&url) || self.files.borrow().contains_key(&url) {
+            return;
+        }
+        let from = url.clone();
+        let file = future_to_promise(async move {
+            let blob = blob_address(&from).await;
+            if blob.is_some() {
+                ready();
+            }
+            Ok(blob.map_or(JsValue::UNDEFINED, JsValue::from))
+        });
+        self.files.borrow_mut().insert(url, file);
+    }
+
+    pub fn forget(&self) {
+        self.files.borrow_mut().drain().for_each(|(_, f)| revoke(f));
+    }
+
+    async fn address(&self, url: &str) -> String {
+        let file = self.files.borrow().get(url).cloned();
+        let Some(f) = file else { return url.to_string() };
+        let ready = JsFuture::from(f).await.ok().and_then(|v| v.as_string());
+        if ready.is_none() {
+            self.files.borrow_mut().remove(url);
+        }
+        ready.unwrap_or_else(|| url.to_string())
+    }
+
     pub fn play(self: &Rc<Self>, what: Play, tell: Tell) {
         self.hush();
         let me = self.clone();
@@ -83,6 +124,7 @@ impl Speaker {
                 if i > 0 && what.gap > 0.0 {
                     let _ = JsFuture::from(js::sleep(f64::from(what.gap))).await;
                 }
+                let address = me.address(&clip.url).await;
                 if me.turn.get() != turn {
                     return;
                 }
@@ -92,7 +134,7 @@ impl Speaker {
                     }
                     tell(Sound::At(i));
                 };
-                let done = me.recording(&clip.url, what.rate, &begin).await;
+                let done = me.recording(&address, what.rate, &begin).await;
                 if me.turn.get() != turn {
                     return;
                 }
@@ -109,10 +151,11 @@ impl Speaker {
         let el = w::HtmlAudioElement::new_with_src(url).map_err(|_| ())?;
         el.set_playback_rate(f64::from(rate));
         *self.element.borrow_mut() = Some(el.clone());
-        let done = once(&el, &["ended", "pause"], &["error"]);
+        let done = once(&el, &["ended", "pause", "error"]);
         JsFuture::from(el.play().map_err(|_| ())?).await.map_err(|_| ())?;
         begin();
-        JsFuture::from(done).await.map(|_| ()).map_err(|_| ())
+        let end = JsFuture::from(done).await.map_err(|_| ())?;
+        if js::get(&end, "type") == "error" { Err(()) } else { Ok(()) }
     }
 
     async fn samples(&self, samples: &[f32], rate: f32, begin: &dyn Fn()) -> Result<(), String> {
@@ -130,7 +173,7 @@ impl Speaker {
         let src = ctx.create_buffer_source().map_err(|_| no())?;
         src.set_buffer(Some(&b));
         src.connect_with_audio_node(&ctx.destination()).map_err(|_| no())?;
-        let done = once(&src, &["ended"], &[]);
+        let done = once(&src, &["ended"]);
         *self.source.borrow_mut() = Some(src.clone());
         src.start().map_err(|_| no())?;
         begin();
@@ -156,14 +199,34 @@ impl Speaker {
     }
 }
 
-fn once(target: &w::EventTarget, good: &[&str], bad: &[&str]) -> Promise {
-    Promise::new(&mut |yes, no| {
+fn once(target: &w::EventTarget, kinds: &[&str]) -> Promise {
+    Promise::new(&mut |done, _| {
         let opts = js::object(&[("once", true.into())]);
-        for k in good {
-            js::call(target, "addEventListener", &[(*k).into(), yes.clone().into(), opts.clone()]);
-        }
-        for k in bad {
-            js::call(target, "addEventListener", &[(*k).into(), no.clone().into(), opts.clone()]);
+        for k in kinds {
+            js::call(target, "addEventListener", &[(*k).into(), done.clone().into(), opts.clone()]);
         }
     })
+}
+
+fn can_fetch(url: &str) -> bool {
+    let origin = |u: &str| w::Url::new(u).map(|u| u.origin()).unwrap_or_default();
+    let of = origin(url);
+    of.starts_with("http") && (of == origin(&js::module_url()) || js::win().location().origin().is_ok_and(|o| o == of))
+}
+
+async fn blob_address(url: &str) -> Option<String> {
+    let r: w::Response = JsFuture::from(js::win().fetch_with_str(url)).await.ok()?.dyn_into().ok()?;
+    if !r.ok() {
+        return None;
+    }
+    let blob: w::Blob = JsFuture::from(r.blob().ok()?).await.ok()?.dyn_into().ok()?;
+    w::Url::create_object_url_with_blob(&blob).ok()
+}
+
+fn revoke(file: Promise) {
+    spawn_local(async move {
+        if let Some(u) = JsFuture::from(file).await.ok().and_then(|v| v.as_string()) {
+            let _ = w::Url::revoke_object_url(&u);
+        }
+    });
 }

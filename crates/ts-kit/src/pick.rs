@@ -1,3 +1,4 @@
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 use ts_core::prelude::*;
 
@@ -55,60 +56,49 @@ pub fn shares_tone_or_initial(a: &[Syl], b: &[Syl]) -> bool {
     a.iter().zip(b).any(|(x, y)| x.tone == y.tone || (!x.initial().is_empty() && x.initial() == y.initial()))
 }
 
-fn pool(env: &Env) -> Vec<Word> {
-    let mut all = env.words.clone();
-    if all.len() < 12 {
-        let more: Vec<Word> = env
-            .lex
-            .iter()
-            .filter(|e| env.word(&e.w).is_none())
-            .filter_map(|e| {
-                let syl = ts_lang::syllable::parse_zhuyin(&e.zy)?;
-                let (zy, py, pos) = (e.zy.clone(), e.py.clone(), e.pos.clone().unwrap_or_default());
-                Some(Word { id: e.w.clone(), w: e.w.clone(), syl, zy, py, en: e.en.clone(), pos, level: 1, ..Word::default() })
-            })
-            .collect();
-        all.extend(more);
-    }
-    all
+const ENOUGH: usize = 12;
+
+fn with_the_dictionary(env: &Env) -> Cow<'_, [Word]> {
+    let more = env.lex.iter().filter(|e| env.word(&e.w).is_none()).filter_map(|e| {
+        let syl = ts_lang::syllable::parse_zhuyin(&e.zy)?;
+        let (zy, py, pos) = (e.zy.clone(), e.py.clone(), e.pos.clone().unwrap_or_default());
+        Some(Word { id: e.w.clone(), w: e.w.clone(), syl, zy, py, en: e.en.clone(), pos, level: 1, ..Word::default() })
+    });
+    env.words.iter().cloned().chain(more).collect()
+}
+
+fn best(env: &Env, w: &Word, n: usize, mut rank: impl FnMut(&Word) -> (bool, f32)) -> Vec<Word> {
+    let mut from = |pool: &[Word]| {
+        let mut all: Vec<((bool, f32), &Word)> = pool.iter().map(|o| (rank(o), o)).collect();
+        all.sort_by(|(a, _), (b, _)| b.0.cmp(&a.0).then(b.1.total_cmp(&a.1)));
+        distinct(w, all.into_iter().map(|(_, o)| o), n)
+    };
+    let own = if env.words.len() < ENOUGH { vec![] } else { from(&env.words) };
+    if own.len() == n { own } else { from(&with_the_dictionary(env)) }
 }
 
 pub fn confusable(rng: &mut Rng, env: &Env, w: &Word, n: usize) -> Vec<Word> {
-    let pool = pool(env);
-    let mut all: Vec<(bool, f32, &Word)> = pool
-        .iter()
-        .filter(|o| o.w != w.w && o.syl != w.syl && !same_meaning(&o.en, &w.en))
-        .map(|o| {
-            let close = o.syl.len() == w.syl.len() && shares_tone_or_initial(&w.syl, &o.syl);
-            (close, sounds_alike(&w.syl, &o.syl) + rng.f64() as f32 * 0.12, o)
-        })
-        .collect();
-    all.sort_by(|a, b| b.0.cmp(&a.0).then(b.1.total_cmp(&a.1)));
-    distinct(all.into_iter().map(|(_, _, o)| o), n)
+    best(env, w, n, |o| {
+        let close = o.syl.len() == w.syl.len() && shares_tone_or_initial(&w.syl, &o.syl);
+        (close, sounds_alike(&w.syl, &o.syl) + rng.f64() as f32 * 0.12)
+    })
 }
 
 pub fn others(rng: &mut Rng, env: &Env, w: &Word, n: usize) -> Vec<Word> {
-    let pool = pool(env);
-    let mut all: Vec<(f32, &Word)> = pool
-        .iter()
-        .filter(|o| o.w != w.w && !same_meaning(&o.en, &w.en))
-        .map(|o| {
-            let topic = o.tags.iter().filter(|t| !t.starts_with("level-") && w.has_tag(t)).count().min(2) as f32;
-            let kind = f32::from(u8::from(o.pos == w.pos));
-            (kind + topic * 0.5 + rng.f64() as f32 * 1.2, o)
-        })
-        .collect();
-    all.sort_by(|a, b| b.0.total_cmp(&a.0));
-    distinct(all.into_iter().map(|(_, o)| o), n)
+    best(env, w, n, |o| {
+        let topic = o.tags.iter().filter(|t| !t.starts_with("level-") && w.has_tag(t)).count().min(2) as f32;
+        let kind = f32::from(u8::from(o.pos == w.pos));
+        (true, kind + topic * 0.5 + rng.f64() as f32 * 1.2)
+    })
 }
 
-fn distinct<'a>(from: impl Iterator<Item = &'a Word>, n: usize) -> Vec<Word> {
+fn distinct<'a>(right: &Word, from: impl Iterator<Item = &'a Word>, n: usize) -> Vec<Word> {
     let mut out: Vec<Word> = Vec::new();
     for o in from {
         if out.len() == n {
             break;
         }
-        if out.iter().all(|x| x.w != o.w && x.syl != o.syl && !same_meaning(&x.en, &o.en)) {
+        if out.iter().chain([right]).all(|x| x.w != o.w && x.syl != o.syl && !same_meaning(&x.en, &o.en)) {
             out.push(o.clone());
         }
     }

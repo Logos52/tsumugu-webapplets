@@ -48,12 +48,12 @@ impl Speaker {
         self.plays.saturating_sub(1)
     }
 
-    pub fn button<M>(&self, name: &str, m: M) -> Node<M> {
-        self.round(name, m).hotkey(" ").id("speaker")
+    pub fn button<M>(&self, name: &str, if_recorded: Option<M>) -> Node<M> {
+        if_recorded.map_or_else(empty, |m| self.round(name, m).hotkey(" ").id("speaker"))
     }
 
-    pub fn small<M>(&self, name: &str, m: M) -> Node<M> {
-        self.round(name, m).class("small")
+    pub fn small<M>(&self, name: &str, if_recorded: Option<M>) -> Node<M> {
+        if_recorded.map_or_else(empty, |m| self.round(name, m).class("small"))
     }
     fn round<M>(&self, name: &str, m: M) -> Node<M> {
         button().class("speaker").class_if(self.on, "on").aria(name.to_string()).kid(icon("sound")).on_click(m)

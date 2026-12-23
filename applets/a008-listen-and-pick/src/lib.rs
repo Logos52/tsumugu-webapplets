@@ -12,9 +12,32 @@ pub enum Show {
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Item {
+    pub id: String,
     pub options: Vec<Choice>,
     pub answer: usize,
     pub chosen: Option<usize>,
+    pub voice: Voice,
+}
+
+impl Item {
+    fn new(rng: &mut Rng, env: &Env, w: &Word, voice: Voice) -> Item {
+        let choice = |w: Word| Choice { w: w.w, zy: w.zy, en: w.en };
+        let wrong = pick::confusable(rng, env, w, 3).into_iter().map(choice).collect();
+        let (options, answer) = pick::mix(rng, choice(w.clone()), wrong);
+        Item { id: w.id.clone(), options, answer, chosen: None, voice }
+    }
+    fn again(&self, rng: &mut Rng) -> Item {
+        let mut wrong = self.options.clone();
+        let right = wrong.remove(self.answer);
+        let (options, answer) = pick::mix(rng, right, wrong);
+        Item { options, answer, chosen: None, ..self.clone() }
+    }
+    fn clip(&self, env: &Env, option: usize) -> Option<Clip> {
+        env.say(self.voice, env.word(&self.options.get(option)?.w)?)
+    }
+    fn clips(&self, env: &Env) -> Vec<Clip> {
+        (0..self.options.len()).filter_map(|i| self.clip(env, i)).collect()
+    }
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -30,22 +53,19 @@ impl Choice {
     }
 }
 
-fn recorded(w: &Word) -> bool {
-    !w.audio.is_empty()
-}
-
 #[derive(Serialize, Deserialize)]
 struct Saved {
     show: Show,
     run: Run,
-    item: Item,
+    items: Vec<Item>,
     replays: u32,
 }
 
 pub struct App {
     pub show: Show,
     pub run: Run,
-    pub item: Item,
+    pub items: Vec<Item>,
+    pub next: Vec<Item>,
     pub speaker: Speaker,
 
     comparing: bool,
@@ -61,31 +81,39 @@ pub enum Msg {
     Pick(usize),
     Compare,
     Next,
+    OnlyMissed,
 }
 
 impl App {
-    fn clip(&self, env: &Env, option: usize) -> Option<Clip> {
-        env.clip_word(env.word(&self.item.options.get(option)?.w)?)
+    pub fn item(&self) -> &Item {
+        &self.items[self.run.at()]
     }
     fn say(&mut self, cx: &mut Cx<Msg>, rate: f32) {
-        let Some(clip) = self.clip(&cx.env, self.item.answer) else { return };
+        let Some(clip) = self.item().clip(&cx.env, self.item().answer) else { return };
         self.comparing = false;
         self.speaker.play(cx, Play::one(clip).rate(rate), Msg::Sound);
     }
 
-    fn ask(&mut self, cx: &mut Cx<Msg>) {
+    fn prepare(&mut self, cx: &mut Cx<Msg>) {
         let env = cx.env.clone();
-        let Some(w) = env.words.iter().find(|w| w.id == self.run.id()) else { return };
-        let wrong = pick::confusable(&mut cx.rng, &env, w, 3);
-        let (options, answer) = pick::mix(&mut cx.rng, w.clone(), wrong);
-        let options = options.into_iter().map(|w| Choice { w: w.w, zy: w.zy, en: w.en }).collect();
-        self.item = Item { options, answer, chosen: None };
+        let first = cx.rng.below(Voice::COUNT);
+        let words = pick::words(cx, ROUND, |w| env.clip_word(w).is_some());
+        self.next = words.iter().enumerate().map(|(i, w)| Item::new(&mut cx.rng, &env, w, Voice::turn(first + i))).collect();
+        cx.preload(self.next.iter().flat_map(|i| i.clips(&env)));
+    }
+    fn begin(&mut self, items: Vec<Item>, cx: &mut Cx<Msg>) {
+        self.run = Run::start(items.iter().map(|i| i.id.clone()).collect(), cx.now);
+        self.items = items;
+        self.ask(cx);
+    }
+    fn ask(&mut self, cx: &mut Cx<Msg>) {
         self.speaker.reset();
         self.say(cx, 1.0);
     }
 
     fn error(&self, i: usize) -> ErrorType {
-        let (a, b) = (self.item.options[self.item.answer].syl(), self.item.options[i].syl());
+        let of = self.item();
+        let (a, b) = (of.options[of.answer].syl(), of.options[i].syl());
         let same = a.len() == b.len() && a.iter().zip(&b).all(|(x, y)| x.base == y.base);
         if same { ErrorType::Tone } else { ErrorType::Syllable }
     }
@@ -107,14 +135,22 @@ impl Applet for App {
         let mut app = App {
             show: cx.env.option("show", Show::default()),
             run: Run::default(),
-            item: Item::default(),
+            items: vec![],
+            next: vec![],
             speaker: Speaker::default(),
             comparing: false,
         };
-        if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok()) {
-            (app.show, app.run, app.item) = (s.show, s.run, s.item);
+        if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok())
+            && s.items.len() == s.run.ids.len()
+        {
+            (app.show, app.run, app.items) = (s.show, s.run, s.items);
             app.speaker.plays = s.replays;
             app.run.resume(cx.now);
+        }
+        let env = cx.env.clone();
+        match app.run.stage {
+            Stage::Idle | Stage::Done => app.prepare(cx),
+            Stage::Ask | Stage::Told => cx.preload(app.items[app.run.at()..].iter().flat_map(|i| i.clips(&env))),
         }
         Ok(app)
     }
@@ -123,12 +159,19 @@ impl Applet for App {
         match msg {
             Msg::Show(s) => self.show = s,
             Msg::Start => {
-                let words = pick::words(cx, ROUND, recorded);
-                if words.is_empty() {
-                    return;
+                if self.next.is_empty() {
+                    self.prepare(cx);
                 }
-                self.run = Run::start(words.into_iter().map(|w| w.id).collect(), cx.now);
-                self.ask(cx);
+                let items = std::mem::take(&mut self.next);
+                if !items.is_empty() {
+                    self.begin(items, cx);
+                }
+            }
+            Msg::OnlyMissed => {
+                let missed: Vec<String> = self.run.missed().into_iter().map(String::from).collect();
+                let mut items: Vec<Item> = self.items.iter().filter(|i| missed.contains(&i.id)).map(|i| i.again(&mut cx.rng)).collect();
+                cx.rng.shuffle(&mut items);
+                self.begin(items, cx);
             }
             Msg::Play => self.say(cx, 1.0),
             Msg::Slow => self.say(cx, 0.65),
@@ -139,11 +182,13 @@ impl Applet for App {
                 if self.run.stage != Stage::Ask {
                     return;
                 }
-                self.item.chosen = Some(i);
-                let right = i == self.item.answer;
+                let at = self.run.at();
+                self.items[at].chosen = Some(i);
+                let of = self.items[at].clone();
+                let right = i == of.answer;
                 let ms = self.run.judge(cx, if right { Mark::Right } else { Mark::Wrong }, &format!("opt-{i}"));
-                let (word, other) = (&self.item.options[self.item.answer].w, &self.item.options[i].w);
-                let mut r = Scored::new(self.run.id()).right(right).ms(ms).word(word).skill(Skill::Listen);
+                let (word, other) = (&of.options[of.answer].w, &of.options[i].w);
+                let mut r = Scored::new(of.id.as_str()).right(right).ms(ms).word(word).skill(Skill::Listen);
                 r = r.with("replays", self.speaker.replays()).with("show", json!(self.show));
                 if !right {
                     r = r.error(self.error(i)).with("chosen", other.as_str());
@@ -153,14 +198,17 @@ impl Applet for App {
                 self.speaker.on = false;
             }
             Msg::Compare => {
-                let both = [Some(self.item.answer), self.item.chosen].map(|i| self.clip(&cx.env, i?));
+                let of = self.item();
+                let both = [Some(of.answer), of.chosen].map(|i| of.clip(&cx.env, i?));
                 if let [Some(a), Some(b)] = both {
                     self.speaker.play(cx, Play::many(vec![a, b]), Msg::Sound);
                     self.comparing = true;
                 }
             }
             Msg::Next => {
-                if !self.run.next(cx, json!({ "show": self.show })) {
+                if self.run.next(cx, json!({ "show": self.show })) {
+                    self.prepare(cx);
+                } else {
                     self.ask(cx);
                 }
             }
@@ -170,24 +218,23 @@ impl Applet for App {
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
             Stage::Idle => {
-                let first =
-                    start("You hear a word. Find it among four words that sound alike.", Msg::Start).mark(vx, "聽", "ㄊㄧㄥ", "listen");
-                if !vx.env.words.iter().any(recorded) {
-                    return first.closed("No word of this list has a recording yet, so there is nothing to listen to.").view();
-                }
-                first
-                    .kid(choice(
-                        "The options show",
-                        vec![
-                            ("Characters".into(), self.show == Show::Characters, Msg::Show(Show::Characters)),
-                            ("Meanings".into(), self.show == Show::Meanings, Msg::Show(Show::Meanings)),
-                        ],
-                    ))
+                let there_are = vx.env.words.iter().any(|w| vx.env.clip_word(w).is_some());
+                let shows = vec![
+                    ("Characters".into(), self.show == Show::Characters, Msg::Show(Show::Characters)),
+                    ("Meanings".into(), self.show == Show::Meanings, Msg::Show(Show::Meanings)),
+                ];
+                start("You hear a word. Find it among four words that sound alike.", Msg::Start)
+                    .mark(vx, "聽", "ㄊㄧㄥ", "listen")
+                    .kid(when(there_are, || choice("The options show", shows)))
+                    .needs_recordings(vx, there_are)
                     .view()
             }
             Stage::Done => {
                 let rows = self.run.missed().into_iter().filter_map(|id| vx.env.words.iter().find(|w| w.id == id));
-                end(&self.run, Msg::Start).review("Listen to these again", rows.map(|w| screen::word_row(vx, &w.w, &w.en)).collect()).view()
+                end(&self.run, Msg::Start)
+                    .review("Listen to these again", rows.map(|w| screen::word_row(vx, &w.w, &w.en)).collect())
+                    .only_missed(Msg::OnlyMissed)
+                    .view()
             }
             stage => self.question(vx, stage == Stage::Told),
         }
@@ -204,15 +251,15 @@ impl Applet for App {
     }
 
     fn save(&self) -> Value {
-        json!(Saved { show: self.show, run: self.run.clone(), item: self.item.clone(), replays: self.speaker.plays })
+        json!(Saved { show: self.show, run: self.run.clone(), items: self.items.clone(), replays: self.speaker.plays })
     }
 }
 
 impl App {
     fn question(&self, vx: &Vx, told: bool) -> Node<Msg> {
-        let of = &self.item.options;
-        let mut list = options("Which word did you hear?", Msg::Pick).chosen(self.item.chosen);
-        for c in of {
+        let of = self.item();
+        let mut list = options("Which word did you hear?", Msg::Pick).chosen(of.chosen);
+        for c in &of.options {
             list = match (self.show, told) {
                 (Show::Characters, false) => list.word(&c.w, &[], Ruby::None),
                 (Show::Meanings, false) => list.words(c.en.clone()),
@@ -224,12 +271,12 @@ impl App {
             };
         }
         if told {
-            list = list.reveal(&[self.item.answer]);
+            list = list.reveal(&[of.answer]);
         }
         let body = div()
             .class("scene")
             .kid(h2("Which word did you hear?").class("ask"))
-            .kid(self.speaker.button("Play the word", Msg::Play))
+            .kid(self.speaker.button("Play the word", of.clip(vx.env, of.answer).map(|_| Msg::Play)))
             .kid(self.speaker.problem())
             .kid(list.view());
         screen::scene(self.run.strip(), body, if told { self.verdict(vx) } else { self.help() })
@@ -240,9 +287,10 @@ impl App {
     }
 
     fn verdict(&self, vx: &Vx) -> Node<Msg> {
-        let a = &self.item.options[self.item.answer];
-        let chosen = self.item.chosen.unwrap_or(self.item.answer);
-        let right = chosen == self.item.answer;
+        let of = self.item();
+        let a = &of.options[of.answer];
+        let chosen = of.chosen.unwrap_or(of.answer);
+        let right = chosen == of.answer;
         let head = if right { "Right" } else { "Not this one" };
         let mut v = verdict(right, head).kid(screen::word_row(vx, &a.w, &a.en));
         if !right {
@@ -251,7 +299,7 @@ impl App {
                 _ => "Listen for the part that sounds different.",
             };
             v = v.text(what);
-            if self.clip(vx.env, chosen).is_some() {
+            if of.clip(vx.env, chosen).is_some() {
                 v = v.button(btn("Hear both words").class("btn").id("both").hotkey("b").on_click(Msg::Compare));
             }
         }

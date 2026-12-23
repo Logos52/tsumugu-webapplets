@@ -48,6 +48,14 @@ impl<M> Start<M> {
         self.closed = Some(why.into());
         self
     }
+
+    pub fn needs_recordings(self, vx: &Vx, there_are: bool) -> Self {
+        match (there_are, vx.online) {
+            (true, _) => self,
+            (false, true) => self.closed("Nothing in this list has a recording yet, so there is nothing to listen to."),
+            (false, false) => self.closed("There is no connection, and no recording has been loaded yet."),
+        }
+    }
     pub fn view(self) -> Node<M> {
         div().class("start").kid(self.scene).kid(p(self.lead).class("lead")).kids(self.more).kid(match self.closed {
             Some(why) => p(why).class("closed"),
@@ -63,6 +71,8 @@ pub struct End<M> {
     more: Vec<Node<M>>,
     again: M,
     label: Str,
+    missed: usize,
+    only_missed: Option<M>,
 }
 
 pub fn end<M>(run: &Run, again: M) -> End<M> {
@@ -73,7 +83,16 @@ pub fn end<M>(run: &Run, again: M) -> End<M> {
         facts.push(("best streak".into(), run.best.to_string().into()));
     }
     facts.push(("time".into(), clock(run.spent).into()));
-    End { share: run.share(), score: format!("{right} of {n} right").into(), facts, more: vec![], again, label: "Practise again".into() }
+    End {
+        share: run.share(),
+        score: format!("{right} of {n} right").into(),
+        facts,
+        more: vec![],
+        again,
+        label: "Practise again".into(),
+        missed: run.missed().len(),
+        only_missed: None,
+    }
 }
 
 impl<M> End<M> {
@@ -105,8 +124,16 @@ impl<M> End<M> {
         self.label = s.into();
         self
     }
+    pub fn only_missed(mut self, m: M) -> Self {
+        self.only_missed = Some(m);
+        self
+    }
     pub fn view(self) -> Node<M> {
         let (mark, means) = feel::grade(self.share);
+        let missed = match self.missed {
+            1 => "Practise the one you missed".to_string(),
+            n => format!("Practise the {n} you missed"),
+        };
         div()
             .class("end")
             .kid(span().class("stamp").zh().role("img").aria(format!("{mark}, {means}")).kid(span().hidden_from_readers().text(mark)))
@@ -114,6 +141,10 @@ impl<M> End<M> {
             .kid(el("dl").class("facts").kids(self.facts.into_iter().map(|(k, v)| div().kid(el("dt").text(k)).kid(el("dd").text(v)))))
             .kids(self.more)
             .kid(btn(self.label).class("go").id("again").hotkey("Enter").focus_here().on_click(self.again))
+            .kid(match self.only_missed.filter(|_| self.missed > 0) {
+                Some(m) => btn(missed).class("btn").id("missed").hotkey("m").on_click(m),
+                None => empty(),
+            })
     }
 }
 

@@ -10,12 +10,16 @@ const HELP_AFTER: u32 = 2;
 struct Saved {
     run: Run,
     items: Vec<Target>,
+    voice: usize,
     written: Written,
 }
 
 pub struct App {
     pub run: Run,
     pub items: Vec<Target>,
+    pub next: Vec<Target>,
+    voice: usize,
+    next_voice: usize,
 
     pub quiz: Option<Quiz>,
 
@@ -34,15 +38,44 @@ pub enum Msg {
     Play,
     Sound(Sound),
     Next,
+    OnlyMissed,
+}
+
+fn spoken(env: &Env, voice: usize, of: &[Target], at: usize) -> Option<Clip> {
+    env.say(Voice::turn(voice + at), env.word(&of.get(at)?.word)?)
 }
 
 impl App {
     pub fn item(&self) -> &Target {
         &self.items[self.run.at()]
     }
+    fn clip(&self, env: &Env) -> Option<Clip> {
+        spoken(env, self.voice, &self.items, self.run.at())
+    }
+    fn prepare(&mut self, cx: &mut Cx<Msg>) {
+        let env = cx.env.clone();
+        let past = pick::record(&cx.store, env.meta.slug);
+        let mut all = self.glyphs.practice(&env);
+        cx.rng.shuffle(&mut all);
+        all.sort_by_key(|t| (past.get(&t.c).copied().unwrap_or(0), env.word(&t.word).map_or(9, |w| w.level)));
+        all.truncate(ROUND);
+        cx.rng.shuffle(&mut all);
+        self.next = all;
+        self.next_voice = cx.rng.below(Voice::COUNT);
+        self.load(cx, &self.next, self.next_voice);
+    }
+    fn load(&self, cx: &mut Cx<Msg>, of: &[Target], voice: usize) {
+        let env = cx.env.clone();
+        self.glyphs.gather(of.iter().map(|t| t.c.as_str()), cx, Msg::Strokes);
+        cx.preload((0..of.len()).filter_map(|i| spoken(&env, voice, of, i)));
+    }
+    fn begin(&mut self, items: Vec<Target>, voice: usize, cx: &mut Cx<Msg>) {
+        self.run = Run::start(items.iter().map(Target::id).collect(), cx.now);
+        (self.items, self.voice) = (items, voice);
+        self.ask(cx);
+    }
     fn say(&mut self, cx: &mut Cx<Msg>) {
-        let clip = cx.env.word(&self.item().word).and_then(|w| cx.env.clip_word(w));
-        if let Some(clip) = clip {
+        if let Some(clip) = self.clip(&cx.env) {
             self.speaker.play(cx, Play::one(clip), Msg::Sound);
         }
     }
@@ -85,6 +118,9 @@ impl Applet for App {
         let mut app = App {
             run: Run::default(),
             items: vec![],
+            next: vec![],
+            voice: 0,
+            next_voice: 0,
             quiz: None,
             said: None,
             speaker: Speaker::default(),
@@ -98,12 +134,16 @@ impl Applet for App {
             && s.items.len() == s.run.ids.len()
             && s.items.iter().all(|t| cx.env.word(&t.word).is_some())
         {
-            (app.run, app.items) = (s.run, s.items);
+            (app.run, app.items, app.voice) = (s.run, s.items, s.voice);
             app.run.resume(cx.now);
             if matches!(app.run.stage, Stage::Ask | Stage::Told) {
                 let c = app.item().c.clone();
                 app.quiz = app.glyphs.want(&c, cx, Msg::Strokes).map(|g| app.quiz(g).resume(s.written));
+                app.load(cx, &app.items, app.voice);
             }
+        }
+        if matches!(app.run.stage, Stage::Idle | Stage::Done) {
+            app.prepare(cx);
         }
         Ok(app)
     }
@@ -111,18 +151,15 @@ impl Applet for App {
     fn update(&mut self, msg: Msg, cx: &mut Cx<Msg>) {
         match msg {
             Msg::Start => {
-                let env = cx.env.clone();
-
-                let past = pick::record(&cx.store, env.meta.slug);
-                let mut all = self.glyphs.practice(&env);
-                cx.rng.shuffle(&mut all);
-                all.sort_by_key(|t| (past.get(&t.c).copied().unwrap_or(0), env.word(&t.word).map_or(9, |w| w.level)));
-                all.truncate(ROUND);
-                cx.rng.shuffle(&mut all);
-                self.run = Run::start(all.iter().map(Target::id).collect(), cx.now);
-                self.glyphs.gather(all.iter().map(|t| t.c.as_str()), cx, Msg::Strokes);
-                self.items = all;
-                self.ask(cx);
+                let items = std::mem::take(&mut self.next);
+                self.begin(items, self.next_voice, cx);
+            }
+            Msg::OnlyMissed => {
+                let missed: Vec<String> = self.run.missed().into_iter().map(String::from).collect();
+                let mut items: Vec<Target> = self.items.iter().filter(|t| missed.contains(&t.id())).cloned().collect();
+                cx.rng.shuffle(&mut items);
+                self.load(cx, &items, self.voice);
+                self.begin(items, self.voice, cx);
             }
             Msg::Strokes(f) => {
                 let here = f.c == self.items.get(self.run.at()).map_or("", |t| t.c.as_str());
@@ -150,6 +187,7 @@ impl Applet for App {
             Msg::Next => {
                 if self.run.next(cx, json!({})) {
                     self.quiz = None;
+                    self.prepare(cx);
                 } else {
                     self.ask(cx);
                 }
@@ -165,7 +203,7 @@ impl Applet for App {
             Stage::Done => {
                 let again = self.run.missed().into_iter().filter_map(|id| self.items.iter().find(|t| t.id() == id));
                 let row = |t: &Target| screen::word_row(vx, &t.word, vx.env.word(&t.word).map_or("", |w| &w.en));
-                end(&self.run, Msg::Start).review("Write these again", again.map(row).collect()).view()
+                end(&self.run, Msg::Start).review("Write these again", again.map(row).collect()).only_missed(Msg::OnlyMissed).view()
             }
             stage => self.write(vx, stage == Stage::Told),
         }
@@ -184,7 +222,7 @@ impl Applet for App {
 
     fn save(&self) -> Value {
         let written = self.quiz.as_ref().map(Quiz::written).unwrap_or_default();
-        json!(Saved { run: self.run.clone(), items: self.items.clone(), written })
+        json!(Saved { run: self.run.clone(), items: self.items.clone(), voice: self.voice, written })
     }
 
     fn animating(&self) -> bool {
@@ -206,7 +244,10 @@ impl App {
             .class("prompt")
             .kid(zh::cells_gap(&w.w, &w.syl, vx.ruby.always(), gap).class("small"))
             .kid(span().class("en").text(w.en.clone()))
-            .kid(when(!w.audio.is_empty(), || self.speaker.small("Play the word", Msg::Play).hotkey("p")));
+            .kid(match self.clip(vx.env) {
+                Some(_) => self.speaker.small("Play the word", Some(Msg::Play)).hotkey("p"),
+                None => empty(),
+            });
         let pad = match &self.quiz {
             Some(q) => q.view(vx, !told, format!("Write the missing character of {}", w.en), &Under::default(), Msg::Pad),
             None => p("Loading the strokes.").class("muted"),

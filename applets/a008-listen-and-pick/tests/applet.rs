@@ -1,5 +1,5 @@
 use a008_listen_and_pick::*;
-use ts_kit::host::{TestHost, recorded, shared_checks_with, unrecorded};
+use ts_kit::host::{TestHost, list_of, recorded, shared_checks_with, unrecorded};
 use ts_kit::prelude::*;
 
 type Host = TestHost<App>;
@@ -13,7 +13,7 @@ fn play(h: &mut Host) {
             h.click("Play slowly");
             h.settle(5000.0);
         }
-        let a = h.app().item.answer;
+        let a = h.app().item().answer;
         if n % 3 == 2 {
             h.click_id(&format!("opt-{}", (a + 1) % 4));
             h.key("b");
@@ -52,7 +52,7 @@ fn four_options_with_one_right() {
     let mut h = Host::with(recorded(24));
     h.click("Start");
     for _ in 0..h.app().run.ids.len() {
-        let i = h.app().item.clone();
+        let i = h.app().item().clone();
         assert_eq!(i.options.len(), 4);
         let word = h.app().run.id().to_string();
         let w = h.env().words.iter().find(|w| w.id == word).cloned().unwrap();
@@ -110,7 +110,14 @@ fn a_short_list_still_gives_four_options() {
         { "id": "a", "hanzi": "買", "zhuyin": "ㄇㄞˇ", "gloss": "to buy", "audio": [{ "speaker": "x", "url": "x.mp3" }] }
     ]}}));
     h.click("Start");
-    assert_eq!(h.app().item.options.len(), 4);
+    assert_eq!(h.app().item().options.len(), 4);
+}
+
+#[test]
+fn a_note_on_every_word_still_gives_four_options() {
+    let mut h = Host::with(list_of(40, |w| w["gloss"] = json!(format!("noun, {}", w["gloss"].as_str().unwrap_or_default()))));
+    h.click("Start");
+    assert!(h.app().items.iter().all(|i| i.options.len() == 4));
 }
 
 #[test]
@@ -118,7 +125,7 @@ fn meanings_instead_of_characters() {
     let mut h = Host::with(recorded(24));
     h.click("Meanings");
     h.click("Start");
-    let i = h.app().item.clone();
+    let i = h.app().item().clone();
     assert!(h.controls().contains(&i.options[2].en));
     assert!(!h.text().contains(&i.options[2].w));
     h.click_id("opt-2");
@@ -131,9 +138,9 @@ fn a_reload_keeps_the_question() {
     h.click("Start");
     h.click_id("opt-1");
     h.key("Enter");
-    let before = h.app().item.clone();
+    let before = h.app().item().clone();
     h.reload();
-    assert_eq!(h.app().item, before);
+    assert_eq!(h.app().item(), &before);
     assert_eq!(h.state(), "choosing");
     h.click("Play the word");
     assert_eq!(h.state(), "playing");
@@ -143,7 +150,7 @@ fn a_reload_keeps_the_question() {
 fn without_recordings_it_says_so_and_does_not_start() {
     let mut h = Host::with(unrecorded());
     assert_eq!(h.state(), "idle");
-    assert!(h.text().contains("No word of this list has a recording yet"));
+    assert!(h.text().contains("Nothing in this list has a recording yet"));
     assert!(!h.controls().iter().any(|c| c == "Start"), "{:?}", h.controls());
     h.key("Enter");
     assert_eq!(h.state(), "idle");
@@ -163,8 +170,8 @@ fn only_words_with_a_recording_are_asked() {
     for _ in 0..h.app().run.ids.len() {
         let w = env.words.iter().find(|w| w.id == h.app().run.id()).unwrap();
         assert!(!w.audio.is_empty(), "{}", w.w);
-        let wrong = (h.app().item.answer + 1) % 4;
-        let both = env.word(&h.app().item.options[wrong].w).is_some_and(|w| !w.audio.is_empty());
+        let wrong = (h.app().item().answer + 1) % 4;
+        let both = env.word(&h.app().item().options[wrong].w).is_some_and(|w| !w.audio.is_empty());
         h.click_id(&format!("opt-{wrong}"));
         assert_eq!(h.controls().iter().any(|c| c == "Hear both words"), both);
         h.key("Enter");

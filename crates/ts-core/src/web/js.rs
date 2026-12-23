@@ -84,6 +84,20 @@ pub fn sleep(ms: f64) -> Promise {
     })
 }
 
+pub fn after_the_next_frame(f: impl FnOnce() + 'static) {
+    let c = Closure::once_into_js(move || {
+        later(0.0, f);
+    });
+    let _ = win().request_animation_frame(c.unchecked_ref());
+}
+
+pub fn measured(name: &str, f: impl FnOnce()) {
+    let Some(p) = win().performance() else { return f() };
+    let start = p.now();
+    f();
+    call(&p, "measure", &[name.into(), object(&[("start", start.into()), ("end", p.now().into())])]);
+}
+
 pub fn later(ms: f64, f: impl FnOnce() + 'static) -> i32 {
     let c = Closure::once_into_js(f);
     win().set_timeout_with_callback_and_timeout_and_arguments_0(c.unchecked_ref(), ms.max(0.0) as i32).unwrap_or(0)

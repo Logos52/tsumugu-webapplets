@@ -169,8 +169,9 @@ impl Shell {
                 }
             }
             ShellMsg::Card(t) => {
-                self.back = (!t.id.is_empty()).then(|| t.id.clone());
+                self.back = Some(t.id.clone());
                 did.card = Some(CardEvent::Opened(t.w.clone()));
+                did.effects.push(Effect::Preload(env.and_then(|e| e.clip(&[tok_of(&t)])).into_iter().collect()));
                 self.open = Open::Card(t);
                 did.effects.push(focus("ts-card"));
             }
@@ -449,7 +450,7 @@ pub(crate) fn error_view(f: &Fault) -> Node<ShellMsg> {
         h2(title),
         p(f.message.clone()).class("why"),
         p(help),
-        btn("Try again").class("go").focus_here().on_click(ShellMsg::Retry),
+        when(f.code != ErrorCode::BadConfig, || btn("Try again").class("go").focus_here().on_click(ShellMsg::Retry)),
     ])
 }
 

@@ -49,8 +49,9 @@ pub struct Engine<A: Applet> {
     saved: String,
     pub offset_min: f64,
     pub still: bool,
-    pub online: bool,
+    pub reach: Rc<Reach>,
     pub width: f32,
+    wrong: Option<Fault>,
 }
 
 type R<A> = Root<<A as Applet>::Msg>;
@@ -70,8 +71,9 @@ impl<A: Applet> Engine<A> {
             saved: String::new(),
             offset_min: 0.0,
             still: false,
-            online: true,
+            reach: Rc::default(),
             width: 720.0,
+            wrong: None,
         }
     }
 
@@ -96,9 +98,11 @@ impl<A: Applet> Engine<A> {
         match Config::parse(json) {
             Err(f) => {
                 self.store.get_or_insert_with(|| Store::new(self.kv.clone(), "guest", A::META.slug));
+                self.wrong = Some(f.clone());
                 (vec![], self.fail(f))
             }
             Ok(c) => {
+                self.wrong = None;
                 self.config = c;
                 (self.load(), vec![])
             }
@@ -106,6 +110,10 @@ impl<A: Applet> Engine<A> {
     }
 
     pub fn load(&mut self) -> Vec<PackWanted> {
+        if let Some(f) = &self.wrong {
+            self.phase = Phase::Fail(f.clone());
+            return vec![];
+        }
         self.phase = Phase::Loading;
         self.env = None;
         if let Some(s) = self.config.seed {
@@ -127,7 +135,7 @@ impl<A: Applet> Engine<A> {
     }
 
     pub fn start(&mut self, packs: Result<BTreeMap<String, Rc<str>>, Fault>, now: f64) -> Outs<A> {
-        let built = packs.and_then(|p| Env::new(A::META, self.config.clone(), p));
+        let built = packs.and_then(|p| Env::new(A::META, self.config.clone(), p, self.reach.clone()));
         let env = match built {
             Ok(e) => Rc::new(e),
             Err(f) => return self.fail(f),
@@ -157,7 +165,7 @@ impl<A: Applet> Engine<A> {
         let store = self.store.clone().expect("the store is made before loading");
         let mut cx = Cx::new(env, store, now, self.rng.clone(), self.ids.clone());
         cx.offset_min = self.offset_min;
-        cx.online = self.online;
+        cx.online = self.reach.online();
         cx.still = self.still;
         cx.ruby = self.shell.ruby();
         cx
@@ -262,7 +270,7 @@ impl<A: Applet> Engine<A> {
                     prefs: self.shell.prefs,
                     picked: self.shell.picked.as_deref(),
                     still: self.still,
-                    online: self.online,
+                    online: self.reach.online(),
                     width: self.width,
                     notes: store.words(),
                 };
