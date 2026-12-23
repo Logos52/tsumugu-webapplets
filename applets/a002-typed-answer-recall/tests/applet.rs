@@ -1,7 +1,7 @@
 use a002_typed_answer_recall::answer::*;
 use a002_typed_answer_recall::*;
 use std::collections::BTreeSet;
-use ts_kit::host::{TestHost, all, list_of, recorded, shared_checks, text_of, unrecorded};
+use ts_kit::host::{TestHost, all, recorded, shared_checks, text_of, unrecorded};
 use ts_kit::lang::compare::{Edit, compare, diff_words, gloss_match};
 use ts_kit::lang::syllable::{join_pinyin, parse_pinyin};
 use ts_kit::prelude::*;
@@ -70,10 +70,8 @@ fn play(h: &mut Host) {
     h.click("The meaning");
     h.click("The sound");
     h.click("Start");
-    let mut used_keys = false;
     for n in 0..h.app().run.ids.len() {
         let w = word(h);
-        let has_keys = w.syl.iter().all(|s| s.tone != 1 && !s.initial().is_empty());
         match n {
             1 => h.type_into(SOUND, &other_tone(&w)),
             2 => {
@@ -83,6 +81,13 @@ fn play(h: &mut Host) {
             }
             3 => h.type_into(SOUND, "ma3 lu4"),
             4 => {
+                h.click("Show zhuyin keys");
+                h.click("ㄅ");
+                h.click("Delete");
+                h.click("Hide zhuyin keys");
+                h.type_into(SOUND, &numbers(&w.syl));
+            }
+            5 => {
                 h.click("Show the answer");
                 h.wait(1500.0);
                 h.click("Play the word");
@@ -92,23 +97,11 @@ fn play(h: &mut Host) {
                 h.click("Next");
                 continue;
             }
-            _ if has_keys && !used_keys => {
-                used_keys = true;
-                h.click("Show zhuyin keys");
-                h.click("ㄅ");
-                h.click("Delete");
-                press_keys(h, &w);
-                h.click("Hide zhuyin keys");
-                h.click("Check");
-                h.key("Enter");
-                continue;
-            }
             _ => h.type_into(SOUND, &numbers(&w.syl)),
         }
         h.key("Enter");
         h.key("Enter");
     }
-    assert!(used_keys);
 }
 
 #[test]
@@ -183,8 +176,17 @@ fn a_wrong_tone_is_logged_as_a_tone_error_and_not_as_a_syllable_error() {
         assert_eq!((h.state(), h.last().correct, h.last().error_type), ("wrong", Some(false), Some(error)), "{typed}");
         assert!(h.shows(says), "{}", h.text());
     }
-    let two = asked(list(&[("馬路", "ㄇㄚˇ ㄌㄨˋ", "road")]), "ma3");
-    assert!(two.shows("Too few syllables") && two.last().error_type == Some(ErrorType::Syllable), "{}", two.text());
+    for (typed, error, says) in [
+        ("ma3 lu3", ErrorType::Tone, "Right syllables, wrong tone\n"),
+        ("ma4 lu3", ErrorType::Tone, "Right syllables, wrong tones\n"),
+        ("ma3", ErrorType::Syllable, "Too few syllables\n"),
+        ("ma4 nu4", ErrorType::Syllable, "Wrong syllable\n"),
+        ("na3 nu4", ErrorType::Syllable, "Wrong syllables\n"),
+    ] {
+        let h = asked(list(&[("馬路", "ㄇㄚˇ ㄌㄨˋ", "road")]), typed);
+        assert_eq!(h.last().error_type, Some(error), "{typed}");
+        assert!(h.text().contains(says), "{}", h.text());
+    }
     let mut tones = 0;
     for w in &pack() {
         for wrong in tone::others(w) {
@@ -435,7 +437,7 @@ fn nothing_on_the_screen_gives_the_answer_before_the_check() {
         assert!(h.controls().contains(&"Play the word".to_string()), "the sound is not the answer here");
         h.type_into(MEANING, "nothing");
         h.key("Enter");
-        assert!(h.shows(&w.en));
+        assert!(w.en.split_whitespace().all(|part| h.shows(part)), "{} is not in {}", w.en, h.text());
         h.key("Enter");
     }
 }
@@ -561,12 +563,13 @@ fn a_reload_keeps_the_typed_text_and_the_result() {
 
 #[test]
 fn a_word_without_a_meaning_is_never_asked() {
-    let bare = |n: usize| {
-        list_of(4, move |w| {
-            if w["id"].as_str().unwrap().len() % n == 0 {
-                w["gloss"] = json!(" ")
-            }
-        })
+    let bare = |keep: usize| {
+        let mut words = list(&[("馬", "ㄇㄚˇ", "horse"), ("桌子", "ㄓㄨㄛ ˙ㄗ", "table"), ("筆", "ㄅㄧˇ", "pen")]);
+        words["vocab"]["items"].as_array_mut().unwrap().iter_mut().skip(keep).for_each(|w| w["gloss"] = json!("; "));
+        words
     };
-    assert_eq!(Host::with(bare(1)).state(), "error");
+    let mut h = Host::with(bare(1));
+    h.click("Start");
+    assert_eq!(h.app().run.ids, ["馬"]);
+    assert_eq!(Host::with(bare(0)).state(), "error");
 }

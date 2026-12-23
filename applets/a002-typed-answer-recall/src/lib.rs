@@ -96,7 +96,7 @@ impl App {
     }
     fn tell(&mut self, cx: &mut Cx<Msg>, out: Option<Outcome>) {
         let env = cx.env.clone();
-        let Some(w) = self.word(&env) else { return };
+        let Some(w) = self.word(&env).filter(|_| self.run.stage == Stage::Ask) else { return };
         let (right, error) = match out {
             Some(Outcome::Wrong(e)) => (false, Some(e)),
             out => (out.is_some(), None),
@@ -289,15 +289,18 @@ impl App {
                 .aria(format!("{}, {}", w.w, w.en)),
             false => cells,
         };
+        let small = !told && sound && self.typed.keys;
+        let long = w.w.chars().count();
         let word = div()
             .class("word")
-            .style(format!("--n:{}", w.w.chars().count()))
+            .class_if(small && long < 3, "beside")
+            .class_if(!sound && self.clip(vx.env).is_some(), "heard")
             .kid(cells)
-            .kid(when(!sound, || self.play_button(vx)))
-            .kid(when(sound || told, || p(w.en.clone()).class("en")));
+            .kid(if sound { p(w.en.clone()).class("en") } else { self.play_button(vx) });
         let answer = if told { self.answer(vx, w) } else { self.typed.view(vx, look, Msg::Type) };
-        let body = div().class("scene").kid(word).kid(answer);
-        screen::scene(self.run.strip(), body, if told { self.verdict(w) } else { self.help() })
+        let body = div().class("scene").class_if(sound, "sound").style(format!("--n:{long}")).kid(word).kid(answer);
+        let dock = if told { self.verdict(w) } else { self.help() };
+        screen::scene(self.run.strip(), body, dock).class_if(small, "small")
     }
 
     fn play_button(&self, vx: &Vx) -> Node<Msg> {
@@ -354,25 +357,25 @@ impl App {
     }
 
     fn answer(&self, vx: &Vx, w: &Word) -> Node<Msg> {
-        let line = match self.ask {
-            Ask::Meaning if self.gave_up => empty(),
-            Ask::Meaning => {
-                let (want, got) = correction(&w.en, &self.typed.text);
-                let english = !got.iter().any(|t| t.chars().any(is_han));
-                diff::words(&want, &got).attr_if(english, "lang", "en")
+        let right = self.run.told() == Some(Mark::Right);
+        let told = div().class("told").id("told");
+        let gloss = p(w.en.clone()).class("en");
+        if self.ask == Ask::Meaning {
+            if right || self.gave_up {
+                return told.kid(gloss);
             }
-            Ask::Sound => {
-                let typed = read(&self.typed.text, &w.syl).filter(|_| !self.gave_up);
-                let (script, got) = typed.unwrap_or_else(|| {
-                    let beside = vx.ruby_for(&w.w).always();
-                    (if beside == Ruby::Pinyin { Script::Zhuyin } else { Script::Pinyin }, w.syl.clone())
-                });
-                let right = self.run.told() == Some(Mark::Right);
-                diff::syllables(&compare(if right { &got } else { &w.syl }, &got), script == Script::Zhuyin)
-            }
-        };
-        let play = when(self.ask == Ask::Sound, || self.play_button(vx));
-        div().class("told").id("told").kid(line).kid(play)
+            let (want, got) = correction(&w.en, &self.typed.text);
+            let english = !got.iter().any(|t| t.chars().any(is_han));
+            let line = diff::words(&want, &got).attr_if(english, "lang", "en");
+            return told.kid(line).kid(when(want.join(" ") != w.en, || gloss));
+        }
+        let typed = read(&self.typed.text, &w.syl).filter(|_| !self.gave_up);
+        let (script, got) = typed.unwrap_or_else(|| {
+            let beside = vx.ruby_for(&w.w).always();
+            (if beside == Ruby::Pinyin { Script::Zhuyin } else { Script::Pinyin }, w.syl.clone())
+        });
+        let line = diff::syllables(&compare(if right { &got } else { &w.syl }, &got), script == Script::Zhuyin);
+        told.kid(line).kid(self.play_button(vx))
     }
 
     fn verdict(&self, w: &Word) -> Node<Msg> {

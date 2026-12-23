@@ -58,14 +58,17 @@ fn also_said(w: &Word, got: &[Syl]) -> bool {
 }
 
 pub fn head(ask: Ask, w: &Word, text: &str) -> &'static str {
-    let typed = read(text, &w.syl).map_or(0, |(_, got)| got.len());
+    let got = read(text, &w.syl).map(|(_, got)| got).unwrap_or_default();
+    let differ = |by: fn(&Syl, &Syl) -> bool| got.iter().zip(&w.syl).filter(|(g, s)| by(g, s)).count();
     match judge(ask, w, text) {
         Outcome::Wrong(ErrorType::Meaning) => "Wrong meaning",
-        Outcome::Wrong(ErrorType::Tone) if typed == 1 => "Right syllable, wrong tone",
-        Outcome::Wrong(ErrorType::Tone) => "Right syllables, wrong tone",
-        Outcome::Wrong(_) => match typed.cmp(&w.syl.len()) {
+        Outcome::Wrong(ErrorType::Tone) if got.len() == 1 => "Right syllable, wrong tone",
+        Outcome::Wrong(ErrorType::Tone) if differ(|g, s| g.tone != s.tone) == 1 => "Right syllables, wrong tone",
+        Outcome::Wrong(ErrorType::Tone) => "Right syllables, wrong tones",
+        Outcome::Wrong(_) => match got.len().cmp(&w.syl.len()) {
             Ordering::Less => "Too few syllables",
-            Ordering::Equal => "Wrong syllable",
+            Ordering::Equal if differ(|g, s| g.base != s.base) == 1 => "Wrong syllable",
+            Ordering::Equal => "Wrong syllables",
             Ordering::Greater => "Too many syllables",
         },
         _ => "Right",
