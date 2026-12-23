@@ -61,15 +61,11 @@ fn is_one_of(words: &str, w: &str) -> bool {
 }
 
 pub fn has_one_usual_tone(w: &Word) -> bool {
-    let full = w.syl.iter().filter(|s| s.tone != NEUTRAL).count() as u32;
     let long_enough = match w.syl.len() {
-        1 => full == 1,
+        1 => w.syl[0].tone != NEUTRAL,
         n => n == 2,
     };
-    long_enough
-        && !w.w.ends_with(['一', '不'])
-        && !is_one_of(LAST_TONE_IS_SAID_IN_TWO_WAYS, &w.w)
-        && tone::others(w).len() + 1 == 4usize.pow(full)
+    long_enough && !w.w.ends_with(['一', '不']) && !is_one_of(LAST_TONE_IS_SAID_IN_TWO_WAYS, &w.w) && tone::has_one_reading(w)
 }
 
 pub fn shows_its_tone(w: &str, voice: &str) -> bool {

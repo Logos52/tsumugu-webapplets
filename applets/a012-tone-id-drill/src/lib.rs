@@ -37,6 +37,7 @@ pub enum Msg {
     Both,
     Row(usize),
     Next,
+    LeaveOut,
 }
 
 fn label(tone: u8) -> String {
@@ -77,7 +78,7 @@ impl App {
         cx.preload(of.iter().chain(pairs).map(Trial::clip));
     }
     fn say(&mut self, cx: &mut Cx<Msg>, i: usize, rate: f32) {
-        if let Some(t) = self.trials.get(i) {
+        if let Some(t) = self.trials.get(i).filter(|t| t.can_play(&cx.env)) {
             self.speaker.play(cx, Play::one(t.clip()).rate(rate), Msg::Sound);
         }
     }
@@ -188,6 +189,10 @@ impl Applet for App {
                     self.speaker.play(cx, both, Msg::Sound);
                 }
             }
+            Msg::LeaveOut => {
+                self.run.record(Mark::Skip, cx.now);
+                self.update(Msg::Next, cx);
+            }
             Msg::Next => {
                 let tones: serde_json::Map<String, Value> = (1..=5u8)
                     .zip(self.by_tone())
@@ -211,6 +216,7 @@ impl Applet for App {
         match self.run.stage {
             Stage::Idle => self.first(vx),
             Stage::Done => self.result(vx),
+            Stage::Ask if !self.trial().can_play(vx.env) => screen::out_of_reach(vx, self.run.strip(), Msg::LeaveOut),
             Stage::Ask => self.question(),
             Stage::Told => self.told(vx),
         }
@@ -307,7 +313,7 @@ impl App {
         let word = div()
             .class("prompt")
             .class_if(t.syl.len() == 1, "one")
-            .kid(Speaker::default().small("Play the word", Some(Msg::Play)).hotkey("p"))
+            .kid(Speaker::default().small("Play the word", t.can_play(vx.env).then_some(Msg::Play)).hotkey("p"))
             .kid(zh::cells(&t.w, &t.syl, vx.ruby.always()).class("small"))
             .kid(span().class("en").text(t.en.clone()));
         let above = div().kid(word).kid(chart.view(&self.pen).id("chart")).kid(chart.legend("the right tone"));
