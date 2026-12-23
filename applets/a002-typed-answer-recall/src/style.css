@@ -15,14 +15,17 @@
 .sound > .told { min-height: 141px; }
 .sound .diff { font-size: clamp(24px, (100cqi - 88px) / (var(--n) * var(--wide, 2.4)), 34px); }
 .sound .diff.zh { --wide: 4; }
-.small { --big: clamp(44px, 100vh - 607px, 112px); gap: 8px; }
-.small > .scene { gap: 8px; }
-.small .word { row-gap: 4px; }
-.small .field { gap: 4px; max-width: 560px; }
-.small .keys-zy.paged .key { min-height: 44px; }
-.small .beside { --side: 130px; --big: clamp(44px, 100vh - 577px, 112px); flex-wrap: nowrap; }
+.sound .diff .fix { gap: 4px; }
+.sound .diff .bad { text-decoration: none; background: color-mix(in srgb, var(--bad) 13%, transparent); }
+.keyed { --big: clamp(44px, 100vh - 607px, 112px); gap: 8px; }
+.keyed > .scene { gap: 8px; }
+.keyed .word { row-gap: 4px; }
+.keyed .field { gap: 4px; max-width: 560px; }
+.keyed .keys-zy.paged .key { min-height: 44px; }
+.keyed .beside { --side: 130px; --big: clamp(44px, 100vh - 577px, 112px); flex-wrap: nowrap; }
 .beside > .cells { flex: none; }
 .beside > .en { flex: 0 1 auto; text-align: start; }
 .end > .set { width: min(100%, 420px); }
-@container applet (min-width: 640px) { .play:not(.small) { --big: 140px; } }
-@media (max-height: 640px) { .play:not(.small) { --big: 72px; } }
+@container applet (max-width: 370px) { .facts:has(> :nth-child(4)) { display: grid; grid-template-columns: auto auto; } }
+@container applet (min-width: 640px) { .play:not(.keyed) { --big: 140px; } }
+@media (max-height: 640px) { .play:not(.keyed) { --big: 72px; } }

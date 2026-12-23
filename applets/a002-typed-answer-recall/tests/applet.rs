@@ -523,18 +523,18 @@ fn text_that_is_no_reading_or_has_no_tones_is_not_counted() {
 fn the_field_is_ready_for_typing_unless_the_zhuyin_keys_are_open() {
     let mut h = Host::new();
     h.click("Start");
-    assert_eq!(h.focused().as_deref(), Some("answer"));
+    assert_eq!(h.focused(), Some("answer"));
     h.click("Show zhuyin keys");
     h.click("Show the answer");
     h.click("Next");
-    assert_ne!(h.focused().as_deref(), Some("answer"), "a phone would put its own keyboard over the keys");
+    assert_ne!(h.focused(), Some("answer"), "a phone would put its own keyboard over the keys");
     for _ in 1..h.app().run.ids.len() {
         h.click("Show the answer");
         h.key("Enter");
     }
     h.click("The meaning");
     h.click("Practise again");
-    assert_eq!(h.focused().as_deref(), Some("answer"), "there are no keys for the meaning");
+    assert_eq!(h.focused(), Some("answer"), "there are no keys for the meaning");
 }
 
 #[test]

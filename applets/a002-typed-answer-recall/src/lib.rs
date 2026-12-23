@@ -295,11 +295,11 @@ impl App {
                 .aria(format!("{}, {}", w.w, w.en)),
             false => cells,
         };
-        let small = !told && self.keys_are_open();
+        let keyed = !told && self.keys_are_open();
         let long = w.w.chars().count();
         let word = div()
             .class("word")
-            .class_if(small && long < 3, "beside")
+            .class_if(keyed && long < 3, "beside")
             .class_if(!sound && self.clip(vx.env).is_some(), "heard")
             .kid(cells)
             .kid(if sound { p(w.en.clone()).class("en") } else { self.play_button(vx) });
@@ -307,7 +307,7 @@ impl App {
         let body =
             div().class("scene").class_if(sound, "sound").style(format!("--n:{long}")).kid(word).kid(answer).kid(self.speaker.problem());
         let dock = if told { self.verdict(w) } else { self.help() };
-        screen::scene(self.run.strip(), body, dock).class_if(small, "small")
+        screen::scene(self.run.strip(), body, dock).class_if(keyed, "keyed")
     }
 
     fn play_button(&self, vx: &Vx) -> Node<Msg> {
