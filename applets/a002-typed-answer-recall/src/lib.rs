@@ -90,6 +90,9 @@ impl App {
         self.gave_up = false;
         self.not_counted = None;
         self.speaker.reset();
+        self.to_the_field(cx);
+    }
+    fn to_the_field(&self, cx: &mut Cx<Msg>) {
         if !self.typed.keys {
             cx.focus("answer");
         }
@@ -149,7 +152,7 @@ impl Applet for App {
         if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok()) {
             app.ask = s.ask;
             app.typed.keys = s.keys;
-            if s.run.ids.iter().all(|id| find(&cx.env, id).is_some()) {
+            if !s.run.ids.is_empty() && s.run.ids.iter().all(|id| find(&cx.env, id).is_some()) {
                 (app.run, app.voice, app.errors, app.gave_up) = (s.run, s.voice, s.errors, s.gave_up);
                 app.typed.update(TypedMsg::Text(s.text));
                 app.run.resume(cx.now);
@@ -188,7 +191,7 @@ impl Applet for App {
                     out @ (Outcome::Unreadable | Outcome::NoTones) => {
                         self.not_counted = Some(out);
                         cx.fx(Fx::Shake { at: "answer".into() });
-                        cx.focus("answer");
+                        self.to_the_field(cx);
                     }
                     out => self.tell(cx, Some(out)),
                 }

@@ -43,10 +43,15 @@ fn asked(config: Value, typed: &str) -> Host {
 fn with_class(h: &Host, class: &str) -> Vec<String> {
     all(&h.view()).iter().filter(|(_, e)| e.class == class).map(|(_, e)| e.kids.iter().map(text_of).collect()).collect()
 }
+fn texts<M>(e: &El<M>) -> String {
+    e.kids.iter().map(|k| if let Node::Text(t) = k { t.to_string() } else { k.el().map(texts).unwrap_or_default() }).collect()
+}
+fn page(h: &Host) -> String {
+    let tree = h.view();
+    let attrs: Vec<String> = all(&tree).iter().flat_map(|(_, e)| e.attrs.iter().map(|(_, v)| v.to_string())).collect();
+    attrs.join("\n") + "\n" + &h.all_text()
+}
 fn beside(h: &Host) -> Vec<String> {
-    fn texts(e: &El<impl Sized>) -> String {
-        e.kids.iter().map(|k| if let Node::Text(t) = k { t.to_string() } else { k.el().map(texts).unwrap_or_default() }).collect()
-    }
     all(&h.view()).iter().filter(|(_, e)| e.class.starts_with('r') && e.class.ends_with("in")).map(|(_, e)| texts(e)).collect()
 }
 
@@ -223,16 +228,12 @@ fn the_last_screen_counts_wrong_tones_and_wrong_syllables_apart() {
         (&sum["toneErrors"], &sum["syllableErrors"], &sum["right"], &sum["mode"]),
         (&json!(2), &json!(3), &json!(2), &json!("sound"))
     );
-    let facts = |h: &Host| {
-        let t = h.text();
-        ["wrong tone", "wrong syllable"]
-            .map(|l| t.contains(&format!("{l}\n")).then(|| t.split(&format!("{l}\n")).nth(1).unwrap().lines().next().unwrap().to_string()))
-    };
-    assert_eq!(facts(&h), [Some("2".to_string()), Some("3".to_string())], "{}", h.text());
+    let counts = |h: &Host| h.shows("2\nwrong tone\n3\nwrong syllable") || h.shows("wrong tone\n2\nwrong syllable\n3");
+    assert!(counts(&h), "{}", h.text());
     h.click("The meaning");
-    assert_eq!(facts(&h), [Some("2".to_string()), Some("3".to_string())], "the counts belong to the round that is over");
+    assert!(counts(&h), "the counts belong to the round that is over");
     h.reload();
-    assert_eq!(facts(&h), [Some("2".to_string()), Some("3".to_string())]);
+    assert!(counts(&h), "{}", h.text());
 }
 
 #[test]
@@ -251,26 +252,35 @@ fn only_the_wrong_part_of_a_reading_is_marked() {
         assert_eq!(with_class(&h, "bad"), bad, "{typed}");
     }
     let mut tested = 0;
-    for w in pack().iter().filter(|w| w.syl.len() > 1) {
-        for i in 0..w.syl.len() {
-            let mut got = w.syl.clone();
-            got[i].tone = got[i].tone % 4 + 1;
-            if judge(Ask::Sound, w, &numbers(&got)) != Outcome::Wrong(ErrorType::Tone) {
-                continue;
-            }
-            for typed in [numbers(&got), got.iter().map(Syl::zhuyin).collect::<Vec<_>>().join(" ")] {
-                let line: Node<Msg> = diff::syllables(&compare(&w.syl, &read(&typed, &w.syl).unwrap().1), typed.contains('ㄅ'));
-                let kids = &line.el().unwrap().kids;
-                assert_eq!(kids.len(), w.syl.len(), "{}", w.w);
-                for (k, s) in kids.iter().enumerate() {
-                    let marked = all(s).iter().filter(|(_, e)| e.class == "bad").count();
-                    assert_eq!(marked, usize::from(k == i), "{} typed as {typed}, syllable {k}", w.w);
+    for w in &pack() {
+        for (i, own) in w.syl.iter().enumerate() {
+            let tone = Syl { tone: own.tone % 4 + 1, ..own.clone() };
+            let rest = &own.base[own.initial().len()..];
+            let first = ["b", "d", "g", "zh", "s", "j", "l"].iter().filter_map(|c| Syl::new(&format!("{c}{rest}"), own.tone));
+            let first = first.filter(|s| s.initial() != own.initial() && s.final_() == own.final_()).take(1);
+            for typed in first.chain([tone]) {
+                let mut all_typed = w.syl.clone();
+                all_typed[i] = typed.clone();
+                for zhuyin in [false, true] {
+                    let line: Node<Msg> = diff::syllables(&compare(&w.syl, &all_typed), zhuyin);
+                    let marked = line.el().unwrap().kids.iter().map(|k| {
+                        let bad: Vec<String> = all(k).iter().filter(|(_, e)| e.class == "bad").map(|(_, e)| texts(e)).collect();
+                        bad.concat()
+                    });
+                    let wrong = match (typed.tone == own.tone, zhuyin) {
+                        (true, false) => typed.initial().to_string(),
+                        (true, true) => typed.zhuyin().trim_start_matches('˙').chars().take(1).collect(),
+                        (false, false) => typed.pinyin().chars().filter(|c| !c.is_ascii() && *c != 'ü').collect(),
+                        (false, true) => typed.zhuyin_parts().1.map_or("ˉ".into(), String::from),
+                    };
+                    let expected: Vec<String> = (0..w.syl.len()).map(|k| if k == i { wrong.clone() } else { String::new() }).collect();
+                    assert_eq!(marked.collect::<Vec<_>>(), expected, "{} typed as {}", w.w, numbers(&all_typed));
+                    tested += 1;
                 }
-                tested += 1;
             }
         }
     }
-    assert!(tested > 500, "{tested}");
+    assert!(tested > 1500, "{tested}");
 }
 
 #[test]
@@ -314,6 +324,11 @@ fn only_the_wrong_word_of_a_meaning_is_marked() {
             assert_eq!(got.len(), want.len() + 1, "{m}");
             assert_eq!(line(&w.en, &format!("{m} elephant")).matches('[').count(), 1, "{m}");
         }
+    }
+    let all = pack();
+    for (w, other) in all.iter().flat_map(|w| all.iter().map(move |o| (w, &o.en))) {
+        let marked = line(&w.en, other).contains('[');
+        assert!(marked || gloss_match(other, &w.en), "{other} is wrong for {}, and nothing is marked", w.en);
     }
     let mut h = Host::with(list(&[("哥哥", "ㄍㄜ ˙ㄍㄜ", "older brother")]));
     h.click("The meaning");
@@ -415,12 +430,8 @@ fn nothing_on_the_screen_gives_the_answer_before_the_check() {
     h.click("Start");
     for _ in 0..h.app().run.ids.len() {
         let w = word(&h);
-        let tree = h.view();
-        let nodes = all(&tree);
-        let said: String =
-            nodes.iter().flat_map(|(_, e)| e.attrs.iter().map(|(_, v)| format!("{v}\n"))).collect::<String>() + &h.all_text();
         for given in [&w.zy, &w.py, &join_pinyin(&w.syl), &numbers(&w.syl)] {
-            assert!(!said.contains(given.as_str()), "{given} is in the page: {said}");
+            assert!(!page(&h).contains(given.as_str()), "{given} is in the page: {}", page(&h));
         }
         assert!(h.shows(&w.en) && beside(&h).is_empty());
         assert!(!h.has_id("play") && !w.audio.is_empty());
@@ -433,7 +444,9 @@ fn nothing_on_the_screen_gives_the_answer_before_the_check() {
     h.key("Enter");
     for _ in 0..h.app().run.ids.len() {
         let w = word(&h);
-        assert!(!h.all_text().contains(&w.en), "{}", h.text());
+        for given in meanings(&w.en) {
+            assert!(!page(&h).contains(&given), "{given} is in the page: {}", page(&h));
+        }
         assert!(h.controls().contains(&"Play the word".to_string()), "the sound is not the answer here");
         h.type_into(MEANING, "nothing");
         h.key("Enter");
