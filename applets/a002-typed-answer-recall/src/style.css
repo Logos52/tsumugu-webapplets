@@ -1,0 +1,12 @@
+.word { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; }
+.word > .en { flex-basis: 100%; font-size: 20px; line-height: 1.3; }
+.word > .cells { --cell: clamp(44px, (100cqi - 40px) / (var(--n) * 1.48), 112px); justify-content: center; }
+.word > [data-word] { cursor: pointer; }
+.book .in { animation: written .2s cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes written { from { transform: scale(1.7); opacity: 0; } }
+.scene > .field { max-width: 460px; }
+.field > label { text-align: center; }
+.field > input { text-align: center; }
+.told { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 8px 16px; }
+.told > .diff { font-size: 34px; overflow-wrap: anywhere; }
+.end > .set { width: min(100%, 420px); }
