@@ -154,6 +154,7 @@ struct Rt<A: Applet> {
     focus: RefCell<Option<String>>,
     origin: RefCell<Option<w::Element>>,
     pressed: Cell<bool>,
+    told: Cell<bool>,
     after: RefCell<AfterPaint<A>>,
     drag: RefCell<Option<drag::Drag>>,
 
@@ -256,6 +257,7 @@ impl<A: Applet> Rt<A> {
             focus: RefCell::default(),
             origin: RefCell::default(),
             pressed: Cell::default(),
+            told: Cell::default(),
             after: RefCell::default(),
             drag: RefCell::default(),
             dropped: RefCell::default(),
@@ -590,6 +592,7 @@ impl<A: Applet> Rt<A> {
         };
         self.eye.attach(&self.root);
         self.place_focus(active);
+        self.show_verdict();
         for e in self.after.take() {
             match e {
                 Effect::Fx(f) => {
@@ -649,6 +652,16 @@ impl<A: Applet> Rt<A> {
             if let Some(e) = next {
                 focus(&e);
             }
+        }
+    }
+
+    fn show_verdict(&self) {
+        let dock = self.root.query_selector(".dock:is(.ok, .bad, .info)").ok().flatten();
+        let new = !self.told.replace(dock.is_some()) && self.pressed.get();
+        let Some(dock) = dock.filter(|_| new) else { return };
+        let style = js::win().get_computed_style(&dock).ok().flatten();
+        if style.and_then(|s| s.get_property_value("position").ok()).as_deref() == Some("static") {
+            js::call(&dock, "scrollIntoView", &[js::object(&[("block", "nearest".into())])]);
         }
     }
 

@@ -15,8 +15,14 @@ for (const k of ['focus', 'blur', 'focusin', 'focusout', 'input', 'change', 'key
 C.look = () => {
   const root = C.root(), page = document.scrollingElement, host = C.host().getBoundingClientRect(), x0 = scrollX, y0 = scrollY;
   const top = root.querySelector('[data-layer]');
-  const out = {w: innerWidth, h: innerHeight, x: x0, y: y0, wide: page.scrollWidth, tall: page.scrollHeight, texts: [], controls: [], icons: [], shapes: [], outside: [], cut: [], lang: [], words: []};
+  const out = {w: innerWidth, h: innerHeight, x: x0, y: y0, wide: page.scrollWidth, tall: page.scrollHeight, texts: [], controls: [], icons: [], shapes: [], outside: [], cut: [], lang: [], words: [], bar: 0};
   const layers = new Map, box = r => [r.left + x0, r.top + y0, r.right + x0, r.bottom + y0];
+  for (const e of root.querySelectorAll('*')) {
+    if (!/sticky|fixed/.test(getComputedStyle(e).position)) continue;
+    layers.set(e, layers.size + 1);
+    const r = e.getBoundingClientRect();
+    if (r.height > 0 && r.bottom >= innerHeight - 1) out.bar = Math.max(out.bar, innerHeight - r.top);
+  }
   const layer = e => { for (; e; e = e.parentElement) if (layers.has(e)) return layers.get(e); return 0; };
   C.list = [];
   // Only something that is drawn covers a text. The empty part of a neighbour's box does not.
@@ -31,8 +37,11 @@ C.look = () => {
     const open = boxes.map(b => {
       const x = (b[0] + b[2]) / 2 - x0, y = (b[1] + b[3]) / 2 - y0;
       if (b[1] < y0 || b[3] > y0 + innerHeight || x < 0 || x > innerWidth || c.clips.some(q => x + x0 < q.box[0] || x + x0 > q.box[2] || y + y0 < q.box[1] || y + y0 > q.box[3])) return false;
-      const hit = root.elementFromPoint(x, y);
-      return hit && !e.contains(hit) && drawn(hit, e) ? [C.desc(hit), layer(hit)] : true;
+      const over = y => { const h = root.elementFromPoint(x, y); return h && !e.contains(h) && drawn(h, e) ? h : null; };
+      const hit = over(y);
+      if (hit) return [C.desc(hit), layer(hit)];
+      // A bar can stand over a part of the text. A later step of the scrolling shows all of it.
+      return ![b[1] - y0 + 1, b[3] - y0 - 1].map(over).some(h => h && layer(h) != c.layer);
     });
     out.texts.push({text: t.slice(0, 60), at: C.desc(e), boxes, open, colour, size, bold, fade: c.fade, group: c.group, off: c.off, layer: c.layer, control: c.control});
   };
@@ -71,7 +80,7 @@ C.look = () => {
     const s = getComputedStyle(n), r = n.getBoundingClientRect(), seen = s.visibility == 'visible' && r.width > 0 && r.height > 0;
     if (s.display == 'none') return;
     c = {...c};
-    if (/sticky|fixed/.test(s.position)) layers.set(n, c.layer = layers.size + 1);
+    if (layers.has(n)) c.layer = layers.get(n);
     if (s.clipPath != 'none' && r.width <= 1) c.away = true;
     if (s.transform != 'none') { const m = new DOMMatrix(s.transform); c.turn += Math.atan2(m.b, m.a); }
     if (+s.opacity < 1) { c.fade *= +s.opacity; c.group ??= box(r); }
@@ -171,6 +180,7 @@ struct Look {
     cut: Vec<(String, String, f64)>,
     lang: Vec<(String, String, String)>,
     words: Vec<usize>,
+    bar: f64,
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -594,7 +604,7 @@ impl Auditor {
             if last {
                 break;
             }
-            y += l.h - 100.0;
+            y += (l.h - (l.bar + 40.0).max(100.0)).max(100.0);
             p.ask(&format!("(scrollTo({{top:{y},behavior:'instant'}}),1)"))?;
         }
         let l: Look = serde_json::from_value(p.ask("C.look()")?).map_err(|e| e.to_string())?;
@@ -846,6 +856,7 @@ mod tests {
             cut: vec![],
             lang: vec![],
             words: vec![],
+            bar: 0.0,
         }
     }
     fn control(at: &str, area: Area) -> Control {
