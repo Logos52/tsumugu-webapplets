@@ -355,7 +355,7 @@ fn nothing_starts_by_itself_for_a_learner_who_asked_for_less_motion() {
     h.click("Start");
     h.wait(2000.0);
     assert_eq!((h.state(), player(&h).playing, player(&h).place()), ("animating", false, 0.0));
-    assert!(h.shows("Press Play to see how"), "{}", h.text());
+    assert!(h.shows("Press Play to watch"), "{}", h.text());
     h.click("Play");
     h.wait(300.0);
     assert!(player(&h).place() > 0.0);
