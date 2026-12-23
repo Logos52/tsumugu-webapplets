@@ -288,7 +288,8 @@ impl<A: Applet> Engine<A> {
 
     pub fn route(&self, tree: &Node<R<A>>, path: &[usize], kind: On, ev: &Event) -> Vec<R<A>> {
         let chain = chain(tree, path);
-        let picked = self.shell.picked.as_deref();
+        let is_here = |p: &&str| find(tree, &|e| e.get("data-drag") == Some(*p)).is_some();
+        let picked = self.shell.picked.as_deref().filter(is_here);
         match kind {
             On::Click => click(&chain, picked, ev),
             On::Key => {
@@ -313,7 +314,7 @@ impl<A: Applet> Engine<A> {
                 }
                 let typing = target.is_some_and(|e| e.is_text_field());
                 let enter = ev.key == "Enter" || ev.key == " ";
-                let pressable = target.is_some_and(|e| e.is_pressable() || e.get("role") == Some("button"));
+                let pressable = target.is_some_and(|e| e.takes_enter());
                 let allowed = if typing { ev.key == "Enter" && target.is_some_and(|e| e.tag == "input") } else { !(enter && pressable) };
                 if ev.command || ev.repeat || !allowed {
                     return vec![];
@@ -362,8 +363,7 @@ fn key<M: Clone>(chain: &[&El<Root<M>>], ev: &Event) -> Option<Root<M>> {
     if own.is_some() {
         return own;
     }
-    let stops_here = (target.is_text_field() && ev.key != "Escape")
-        || ((ev.key == "Enter" || ev.key == " ") && (target.is_pressable() || target.get("role") == Some("button")));
+    let stops_here = (target.is_text_field() && ev.key != "Escape") || ((ev.key == "Enter" || ev.key == " ") && target.takes_enter());
     if stops_here {
         return None;
     }
@@ -381,7 +381,7 @@ fn click<M: Clone>(chain: &[&El<Root<M>>], picked: Option<&str>, ev: &Event) -> 
                 on = on.or(Some(d));
             }
             if e.get("data-zone").is_some() {
-                let all = drags(e);
+                let all: Vec<&str> = drags(e).into_iter().filter(|x| *x != p).collect();
                 let index = on.and_then(|d| all.iter().position(|x| *x == d)).unwrap_or(all.len());
                 let ev = Event { payload: p.to_string(), index, ..ev.clone() };
                 let mut out = vec![Root::Shell(ShellMsg::Unpick)];

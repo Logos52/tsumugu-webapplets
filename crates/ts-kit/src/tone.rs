@@ -2,19 +2,9 @@ use ts_audio::contour;
 use ts_core::prelude::*;
 use ts_lang::{sandhi, script::is_han};
 
-const ALSO_HEARD: [(char, &str, u8); 11] = [
-    ('期', "qi", 1),
-    ('究', "jiu", 1),
-    ('危', "wei", 1),
-    ('息', "xi", 1),
-    ('識', "shi", 2),
-    ('髮', "fa", 4),
-    ('質', "zhi", 4),
-    ('匹', "pi", 3),
-    ('室', "shi", 3),
-    ('教', "jiao", 1),
-    ('教', "jiao", 4),
-];
+const IN_USE: &str = "期12 究14 危12 息12 識24 髮34 質24 匹13 室34 教14 亞34 企34 微12 突12 績14 擊12 築24 播14 惜12 叔12 夕14 汐14 \
+跌12 跡14 寂24 擁13 帆12 淑12 穴24 誼24 框14 卓12 綜14 檔34 諷34 儘34 較34 骨23 蹈34 偽34 拙12 昔12 熄12 錫12 俱14 悄13 載34 傍14 場23 \
+樸23 椰12 菌14 鞠12 頗13 暈14 法34國 法34文 法34語 因為24 答12應";
 
 pub fn name(tone: u8) -> String {
     if (1..=4).contains(&tone) { format!("tone {tone}") } else { "the neutral tone".into() }
@@ -30,13 +20,55 @@ pub fn does(tone: u8) -> &'static str {
     }
 }
 
+fn tones_in_use(entry: &str, han: &[char], at: usize) -> Option<Vec<u8>> {
+    let letters: Vec<char> = entry.chars().filter(|c| !c.is_ascii_digit()).collect();
+    let place = entry.chars().position(|c| c.is_ascii_digit())? - 1;
+    let from = at.checked_sub(place)?;
+    let here = han.get(from..from + letters.len())? == letters;
+    here.then(|| entry.chars().filter_map(|c| c.to_digit(10)).map(|t| t as u8).collect())
+}
+
+fn readings_in_use(w: &Word) -> Vec<Vec<Syl>> {
+    let han: Vec<char> = w.w.chars().filter(|c| is_han(*c)).collect();
+    let mut all = vec![w.syl.clone()];
+    if han.len() != w.syl.len() {
+        return all;
+    }
+    for (at, own) in w.syl.iter().enumerate() {
+        let known = IN_USE.split_whitespace().filter_map(|e| tones_in_use(e, &han, at)).filter(|t| t.contains(&own.tone));
+        let written = match han[at] {
+            '一' => Some(1),
+            '不' => Some(4),
+            _ => None,
+        };
+        for tone in known.flatten().chain(written).filter(|t| *t != own.tone) {
+            let more: Vec<Vec<Syl>> = all.iter().map(|r| with(r, at, tone)).collect();
+            all.extend(more);
+        }
+    }
+    all
+}
+
+fn as_spoken(w: &Word, read: &[Syl]) -> Vec<Syl> {
+    let spoken = sandhi::apply(&[(w.w.clone(), read.to_vec())]);
+    read.iter().zip(spoken).map(|(s, t)| Syl { tone: t.spoken, ..s.clone() }).collect()
+}
+
 pub fn is_wrong(w: &Word, read: &[Syl]) -> bool {
-    let spoken = sandhi::apply(&[(w.w.clone(), w.syl.clone())]);
-    let as_spoken =
-        read.len() == spoken.len() && read.iter().zip(&w.syl).zip(&spoken).all(|((r, s), t)| r.base == s.base && r.tone == t.spoken);
-    let mut each = w.w.chars().filter(|c| is_han(*c)).zip(read).zip(&w.syl);
-    let also_heard = each.any(|((c, r), own)| r != own && ALSO_HEARD.contains(&(c, r.base.as_str(), r.tone)));
-    read != w.syl && !as_spoken && !also_heard
+    let fits = |own: &Vec<Syl>| {
+        let spoken = as_spoken(w, own);
+        read.len() == own.len() && read.iter().zip(own.iter().zip(&spoken)).all(|(r, (a, b))| r == a || r == b)
+    };
+    !readings_in_use(w).iter().any(fits)
+}
+
+pub fn sounds_right(w: &Word, read: &[Syl]) -> bool {
+    let heard = as_spoken(w, read);
+    readings_in_use(w).iter().any(|own| as_spoken(w, own) == heard)
+}
+
+fn is_clearly_wrong(w: &Word, read: &[Syl]) -> bool {
+    is_wrong(w, read) && !sounds_right(w, read)
 }
 
 fn with(read: &[Syl], at: usize, tone: u8) -> Vec<Syl> {
@@ -54,7 +86,7 @@ pub fn others(w: &Word) -> Vec<Vec<Syl>> {
     for at in full(w).into_iter().take(3) {
         all = all.iter().flat_map(|r| (1..=4).map(move |t| with(r, at, t))).collect();
     }
-    all.retain(|r| is_wrong(w, r));
+    all.retain(|r| is_clearly_wrong(w, r));
     all
 }
 
@@ -62,7 +94,7 @@ pub fn others_in_one_place(rng: &mut Rng, w: &Word) -> Vec<Vec<Syl>> {
     let mut places = full(w);
     rng.shuffle(&mut places);
     let three = |at: usize| (1..=4).filter(|t| *t != w.syl[at].tone).map(|t| with(&w.syl, at, t)).collect::<Vec<_>>();
-    places.into_iter().map(three).find(|all| all.iter().all(|r| is_wrong(w, r))).unwrap_or_else(|| {
+    places.into_iter().map(three).find(|all| all.iter().all(|r| is_clearly_wrong(w, r))).unwrap_or_else(|| {
         let mut any = others(w);
         rng.shuffle(&mut any);
         any.truncate(3);
@@ -251,6 +283,12 @@ mod tests {
             ("老闆", "lǎo bǎn", "lao2 ban3"),
             ("不是", "bù shì", "bu2 shi4"),
             ("教室", "jiào shì", "jiao4 shi3"),
+            ("法國", "fà guó", "fa3 guo2"),
+            ("亞洲", "yà zhōu", "ya3 zhou1"),
+            ("因為", "yīn wèi", "yin1 wei2"),
+            ("一起", "yì qǐ", "yi1 qi3"),
+            ("不客氣", "bú kè qì", "bu4 ke4 qi4"),
+            ("牛奶", "niú nǎi", "niu3 nai3"),
         ] {
             let all = read(&others(&word(w, py)));
             assert!(all.len() > 3, "{w}: {all:?}");
@@ -261,6 +299,27 @@ mod tests {
                 assert!(!three.contains(&never.to_string()), "{w}: {never}");
             }
         }
+    }
+
+    #[test]
+    fn a_wrong_syllable_is_wrong_beside_one_that_varies() {
+        for (w, py, wrong) in [
+            ("星期", "xīng qí", "xing4 qi1"),
+            ("星期", "xīng qí", "xing1 qi1 ma1"),
+            ("星期", "xīng qí", "xing1"),
+            ("教室", "jiào shì", "jiao2 shi3"),
+            ("方法", "fāng fǎ", "fang1 fa4"),
+            ("牛奶", "niú nǎi", "niu3 nai3"),
+        ] {
+            assert!(is_wrong(&word(w, py), &parse_pinyin(wrong).unwrap()), "{w} {wrong}");
+        }
+        for (w, py, right) in
+            [("我很好", "wǒ hěn hǎo", "wo3 hen2 hao3"), ("我很好", "wǒ hěn hǎo", "wo2 hen2 hao3"), ("星期", "xīng qī", "xing1 qi2")]
+        {
+            assert!(!is_wrong(&word(w, py), &parse_pinyin(right).unwrap()), "{w} {right}");
+        }
+        assert!(sounds_right(&word("牛奶", "niú nǎi"), &parse_pinyin("niu3 nai3").unwrap()));
+        assert!(!sounds_right(&word("牛奶", "niú nǎi"), &parse_pinyin("niu4 nai3").unwrap()));
     }
 
     #[test]

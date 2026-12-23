@@ -13,7 +13,13 @@ pub struct Dom {
 
 const SVG: &str = "http://www.w3.org/2000/svg";
 
-pub type Places = HashMap<String, (f64, f64)>;
+#[derive(Clone, Copy)]
+pub struct Spot {
+    pub at: (f64, f64),
+    pub open: bool,
+}
+
+pub type Places = HashMap<String, Spot>;
 
 pub struct Patch<'a> {
     pub doc: &'a w::Document,
@@ -176,10 +182,10 @@ impl Patch<'_> {
         }
 
         self.changed = true;
-        let before: Places = if flip {
+        let before: HashMap<String, (f64, f64)> = if flip {
             a.iter().zip(&dom.kids).filter_map(|(n, d)| Some((key(n)?.into_owned(), corner(d.node.dyn_ref()?)))).collect()
         } else {
-            Places::new()
+            HashMap::new()
         };
         let mut old: Vec<Option<Dom>> = dom.kids.drain(..).map(Some).collect();
         let old_owned: Vec<Option<String>> = a.iter().map(|n| key(n).map(|k| k.into_owned())).collect();
@@ -233,7 +239,16 @@ fn slide(moved: Vec<((f64, f64), w::Element)>) {
 }
 
 pub fn glide(within: &w::Element, before: &Places) {
-    slide(movable(within).into_iter().filter_map(|(k, e)| Some((*before.get(&k)?, e))).collect());
+    let moved = |(k, e): (String, w::Element)| {
+        let from = before.get(&k)?;
+        let next_question = !from.open && is_open(&e);
+        (!next_question).then_some((from.at, e))
+    };
+    slide(movable(within).into_iter().filter_map(moved).collect());
+}
+
+fn is_open(e: &w::Element) -> bool {
+    e.has_attribute("data-drag")
 }
 
 fn places<M>(kids: &[Node<M>]) -> Vec<&str> {
@@ -251,14 +266,19 @@ fn places<M>(kids: &[Node<M>]) -> Vec<&str> {
 
 fn movable(el: &w::Element) -> Vec<(String, w::Element)> {
     let Ok(l) = el.query_selector_all("[data-drag],[data-tile]") else { return vec![] };
-    (0..l.length())
+    let all: Vec<(String, w::Element)> = (0..l.length())
         .filter_map(|i| l.get(i)?.dyn_into::<w::Element>().ok())
         .filter_map(|e| Some((e.get_attribute("data-drag").or_else(|| e.get_attribute("data-tile"))?, e)))
-        .collect()
+        .collect();
+    let mut times: HashMap<String, usize> = HashMap::new();
+    for (k, _) in &all {
+        *times.entry(k.clone()).or_default() += 1;
+    }
+    all.into_iter().filter(|(k, _)| times[k] == 1).collect()
 }
 
 pub fn places_in(el: &w::Element) -> Places {
-    movable(el).into_iter().map(|(k, e)| (k, corner(&e))).collect()
+    movable(el).into_iter().map(|(k, e)| (k, Spot { at: corner(&e), open: is_open(&e) })).collect()
 }
 
 fn corner(e: &w::Element) -> (f64, f64) {

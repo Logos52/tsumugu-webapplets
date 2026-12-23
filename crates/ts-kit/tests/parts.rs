@@ -16,6 +16,7 @@ struct Parts {
     cols: Columns,
     typed: Typed,
     quiz: Quiz,
+    player: Player,
     did: Vec<Did>,
     open: bool,
 }
@@ -28,6 +29,7 @@ enum Msg {
     Cols(ColumnsMsg),
     Typed(TypedMsg),
     Pad(PadMsg),
+    Player(PlayerMsg),
     Check,
 }
 
@@ -48,6 +50,7 @@ impl Applet for Parts {
             gaps: Gaps::new(2, vec![0, 1, 2]),
             cols: Columns::new(vec![0, 1, 2], vec![2, 0, 1]),
             typed: Typed::default(),
+            player: Player::new(g.clone()),
             quiz: Quiz::new(g, 1.0),
             did: vec![],
             open: true,
@@ -65,6 +68,7 @@ impl Applet for Parts {
             }
             Msg::Typed(m) => self.typed.update(m),
             Msg::Pad(m) => self.did.extend(self.quiz.update(m, cx)),
+            Msg::Player(m) => self.player.update(m, cx.now),
             Msg::Check => self.open = false,
         }
     }
@@ -92,6 +96,7 @@ impl Applet for Parts {
                 },
                 Msg::Cols,
             ),
+            "player" => self.player.bar(Msg::Player),
             "typed" => self.typed.view(vx, Look::new("Type the reading").zh().keys().off(!self.open), Msg::Typed),
             _ => self.quiz.view(
                 vx,
@@ -120,6 +125,59 @@ impl Applet for Parts {
 
 fn host(part: &str) -> TestHost<Parts> {
     TestHost::with(json!({ "options": { "part": part } }))
+}
+
+#[test]
+fn space_plays_while_the_slider_of_the_strokes_has_the_focus() {
+    let mut h = host("player");
+    h.focus("player-place");
+    h.key(" ");
+    assert!(h.app().player.playing);
+    h.key(" ");
+    assert!(!h.app().player.playing);
+}
+
+#[test]
+fn a_carried_tile_goes_before_the_tile_that_is_pressed() {
+    for (tile, before, row) in [("2", "3", [0, 2, 3, 1]), ("2", "1", [0, 3, 2, 1]), ("1", "0", [2, 1, 0, 3])] {
+        let mut h = host("list");
+        assert_eq!(h.app().tiles.row, [2, 0, 3, 1]);
+        h.click_id(&format!("tile-{tile}"));
+        h.click_id(&format!("tile-{before}"));
+        assert_eq!(h.app().tiles.row, row, "{tile} before {before}");
+    }
+}
+
+#[test]
+fn a_number_of_another_question_changes_nothing() {
+    let mut h = host("list");
+    h.msg(Msg::Tiles(TilesMsg::Put(7, 0)));
+    assert_eq!(h.app().tiles.row, [2, 0, 3, 1]);
+    let mut h = host("tiles");
+    h.msg(Msg::Tiles(TilesMsg::Tap(7)));
+    assert!(h.app().tiles.row.is_empty());
+    let mut h = host("gaps");
+    h.msg(Msg::Gaps(GapsMsg::Put(0, 7)));
+    h.msg(Msg::Gaps(GapsMsg::Word(7)));
+    assert_eq!(h.app().gaps.fill, [None, None]);
+    let mut h = host("columns");
+    h.msg(Msg::Cols(ColumnsMsg::Join(0, 7)));
+    assert!(h.app().cols.pairs.is_empty());
+    let mut h = host("bins");
+    h.msg(Msg::Bins(BinsMsg::Put(7, 0)));
+    assert!(h.app().bins.at.iter().all(Option::is_none));
+}
+
+#[test]
+fn picking_up_is_silent_when_sounds_are_off() {
+    let mut h = host("list");
+    h.focus("tile-2");
+    h.key(" ");
+    assert_eq!(h.sfx.len(), 1);
+    h.key("Escape");
+    h.engine.shell.prefs.sound = false;
+    h.key(" ");
+    assert_eq!(h.sfx.len(), 1, "no sound while sounds are off");
 }
 
 #[test]

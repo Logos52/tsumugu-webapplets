@@ -128,7 +128,7 @@ impl Applet for App {
             leniency: cx.env.option("leniency", 1.0),
         };
         if app.glyphs.practice(&cx.env).is_empty() {
-            return Err(Fault::pack("vocab", "none of its characters has stroke data"));
+            return Err(Glyphs::why_none(&cx.env));
         }
         if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok())
             && s.items.len() == s.run.ids.len()

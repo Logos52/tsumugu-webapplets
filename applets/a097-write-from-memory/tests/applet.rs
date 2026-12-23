@@ -139,6 +139,53 @@ fn a_character_outside_the_practice_set_is_fetched() {
     assert_eq!(h.state(), "done");
 }
 
+fn own_words(of: &[(&str, &str)]) -> Value {
+    let item =
+        |(i, (w, zy)): (usize, &(&str, &str))| json!({ "id": i.to_string(), "hanzi": w, "zhuyin": zy, "gloss": format!("meaning {i}") });
+    json!({ "vocab": { "version": 1, "source": "student", "items": of.iter().enumerate().map(item).collect::<Vec<_>>() } })
+}
+
+#[test]
+fn a_second_round_without_a_connection_asks_only_what_is_loaded() {
+    let own = own_words(&[
+        ("龜", "ㄍㄨㄟ"),
+        ("乙", "ㄧˇ"),
+        ("丁", "ㄉㄧㄥ"),
+        ("乃", "ㄋㄞˇ"),
+        ("刁", "ㄉㄧㄠ"),
+        ("丐", "ㄍㄞˋ"),
+        ("丑", "ㄔㄡˇ"),
+        ("井", "ㄐㄧㄥˇ"),
+        ("仇", "ㄔㄡˊ"),
+        ("勺", "ㄕㄠˊ"),
+        ("匕", "ㄅㄧˇ"),
+        ("叉", "ㄔㄚ"),
+        ("弓", "ㄍㄨㄥ"),
+        ("戈", "ㄍㄜ"),
+    ]);
+    let mut h = Host::with(own);
+    h.click("Start");
+    let first: Vec<String> = h.app().items.iter().map(|t| t.c.clone()).collect();
+    h.online(false);
+    for _ in 0..first.len() {
+        write_rest(&mut h);
+        h.key("Enter");
+    }
+    h.click("Practise again");
+    assert_eq!(h.state(), "writing", "{:?}", h.errors());
+    assert!(!h.app().items.is_empty() && h.app().items.iter().all(|t| first.contains(&t.c)), "{:?}", h.app().items);
+    write_rest(&mut h);
+}
+
+#[test]
+fn it_says_when_the_strokes_cannot_be_loaded() {
+    let mut closed = Host::with(own_words(&[("龜", "ㄍㄨㄟ")]));
+    closed.online(false);
+    closed.reload();
+    assert_eq!(closed.state(), "error");
+    assert!(closed.text().contains("there is no connection"), "{}", closed.text());
+}
+
 #[test]
 fn a_reload_keeps_the_strokes() {
     let mut h = Host::new();

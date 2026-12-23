@@ -86,13 +86,19 @@ impl Speaker {
         }
     }
 
-    pub fn preload(&self, url: String, ready: impl FnOnce() + 'static) {
+    pub fn preload(self: &Rc<Self>, url: String, ready: impl FnOnce() + 'static) {
         if !can_fetch(&url) || self.files.borrow().contains_key(&url) {
             return;
         }
-        let from = url.clone();
+        let (me, from) = (self.clone(), url.clone());
         let file = future_to_promise(async move {
-            let blob = blob_address(&from).await;
+            let blob = match blob_address(&from).await {
+                Ok(blob) => blob,
+                Err(TryAgain) => {
+                    me.files.borrow_mut().remove(&from);
+                    None
+                }
+            };
             if blob.is_some() {
                 ready();
             }
@@ -109,9 +115,6 @@ impl Speaker {
         let file = self.files.borrow().get(url).cloned();
         let Some(f) = file else { return url.to_string() };
         let ready = JsFuture::from(f).await.ok().and_then(|v| v.as_string());
-        if ready.is_none() {
-            self.files.borrow_mut().remove(url);
-        }
         ready.unwrap_or_else(|| url.to_string())
     }
 
@@ -129,13 +132,19 @@ impl Speaker {
                 if me.turn.get() != turn {
                     return;
                 }
+                let begun = Cell::new(false);
                 let begin = || {
+                    begun.set(true);
                     if i == 0 {
                         tell(Sound::Started);
                     }
                     tell(Sound::At(i));
                 };
-                let done = me.recording(&address, what.rate, &begin).await;
+                let mut done = me.recording(&address, what.rate, &begin).await;
+                let refused = done.is_err() && !begun.get() && address != clip.url;
+                if refused && me.turn.get() == turn {
+                    done = me.recording(&clip.url, what.rate, &begin).await;
+                }
                 if me.turn.get() != turn {
                     return;
                 }
@@ -218,13 +227,19 @@ fn can_fetch(url: &str) -> bool {
     of.starts_with("http") && (of == origin(&js::module_url()) || js::win().location().origin().is_ok_and(|o| o == of))
 }
 
-async fn blob_address(url: &str) -> Option<String> {
-    let r: w::Response = JsFuture::from(js::win().fetch_with_str(url)).await.ok()?.dyn_into().ok()?;
-    if !r.ok() {
-        return None;
+struct TryAgain;
+
+async fn blob_address(url: &str) -> Result<Option<String>, TryAgain> {
+    let no = |_: JsValue| TryAgain;
+    let r: w::Response = JsFuture::from(js::win().fetch_with_str(url)).await.map_err(no)?.dyn_into().map_err(no)?;
+    if r.status() >= 500 {
+        return Err(TryAgain);
     }
-    let blob: w::Blob = JsFuture::from(r.blob().ok()?).await.ok()?.dyn_into().ok()?;
-    w::Url::create_object_url_with_blob(&blob).ok()
+    if !r.ok() {
+        return Ok(None);
+    }
+    let blob: w::Blob = JsFuture::from(r.blob().map_err(no)?).await.map_err(no)?.dyn_into().map_err(no)?;
+    Ok(w::Url::create_object_url_with_blob(&blob).ok())
 }
 
 fn revoke(file: Promise) {

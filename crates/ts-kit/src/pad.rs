@@ -211,8 +211,16 @@ impl Glyphs {
         Ok(g)
     }
 
+    pub fn why_none(env: &Env) -> Fault {
+        if env.online() {
+            Fault::pack("vocab", "none of its characters has stroke data")
+        } else {
+            Fault::new(ErrorCode::NetworkNeeded, "The strokes of these characters have not been loaded, and there is no connection.")
+        }
+    }
+
     pub fn practice(&self, env: &Env) -> Vec<Target> {
-        let own = env.config.vocab.is_some();
+        let can_fetch = env.config.vocab.is_some() && env.online();
         let mut out: Vec<Target> = vec![];
         let mut seen: BTreeMap<char, usize> = BTreeMap::new();
         for w in &env.words {
@@ -221,7 +229,7 @@ impl Glyphs {
                 match seen.get(&c) {
                     Some(k) if out[*k].word.chars().count() > w.w.chars().count() => out[*k] = t(),
                     Some(_) => {}
-                    None if self.has(c.encode_utf8(&mut [0; 4])) || own && self.exists(c.encode_utf8(&mut [0; 4])) => {
+                    None if self.has(c.encode_utf8(&mut [0; 4])) || can_fetch && self.exists(c.encode_utf8(&mut [0; 4])) => {
                         seen.insert(c, out.len());
                         out.push(t());
                     }

@@ -7,7 +7,7 @@ use crate::store::{Memory, Store};
 use crate::types::*;
 use serde::Serialize;
 use serde_json::{Value, json};
-use std::collections::{BTreeMap, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::sync::{Mutex, OnceLock};
@@ -81,6 +81,8 @@ pub struct TestHost<A: Applet> {
 
     pub played: Vec<Play>,
     pub not_preloaded: Vec<Clip>,
+    ahead: BTreeSet<String>,
+    sounds_load: bool,
     pub played_back: usize,
     pub sfx: Vec<Sfx>,
     pub fx: Vec<Fx>,
@@ -149,6 +151,8 @@ impl<A: Applet> TestHost<A> {
             errors: vec![],
             played: vec![],
             not_preloaded: vec![],
+            ahead: BTreeSet::new(),
+            sounds_load: true,
             played_back: 0,
             sfx: vec![],
             fx: vec![],
@@ -291,9 +295,8 @@ impl<A: Applet> TestHost<A> {
             }
             Effect::Hush => self.hush(),
             Effect::Preload(clips) => {
-                if self.engine.reach.online() {
-                    clips.iter().for_each(|c| self.engine.reach.add(&c.url));
-                }
+                self.ahead.extend(clips.into_iter().map(|c| c.url));
+                self.load_ahead();
             }
             Effect::OpenMic { .. } => {}
             Effect::Record { on, .. } => {
@@ -314,7 +317,11 @@ impl<A: Applet> TestHost<A> {
             Effect::StopCamera => {}
             Effect::Fetch { url, body, on } => match url.strip_prefix("pack:") {
                 Some(p) => {
-                    let r = read_pack(p).ok_or_else(|| Fault::pack(p, "it is missing"));
+                    let r = if self.engine.reach.online() {
+                        read_pack(p).ok_or_else(|| Fault::pack(p, "it is missing"))
+                    } else {
+                        Err(Fault::pack(p, "there is no connection"))
+                    };
                     self.hear(&on, r);
                 }
                 None => {
@@ -528,7 +535,9 @@ impl<A: Applet> TestHost<A> {
         chain(&t, p).last().map(|e| name_of(e)).unwrap_or_default()
     }
 
+    #[track_caller]
     pub fn keep(&self, name: &str) {
+        self.plays_offline();
         let dir = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").expect("run with cargo test"));
         let steps: Vec<String> =
             self.steps.iter().map(|s| format!("  {}", serde_json::to_string(s).expect("a step is plain data"))).collect();
@@ -620,7 +629,7 @@ impl<A: Applet> TestHost<A> {
         let p = self.focus.clone().and_then(|id| self.by_id(&id)).or_else(|| self.by_id("ts-stage")).unwrap_or_default();
         let tree = self.view();
         let target = chain(&tree, &p);
-        let pressable = target.last().is_some_and(|e| e.is_pressable() || e.get("role") == Some("button"));
+        let pressable = target.last().is_some_and(|e| e.takes_enter());
         let tile = target.last().is_some_and(|e| e.get("data-drag").is_some());
         let ev = Event { key: key.into(), code: code.into(), ..Event::default() };
         self.steps.push(Step { act: "key", path: Some(p.clone()), key: key.into(), code: code.into(), ..Step::default() });
@@ -774,6 +783,25 @@ impl<A: Applet> TestHost<A> {
     }
     pub fn online(&mut self, yes: bool) {
         self.engine.reach.set_online(yes);
+        self.load_ahead();
+    }
+    pub fn sounds_load(&mut self, yes: bool) {
+        self.sounds_load = yes;
+        self.load_ahead();
+    }
+    fn load_ahead(&mut self) {
+        if self.sounds_load && self.engine.reach.online() {
+            std::mem::take(&mut self.ahead).iter().for_each(|url| self.engine.reach.add(url));
+        }
+    }
+
+    #[track_caller]
+    fn plays_offline(&self) {
+        assert!(
+            self.not_preloaded.is_empty(),
+            "played without loading it ahead, so it fails offline: {:?}. Give the clips of the next round to cx.preload while the first and the last screen show",
+            self.not_preloaded
+        );
     }
 
     pub fn export(&self) -> String {
@@ -971,11 +999,6 @@ pub fn shared_checks_with<A: Applet>(config: Value, play: impl Fn(&mut TestHost<
         assert!(!h.completes().is_empty(), "applet:complete was not sent. State {:?}", h.state());
     }
     assert!(h.steps.len() >= 3, "play() should play the applet");
-    assert!(
-        h.not_preloaded.is_empty(),
-        "played without loading it ahead, so it fails offline: {:?}. Give the clips of the next round to cx.preload while the first and the last screen show",
-        h.not_preloaded
-    );
     h.keep("play");
     h.engine.save();
     let own = h.store().own();
@@ -1031,6 +1054,7 @@ pub fn walk<A: Applet>(with: &str, mut config: Value, seed: u64) {
         }
         assert!(!matches!(h.engine.phase, Phase::Fail(_)), "the applet stopped: {:?}", h.errors());
         assert!(refused || h.errors().is_empty(), "applet:error without a reason: {:?}", h.errors());
+        h.plays_offline();
         assert!(!pressed || h.goes_on(), "nothing on the screen can be pressed, and nothing is coming. State {:?}", h.state());
         if A::META.states.contains(&"done") && !reloaded {
             let (now, more) = (h.state() == "done" && before != "done", h.completes.len() - sent);

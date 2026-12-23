@@ -197,7 +197,9 @@ impl Shell {
             }
             ShellMsg::Pick(p) => {
                 self.announce("Picked up. Choose where to put it, or press Escape.".into());
-                did.effects.push(Effect::Sfx(Sfx::Pick));
+                if self.prefs.sound {
+                    did.effects.push(Effect::Sfx(Sfx::Pick));
+                }
                 self.picked = Some(p);
             }
             ShellMsg::Unpick => self.picked = None,

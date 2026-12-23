@@ -178,6 +178,13 @@ C.both = () => {
   if (Math.abs(t - u) < h - 2 * m) scrollBy({top: (t + u) / 2 - h / 2, behavior: 'instant'});
   else C.el.scrollIntoView({block: 'center', behavior: 'instant'});
 };
+// Where the other tiles are. They must not move when one of them is picked up.
+C.others = async calm => {
+  const list = [...C.root().querySelectorAll('[data-drag],[data-tile]')].filter(e => e !== C.el);
+  const slides = a => a.playState == 'running' && list.includes(a.effect?.target);
+  for (let i = 0; calm && i < 60 && C.root().getAnimations().some(slides); i++) await C.frame();
+  return list.map(e => e.getBoundingClientRect()).map(r => [Math.round(r.x), Math.round(r.y)]);
+};
 // A point of the zone C.z where the dragged tile gets the position i. The rule for positions
 // is the one of index_at in ts-core/src/web/drag.rs.
 C.spot = i => {

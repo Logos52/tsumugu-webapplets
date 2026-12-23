@@ -57,6 +57,9 @@ impl Columns {
             },
         };
         self.held = None;
+        if !self.left.contains(&a) || !self.right.contains(&b) {
+            return None;
+        }
         self.pairs.retain(|(x, y)| *x != a && *y != b);
         self.pairs.push((a, b));
         cx.sfx(Sfx::Drop);

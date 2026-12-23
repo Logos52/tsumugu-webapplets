@@ -158,6 +158,42 @@ fn without_recordings_it_says_so_and_does_not_start() {
 }
 
 #[test]
+fn a_word_that_cannot_be_heard_is_not_asked() {
+    let mut h = Host::with(recorded(24));
+    h.click("Start");
+    let first = h.app().item().clone();
+    h.sounds_load(false);
+    h.reload();
+    h.online(false);
+    h.engine.reach.forget();
+    assert!(h.text().contains("this recording has not been loaded"), "{}", h.text());
+    assert!(!h.controls().iter().any(|c| first.options.iter().any(|o| o.w == *c)), "{:?}", h.controls());
+    h.key("Enter");
+    assert!(h.results().is_empty(), "nothing was judged");
+    assert_eq!(h.app().run.count(Mark::Skip), 1);
+    h.online(true);
+    h.sounds_load(true);
+    assert!(h.controls().iter().any(|c| c == "Play the word"), "the question opens again: {:?}", h.controls());
+    h.click("Play the word");
+    assert_eq!(h.state(), "playing");
+}
+
+#[test]
+fn a_round_with_nothing_to_hear_goes_back_to_the_start() {
+    let mut h = Host::with(recorded(24));
+    h.click("Start");
+    h.online(false);
+    h.engine.reach.forget();
+    for _ in 0..h.app().run.ids.len() {
+        h.key("Enter");
+    }
+    assert_eq!(h.state(), "done");
+    h.click("Practise again");
+    assert_eq!(h.state(), "idle");
+    assert!(h.text().contains("There is no connection"), "{}", h.text());
+}
+
+#[test]
 fn only_words_with_a_recording_are_asked() {
     let mut config = recorded(12);
     for w in config["vocab"]["items"].as_array_mut().unwrap().iter_mut().skip(3) {

@@ -4,13 +4,18 @@ use ts_core::prelude::*;
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Pause {
     peak: f32,
+    at: f64,
     loud: u32,
     last: f64,
 }
 
+const PEAK_HALVES_IN: f64 = 500.0;
+
 impl Pause {
     pub fn hear(&mut self, level: f32, now: f64, silence_ms: f64) -> bool {
-        self.peak = self.peak.max(level);
+        let fallen = 0.5f64.powf((now - self.at).max(0.0) / PEAK_HALVES_IN) as f32;
+        self.peak = (self.peak * fallen).max(level);
+        self.at = now;
         if level > (self.peak * 0.3).max(0.05) {
             self.loud += 1;
             self.last = now;
@@ -36,22 +41,27 @@ pub fn bars(r: &Recording) -> Vec<(f64, f32)> {
 }
 
 const WINDOW: f32 = 0.02;
-const LONG_PAUSE: usize = 40;
+const KNOCK: usize = 3;
 
-fn loudest_part(levels: &[f32]) -> Option<(usize, usize)> {
-    let gate = levels.iter().copied().fold(0.0, f32::max) * 0.1;
-    let mut parts: Vec<(usize, usize, f32)> = Vec::new();
-    for (i, l) in levels.iter().enumerate().filter(|(_, l)| **l > gate) {
-        match parts.last_mut() {
-            Some(p) if i - p.1 <= LONG_PAUSE => (p.1, p.2) = (i, p.2 + l),
-            _ => parts.push((i, i, *l)),
-        }
-    }
-    parts.into_iter().max_by(|a, b| a.2.total_cmp(&b.2)).map(|p| (p.0, p.1))
+fn without_knocks(levels: &[f32]) -> Vec<f32> {
+    let around = |i: usize| {
+        let mut near: Vec<f32> =
+            (0..=2 * KNOCK).map(|k| (i + k).checked_sub(KNOCK).and_then(|j| levels.get(j)).copied().unwrap_or(0.0)).collect();
+        near.sort_by(f32::total_cmp);
+        near[KNOCK]
+    };
+    (0..levels.len()).map(around).collect()
+}
+
+fn voiced(levels: &[f32]) -> Option<(usize, usize)> {
+    let steady = without_knocks(levels);
+    let gate = steady.iter().copied().fold(0.0, f32::max) * 0.1;
+    let loud = |l: &f32| *l > gate;
+    Some((steady.iter().position(loud)?, steady.iter().rposition(loud)?))
 }
 
 pub fn trim(r: &Recording) -> Recording {
-    let Some((a, b)) = loudest_part(&levels(r, WINDOW)) else { return r.clone() };
+    let Some((a, b)) = voiced(&levels(r, WINDOW)) else { return r.clone() };
     let window = (r.rate * WINDOW).max(1.0) as usize;
     let from = (a * window).saturating_sub((r.rate * 0.08) as usize);
     let to = ((b + 1) * window + (r.rate * 0.14) as usize).min(r.samples.len());
@@ -79,6 +89,37 @@ mod tests {
         assert!((20..30).all(|i| !p.hear(0.4, f64::from(i) * 100.0, 800.0)));
         assert!((30..38).all(|i| !p.hear(0.02, f64::from(i) * 100.0, 800.0)));
         assert!(p.hear(0.02, 3_800.0, 800.0));
+    }
+
+    #[test]
+    fn a_knock_does_not_end_the_recording_or_keep_it_open() {
+        let ends = |knock: f64, voice: f32, until: f64| {
+            let mut p = Pause::default();
+            let level = |t: f64| {
+                if t < knock {
+                    0.8
+                } else if (500.0..until).contains(&t) {
+                    voice
+                } else {
+                    0.01
+                }
+            };
+            (0..200).map(|i| f64::from(i) * 70.0).find(|t| p.hear(level(*t), *t, 1000.0))
+        };
+        for (knock, voice, until) in [(0.0, 0.2, 2_500.0), (70.0, 0.2, 2_500.0), (210.0, 0.2, 4_000.0), (210.0, 0.12, 4_000.0)] {
+            let at = ends(knock, voice, until).expect("the pause after the voice ends it");
+            assert!((until + 900.0..until + 1_200.0).contains(&at), "knock {knock}, voice {voice}: ended at {at}");
+        }
+    }
+
+    #[test]
+    fn a_pause_inside_the_speech_stays() {
+        for pause in [0.6, 0.9, 2.0] {
+            let all = trim(&sound(&[(0.3, 0.001), (1.5, 0.3), (pause, 0.001), (1.4, 0.3), (0.3, 0.001)]));
+            assert!((all.seconds() - (2.9 + pause + 0.22)).abs() < 0.05, "{pause}: {}", all.seconds());
+        }
+        let soft = trim(&sound(&[(0.3, 0.001), (0.04, 0.5), (1.0, 0.001), (0.6, 0.03), (0.3, 0.001)]));
+        assert!((soft.seconds() - 0.82).abs() < 0.05, "a soft voice after a knock: {}", soft.seconds());
     }
 
     #[test]

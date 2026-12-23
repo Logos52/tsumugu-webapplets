@@ -14,11 +14,15 @@ pub struct Drag {
 
     from: (f64, f64),
     grip: (f64, f64),
+    size: (f64, f64),
 
     ghost: Option<w::HtmlElement>,
-    over: Option<(w::Element, usize)>,
+    over: Spot,
+    left: Option<(Spot, (f64, f64))>,
     hole: Option<w::HtmlElement>,
 }
+
+type Spot = Option<(w::Element, usize)>;
 
 const START: f64 = 7.0;
 
@@ -30,15 +34,25 @@ impl Drag {
             let _ = ghost.remove_attribute(a);
         }
         let _ = ghost.class_list().add_1("ghost");
-        size(&ghost, r.width(), r.height());
+        self.size = (r.width(), r.height());
+        size(&ghost, self.size);
         let _ = layer.append_child(&ghost);
         self.ghost = Some(ghost);
-        let in_a_row = self.el.closest("[data-ordered]").is_ok_and(|z| z.is_some());
-        let _ = self.el.set_attribute("data-held", if in_a_row { "out" } else { "" });
+        let row = self.el.closest("[data-ordered]").ok().flatten();
+        let own = row.and_then(|z| {
+            let at = tiles(&z, "").iter().position(|e| *e == self.el)?;
+            Some((z, at))
+        });
+        let _ = self.el.set_attribute("data-held", if own.is_some() { "out" } else { "" });
+        self.go_over(own);
         Some(())
     }
 
-    fn go_over(&mut self, over: Option<(w::Element, usize)>) {
+    fn trembles(&self, to: &Spot, p: (f64, f64)) -> bool {
+        self.left.as_ref().is_some_and(|(spot, at)| spot == to && (p.0 - at.0).hypot(p.1 - at.1) < START)
+    }
+
+    fn go_over(&mut self, over: Spot) {
         if let Some((z, _)) = &self.over {
             let _ = z.remove_attribute("data-over");
         }
@@ -58,8 +72,7 @@ impl Drag {
         }
         let hole: w::HtmlElement = js::doc().create_element("div").ok()?.unchecked_into();
         hole.set_class_name("hole");
-        let g = self.ghost.as_ref()?;
-        size(&hole, f64::from(g.offset_width()), f64::from(g.offset_height()));
+        size(&hole, self.size);
         let list = tiles(zone, &self.payload);
         let _ = match (list.get(n), list.last()) {
             (Some(e), _) => e.before_with_node_1(&hole),
@@ -67,6 +80,10 @@ impl Drag {
             (None, None) => zone.append_child(&hole).map(|_| ()),
         };
         Some(hole)
+    }
+
+    fn is_still_there(&self) -> bool {
+        self.el.is_connected() && self.el.get_attribute("data-drag").as_deref() == Some(self.payload.as_str())
     }
 
     fn put_down(&mut self) {
@@ -78,17 +95,31 @@ impl Drag {
     }
 }
 
-fn size(e: &w::HtmlElement, width: f64, height: f64) {
+fn size(e: &w::HtmlElement, (width, height): (f64, f64)) {
     let _ = e.style().set_property("width", &format!("{width}px"));
     let _ = e.style().set_property("height", &format!("{height}px"));
 }
 
 impl<A: Applet> Rt<A> {
-    pub(super) fn drag_start(&self, e: &w::PointerEvent) -> bool {
+    fn let_go(self: &Rc<Self>) {
+        let old = self.drag.borrow_mut().take();
+        if let Some(mut d) = old.filter(|d| d.ghost.is_some()) {
+            d.put_down();
+            self.post(vec![Root::Shell(ShellMsg::Unpick)]);
+        }
+    }
+
+    pub(super) fn drag_start(self: &Rc<Self>, e: &w::PointerEvent) -> bool {
         let Some(t) = e.target().and_then(|t| t.dyn_into::<w::Element>().ok()) else { return false };
         let Ok(Some(el)) = t.closest("[data-drag]") else { return false };
         if el.has_attribute("disabled") {
             return false;
+        }
+        if self.drag.borrow().is_some() {
+            if !e.is_primary() {
+                return true;
+            }
+            self.let_go();
         }
         let r = el.get_bounding_client_rect();
         let p = (f64::from(e.client_x()), f64::from(e.client_y()));
@@ -98,8 +129,10 @@ impl<A: Applet> Rt<A> {
             el: el.unchecked_into(),
             from: p,
             grip: (p.0 - r.left(), p.1 - r.top()),
+            size: (r.width(), r.height()),
             ghost: None,
             over: None,
+            left: None,
             hole: None,
         });
         true
@@ -109,9 +142,17 @@ impl<A: Applet> Rt<A> {
         let mut slot = self.drag.borrow_mut();
         let Some(d) = slot.as_mut().filter(|d| d.pointer == e.pointer_id()) else { return };
         let p = (f64::from(e.client_x()), f64::from(e.client_y()));
+        let places = || (!self.engine.borrow().still).then(|| dom::places_in(&self.mount));
         let lifted = d.ghost.is_none();
-        if lifted && ((p.0 - d.from.0).hypot(p.1 - d.from.1) < START || d.lift(&self.layer).is_none()) {
-            return;
+        let mut before = None;
+        if lifted {
+            if (p.0 - d.from.0).hypot(p.1 - d.from.1) < START {
+                return;
+            }
+            before = places();
+            if d.lift(&self.layer).is_none() {
+                return;
+            }
         }
         if let Some(g) = &d.ghost {
             let o = self.layer.get_bounding_client_rect();
@@ -123,8 +164,9 @@ impl<A: Applet> Rt<A> {
             let n = index_at(&z, &d.payload, p);
             (z, n)
         });
-        if lifted || over != d.over {
-            let before = (!self.engine.borrow().still).then(|| dom::places_in(&self.mount));
+        if over != d.over && !d.trembles(&over, p) {
+            let before = before.or_else(places);
+            d.left = Some((d.over.clone(), p));
             d.go_over(over);
             if let Some(before) = before {
                 dom::glide(&self.mount, &before);
@@ -159,9 +201,9 @@ impl<A: Applet> Rt<A> {
         js::later(0.0, move || me.swallow_click.set(false));
         let mut places = dom::places_in(&self.mount);
         let r = g.get_bounding_client_rect();
-        places.insert(d.payload.clone(), (r.left(), r.top()));
+        places.insert(d.payload.clone(), dom::Spot { at: (r.left(), r.top()), open: true });
         *self.dropped.borrow_mut() = Some(places);
-        let to = d.over.clone().filter(|_| dropped);
+        let to = d.over.clone().filter(|_| dropped && d.is_still_there());
         d.put_down();
         if let Some((zone, index)) = to
             && let Some(path) = self.path_of(&zone)

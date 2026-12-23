@@ -504,7 +504,11 @@ impl Page<'_> {
         self.down(way.hand, from)?;
         let dir = num(&self.ask("C.side()")?);
         let lift: Vec<_> = (1..=4).map(|k| (from.0 + f64::from(k), from.1 + f64::from(k) * 3.0 * dir)).collect();
+        let before = self.ask("C.others(true)")?;
         self.along(way.hand, way.human, &lift)?;
+        if self.ask("C.frame().then(()=>C.others(false))")? != before {
+            return wrong("the other tiles jump when this one is picked up");
+        }
         let mut at = lift[3];
         let h = num(&self.ask("innerHeight")?);
         for turn in 0..400 {

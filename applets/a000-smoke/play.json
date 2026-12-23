@@ -12,6 +12,8 @@
   {"act":"drag","path":[1,0,1,2,1],"name":"書","to":[1,0,1,1],"index":1,"state":"order","results":1,"completes":0},
   {"act":"click","path":[1,0,1,2,0],"name":"看","state":"order","results":1,"completes":0},
   {"act":"drag","path":[1,0,1,1,2],"name":"看","to":[1,0,1,1],"index":1,"state":"order","results":1,"completes":0},
+  {"act":"drag","path":[1,0,1,1,0],"name":"我","to":[1,0,1,1],"index":1,"state":"order","results":1,"completes":0},
+  {"act":"drag","path":[1,0,1,1,1],"name":"我","to":[1,0,1,1],"index":0,"state":"order","results":1,"completes":0},
   {"act":"key","path":[1,0,1,2,0],"key":" ","state":"order","results":1,"completes":0},
   {"act":"key","path":[1,0,1,1,1],"key":"Enter","state":"order","results":1,"completes":0},
   {"act":"click","path":[1,0,2,0],"name":"Check","state":"write","results":2,"completes":0},

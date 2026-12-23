@@ -404,6 +404,11 @@ impl<M> El<M> {
             || (self.tag == "input" && !matches!(self.get("type"), Some("checkbox" | "radio" | "range" | "button" | "file")))
     }
 
+    pub fn takes_enter(&self) -> bool {
+        let slider = self.tag == "input" && self.get("type") == Some("range");
+        self.is_pressable() && !slider || self.get("role") == Some("button")
+    }
+
     pub fn is_pressable(&self) -> bool {
         matches!(self.tag, "button" | "a" | "summary") || (self.tag == "input" && !self.is_text_field()) || self.tag == "select"
     }

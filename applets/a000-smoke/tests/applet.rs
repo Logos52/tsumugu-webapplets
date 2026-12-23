@@ -26,6 +26,8 @@ fn play() {
     h.drag("3", "row", 1);
     h.click("看");
     h.drag("2", "row", 1);
+    h.drag("0", "row", 1);
+    h.drag("0", "row", 0);
     h.carry("1", "row", 1);
     h.click("Check");
     h.draw("pad", &[[160.0, 300.0], [480.0, 310.0], [860.0, 290.0]]);

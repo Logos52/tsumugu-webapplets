@@ -35,7 +35,7 @@ impl Gaps {
         !self.many.contains(&word) && self.fill.contains(&Some(word))
     }
     fn fill_active(&mut self, word: usize) -> bool {
-        if self.active >= self.fill.len() || self.used(word) {
+        if self.active >= self.fill.len() || self.used(word) || !self.bank.contains(&word) {
             return false;
         }
         self.fill[self.active] = Some(word);
@@ -44,7 +44,7 @@ impl Gaps {
     }
 
     fn drop_on(&mut self, gap: usize, word: usize) -> bool {
-        if gap >= self.fill.len() {
+        if gap >= self.fill.len() || !self.bank.contains(&word) {
             return false;
         }
         if !self.many.contains(&word) {

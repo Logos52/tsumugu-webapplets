@@ -67,6 +67,12 @@ impl Tiles {
 
     pub fn update<M: 'static>(&mut self, m: TilesMsg, cx: &mut Cx<M>) {
         let free = |row: &[usize], bank: &[usize]| bank.iter().copied().find(|i| !row.contains(i));
+        if let TilesMsg::Tap(i) | TilesMsg::Put(i, _) = m
+            && !self.bank.contains(&i)
+            && !self.row.contains(&i)
+        {
+            return;
+        }
         match m {
             TilesMsg::Tap(i) => {
                 if let Some(at) = self.row.iter().position(|x| *x == i) {

@@ -143,6 +143,9 @@ impl Reach {
     pub fn has(&self, url: &str) -> bool {
         url.starts_with("data:") || self.loaded.borrow().contains(url)
     }
+    pub fn forget(&self) {
+        self.loaded.borrow_mut().clear();
+    }
     pub fn add(&self, url: &str) {
         self.loaded.borrow_mut().insert(url.to_string());
     }
@@ -194,6 +197,10 @@ impl Env {
     }
     pub fn has_pack(&self, name: &str) -> bool {
         self.packs.contains_key(name)
+    }
+
+    pub fn online(&self) -> bool {
+        self.reach.online()
     }
 
     pub fn option<T: DeserializeOwned>(&self, name: &str, or: T) -> T {

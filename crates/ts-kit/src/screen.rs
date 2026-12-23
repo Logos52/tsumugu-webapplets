@@ -161,6 +161,16 @@ pub fn scene<M>(strip: Node<M>, body: Node<M>, dock: Node<M>) -> Node<M> {
     div().class("play").kid(strip).kid(body).kid(dock)
 }
 
+pub fn out_of_reach<M>(vx: &Vx, strip: Node<M>, leave_out: M) -> Node<M> {
+    let why = if vx.online {
+        "This question has no recording."
+    } else {
+        "There is no connection, and this recording has not been loaded. The question opens when you are online again."
+    };
+    let go = btn("Leave it out").class("go").id("next").hotkey("Enter").focus_here().on_click(leave_out);
+    scene(strip, div().class("scene").kid(p(why).class("closed")), dock("", vec![go]))
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Told {
     Ok,

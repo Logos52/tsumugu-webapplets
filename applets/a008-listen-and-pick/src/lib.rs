@@ -81,6 +81,7 @@ pub enum Msg {
     Pick(usize),
     Compare,
     Next,
+    LeaveOut,
     OnlyMissed,
 }
 
@@ -109,6 +110,13 @@ impl App {
     fn ask(&mut self, cx: &mut Cx<Msg>) {
         self.speaker.reset();
         self.say(cx, 1.0);
+    }
+    fn go_on(&mut self, cx: &mut Cx<Msg>) {
+        if self.run.next(cx, json!({ "show": self.show })) {
+            self.prepare(cx);
+        } else {
+            self.ask(cx);
+        }
     }
 
     fn error(&self, i: usize) -> ErrorType {
@@ -163,7 +171,9 @@ impl Applet for App {
                     self.prepare(cx);
                 }
                 let items = std::mem::take(&mut self.next);
-                if !items.is_empty() {
+                if items.is_empty() {
+                    self.run = Run::default();
+                } else {
                     self.begin(items, cx);
                 }
             }
@@ -205,12 +215,10 @@ impl Applet for App {
                     self.comparing = true;
                 }
             }
-            Msg::Next => {
-                if self.run.next(cx, json!({ "show": self.show })) {
-                    self.prepare(cx);
-                } else {
-                    self.ask(cx);
-                }
+            Msg::Next => self.go_on(cx),
+            Msg::LeaveOut => {
+                self.run.record(Mark::Skip, cx.now);
+                self.go_on(cx);
             }
         }
     }
@@ -258,6 +266,10 @@ impl Applet for App {
 impl App {
     fn question(&self, vx: &Vx, told: bool) -> Node<Msg> {
         let of = self.item();
+        let clip = of.clip(vx.env, of.answer);
+        if clip.is_none() && !told {
+            return screen::out_of_reach(vx, self.run.strip(), Msg::LeaveOut);
+        }
         let mut list = options("Which word did you hear?", Msg::Pick).chosen(of.chosen);
         for c in &of.options {
             list = match (self.show, told) {
@@ -276,7 +288,7 @@ impl App {
         let body = div()
             .class("scene")
             .kid(h2("Which word did you hear?").class("ask"))
-            .kid(self.speaker.button("Play the word", of.clip(vx.env, of.answer).map(|_| Msg::Play)))
+            .kid(self.speaker.button("Play the word", clip.map(|_| Msg::Play)))
             .kid(self.speaker.problem())
             .kid(list.view());
         screen::scene(self.run.strip(), body, if told { self.verdict(vx) } else { self.help() })

@@ -17,7 +17,7 @@ use js::Listener;
 use paint::Palette;
 use serde_json::{Value, json};
 use std::cell::{Cell, RefCell};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::rc::Rc;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::{JsFuture, spawn_local};
@@ -162,6 +162,7 @@ struct Rt<A: Applet> {
     held: RefCell<HashMap<i32, (Vec<usize>, w::DomRect)>>,
     swallow_click: Cell<bool>,
     save_due: Cell<bool>,
+    ahead: RefCell<BTreeSet<String>>,
     fx_no: Cell<u64>,
     inputs: RefCell<Vec<(String, f64)>>,
     probe: Cell<bool>,
@@ -261,6 +262,7 @@ impl<A: Applet> Rt<A> {
             held: RefCell::default(),
             swallow_click: Cell::new(false),
             save_due: Cell::new(false),
+            ahead: RefCell::default(),
             fx_no: Cell::new(seed),
             inputs: RefCell::default(),
             probe: Cell::new(false),
@@ -436,19 +438,14 @@ impl<A: Applet> Rt<A> {
                         c.url = u.href();
                     }
                 }
-                self.speaker.play(what, self.sender(on))
+                self.speaker.play(what, self.sender(on));
+                self.load_ahead();
             }
             Effect::PlayBack { what, on } => self.speaker.play_back(what, self.sender(on)),
             Effect::Hush => self.speaker.hush(),
             Effect::Preload(clips) => {
-                let reach = self.engine.borrow().reach.clone();
-                let packs = folder("packs/");
-                for c in clips.into_iter().filter(|_| reach.online()) {
-                    let reach = reach.clone();
-                    if let Ok(u) = w::Url::new_with_base(&c.url, &packs) {
-                        self.speaker.preload(u.href(), move || reach.add(&c.url));
-                    }
-                }
+                self.ahead.borrow_mut().extend(clips.into_iter().map(|c| c.url));
+                self.load_ahead();
             }
             Effect::OpenMic { on } => self.recorder.prepare(self.sender(on)),
             Effect::Record { max_ms, on } => self.recorder.record(max_ms, self.sender(on)),
@@ -503,6 +500,22 @@ impl<A: Applet> Rt<A> {
             e @ (Effect::Fx(_) | Effect::Web(_)) => self.after.borrow_mut().push(e),
 
             Effect::Report(_) | Effect::Fail(_) | Effect::Announce(_) => {}
+        }
+    }
+
+    fn load_ahead(&self) {
+        let reach = self.engine.borrow().reach.clone();
+        if !reach.online() {
+            return;
+        }
+        let packs = folder("packs/");
+        let mut ahead = self.ahead.borrow_mut();
+        ahead.retain(|url| !reach.has(url));
+        for url in ahead.iter() {
+            if let Ok(u) = w::Url::new_with_base(url, &packs) {
+                let (reach, url) = (reach.clone(), url.clone());
+                self.speaker.preload(u.href(), move || reach.add(&url));
+            }
         }
     }
 
@@ -694,6 +707,7 @@ impl<A: Applet> Rt<A> {
         for k in ["online", "offline"] {
             on(&win, k, |me, _| {
                 me.engine.borrow().reach.set_online(js::win().navigator().on_line());
+                me.load_ahead();
                 me.schedule();
             });
         }

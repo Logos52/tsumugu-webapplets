@@ -15,7 +15,8 @@ fn accepted(s: &Sentence) -> impl Iterator<Item = Vec<usize>> + '_ {
 
 pub fn is_right(s: &Sentence, laid: &[usize]) -> bool {
     let words = s.words();
-    s.accepts(&laid.iter().filter_map(|i| words.get(*i)).map(|t| t.w.clone()).collect::<Vec<_>>())
+    let row: Option<Vec<String>> = laid.iter().map(|i| Some(words.get(*i)?.w.clone())).collect();
+    row.is_some_and(|row| s.accepts(&row))
 }
 
 pub fn why(s: &Sentence, laid: &[usize]) -> Option<Reason> {
@@ -70,8 +71,8 @@ pub fn nearest(s: &Sentence, laid: &[usize]) -> Vec<usize> {
             (best, most) = (o, Some(n));
         }
     }
-    let mut left = laid.to_vec();
-    let mut take = |i: usize| left.iter().position(|j| text(*j) == text(i)).map_or(i, |at| left.remove(at));
+    let mut tiles: Vec<usize> = laid.iter().copied().chain((0..words.len()).filter(|i| !laid.contains(i))).collect();
+    let mut take = |i: usize| tiles.iter().position(|j| text(*j) == text(i)).map_or(i, |at| tiles.remove(at));
     best.into_iter().map(&mut take).collect()
 }
 
@@ -108,5 +109,15 @@ mod tests {
         use Role::{Object, Verb};
         let twice = sentence(&[("看", Verb), ("一", Role::Number), ("看", Verb), ("書", Object)], &[]);
         assert_eq!(nearest(&twice, &[2, 1, 3, 0]), [2, 1, 0, 3]);
+        assert_eq!(nearest(&twice, &[2]), [2, 1, 0, 3], "an unfinished row uses each tile once");
+    }
+
+    #[test]
+    fn a_word_that_is_not_in_the_sentence_is_wrong() {
+        let s = home();
+        for laid in [&[0, 5, 1, 2, 3, 4][..], &[0, 1, 2, 3, 4, 7], &[0, 1, 2, 3], &[]] {
+            assert!(!is_right(&s, laid), "{laid:?}");
+        }
+        assert_eq!(nearest(&s, &[0, 5, 1, 2, 3, 4]), [0, 1, 2, 3, 4]);
     }
 }
