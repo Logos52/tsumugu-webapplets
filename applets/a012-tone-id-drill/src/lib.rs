@@ -209,12 +209,7 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
-            Stage::Idle => {
-                start("You hear a word. Press the tone of its last syllable. The voice changes with every question.", Msg::Start)
-                    .mark(vx, "調", "ㄉㄧㄠˋ", "tone")
-                    .needs_recordings(vx, self.pool.iter().any(|t| t.can_play(vx.env)))
-                    .view()
-            }
+            Stage::Idle => self.first(vx),
             Stage::Done => self.result(vx),
             Stage::Ask => self.question(),
             Stage::Told => self.told(vx),
@@ -245,6 +240,19 @@ impl Applet for App {
 }
 
 impl App {
+    fn first(&self, vx: &Vx) -> Node<Msg> {
+        let first = start("You hear a word. Press the tone of its last syllable. The voice changes with every question.", Msg::Start);
+        let first = first.mark(vx, "調", "ㄉㄧㄠˋ", "tone");
+        let first = if self.pool.is_empty() && vx.env.words.iter().any(|w| !w.audio.is_empty()) {
+            first.closed(
+                "No word in this list can be asked here. This drill needs words of one or two syllables whose last tone is always the same.",
+            )
+        } else {
+            first.needs_recordings(vx, self.pool.iter().any(|t| t.can_play(vx.env)))
+        };
+        first.view()
+    }
+
     fn buttons(&self) -> Node<Msg> {
         let is = self.trial().tone();
         let mut list = options("The five tones", Msg::Pick).cols(5).chosen(self.chosen.map(|c| usize::from(c) - 1));

@@ -1,7 +1,7 @@
 use a012_tone_id_drill::trials::{Trial, VOICES};
 use a012_tone_id_drill::*;
 use std::collections::{BTreeMap, BTreeSet};
-use ts_kit::host::{TestHost, list_of, shared_checks_with, unrecorded};
+use ts_kit::host::{TestHost, list_of, shared_checks_with, unrecorded, walk};
 use ts_kit::lang::sandhi;
 use ts_kit::prelude::*;
 
@@ -17,6 +17,13 @@ fn seeded(seed: u32) -> Host {
 
 fn only_voices(names: &[&str]) -> Value {
     list_of(usize::MAX, |w| w["audio"].as_array_mut().unwrap().retain(|a| names.contains(&a["speaker"].as_str().unwrap())))
+}
+
+fn only_words(words: &str) -> Value {
+    let mut list = list_of(usize::MAX, |_| {});
+    list["vocab"]["items"].as_array_mut().unwrap().retain(|w| words.split(' ').any(|x| w["hanzi"] == x));
+    assert_eq!(list["vocab"]["items"].as_array().unwrap().len(), words.split(' ').count(), "a word of {words} is not in the list");
+    list
 }
 
 fn press(h: &mut Host, tone: u8) {
@@ -85,7 +92,7 @@ fn play(h: &mut Host) {
     h.click("Practise again");
     for n in 0..ROUND {
         h.key(&(n % 5 + 1).to_string());
-        h.key("Enter");
+        h.click_id("next");
     }
 }
 
@@ -235,18 +242,31 @@ fn every_word_that_is_asked_has_one_clear_tone() {
             }
         }
     }
-    let words: BTreeSet<&str> = pool.iter().map(|t| t.w.as_str()).collect();
-    for never in ["教", "星期", "研究", "休息", "認識", "頭髮", "浴室", "教室", "水果", "你好", "耳朵", "學生", "東西", "太陽"]
-    {
+    let asked = |w: &str, voice: &str| pool.iter().any(|t| t.w == w && t.voice == voice);
+    for never in "教 星期 研究 休息 認識 頭髮 浴室 教室 水果 你好 耳朵 學生 東西 太陽 爸爸 什麼".split(' ') {
         assert!(env.word(never).is_some(), "{never} is not in the list any more");
-        assert!(!words.contains(never), "{never}");
+        assert!(APPROVED.iter().all(|voice| !asked(never, voice)), "{never}");
     }
-    for syllables in 1..=2 {
-        for tone in 1..=5 {
-            let n = pool.iter().filter(|t| t.syl.len() == syllables && t.tone() == tone).count() / APPROVED.len();
-            assert!(n >= if (syllables, tone) == (1, 5) { 0 } else { 15 }, "only {n} words of {syllables} syllables end in tone {tone}");
-        }
+    for (w, voice) in [("打", "星野"), ("家", "白龍"), ("杯子", "阮草")] {
+        assert!(!asked(w, voice), "{w} is not clear in the voice {voice}");
+        assert!(APPROVED.iter().filter(|v| **v != voice).all(|v| asked(w, v)), "{w}");
     }
+    for (syllables, tone) in (1..=2).flat_map(|n| (1..=5).map(move |t| (n, t))).filter(|of| *of != (1, 5)) {
+        let of = || pool.iter().filter(|t| t.syl.len() == syllables && t.tone() == tone);
+        let (words, voices) = (of().map(|t| &t.w).collect::<BTreeSet<_>>().len(), of().map(|t| &t.voice).collect::<BTreeSet<_>>().len());
+        assert!(words >= 12, "only {words} words of {syllables} syllables end in tone {tone}");
+        assert!(voices >= VOICES, "only {voices} voices say words of {syllables} syllables that end in tone {tone}");
+    }
+}
+
+#[test]
+fn a_list_without_a_fitting_word_says_so() {
+    let mut h = Host::with(only_words("爸爸 朋友 水果"));
+    assert_eq!(h.state(), "idle");
+    assert!(h.shows("No word in this list can be asked here."), "{}", h.text());
+    assert!(!h.has_id("go"));
+    h.key("Enter");
+    assert!(h.state() == "idle" && h.played.is_empty() && h.errors().is_empty());
 }
 
 #[test]
@@ -503,8 +523,9 @@ fn a_reload_keeps_the_question() {
 
 #[test]
 fn a_short_list_gives_a_short_round() {
-    for (n, items) in [(1, 1), (5, 5)] {
-        let mut h = Host::with(list_of(n, |_| {}));
+    for (words, items) in [("搭", 1), ("搭 打 杯子 公園 飯", 5)] {
+        (1..=6).for_each(|seed| walk::<App>("a short list of words that can be asked", only_words(words), seed));
+        let mut h = Host::with(only_words(words));
         let mut before = String::new();
         for id in ["go", "again", "again"] {
             h.click_id(id);
