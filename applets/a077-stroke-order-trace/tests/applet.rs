@@ -132,15 +132,23 @@ fn the_characters_that_differ_in_taiwan() {
 
 #[test]
 fn the_order_of_bi_ma_and_ji_matches_the_order_of_the_ministry_of_education() {
-    use StrokeKind::*;
     let h = Host::new();
-    let kinds = |c: &str| -> Vec<StrokeKind> {
-        let g = glyph(&h, c);
-        (0..g.count()).map(|i| classify(g.median(i))).collect()
+    let types = |g: &Glyph| -> String {
+        let of = |i| match classify(g.median(i)) {
+            StrokeKind::Horizontal | StrokeKind::Rising => '1',
+            StrokeKind::Vertical => '2',
+            StrokeKind::LeftFalling => '3',
+            StrokeKind::Dot | StrokeKind::RightFalling => '4',
+            StrokeKind::Hook | StrokeKind::Turn => '5',
+        };
+        (0..g.count()).map(of).collect()
     };
-    assert_eq!(kinds("必"), [Dot, Hook, Dot, Dot, LeftFalling]);
-    assert_eq!(kinds("馬"), [Vertical, Horizontal, Horizontal, Horizontal, Vertical, Hook, Dot, Dot, Dot, Dot]);
-    assert_eq!(kinds("及"), [LeftFalling, Turn, Turn, RightFalling]);
+    for (c, official) in [("必", "45443"), ("馬", "2111254444"), ("及", "3554")] {
+        let checked = &h.app().region.iter().find(|r| r.c == c).unwrap().checked;
+        assert!(checked.contains(&format!("CNS11643 lists the stroke types {official}.")), "{c}: {checked}");
+        assert!(checked.ends_with("The Ministry of Education shows the same order as CNS11643."), "{c}: {checked}");
+        assert_eq!(types(&glyph(&h, c)), official, "{c}");
+    }
 
     let start = |g: &Glyph, i: usize| g.median(i)[0];
     let bi = glyph(&h, "必");
