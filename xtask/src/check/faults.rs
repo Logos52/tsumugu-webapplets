@@ -88,8 +88,9 @@ pub fn faults(root: &Path, jobs: usize) -> Result<(), String> {
     let clean = CLEAN.iter().map(|p| Job { planted: None, part: *p });
     let planted = PLANTED.iter().chain([&JANK]).map(|p| Job { planted: Some(p), part: p.part });
     let (timed, plain): (Vec<Job>, Vec<Job>) = clean.chain(planted).partition(|j| j.part == Part::Speed);
+    let (timed, alone): (Vec<Job>, Vec<Job>) = timed.into_iter().partition(|j| j.planted.is_some());
     let bad = Mutex::new(vec![]);
-    for (list, jobs) in [(plain, jobs), (timed, 3)] {
+    for (list, jobs) in [(plain, jobs), (timed, 2), (alone, 1)] {
         let next = AtomicUsize::new(0);
         std::thread::scope(|s| {
             for _ in 0..jobs.min(list.len()) {

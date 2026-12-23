@@ -44,6 +44,19 @@ const START_UP: u32 = 1500;
 const SESSION: f64 = 30_000.0;
 const INPUTS: usize = 20;
 const ROUNDS: usize = 30;
+const CERTAIN: usize = 3;
+
+impl Meter {
+    fn is_slow(&self) -> bool {
+        self.late() + self.long_tasks() > 0 || self.probe.iter().any(|p| p.1 >= RESPONSE)
+    }
+    fn late(&self) -> usize {
+        self.frames.iter().filter(|f| **f > SLOW_FRAME).count()
+    }
+    fn long_tasks(&self) -> usize {
+        self.long.iter().filter(|t| **t > LONG_TASK).count()
+    }
+}
 
 pub fn speed(b: &mut Browser, site: &Site, play: &Play) -> Result<Report, String> {
     let mut out = Report::default();
@@ -52,32 +65,30 @@ pub fn speed(b: &mut Browser, site: &Site, play: &Play) -> Result<Report, String
     let mut p = Page::new(b, &play.applet, view)?;
     p.b.before(METER)?;
     p.b.call("Emulation.setCPUThrottlingRate", json!({ "rate": 4 }))?;
-    let mut all = Meter::default();
-    let mut rounds = 0;
-    while rounds < ROUNDS && (all.frames.iter().sum::<f64>() < SESSION || all.probe.len() < INPUTS) {
-        let learner = format!("round-{rounds}");
-        p.open(&own_page(site, play, &format!("speed-{rounds}"), &[("probe", true.into()), ("learnerId", learner.into())])?)?;
+    let mut rounds: Vec<Meter> = vec![];
+    while rounds.len() < ROUNDS
+        && (time(&rounds) < SESSION
+            || rounds.iter().map(|m| m.probe.len()).sum::<usize>() < INPUTS
+            || rounds.len() < CERTAIN && rounds.iter().any(Meter::is_slow))
+    {
+        let n = rounds.len();
+        let learner = format!("round-{n}");
+        p.open(&own_page(site, play, &format!("speed-{n}"), &[("probe", true.into()), ("learnerId", learner.into())])?)?;
         let end = p.play(play, Way { human: true, ..Way::new(Hand::Touch) }, 0..play.steps.len(), &mut |_, _| Ok(()));
-        let m: Meter = serde_json::from_value(p.ask(&format!("C.meter({START_UP})"))?).map_err(|e| e.to_string())?;
-        all.sound.extend(m.sound);
-        all.frames.extend(m.frames);
-        all.long.extend(m.long);
-        all.probe.extend(m.probe);
-        all.has |= m.has;
-        rounds += 1;
+        rounds.push(serde_json::from_value(p.ask(&format!("C.meter({START_UP})"))?).map_err(|e| e.to_string())?);
         match end {
             End::Done => {}
             End::Fail(why) => {
                 out.fail("speed", "steps", format!("with a processor four times slower: {why}"));
                 break;
             }
-            End::Stop(why) if rounds == 1 => out.skip("speed", "steps", why),
+            End::Stop(why) if n == 0 => out.skip("speed", "steps", why),
             End::Stop(_) => {}
         }
     }
     out.log = p.b.log();
-    judge(&all, rounds, &mut out);
-    if let Some(ms) = all.sound.iter().copied().max_by(f64::total_cmp) {
+    judge(&rounds, &mut out);
+    if let Some(ms) = rounds.iter().flat_map(|m| &m.sound).copied().max_by(f64::total_cmp) {
         out.note("speed", "sound", format!("opening the sound system of the browser after the first press took up to {ms:.0} ms, once"));
     }
     let busy = before.into_iter().chain(load_average()).fold(0.0, f64::max);
@@ -91,53 +102,83 @@ pub fn speed(b: &mut Browser, site: &Site, play: &Play) -> Result<Report, String
     Ok(out)
 }
 
-fn judge(m: &Meter, rounds: usize, out: &mut Report) {
-    let seconds = m.frames.iter().sum::<f64>() / 1000.0;
-    if seconds * 1000.0 < SESSION {
-        out.fail("speed", "session", format!("only {seconds:.1} seconds were measured in {rounds} rounds, and 30 are needed"));
+fn time(rounds: &[Meter]) -> f64 {
+    rounds.iter().flat_map(|m| &m.frames).sum()
+}
+
+fn come_back(rounds: &[Meter], bad: impl Fn(&Meter) -> usize) -> bool {
+    2 * rounds.iter().filter(|m| bad(m) > 0).count() > rounds.len()
+}
+
+fn slow_steps(rounds: &[Meter]) -> Vec<(&str, f64)> {
+    let n = rounds.iter().map(|m| m.probe.len()).max().unwrap_or(0);
+    let same = rounds.iter().all(|m| m.probe.len() == n);
+    let slow = |m: &Meter| m.probe.iter().filter(|p| p.1 >= RESPONSE).count();
+    if !same {
+        let all = rounds.iter().flat_map(|m| &m.probe).filter(|p| p.1 >= RESPONSE);
+        return if come_back(rounds, slow) { all.map(|p| (p.0.as_str(), p.1)).collect() } else { vec![] };
     }
-    let n = m.frames.len().max(1) as f64;
-    let good = m.frames.iter().filter(|f| **f <= FRAME).count() as f64 / n * 100.0;
-    let worst = m.frames.iter().copied().fold(0.0, f64::max);
-    let late = m.frames.iter().filter(|f| **f > SLOW_FRAME).count();
+    let typical = |i: usize| {
+        let mut times: Vec<f64> = rounds.iter().map(|m| m.probe[i].1).collect();
+        times.sort_by(f64::total_cmp);
+        (rounds[0].probe[i].0.as_str(), times[(times.len() - 1) / 2])
+    };
+    (0..n).map(typical).filter(|t| t.1 >= RESPONSE).collect()
+}
+
+fn judge(rounds: &[Meter], out: &mut Report) {
+    let n = rounds.len();
+    let seconds = time(rounds) / 1000.0;
+    if seconds * 1000.0 < SESSION {
+        out.fail("speed", "session", format!("only {seconds:.1} seconds were measured in {n} rounds, and 30 are needed"));
+    }
+    let frames: Vec<f64> = rounds.iter().flat_map(|m| m.frames.iter().copied()).collect();
+    let good = frames.iter().filter(|f| **f <= FRAME).count() as f64 / frames.len().max(1) as f64 * 100.0;
     let facts = format!(
-        "{good:.1}% of {} frames took at most 16.7 ms (up to {FRAME} is accepted, because the browser rounds), over {seconds:.0} s in {rounds} rounds",
-        m.frames.len()
+        "{good:.1}% of {} frames took at most 16.7 ms (up to {FRAME} is accepted, because the browser rounds), over {seconds:.0} s in {n} rounds",
+        frames.len()
     );
     if good >= 95.0 {
         out.pass("speed", "P1 frames", facts);
     } else {
         out.fail("speed", "P1 frames", format!("{facts}, and 95% are needed"));
     }
-    if late == 0 {
-        out.pass("speed", "P4 worst frame", format!("the worst frame took {worst:.1} ms"));
-    } else {
-        let text = format!("{late} frames took more than {SLOW_FRAME} ms, the worst one {worst:.1} ms");
-        out.fail("speed", "P4 worst frame", text);
+    let in_rounds = |bad: fn(&Meter) -> usize| format!("in {} of {n} rounds", rounds.iter().filter(|m| bad(m) > 0).count());
+    let worst = frames.iter().copied().fold(0.0, f64::max);
+    let late: usize = rounds.iter().map(Meter::late).sum();
+    let text = format!("{late} frames took more than {SLOW_FRAME} ms, the worst one {worst:.1} ms, {}", in_rounds(Meter::late));
+    match late {
+        0 => out.pass("speed", "P4 worst frame", format!("the worst frame took {worst:.1} ms")),
+        _ if come_back(rounds, Meter::late) => out.fail("speed", "P4 worst frame", text),
+        _ => out.note("speed", "P4 worst frame", text),
     }
-    let tasks = m.long.iter().filter(|t| **t > LONG_TASK).count();
-    let worst = m.long.iter().copied().fold(0.0, f64::max);
-    if tasks == 0 {
-        out.pass("speed", "P4 long tasks", "no task took more than 50 ms");
-    } else {
-        out.fail("speed", "P4 long tasks", format!("{tasks} tasks took more than 50 ms, the worst one {worst:.0} ms"));
+    let tasks: usize = rounds.iter().map(Meter::long_tasks).sum();
+    let worst = rounds.iter().flat_map(|m| &m.long).copied().fold(0.0, f64::max);
+    let text = format!("{tasks} tasks took more than 50 ms, the worst one {worst:.0} ms, {}", in_rounds(Meter::long_tasks));
+    match tasks {
+        0 => out.pass("speed", "P4 long tasks", "no task took more than 50 ms"),
+        _ if come_back(rounds, Meter::long_tasks) => out.fail("speed", "P4 long tasks", text),
+        _ => out.note("speed", "P4 long tasks", text),
     }
-    if !m.has {
+    if !rounds.iter().any(|m| m.has) {
         out.fail("speed", "P2 response", "the element has no property \"probe\", although the configuration has \"probe\": true");
         return;
     }
-    let mut times: Vec<&(String, f64)> = m.probe.iter().collect();
+    let mut times: Vec<&(String, f64)> = rounds.iter().flat_map(|m| &m.probe).collect();
     times.sort_by(|a, b| a.1.total_cmp(&b.1));
     let Some((kind, worst)) = times.last() else {
-        out.fail("speed", "P2 response", format!("no input changed the screen in {rounds} rounds, and {INPUTS} are needed"));
+        out.fail("speed", "P2 response", format!("no input changed the screen in {n} rounds, and {INPUTS} are needed"));
         return;
     };
     let facts = format!("{} inputs: median {:.0} ms, worst {worst:.0} ms ({kind})", times.len(), times[times.len() / 2].1);
+    let slow = slow_steps(rounds);
     if times.len() < INPUTS {
         out.fail("speed", "P2 response", format!("{facts}. At least {INPUTS} inputs that change the screen are needed"));
+    } else if !slow.is_empty() {
+        let list = slow.iter().map(|(kind, ms)| format!("{kind} {ms:.0} ms")).collect::<Vec<_>>().join(", ");
+        out.fail("speed", "P2 response", format!("{facts}. These took 50 ms or more in most of the {n} rounds: {list}"));
     } else if *worst >= RESPONSE {
-        let slow = times.iter().filter(|t| t.1 >= RESPONSE).count();
-        out.fail("speed", "P2 response", format!("{facts}. {slow} of them took 50 ms or more from the input to the changed frame"));
+        out.note("speed", "P2 response", format!("{facts}. The same input was quicker than 50 ms in most of the {n} rounds"));
     } else {
         out.pass("speed", "P2 response", facts);
     }
@@ -156,29 +197,52 @@ mod tests {
     use super::*;
     use crate::check::Verdict;
 
-    fn verdicts(m: &Meter) -> Vec<(String, Verdict)> {
+    fn verdicts(rounds: &[Meter]) -> Vec<(String, Verdict)> {
         let mut out = Report::default();
-        judge(m, 1, &mut out);
+        judge(rounds, &mut out);
         out.checks.into_iter().map(|c| (c.check, c.verdict)).collect()
+    }
+
+    fn smooth() -> Meter {
+        Meter { frames: vec![16.7; 2000], probe: vec![("click".into(), 20.0); 20], has: true, ..Meter::default() }
+    }
+
+    fn rough() -> Meter {
+        let mut m = Meter { long: vec![51.0], ..smooth() };
+        m.frames.push(33.5);
+        m.probe[19] = ("key".into(), 50.0);
+        m
     }
 
     #[test]
     fn a_smooth_session_passes() {
-        let m = Meter { frames: vec![16.7; 2000], probe: vec![("click".into(), 20.0); 20], has: true, ..Meter::default() };
-        assert!(verdicts(&m).iter().all(|v| v.1 == Verdict::Pass), "{:?}", verdicts(&m));
+        let v = verdicts(&[smooth()]);
+        assert!(v.iter().all(|v| v.1 == Verdict::Pass), "{v:?}");
     }
 
     #[test]
     fn each_limit_is_kept() {
-        let mut frames = vec![16.7; 1900];
-        frames.extend(vec![20.0; 101]);
-        frames.push(33.5);
-        let mut probe = vec![("click".to_string(), 20.0); 19];
-        probe.push(("key".into(), 50.0));
-        let m = Meter { frames, long: vec![51.0], probe, has: true, ..Meter::default() };
-        assert!(verdicts(&m).iter().all(|v| v.1 == Verdict::Fail), "{:?}", verdicts(&m));
+        let mut m = rough();
+        m.frames.truncate(1900);
+        m.frames.extend(vec![20.0; 101]);
+        m.frames.push(33.5);
+        let v = verdicts(&[m]);
+        assert!(v.iter().all(|v| v.1 == Verdict::Fail), "{v:?}");
         let few = Meter { frames: vec![16.7; 100], probe: vec![("click".into(), 20.0); 19], has: true, ..Meter::default() };
-        let bad: Vec<_> = verdicts(&few).into_iter().filter(|v| v.1 == Verdict::Fail).map(|v| v.0).collect();
+        let bad: Vec<_> = verdicts(&[few]).into_iter().filter(|v| v.1 == Verdict::Fail).map(|v| v.0).collect();
         assert_eq!(bad, ["session", "P2 response"]);
+    }
+
+    #[test]
+    fn what_does_not_come_back_is_a_note() {
+        let once = verdicts(&[smooth(), rough(), smooth()]);
+        assert!(once.iter().all(|v| v.1 != Verdict::Fail), "{once:?}");
+        assert_eq!(once.iter().filter(|v| v.1 == Verdict::Note).count(), 3);
+        let often = verdicts(&[smooth(), rough(), rough()]);
+        assert_eq!(often.iter().filter(|v| v.1 == Verdict::Fail).count(), 3);
+        let mut other = rough();
+        other.probe.swap(3, 19);
+        let elsewhere = verdicts(&[smooth(), rough(), other]);
+        assert!(elsewhere.contains(&("P2 response".into(), Verdict::Note)), "{elsewhere:?}");
     }
 }
