@@ -221,8 +221,7 @@ impl Env {
     }
 
     pub fn say(&self, voice: Voice, what: &impl Spoken) -> Option<Clip> {
-        let fits = |a: &&AudioRef| !voice.for_tones || !TONES_NOT_CHECKED_BY_EAR.contains(&a.speaker.as_str());
-        let all: Vec<&AudioRef> = what.audio().iter().filter(fits).collect();
+        let all: Vec<&AudioRef> = what.audio().iter().filter(|a| voice.fits(a)).collect();
         let (before, from) = all.split_at(voice.turn % all.len().max(1));
         let a = from.iter().chain(before).find(|a| self.reach.online() || self.reach.has(&a.url))?;
         Some(Clip { text: what.text(), url: a.url.clone() })
@@ -308,6 +307,10 @@ impl Voice {
     }
     pub fn for_tones(n: usize) -> Voice {
         Voice { turn: n, for_tones: true }
+    }
+
+    pub fn fits(self, a: &AudioRef) -> bool {
+        !self.for_tones || !TONES_NOT_CHECKED_BY_EAR.contains(&a.speaker.as_str())
     }
 }
 
