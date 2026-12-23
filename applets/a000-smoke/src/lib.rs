@@ -4,6 +4,7 @@ const WORDS: [&str; 4] = ["我", "在圖書館", "看", "書"];
 const SENTENCE: &str = "我在圖書館看書。";
 const HEARD: &str = "圖書館";
 const PAD: f32 = 1024.0;
+const BANK: [usize; 4] = [2, 0, 3, 1];
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Page {
@@ -22,7 +23,6 @@ pub struct App {
     chosen: Option<usize>,
     typed: String,
     row: Vec<usize>,
-    bank: Vec<usize>,
     strokes: Vec<Vec<Pt>>,
     down: bool,
     pen: Option<Pt>,
@@ -42,7 +42,7 @@ pub enum Msg {
     Type(String),
     Check,
     Put(usize, usize),
-    Back(usize, usize),
+    Back(usize),
     Down(Pt),
     Move(Vec<Pt>),
     Up,
@@ -67,7 +67,6 @@ impl App {
             chosen: None,
             typed: String::new(),
             row: vec![],
-            bank: vec![2, 0, 3, 1],
             strokes: vec![],
             down: false,
             pen: None,
@@ -126,7 +125,7 @@ impl App {
     }
 
     fn tile(&self, i: usize, in_row: bool) -> Node<Msg> {
-        let there = if in_row { Msg::Back(i, usize::MAX) } else { Msg::Put(i, usize::MAX) };
+        let there = if in_row { Msg::Back(i) } else { Msg::Put(i, usize::MAX) };
         btn(WORDS[i]).class("tile").zh().id(format!("t{i}")).key(format!("t{i}")).drag(i.to_string()).on_click(there)
     }
 
@@ -225,11 +224,13 @@ impl Applet for App {
                     self.page = Page::Listen;
                 }
             },
-            Msg::Put(i, at) | Msg::Back(i, at) => {
+            Msg::Put(i, at) => {
                 self.row.retain(|x| *x != i);
-                self.bank.retain(|x| *x != i);
-                let list = if matches!(msg, Msg::Put(..)) { &mut self.row } else { &mut self.bank };
-                list.insert(at.min(list.len()), i);
+                self.row.insert(at.min(self.row.len()), i);
+                cx.sfx(Sfx::Drop);
+            }
+            Msg::Back(i) => {
+                self.row.retain(|x| *x != i);
                 cx.sfx(Sfx::Drop);
             }
             Msg::Down(p) => {
@@ -327,13 +328,16 @@ impl Applet for App {
                     div()
                         .class("bank zone")
                         .id("bank")
-                        .attr("data-flip", "")
                         .role("group")
                         .aria("Words")
-                        .zone("bank", |e| e.payload.parse().ok().map(|i| Msg::Back(i, e.index)))
-                        .kids(self.bank.iter().map(|i| self.tile(*i, false))),
+                        .zone("bank", |e| e.payload.parse().ok().map(Msg::Back))
+                        .kids(BANK.iter().map(|i| match self.row.contains(i) {
+                            true if self.is("bank") => empty(),
+                            true => span().class("tile used").zh().key(format!("u{i}")).hidden_from_readers().text(WORDS[*i]),
+                            false => self.tile(*i, false),
+                        })),
                 ],
-                self.dock("Check", self.bank.is_empty(), Msg::Check),
+                self.dock("Check", self.row.len() == BANK.len(), Msg::Check),
             ),
             Page::Write => scene(
                 vec![

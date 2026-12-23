@@ -185,6 +185,19 @@ C.others = async calm => {
   for (let i = 0; calm && i < 60 && C.root().getAnimations().some(slides); i++) await C.frame();
   return list.map(e => e.getBoundingClientRect()).map(r => [Math.round(r.x), Math.round(r.y)]);
 };
+// The places of the other tiles in a bank, without their animation. They must not change when one tile is pressed:
+// a quick second press would meet another tile.
+C.mates = () => {
+  const bank = C.el.dataset.drag != null && !C.el.closest('[data-ordered]') ? C.el.parentElement : null;
+  const at = e => { const r = bank.getBoundingClientRect(), own = e.offsetParent === bank; return own ? [r.x + scrollX + e.offsetLeft, r.y + scrollY + e.offsetTop] : [0, 0]; };
+  const all = [...bank?.children || []].filter(e => e !== C.el && e.dataset.drag != null).map(e => [e, at(e)]);
+  C.stayed = async () => {
+    await C.frame();
+    await C.frame();
+    return all.every(([e, [x, y]]) => { const [nx, ny] = e.parentElement === bank && bank.isConnected ? at(e) : [x, y]; return Math.hypot(nx - x, ny - y) < 3; });
+  };
+  return 1;
+};
 // A point of the zone C.z where the dragged tile gets the position i. The rule for positions
 // is the one of index_at in ts-core/src/web/drag.rs.
 C.spot = i => {

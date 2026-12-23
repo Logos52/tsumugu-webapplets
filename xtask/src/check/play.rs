@@ -253,7 +253,11 @@ impl Page<'_> {
         match s.act.as_str() {
             "click" => {
                 self.get(s, "full")?;
+                self.ask("C.mates()")?;
                 self.press(way)?;
+                if self.ask("C.stayed()")? != true {
+                    return wrong("the other tiles move when this one is pressed");
+                }
             }
             "type" => {
                 self.get(s, "part")?;
