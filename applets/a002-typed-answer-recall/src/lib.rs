@@ -128,7 +128,7 @@ impl App {
         self.gave_up = out.is_none();
         self.not_counted = None;
         if let Some(clip) = self.clip(&env) {
-            cx.play(Play::one(clip).after_the_answer(), |_| None);
+            self.speaker.play(cx, Play::one(clip).after_the_answer(), Msg::Sound);
         }
         cx.focus("next");
     }
@@ -372,9 +372,7 @@ impl App {
                 return told.kid(gloss);
             }
             let (want, got) = correction(&w.en, &self.typed.text);
-            let english = !got.iter().any(|t| t.chars().any(is_han));
-            let line = diff::words(&want, &got).attr_if(english, "lang", "en");
-            return told.kid(line).kid(when(want.join(" ") != w.en, || gloss));
+            return told.kid(diff::words(&want, &got)).kid(when(want.join(" ") != w.en, || gloss));
         }
         let typed = read(&self.typed.text, &w.syl).filter(|_| !self.gave_up);
         let (script, got) = typed.unwrap_or_else(|| {

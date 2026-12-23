@@ -38,7 +38,7 @@ pub fn judge(ask: Ask, w: &Word, text: &str) -> Outcome {
     match verdict(&compare(&w.syl, &got)) {
         Verdict::Correct => Outcome::Right,
         Verdict::ToneOnly if got == spoken(w) => Outcome::AsSpoken,
-        Verdict::ToneOnly if also_said(w, &got) => Outcome::AlsoSaid,
+        Verdict::ToneOnly if !tone::is_wrong(w, &got) => Outcome::AlsoSaid,
         Verdict::ToneOnly => Outcome::Wrong(ErrorType::Tone),
         Verdict::SyllableWrong => Outcome::Wrong(ErrorType::Syllable),
     }
@@ -47,14 +47,6 @@ pub fn judge(ask: Ask, w: &Word, text: &str) -> Outcome {
 fn spoken(w: &Word) -> Vec<Syl> {
     let tones = ts_kit::lang::sandhi::apply(&[(w.w.clone(), w.syl.clone())]);
     w.syl.iter().zip(tones).filter_map(|(s, t)| Syl::new(&s.base, t.spoken)).collect()
-}
-
-fn also_said(w: &Word, got: &[Syl]) -> bool {
-    got.iter().zip(&w.syl).enumerate().all(|(i, (g, own))| {
-        let mut only_this = w.syl.clone();
-        only_this[i] = g.clone();
-        g.same_sound(own) || !tone::is_wrong(w, &only_this)
-    })
 }
 
 pub fn head(ask: Ask, w: &Word, text: &str) -> &'static str {

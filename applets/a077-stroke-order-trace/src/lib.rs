@@ -18,8 +18,6 @@ const CSS: &str = "
 .work small { display: block; }
 .work > .sheet { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
 .work .pad { width: min(100%, 440px, max(44svh, 100svh - 372px)); }
-.pad.shown { cursor: default; }
-.pad.shown > canvas { touch-action: auto; }
 .speed { flex: 1 1 160px; max-width: 220px; margin-inline-end: auto; }
 .speed > button { flex: 4 1 0; padding-inline: 4px; font-size: 15px; }
 .speed > button:nth-child(2) { flex-grow: 5; }
@@ -28,7 +26,6 @@ const CSS: &str = "
 .end > .set { width: min(100%, 420px); }
 .start .lead { max-width: 300px; }
 .start .note { margin-top: 8px; text-wrap: balance; }
-.card-pop { scroll-margin: 12px; }
 @media (max-height: 640px) {
   .start { gap: 12px; }
   .start .cells { --cell: 88px; }
@@ -239,7 +236,7 @@ impl Applet for App {
         how: "Watch how the character is written, then press Trace it. Draw each stroke along its arrow. After a wrong stroke you see the right one and try again.",
         packs: &["strokes", "strokes/index", "writing"],
         states: &["idle", "animating", "tracing", "stroke-wrong", "complete", "done", "error"],
-        note: "With the keyboard, the arrow keys move the pen, Space sets a point and Enter ends the stroke.",
+        note: "",
     };
     const CSS: &'static str = CSS;
 
@@ -463,13 +460,10 @@ impl App {
         let begun = done + usize::from(p.part(done) > 0.0);
         let mut ops = grid(GridKind::Tian, 0.0, 0.0, SIDE);
         ops.extend(g.all(at, Ink::Line));
-        ops.extend((0..g.count()).map(|i| {
-            let part = p.part(i);
-            g.part(i, part, at, if part < 1.0 { Ink::Accent } else { Ink::Fg })
-        }));
+        ops.extend(p.draw(at, Ink::Fg, Ink::Accent));
         ops.extend(g.numbers(0..begun, at, Ink::Accent));
         let said = format!("{}, {done} of {} strokes written", g.c, g.count());
-        div().class("pad shown").kid(canvas(SIDE, SIDE, ops).aria(said))
+        div().class("pad").kid(canvas(SIDE, SIDE, ops).aria(said))
     }
 
     fn finished(&self, q: &Quiz) -> Node<Msg> {
@@ -477,7 +471,7 @@ impl App {
         let mut ops = grid(GridKind::Tian, 0.0, 0.0, SIDE);
         ops.extend(q.steps.iter().enumerate().map(|(i, s)| g.stroke(i, at, if s.wrong.is_empty() { Ink::Fg } else { Ink::Bad })));
         ops.extend(g.numbers(0..g.count(), at, Ink::Accent));
-        div().class("pad shown").kid(canvas(SIDE, SIDE, ops).aria(format!("{} with the numbers of its {} strokes", g.c, g.count())))
+        div().class("pad").kid(canvas(SIDE, SIDE, ops).aria(format!("{} with the numbers of its {} strokes", g.c, g.count())))
     }
 
     fn speeds(&self) -> Node<Msg> {

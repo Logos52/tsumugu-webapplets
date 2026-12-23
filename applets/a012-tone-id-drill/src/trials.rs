@@ -6,8 +6,7 @@ pub const VOICES: usize = 3;
 const ALONE: [u8; 8] = [1, 2, 3, 4, 1, 2, 3, 4];
 const NEUTRAL: u8 = 5;
 
-const LAST_TONE_IS_SAID_IN_TWO_WAYS: &str = "朋友 學生 先生 衣服 眼睛 地方 早上 晚上 月亮 舒服 耳朵 窗戶 喜歡 嘴巴 知道 名字 東西 \
-    意思 便宜 漂亮 鑰匙 覺得 記得 謝謝 太陽 照片 影片 爸爸 媽媽 哥哥 姐姐 弟弟 妹妹 爺爺 奶奶";
+const LAST_TONE_IS_SAID_IN_TWO_WAYS: &str = "照片 影片 鑰匙";
 
 const TONE_IS_NOT_CLEAR_IN_MOST_RECORDINGS: &str = "我 你 問題 明年 今年 去年 中文 英文 簡單 海邊 準備 忘記 重要 什麼 椅子 肚子";
 

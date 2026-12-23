@@ -57,16 +57,6 @@ fn in_order(s: &Sentence, order: &[usize]) -> Vec<Tok> {
     order.iter().filter_map(|i| words.get(*i).copied()).chain(s.t.last()).cloned().collect()
 }
 
-fn record(store: &Store) -> BTreeMap<String, i32> {
-    let mut out: BTreeMap<String, Vec<i32>> = BTreeMap::new();
-    for r in store.log().iter().filter(|r| r.applet == App::META.slug) {
-        if let Some(right) = r.correct {
-            out.entry(r.item_id.clone()).or_default().push(if right { 1 } else { -2 });
-        }
-    }
-    out.into_iter().map(|(id, v)| (id, v.iter().rev().take(5).sum())).collect()
-}
-
 #[derive(Default, Serialize, Deserialize)]
 #[serde(default)]
 struct Saved {
@@ -110,7 +100,7 @@ impl App {
     }
 
     fn prepare(&mut self, cx: &mut Cx<Msg>) {
-        let past = record(&cx.store);
+        let past = pick::record_of_items(&cx.store, App::META.slug);
         let mut all: Vec<&Sentence> = self.pack.values().collect();
         cx.rng.shuffle(&mut all);
         all.sort_by_key(|s| past.get(&s.id).copied().unwrap_or(0));
@@ -152,7 +142,7 @@ impl App {
         }
         cx.result(r);
         if let Some(clip) = self.clip(&cx.env) {
-            cx.play(Play::one(clip).after_the_answer(), |s| matches!(s, Sound::Failed(_)).then_some(Msg::Sound(s)));
+            self.speaker.play(cx, Play::one(clip).after_the_answer(), Msg::Sound);
         }
     }
 
@@ -214,12 +204,7 @@ impl Applet for App {
             }
             Msg::Tiles(m) => {
                 if self.run.stage == Stage::Ask {
-                    let tiles = &mut self.items[self.run.at()].tiles;
-                    let left = tiles.left();
-                    tiles.update(m, cx);
-                    if left > 0 && tiles.left() == 0 {
-                        cx.focus("check");
-                    }
+                    self.items[self.run.at()].tiles.update(m, cx);
                 }
             }
             Msg::Check => self.check(cx),
@@ -301,15 +286,13 @@ impl App {
             }
             f
         };
-        let Node::El(both) = item.tiles.view(!told, "Press a word or drag it here", face, Msg::Tiles) else { return empty() };
-        let mut both = both.kids.into_iter();
-        let mut row = both.next().unwrap_or(Node::Empty).class_if(told, "told");
+        let mut row = item.tiles.row_view(!told, "Press a word or drag it here", face, Msg::Tiles).class_if(told, "told");
         if self.wrong() {
             row = row.aria("The right order");
         }
         let mark = s.t.last().map_or("", |t| t.w.as_str()).to_string();
         let row = row.kid(span().class("closing").zh().key("closing").attr("data-tile", "closing").text(mark));
-        let below = if told { self.lines(vx) } else { both.next().unwrap_or(Node::Empty) };
+        let below = if told { self.lines(vx) } else { item.tiles.bank_view(true, face, Msg::Tiles) };
         div().class("board").attr("data-fly", "").kid(row).kid(below)
     }
 
@@ -334,7 +317,7 @@ impl App {
             });
         }
         v.kid(self.speaker.problem())
-            .button(self.speaker.small("Play the sentence", self.clip(vx.env).map(|_| Msg::Play)).id("play").key("play").hotkey("p"))
+            .button(self.speaker.small("Play the sentence", self.clip(vx.env).map(|_| Msg::Play)).id("play").hotkey("p"))
             .next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next)
             .view()
     }
@@ -345,12 +328,10 @@ const CSS: &str = "
 .meaning { max-width: 32ch; font-size: 22px; line-height: 1.3; text-wrap: balance; }
 .board { --word: 27px; --high: 52px; --side: 13px; display: grid; grid-auto-rows: 1fr; gap: 14px; width: 100%; }
 .board:has(> .told) { grid-auto-rows: auto; }
-.board .tile { z-index: 2; min-width: var(--high); min-height: var(--high); padding-inline: var(--side); font-size: var(--word); }
+.board .tile { min-width: var(--high); min-height: var(--high); padding-inline: var(--side); font-size: var(--word); }
 .board .rail {
   position: relative; gap: 18px 10px; min-height: calc(var(--high) + 39px); padding: 16px 40px 20px 12px; border-radius: 8px;
 }
-.board .rail:not(:has(.tile, .hole)) { align-content: center; }
-.board .rail:not(:has(.tile, .hole))::after { content: attr(data-hint); margin: auto; color: var(--muted); }
 .board .closing {
   position: absolute; right: 7px; bottom: 20px; display: grid; place-items: center; width: 27px; height: var(--high); font-size: 27px;
 }

@@ -10,9 +10,6 @@
 .prompt.one { flex-wrap: nowrap; }
 .prompt > .speaker { flex: none; }
 .dock > .btn { padding-inline: 14px; }
-/* The shared colour under the pointer is blue, also on the green and the red button. */
-.go.ok:hover:enabled { background: color-mix(in srgb, var(--ok) 90%, var(--fg)); }
-.go.bad:hover:enabled { background: color-mix(in srgb, var(--bad) 90%, var(--fg)); }
 
 /* The five tones stay in one row at every width, so their lines can be compared. */
 .tones { max-width: 560px; }

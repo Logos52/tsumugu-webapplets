@@ -15,8 +15,6 @@
 .sound > .told { min-height: 141px; }
 .sound .diff { font-size: clamp(24px, (100cqi - 88px) / (var(--n) * var(--wide, 2.4)), 34px); }
 .sound .diff.zh { --wide: 4; }
-.sound .diff .fix { gap: 4px; }
-.sound .diff .bad { text-decoration: none; background: color-mix(in srgb, var(--bad) 13%, transparent); }
 .keyed { --big: clamp(44px, 100vh - 607px, 112px); gap: 8px; }
 .keyed > .scene { gap: 8px; }
 .keyed .word { row-gap: 4px; }
