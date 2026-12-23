@@ -14,13 +14,35 @@ use tungstenite::{Message, WebSocket};
 pub struct Site {
     port: u16,
     pages: Arc<Mutex<HashMap<String, String>>>,
+    short_sounds: bool,
+}
+
+fn silence(ms: u32) -> Vec<u8> {
+    let (rate, n) = (8000_u32, 8 * ms);
+    let mut b = b"RIFF".to_vec();
+    b.extend((36 + n).to_le_bytes());
+    b.extend(b"WAVEfmt ");
+    b.extend(16_u32.to_le_bytes());
+    [1_u16, 1].iter().for_each(|v| b.extend(v.to_le_bytes()));
+    [rate, rate].iter().for_each(|v| b.extend(v.to_le_bytes()));
+    [1_u16, 8].iter().for_each(|v| b.extend(v.to_le_bytes()));
+    b.extend(b"data");
+    b.extend(n.to_le_bytes());
+    b.resize(b.len() + n as usize, 128);
+    b
 }
 
 impl Site {
     pub fn serve(dir: PathBuf, port: u16) -> Result<Site, String> {
+        Site::start(dir, port, false)
+    }
+    pub fn with_short_sounds(dir: PathBuf) -> Result<Site, String> {
+        Site::start(dir, 0, true)
+    }
+    fn start(dir: PathBuf, port: u16, short_sounds: bool) -> Result<Site, String> {
         let l = TcpListener::bind(("127.0.0.1", port)).map_err(|e| format!("port {port}: {e}"))?;
         let port = l.local_addr().map_err(|e| e.to_string())?.port();
-        let site = Site { port, pages: Arc::default() };
+        let site = Site { port, pages: Arc::default(), short_sounds };
         let me = site.clone();
         std::thread::spawn(move || {
             for s in l.incoming().flatten() {
@@ -74,11 +96,13 @@ impl Site {
                 "woff2" => "font/woff2",
                 "svg" => "image/svg+xml",
                 "png" => "image/png",
+                "mp3" if self.short_sounds => "audio/wav",
                 "mp3" => "audio/mpeg",
                 _ => "application/octet-stream",
             };
             let made = page.is_some();
             let (code, body) = match page.map(String::into_bytes).map_or_else(|| fs::read(&file), Ok) {
+                Ok(_) if kind == "audio/wav" => ("200 OK", silence(50)),
                 Ok(b) => ("200 OK", b),
                 Err(_) => ("404 Not Found", b"not found".to_vec()),
             };
@@ -509,8 +533,8 @@ impl Browser {
                 }
                 "Runtime.exceptionThrown" => {
                     let d = &p["exceptionDetails"];
-                    let all = d["exception"]["description"].as_str().or(d["text"].as_str()).unwrap_or("exception");
-                    log.lines.push(all.lines().next().unwrap_or_default().to_string());
+                    let what = d["exception"]["description"].as_str().unwrap_or_default().lines().next().unwrap_or_default();
+                    log.lines.push(format!("{} {what}", d["text"].as_str().unwrap_or("exception")).trim().to_string());
                 }
                 "Runtime.consoleAPICalled" if matches!(p["type"].as_str(), Some("error" | "warning" | "assert")) => {
                     let args = p["args"].as_array().into_iter().flatten();

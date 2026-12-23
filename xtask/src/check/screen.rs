@@ -19,12 +19,20 @@ C.look = () => {
   const layers = new Map, box = r => [r.left + x0, r.top + y0, r.right + x0, r.bottom + y0];
   const layer = e => { for (; e; e = e.parentElement) if (layers.has(e)) return layers.get(e); return 0; };
   C.list = [];
+  // Only something that is drawn covers a text. The empty part of a neighbour's box does not.
+  const drawn = (h, e) => {
+    for (; h && !h.contains(e); h = h.parentElement) {
+      const s = getComputedStyle(h);
+      if (h.matches('canvas,img,svg,video,input,select,textarea') || s.backgroundImage != 'none' || !/^transparent$|[,/] *0\)$/.test(s.backgroundColor)) return true;
+    }
+    return false;
+  };
   const text = (t, boxes, e, c, colour, size, bold) => {
     const open = boxes.map(b => {
       const x = (b[0] + b[2]) / 2 - x0, y = (b[1] + b[3]) / 2 - y0;
       if (b[1] < y0 || b[3] > y0 + innerHeight || x < 0 || x > innerWidth || c.clips.some(q => x + x0 < q.box[0] || x + x0 > q.box[2] || y + y0 < q.box[1] || y + y0 > q.box[3])) return false;
       const hit = root.elementFromPoint(x, y);
-      return hit && !hit.contains(e) && !e.contains(hit) ? [C.desc(hit), layer(hit)] : true;
+      return hit && !e.contains(hit) && drawn(hit, e) ? [C.desc(hit), layer(hit)] : true;
     });
     out.texts.push({text: t.slice(0, 60), at: C.desc(e), boxes, open, colour, size, bold, fade: c.fade, group: c.group, off: c.off, layer: c.layer, control: c.control});
   };
@@ -41,7 +49,11 @@ C.look = () => {
     // The drawn part of the letters. The box of a line is higher than that.
     const boxes = lines.map(r => {
       const b = box(r), k = r.height / full, base = b[1] + up * k, one = lines.length == 1 && Math.abs(m.width * k - r.width) < 2;
-      if (s.writingMode != 'horizontal-tb') return b;
+      if (c.turn || s.writingMode != 'horizontal-tb') {
+        // The box of a turned text goes around its corners. The letters are inside.
+        const lean = Math.abs(Math.sin(c.turn)), x = (b[3] - b[1]) * lean, y = (b[2] - b[0]) * lean;
+        return [b[0] + x, b[1] + y, b[2] - x, b[3] - y];
+      }
       return [one ? b[0] - m.actualBoundingBoxLeft * k : b[0], base - m.actualBoundingBoxAscent * k, one ? b[0] + m.actualBoundingBoxRight * k : b[2], base + m.actualBoundingBoxDescent * k];
     });
     let worst = 1;
@@ -61,6 +73,7 @@ C.look = () => {
     c = {...c};
     if (/sticky|fixed/.test(s.position)) layers.set(n, c.layer = layers.size + 1);
     if (s.clipPath != 'none' && r.width <= 1) c.away = true;
+    if (s.transform != 'none') { const m = new DOMMatrix(s.transform); c.turn += Math.atan2(m.b, m.a); }
     if (+s.opacity < 1) { c.fade *= +s.opacity; c.group ??= box(r); }
     if (n.lang) c.lang = n.lang;
     if (seen && !c.away && !c.clips.length && (r.left < host.left - 1 || r.right > host.right + 1)) out.outside.push([C.desc(n), Math.max(host.left - r.left, r.right - host.right)]);
@@ -104,7 +117,7 @@ C.look = () => {
     }
     for (const k of n.childNodes) walk(k, c);
   };
-  walk(top || C.top(), {layer: 0, clips: [], fade: 1, group: null, off: false, control: -1, lang: '', away: false});
+  walk(top || C.top(), {layer: 0, clips: [], turn: 0, fade: 1, group: null, off: false, control: -1, lang: '', away: false});
   return out;
 };
 // What lies over the middle of each control, wherever the page is scrolled to.
@@ -407,29 +420,104 @@ impl Finds {
     }
 }
 
+const PLAIN: [&str; 7] = ["width", "cut", "overlap", "size", "covered", "order", "language"];
+
 struct Auditor {
     f: Finds,
     dark: bool,
+    plain: bool,
     rings: BTreeSet<String>,
     cards: BTreeSet<String>,
     screens: BTreeSet<i64>,
 }
 
-const WIDTH: u32 = 320;
-const HEIGHT: u32 = 640;
+impl Auditor {
+    fn new(size: String, dark: bool, plain: bool) -> Auditor {
+        Auditor {
+            f: Finds { size, seen: BTreeSet::new(), list: vec![], screens: 0, words: 0 },
+            dark,
+            plain,
+            rings: BTreeSet::new(),
+            cards: BTreeSet::new(),
+            screens: BTreeSet::new(),
+        }
+    }
+
+    fn tell(&self, how: &str, out: &mut Report) {
+        for (n, (name, what)) in CHECKS.iter().enumerate() {
+            if *name == "motion" && !self.dark || self.plain && !PLAIN.contains(name) {
+                continue;
+            }
+            let found: Vec<_> = self.f.list.iter().filter(|(k, _)| *k == n).collect();
+            for (_, text) in found.iter().take(8) {
+                out.fail("screen", name, text.clone());
+            }
+            if found.len() > 8 {
+                out.fail("screen", name, format!("{} more of this kind", found.len() - 8));
+            }
+            if found.is_empty() {
+                let of = match *name {
+                    "dictionary" if self.f.words == 0 => "no screen has a word that opens it".to_string(),
+                    "dictionary" => format!("{what}: {} words tried", self.f.words),
+                    _ => format!("{what}: {} screens", self.f.screens),
+                };
+                out.pass("screen", name, format!("{how}: {of}"));
+            }
+        }
+    }
+}
+
+pub const WIDTH: u32 = 320;
+pub const HEIGHT: u32 = 640;
+const DESKTOP: (u32, u32) = (1100, 800);
+pub const PRESSES: usize = 16;
+
+pub fn desktop(b: &mut Browser, site: &Site, play: &Play) -> Result<Report, String> {
+    let (w, h) = DESKTOP;
+    let mut p = Page::new(b, &play.applet, View::new(w, h))?;
+    p.b.before(LOOK)?;
+    p.open(&own_page(site, play, "desktop", &[])?)?;
+    let mut a = Auditor::new(format!("{w} px wide"), false, true);
+    a.screen(&mut p, "at the start")?;
+    let end = p.play(play, Way::new(Hand::Mouse), 0..play.steps.len(), &mut |p, i| a.screen(p, &format!("after step {}", i + 1)));
+    let mut out = Report { log: p.b.log(), ..Report::default() };
+    if let End::Fail(why) = end {
+        out.fail("screen", "steps", format!("{w} px wide: {why}"));
+    }
+    a.tell(&format!("{w} px wide"), &mut out);
+    Ok(out)
+}
+
+pub fn roam(b: &mut Browser, site: &Site, play: &Play, seed: u64) -> Result<Report, String> {
+    let long = seed == 0;
+    let how = if long { "with long words and meanings".to_string() } else { format!("with other items, seed {seed}") };
+    let mut p = Page::new(b, &play.applet, View::new(WIDTH, HEIGHT))?;
+    p.b.before(LOOK)?;
+    let extra = [("seed", json!(seed + 100)), ("vocab", (*play.wordy).clone())];
+    p.open(&own_page(site, play, &format!("roam-{seed}"), &extra[..if long { 2 } else { 1 }])?)?;
+    let mut a = Auditor::new(format!("{WIDTH} px wide, {how}"), false, true);
+    a.screen(&mut p, "at the start")?;
+    for n in 0..PRESSES {
+        if !p.onward(n)? {
+            break;
+        }
+        a.screen(&mut p, &format!("after {} presses", n + 1))?;
+    }
+    let errors = p.text("C.ev.filter(e=>e.type=='applet:error').map(e=>e.detail.code+': '+e.detail.message).join('; ')")?;
+    let mut out = Report { log: p.b.log(), ..Report::default() };
+    if !errors.is_empty() {
+        out.fail("screen", "errors", format!("{how}: applet:error came: {errors}"));
+    }
+    a.tell(&how, &mut out);
+    Ok(out)
+}
 
 pub fn screens(b: &mut Browser, site: &Site, play: &Play, dark: bool) -> Result<Report, String> {
     let theme = if dark { "dark" } else { "light" };
     let mut p = Page::new(b, &play.applet, View { dark, still: dark, ..View::new(WIDTH, HEIGHT) })?;
     p.b.before(LOOK)?;
     p.open(&own_page(site, play, theme, &[])?)?;
-    let mut a = Auditor {
-        f: Finds { size: format!("{WIDTH} px wide, {theme}"), seen: BTreeSet::new(), list: vec![], screens: 0, words: 0 },
-        dark,
-        rings: BTreeSet::new(),
-        cards: BTreeSet::new(),
-        screens: BTreeSet::new(),
-    };
+    let mut a = Auditor::new(format!("{WIDTH} px wide, {theme}"), dark, false);
     a.screen(&mut p, "at the start")?;
     a.panels(&mut p)?;
     let end = p.play(play, Way::new(Hand::Mouse), 0..play.steps.len(), &mut |p, i| a.screen(p, &format!("after step {}", i + 1)));
@@ -452,26 +540,7 @@ pub fn screens(b: &mut Browser, site: &Site, play: &Play, dark: bool) -> Result<
     log.requests.extend(late.requests);
     log.lines.extend(late.lines);
     out.log = log;
-    for (n, (name, what)) in CHECKS.iter().enumerate() {
-        if (*name == "motion") != dark && *name == "motion" {
-            continue;
-        }
-        let found: Vec<_> = a.f.list.iter().filter(|(k, _)| *k == n).collect();
-        for (_, text) in found.iter().take(8) {
-            out.fail("screen", name, text.clone());
-        }
-        if found.len() > 8 {
-            out.fail("screen", name, format!("{} more of this kind", found.len() - 8));
-        }
-        if found.is_empty() {
-            let of = match *name {
-                "dictionary" if a.f.words == 0 => "no screen has a word that opens it".to_string(),
-                "dictionary" => format!("{what}: {} words tried", a.f.words),
-                _ => format!("{what}: {} screens", a.f.screens),
-            };
-            out.pass("screen", name, format!("{theme}: {of}"));
-        }
-    }
+    a.tell(theme, &mut out);
     Ok(out)
 }
 
@@ -495,7 +564,7 @@ impl Auditor {
         p.freeze(true)?;
         p.ask("(C.finish(),C.keep(),1)")?;
         let words = self.look(p, &place)?;
-        if !words.is_empty() && self.cards.insert(state) {
+        if !self.plain && !words.is_empty() && self.cards.insert(state) {
             self.dictionary(p, &place, words.len())?;
         }
         p.ask("(C.back(),1)")?;
@@ -511,10 +580,12 @@ impl Auditor {
                 serde_json::from_value(p.ask("C.look()")?).map_err(|e| format!("the page script and the checker do not fit: {e}"))
             };
             let l = look(p)?;
-            p.ask("(C.hide(true),1)")?;
-            let pic = Picture::read(&p.b.picture(true)?)?;
-            p.ask("(C.hide(false),1)")?;
-            self.f.add("contrast", place, contrast(&l, &pic));
+            if !self.plain {
+                p.ask("(C.hide(true),1)")?;
+                let pic = Picture::read(&p.b.picture(true)?)?;
+                p.ask("(C.hide(false),1)")?;
+                self.f.add("contrast", place, contrast(&l, &pic));
+            }
             self.f.add("overlap", place, overlaps(&l));
             if y <= 0.0 {
                 self.still_checks(&l, place);
@@ -530,8 +601,10 @@ impl Auditor {
         let cover = p.ask("C.cover()")?;
         let under = l.controls.iter().enumerate().filter_map(|(i, c)| cover[i].as_str().map(|by| format!("{} is covered by {by}", c.at)));
         self.f.add("covered", place, under.collect::<Vec<_>>());
-        self.names(p, &l, place)?;
-        self.focus(p, &l, place)?;
+        if !self.plain {
+            self.names(p, &l, place)?;
+            self.focus(p, &l, place)?;
+        }
         Ok(l.words)
     }
 

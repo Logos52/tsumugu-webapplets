@@ -61,6 +61,26 @@ C.ink = () => {
 };
 C.mark = all => (C.note(), [C.seen.length - 1, all ? [C.sig(), C.ink()] : null]);
 
+// Sounds that play now. A screen changes by itself when one ends.
+const play = HTMLMediaElement.prototype.play, sounds = new Set;
+HTMLMediaElement.prototype.play = function () {
+  sounds.add(this);
+  for (const k of ['ended', 'pause', 'error']) this.addEventListener(k, () => sounds.delete(this), {once: true});
+  const started = play.call(this);
+  started?.catch(() => sounds.delete(this));
+  return started;
+};
+C.quietly = async host => {
+  const read = () => host.shadowRoot.querySelector('.ts').innerHTML;
+  for (let last = read(), same = 0, i = 0; same < 6 && i < 200; i++) {
+    await C.pause(50);
+    const now = read();
+    same = now == last && !sounds.size ? same + 1 : 0;
+    last = now;
+  }
+  return 1;
+};
+
 // Finding elements.
 const flat = s => s.replace(/\s+/g, '');
 const text = n => n.nodeType == 3 ? n.data : n.nodeType != 1 || n.getAttribute('aria-hidden') == 'true' ? '' : [...n.childNodes].map(text).join(' ');
@@ -101,6 +121,22 @@ C.hot = k => {
   const hit = [...top.querySelectorAll('[data-hotkey]')].find(e => e.dataset.hotkey.toLowerCase() == k.toLowerCase() && !C.off(e) && C.shown(e));
   C.el = hit || k == 'Escape' && (r.querySelector('[data-layer] button[aria-label=Close]') || r.querySelector('[data-drag][aria-pressed=true]'));
   return !!C.el;
+};
+
+// Goes on in any exercise: 1 when a field was filled, 2 to draw a stroke on C.el, 3 to press C.el, 0 when nothing is left.
+C.onward = n => {
+  const r = C.root(), top = r.querySelector('[data-layer]') || r.getElementById('ts-stage');
+  const on = s => [...top.querySelectorAll(s)].filter(e => !C.off(e) && C.shown(e));
+  const field = on('input,textarea').find(e => !/checkbox|radio|range|file/.test(e.type) && !e.value);
+  if (field) {
+    field.value = 'ma3';
+    field.dispatchEvent(new InputEvent('input', {bubbles: true, composed: true}));
+    return 1;
+  }
+  const rest = on('button').filter(e => !e.matches('.go,.speaker,[data-word]')), pad = on('canvas[tabindex]')[0];
+  const e = on('.go')[0] || (pad && n % 3 ? null : rest[n % rest.length]);
+  C.el = e || pad;
+  return e ? 3 : pad ? 2 : 0;
 };
 
 // Places for the pointer.

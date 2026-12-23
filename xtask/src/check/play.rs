@@ -1,9 +1,11 @@
 use super::page::Page;
 use serde::Deserialize;
 use serde_json::{Value, json};
+use std::cmp::Reverse;
 use std::fs;
 use std::ops::Range;
 use std::path::Path;
+use std::sync::Arc;
 use std::time::Duration;
 
 #[derive(Clone, Debug, Deserialize)]
@@ -13,6 +15,25 @@ pub struct Play {
     pub steps: Vec<Step>,
     #[serde(skip)]
     pub page: String,
+    #[serde(skip)]
+    pub wordy: Arc<Value>,
+}
+
+const NOTE: &str =
+    "with a long note, as a teacher may write it for a class that needs to know when the word is used and when another one is better";
+
+fn wordy(dist: &Path) -> Result<Value, String> {
+    let file = dist.join("packs/vocab.json");
+    let bad = |e: String| format!("{}: {e}", file.display());
+    let mut list: Value =
+        serde_json::from_str(&fs::read_to_string(&file).map_err(|e| bad(e.to_string()))?).map_err(|e| bad(e.to_string()))?;
+    let words = list["items"].as_array_mut().ok_or_else(|| bad("it has no items".into()))?;
+    words.sort_by_key(|w| Reverse(w["hanzi"].as_str().map_or(0, |s| s.chars().count())));
+    words.truncate(16);
+    for w in words {
+        w["gloss"] = json!(format!("{} ({NOTE})", w["gloss"].as_str().unwrap_or_default()));
+    }
+    Ok(list)
 }
 
 #[derive(Clone, Debug, Default, Deserialize)]
@@ -45,6 +66,7 @@ impl Play {
         }
         let page = dist.join(&p.applet).join("index.html");
         p.page = fs::read_to_string(&page).map_err(|e| format!("{}: {e}. Build the applet first", page.display()))?;
+        p.wordy = Arc::new(wordy(dist)?);
         Ok(p)
     }
     pub fn config(&self, extra: &[(&str, Value)]) -> Value {
@@ -54,6 +76,14 @@ impl Play {
             c[*k] = v.clone();
         }
         c
+    }
+    pub fn with_fault(&self, name: &str, at_the_start: bool) -> Play {
+        let mut p = self.clone();
+        p.config["options"] = json!({ "fault": name });
+        if at_the_start {
+            p.steps.clear();
+        }
+        p
     }
     pub fn first_result(&self) -> usize {
         self.steps.iter().position(|s| s.results > 0).map_or(self.steps.len(), |i| i + 1)
@@ -478,6 +508,23 @@ impl Page<'_> {
         }
         self.up(way.hand, at)?;
         wrong(format!("no point of {} gives position {}", self.text("C.desc(C.z)")?, index + 1))
+    }
+
+    pub fn onward(&mut self, n: usize) -> Result<bool, String> {
+        let did = self.ask(&format!("C.onward({n})"))?;
+        if did == 2 {
+            let r = self.ask("C.still().then(()=>C.sheet())")?;
+            let at = |k: f64, m: f64| (num(&r[0]) + num(&r[2]) * k, num(&r[1]) + num(&r[3]) * m);
+            let shift = n as f64 % 5.0 * 0.12;
+            let _ = self.point(Hand::Mouse, false, &[at(0.2 + shift, 0.2), at(0.3 + shift, 0.5), at(0.35 + shift, 0.75)]);
+        }
+        if did == 3 {
+            self.click()?;
+        }
+        if did != 0 {
+            self.ask("C.quietly(C.host())")?;
+        }
+        Ok(did != 0)
     }
 
     fn draw(&mut self, s: &Step, way: Way) -> Result<(), Wrong> {

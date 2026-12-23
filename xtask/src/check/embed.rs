@@ -95,6 +95,10 @@ impl Test<'_, '_> {
         self.site.put(&path, html);
         self.site.url(&path)
     }
+    fn framed(&self, to: &str, with: &str) -> String {
+        self.put("blank", "<!doctype html><title>Nothing yet</title><link rel=\"icon\" href=\"data:,\">".into());
+        format!("<iframe src=\"check-blank.html\" onload=\"this.onload=null;this.contentWindow.location.replace('{to}')\" {with}></iframe>")
+    }
     fn list(&mut self, js: &str) -> Result<Vec<String>, String> {
         Ok(self.p.ask(js)?.as_array().into_iter().flatten().filter_map(Value::as_str).map(String::from).collect())
     }
@@ -111,7 +115,7 @@ impl Test<'_, '_> {
         for (name, style) in [("plain", ""), ("loud", LOUD), ("inherited", INHERITED)] {
             self.put(name, host_page(self.play, style, &inside, ""));
         }
-        let frame = |n: &str| format!("<iframe src=\"check-{n}.html\" style=\"width:1000px;height:700px\"></iframe>");
+        let frame = |n: &str| self.framed(&format!("check-{n}.html"), "style=\"width:1000px;height:700px\"");
         let all = ["plain", "loud", "inherited"].map(frame).concat();
         let url = self.put("frames", format!("<!doctype html><title>Frames</title><link rel=\"icon\" href=\"data:,\">{all}"));
         self.p.b.open(&url)?;
@@ -193,8 +197,9 @@ impl Test<'_, '_> {
     }
 
     fn frame(&mut self) -> Result<(), String> {
-        let frame = "<!doctype html><title>A page</title><link rel=\"icon\" href=\"data:,\"><iframe src=\"./\" allow=\"microphone; camera; autoplay\" style=\"position:fixed;inset:0;width:100%;height:100%;border:0\"></iframe>";
-        let url = self.put("frame", frame.to_string());
+        let inside =
+            self.framed("./", "allow=\"microphone; camera; autoplay\" style=\"position:fixed;inset:0;width:100%;height:100%;border:0\"");
+        let url = self.put("frame", format!("<!doctype html><title>A page</title><link rel=\"icon\" href=\"data:,\">{inside}"));
         self.p.b.open(&url)?;
         let posts = |k: &str, n: usize| format!("__c.posts.filter(m=>m?.type=='applet:{k}').length>={n}");
         if self.p.b.until(&posts("ready", 1), 8000).is_err() {
@@ -249,6 +254,7 @@ impl Test<'_, '_> {
             let look = format!(
                 "(e=>[e.shadowRoot.querySelector('.ts').innerHTML,e.dataset.state,C.ev.filter(v=>v.id=='{other}').length])(document.getElementById('{other}'))"
             );
+            self.p.ask(&format!("C.quietly(document.getElementById('{other}'))"))?;
             let before = self.p.ask(&look)?;
             if let End::Fail(why) = self.p.play(self.play, Way::new(Hand::Mouse), self.part(), &mut |_, _| Ok(())) {
                 bad.push(format!("with two applets on the page, in the one called {me}: {why}"));

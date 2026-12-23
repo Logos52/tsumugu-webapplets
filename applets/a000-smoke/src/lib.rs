@@ -31,6 +31,7 @@ pub struct App {
     heard: bool,
     right: u32,
     rounds: u64,
+    cards: u32,
 }
 
 #[derive(Clone, Debug)]
@@ -74,6 +75,7 @@ impl App {
             heard: false,
             right: 0,
             rounds,
+            cards: 0,
         }
     }
 
@@ -90,7 +92,7 @@ impl App {
         }
     }
 
-    fn broken(&self) -> Node<Msg> {
+    fn broken(&self, vx: &Vx) -> Node<Msg> {
         let extra = |label: &'static str| btn(label).class("btn").on_click(Msg::Nothing);
         match self.fault.as_str() {
             "small" => extra("Small").style("min-height:30px;padding:0 18px"),
@@ -99,6 +101,10 @@ impl App {
             "edge" => field("Pale field", "").style("border-color:#dddddd").on_input(Msg::Type),
             "unnamed" => button().class("btn").kid(icon("check")).on_click(Msg::Nothing),
             "wide" => div().style("width:420px;height:20px;background:var(--hush)"),
+            "long" => {
+                let means = vx.env.word(HEARD).map(|w| w.en.clone()).unwrap_or_default();
+                div().style("width:280px;overflow:hidden;white-space:nowrap").text(means)
+            }
             "cut" => div().style("width:120px;overflow:hidden;white-space:nowrap").text("This text is longer than its box."),
             "overlap" => div().kid(p("The first text")).kid(p("The second text").style("margin-top:-16px")),
             "covered" => div()
@@ -181,6 +187,9 @@ impl Applet for App {
         if me.is("foreign") {
             cx.post("http://other.test/", "{}".into(), |_| None);
         }
+        if !me.is("unloaded") {
+            cx.preload(cx.env.word(HEARD).and_then(|w| cx.env.clip_word(w)));
+        }
         misbehave(&me.fault);
         Ok(me)
     }
@@ -242,7 +251,10 @@ impl Applet for App {
             }
             Msg::Clear => self.strokes.clear(),
             Msg::Listen => {
-                if let Some(clip) = cx.env.word(HEARD).and_then(|w| cx.env.clip_word(w)) {
+                let by_hand = |w: &Word| Some(Clip { text: w.w.clone(), url: w.audio.first()?.url.clone() });
+                let word = cx.env.word(HEARD);
+                let clip = if self.is("unloaded") { word.and_then(by_hand) } else { word.and_then(|w| cx.env.clip_word(w)) };
+                if let Some(clip) = clip {
                     cx.play(Play::one(clip), |s| Some(Msg::Sound(s)));
                 }
             }
@@ -269,14 +281,14 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         let words = vx.env.toks(SENTENCE);
-        let sentence = if self.is("word") { zh::line(&words) } else { zh::line(&words).ids("w") };
+        let sentence = || div().key(format!("s{}", self.cards)).kid(zh::line(&words).view(vx));
         let scene = |kids: Vec<Node<Msg>>, dock: Node<Msg>| div().class("play").kid(empty()).kid(div().class("scene").kids(kids)).kid(dock);
         match self.page {
             Page::Start => div().class("start").kids([
                 p("One of everything a learner can do.").class("lead"),
-                sentence.view(vx),
+                sentence(),
                 btn("Start").class("go").id("start").hotkey("Enter").attr_if(self.is("tab"), "tabindex", "-1").on_click(Msg::Start),
-                self.broken(),
+                self.broken(vx),
             ]),
             Page::Ask => scene(
                 vec![
@@ -336,6 +348,12 @@ impl Applet for App {
                 p(format!("{} of 3 right", self.right)).class("score"),
                 btn("Again").class("go").id("again").focus_here().hotkey("Enter").on_click(Msg::Again),
             ]),
+        }
+    }
+
+    fn card(&mut self, what: &CardEvent, _cx: &mut Cx<Msg>) {
+        if self.is("word") && matches!(what, CardEvent::Opened(_)) {
+            self.cards += 1;
         }
     }
 

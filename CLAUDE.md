@@ -2,6 +2,20 @@
 
 These rules apply to coding work in this repository.
 
+## Commands
+
+```
+cargo test -p a008-listen-and-pick            one applet
+cargo test --workspace --quiet                everything
+cargo clippy --workspace --all-targets -- -D warnings
+cargo fmt --all --check && cargo xtask no-comments
+cargo xtask check listen-and-pick             the browser check of one applet. It is Tier 1 and must pass
+cargo xtask look listen-and-pick              pictures of every state in target/look/
+cargo xtask build && cargo xtask site         the public site in dist/
+```
+
+Read `docs/BUILDING.md` before you write or change an applet. An applet counts as ready as soon as its folder is on `main`, so an unfinished one never goes there.
+
 ## Testing scope on small edits
 
 On small edits, run tests for what changed once. Run the full suite once at the end. Skip benchmarking, old-vs-new comparisons, or re-running passing tests unless asked. Do what was asked, then list extra work worth doing at the end without doing it. Keep deeper checking for hard-to-reproduce bugs or migrations.

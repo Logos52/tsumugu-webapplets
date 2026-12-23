@@ -13,17 +13,23 @@ requestAnimationFrame(step);
 new PerformanceObserver(l => { for (const e of l.getEntries()) long.push([e.startTime, e.duration]); }).observe({type: 'longtask', buffered: true});
 C.meter = skip => {
   const from = performance.getEntriesByType('navigation')[0].loadEventEnd + skip;
+  // A browser opens its sound system only after the first press. That one moment is told apart.
+  const opened = performance.getEntriesByName('tsumugu:open-sound').map(e => [e.startTime, e.startTime + e.duration]);
+  const play = (a, b) => a >= from && !opened.some(o => a < o[1] && b > o[0]);
   return {
-    frames: frames.filter(f => f[0] >= from).map(f => f[1] - f[0]),
-    long: long.filter(l => l[0] >= from).map(l => l[1]),
-    probe: (C.host().probe || []).filter(p => p.at >= from).map(p => [p.kind, p.shown - p.at]),
+    sound: opened.map(o => o[1] - o[0]),
+    frames: frames.filter(f => play(f[0], f[1])).map(f => f[1] - f[0]),
+    long: long.filter(l => play(l[0], l[0] + l[1])).map(l => l[1]),
+    probe: (C.host().probe || []).map(p => [p.kind, p.shown - p.at]),
     has: Array.isArray(C.host().probe),
   };
 };
 })()"#;
 
 #[derive(Debug, Default, Deserialize)]
+#[serde(default)]
 struct Meter {
+    sound: Vec<f64>,
     frames: Vec<f64>,
     long: Vec<f64>,
     probe: Vec<(String, f64)>,
@@ -46,15 +52,14 @@ pub fn speed(b: &mut Browser, site: &Site, play: &Play) -> Result<Report, String
     let mut p = Page::new(b, &play.applet, view)?;
     p.b.before(METER)?;
     p.b.call("Emulation.setCPUThrottlingRate", json!({ "rate": 4 }))?;
-    let url = own_page(site, play, "speed", &[("probe", true.into())])?;
     let mut all = Meter::default();
     let mut rounds = 0;
     while rounds < ROUNDS && (all.frames.iter().sum::<f64>() < SESSION || all.probe.len() < INPUTS) {
-        p.b.call("Storage.clearDataForOrigin", json!({ "origin": site.url(""), "storageTypes": "local_storage" }))?;
-        p.b.call("Page.navigate", json!({ "url": "about:blank" }))?;
-        p.open(&url)?;
+        let learner = format!("round-{rounds}");
+        p.open(&own_page(site, play, &format!("speed-{rounds}"), &[("probe", true.into()), ("learnerId", learner.into())])?)?;
         let end = p.play(play, Way { human: true, ..Way::new(Hand::Touch) }, 0..play.steps.len(), &mut |_, _| Ok(()));
         let m: Meter = serde_json::from_value(p.ask(&format!("C.meter({START_UP})"))?).map_err(|e| e.to_string())?;
+        all.sound.extend(m.sound);
         all.frames.extend(m.frames);
         all.long.extend(m.long);
         all.probe.extend(m.probe);
@@ -72,6 +77,9 @@ pub fn speed(b: &mut Browser, site: &Site, play: &Play) -> Result<Report, String
     }
     out.log = p.b.log();
     judge(&all, rounds, &mut out);
+    if let Some(ms) = all.sound.iter().copied().max_by(f64::total_cmp) {
+        out.note("speed", "sound", format!("opening the sound system of the browser after the first press took up to {ms:.0} ms, once"));
+    }
     let busy = before.into_iter().chain(load_average()).fold(0.0, f64::max);
     if busy > 6.0 {
         let text =
@@ -156,7 +164,7 @@ mod tests {
 
     #[test]
     fn a_smooth_session_passes() {
-        let m = Meter { frames: vec![16.7; 2000], long: vec![], probe: vec![("click".into(), 20.0); 20], has: true };
+        let m = Meter { frames: vec![16.7; 2000], probe: vec![("click".into(), 20.0); 20], has: true, ..Meter::default() };
         assert!(verdicts(&m).iter().all(|v| v.1 == Verdict::Pass), "{:?}", verdicts(&m));
     }
 
@@ -167,9 +175,9 @@ mod tests {
         frames.push(33.5);
         let mut probe = vec![("click".to_string(), 20.0); 19];
         probe.push(("key".into(), 50.0));
-        let m = Meter { frames, long: vec![51.0], probe, has: true };
+        let m = Meter { frames, long: vec![51.0], probe, has: true, ..Meter::default() };
         assert!(verdicts(&m).iter().all(|v| v.1 == Verdict::Fail), "{:?}", verdicts(&m));
-        let few = Meter { frames: vec![16.7; 100], long: vec![], probe: vec![("click".into(), 20.0); 19], has: true };
+        let few = Meter { frames: vec![16.7; 100], probe: vec![("click".into(), 20.0); 19], has: true, ..Meter::default() };
         let bad: Vec<_> = verdicts(&few).into_iter().filter(|v| v.1 == Verdict::Fail).map(|v| v.0).collect();
         assert_eq!(bad, ["session", "P2 response"]);
     }

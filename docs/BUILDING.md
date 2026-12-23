@@ -28,10 +28,14 @@ cargo fmt --all
 cargo xtask look listen-and-pick            build it, replay play.json in Chrome, and put a picture of every
                                             state on one sheet: target/look/listen-and-pick/play-390.png
 cargo xtask look listen-and-pick --size=1100x760 --dark
-cargo xtask check listen-and-pick --play    the full browser check: mouse, finger, keyboard, offline, reload, speed
-                                            (being prepared, not in the repository yet)
+cargo xtask check listen-and-pick           the full browser check: mouse, finger, keyboard, every screen, offline,
+                                            reload, embedding, requests, size. It must pass
+cargo xtask check listen-and-pick --speed   the same and the speed, which takes about 40 seconds more
+cargo xtask check --faults                  proves the check itself with faults planted in the smoke applet
 cargo xtask thumbs listen-and-pick          the small picture for the README; then run cargo xtask site
 ```
+
+The browser check needs Chrome, Chromium, Edge or Brave. It writes what it found to `target/check/{slug}.json`. Source files have no comments: `cargo xtask no-comments` refuses them.
 
 ## The shape of an applet
 
@@ -59,7 +63,7 @@ ts_kit::applet!(App);
 - `env` (`Env`) holds the learner's words (`env.words`), the dictionary (`env.lex`), the packs (`env.pack::<SentencePack>("sentences")`) and the settings from the host page (`env.option("rounds", 10)`).
 - Time is `cx.now`, random choices are `cx.rng`. Do not use other sources, or tests cannot repeat a run.
 
-The module comments in `crates/ts-core/src/node.rs`, `app.rs`, `zh.rs`, `draw.rs`, `store.rs` and in every file of `crates/ts-kit/src` say what there is. The types of the data packs are in `crates/ts-packs/src/lib.rs`.
+What there is to use stands in `crates/ts-core/src/node.rs`, `app.rs`, `zh.rs`, `draw.rs`, `store.rs` and in the files of `crates/ts-kit/src`. Read their public functions. The types of the data packs are in `crates/ts-packs/src/lib.rs`.
 
 ## Parts to use
 
@@ -68,7 +72,7 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | Part | What it does |
 |---|---|
 | `Run` | a round of items: progress line, marks, streak, time, `applet:complete` |
-| `start(..)`, `end(..)` | first and last screen |
+| `start(..)`, `end(..)` | first and last screen. `.needs_recordings(vx, there_are)` closes the first screen when nothing can be heard, `.only_missed(msg)` offers a round of only the missed items |
 | `screen::scene(strip, body, dock)` | layout of a round |
 | `dock(..)`, `check(..)`, `verdict(..)` | the bar at the bottom: a note, a check button, the result with its reason |
 | `choice(..)` | a setting with two to four values |
@@ -127,9 +131,11 @@ Attributes the runtime understands, for parts of your own:
 5. Anything that moves by itself stops when `still` is true, except stroke playback.
 
 **Sound**
-1. No speech is made while an applet runs: never make speech in the program, and never use the speech of the device or the browser. Every voice is a recording. A test fails when a source file names that interface.
-2. `env.clip_word(w)` gives the recording of a word, or nothing. Show a play button only when there is one. An exercise must make sense without it.
-3. An exercise that cannot do without sound says so on its first screen, with `start(..).closed(..)` in place of the button. Its tests use `host::recorded(n)` and `shared_checks_with(..)`.
+1. No speech is made while an applet runs: never make speech in the program, and never use the speech of the device or the browser. Every voice is a recording, and none of them is a recording of a person, so do not say that one is. A test fails when a source file names that interface.
+2. `env.say(voice, &thing)` gives the recording of a word, a sentence, a line of a text or a word of `sounds.json`, or nothing. `Voice::turn(n)` picks the voice: let it change from question to question and stay the same inside one question. `Voice::for_tones(n)` leaves out the voices whose tones are not checked yet; use it where the learner listens for a tone. `env.clip_word(w)` is the first voice.
+3. Without a connection `env.say` gives only what is already loaded. So load ahead: pick the items of the next round while the first and the last screen show, and give all their clips to `cx.preload(..)`. A shared test fails when a clip plays that was not loaded ahead.
+4. `Speaker::button(name, Option<Msg>)` shows no button when there is no recording. An exercise must make sense without it.
+5. An exercise that cannot do without sound says so on its first screen, with `start(..).needs_recordings(vx, there_are)`. Its tests use `host::recorded(n)`, `host::unrecorded()` and `shared_checks_with(..)`.
 
 **State**
 1. `save` keeps everything that is needed to go on after a reload: the round, the item on the screen with its options, what was typed. `init` restores it. Check saved data against the packs, because they may have changed.
@@ -137,7 +143,7 @@ Attributes the runtime understands, for parts of your own:
 3. When something is missing, say what and what to do. Return `Err(Fault::pack(..))` from `init` when the applet cannot work without it.
 
 **Network**
-1. After the first load an applet works offline. Files come only from `packs/`.
+1. After the first load an applet works offline, sound included, also for a second round. Files come only from `packs/`.
 2. `cx.post` goes only to an address from the host page's settings. Without one, the feature shows that it is not available.
 
 ## How it should feel
@@ -180,6 +186,8 @@ fn shared() {
     shared_checks::<App>(play);      // the rules above that a program can check
 }
 ```
+
+`shared_checks` also presses, types, drags, draws and waits at random, with the built-in list, one word, five words, long meanings, no recordings and no connection. After every step the screen must be sound, something must be there to go on with, and a round must send `applet:complete` once. When a walk stops, it prints its last steps.
 
 `play` is a function that plays a whole round as a learner would. Let it use every control at least once, answer some items wrong, and end on the last screen. The browser check repeats it with a real mouse, a finger and the keyboard. If the applet has several modes, add `h.keep("play-typing")` at the end of a test of its own for each further mode.
 

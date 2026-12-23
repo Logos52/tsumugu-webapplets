@@ -1,4 +1,5 @@
 mod embed;
+mod faults;
 mod page;
 mod pixels;
 mod play;
@@ -28,7 +29,8 @@ const USAGE: &str = "usage: cargo xtask check [applet ...] [options]
   --shots        also write a picture of every screen to target/check/shots/{slug}/
   --play         build the fast way, for working on an applet. Leaves out size and speed
   --no-build     check what is in dist/ now
-  --jobs N       how many browsers work at the same time (4)";
+  --faults       prove the check itself: plant faults in the smoke applet and see that each one is reported
+  --jobs N       how many browsers work at the same time (half the cores, at most 8)";
 
 const MOST_BYTES: usize = 1_000_000;
 
@@ -80,11 +82,16 @@ struct Options {
     play: bool,
     shots: bool,
     build: bool,
+    faults: bool,
     jobs: usize,
 }
 
+fn cores() -> usize {
+    std::thread::available_parallelism().map_or(4, |n| (n.get() / 2).clamp(2, 8))
+}
+
 fn options(args: &[String]) -> Result<Options, String> {
-    let mut o = Options { names: vec![], only: vec![], play: false, shots: false, build: true, jobs: 4 };
+    let mut o = Options { names: vec![], only: vec![], play: false, shots: false, build: true, faults: false, jobs: cores() };
     let (mut only, mut speed) = (None, false);
     let mut args = args.iter();
     while let Some(a) = args.next() {
@@ -95,6 +102,7 @@ fn options(args: &[String]) -> Result<Options, String> {
             "--shots" => o.shots = true,
             "--speed" => speed = true,
             "--no-build" => o.build = false,
+            "--faults" => o.faults = true,
             "--jobs" => o.jobs = value()?.parse().ok().filter(|n| (1..=32).contains(n)).ok_or("--jobs needs a number from 1 to 32")?,
             "--only" => only = Some(value()?),
             _ if name.starts_with('-') => return Err(format!("the option {name} is not known\n\n{USAGE}")),
@@ -135,9 +143,12 @@ enum Part {
     Embed,
     Play(Hand),
     Screen { dark: bool },
+    Desktop,
+    Roam { seed: u64 },
     Offline,
     Reload,
     Shots { w: u32, dark: bool },
+    ShotsLong,
     Speed,
 }
 
@@ -148,7 +159,7 @@ impl Part {
             Part::Play(Hand::Mouse) => "mouse",
             Part::Play(Hand::Touch) => "touch",
             Part::Play(Hand::Keys) => "keyboard",
-            Part::Screen { .. } | Part::Shots { .. } => "screen",
+            Part::Screen { .. } | Part::Desktop | Part::Roam { .. } | Part::Shots { .. } | Part::ShotsLong => "screen",
             Part::Offline => "offline",
             Part::Reload => "reload",
             Part::Speed => "speed",
@@ -158,6 +169,9 @@ impl Part {
 
 pub fn check(root: &Path, args: &[String]) -> Result<(), String> {
     let o = options(args)?;
+    if o.faults {
+        return faults::faults(root, o.jobs);
+    }
     let chosen = build::chosen(root, &o.names)?;
     let list: Vec<Crate> =
         if o.names.is_empty() { chosen.into_iter().filter(|c| c.dir.join("play.json").is_file()).collect() } else { chosen };
@@ -180,7 +194,8 @@ pub fn check(root: &Path, args: &[String]) -> Result<(), String> {
     }
     parts.extend([Hand::Mouse, Hand::Touch, Hand::Keys].map(Part::Play).into_iter().filter(|p| want(p.group())));
     if want("screen") {
-        parts.extend([Part::Screen { dark: false }, Part::Screen { dark: true }]);
+        parts.extend([Part::Screen { dark: false }, Part::Screen { dark: true }, Part::Desktop]);
+        parts.extend((0..3).map(|seed| Part::Roam { seed }));
     }
     parts.extend([Part::Offline, Part::Reload].into_iter().filter(|p| want(p.group())));
     if want("network") && parts.is_empty() {
@@ -188,6 +203,7 @@ pub fn check(root: &Path, args: &[String]) -> Result<(), String> {
     }
     if o.shots {
         parts.extend([(360, false), (1024, false), (360, true)].map(|(w, dark)| Part::Shots { w, dark }));
+        parts.push(Part::ShotsLong);
     }
 
     let mut subjects = vec![];
@@ -199,7 +215,7 @@ pub fn check(root: &Path, args: &[String]) -> Result<(), String> {
         subjects.push(Mutex::new(Subject { of, play, left: parts.len(), found: vec![], seconds: BTreeMap::new() }));
     }
     let queue: Vec<(usize, Part)> = (0..subjects.len()).flat_map(|i| parts.iter().map(move |p| (i, *p))).collect();
-    let site = Site::serve(dist.clone(), 0)?;
+    let site = Site::with_short_sounds(dist.clone())?;
     let next = AtomicUsize::new(0);
     let work = || {
         let mut browser = None;
@@ -273,9 +289,12 @@ fn one(b: &mut Browser, site: &Site, play: &Play, part: Part, out: &Path) -> Res
         Part::Embed => embed::embed(b, site, play),
         Part::Play(hand) => repeat(b, site, play, hand),
         Part::Screen { dark } => screen::screens(b, site, play, dark),
+        Part::Desktop => screen::desktop(b, site, play),
+        Part::Roam { seed } => screen::roam(b, site, play, seed),
         Part::Offline => offline(b, site, play),
         Part::Reload => reload(b, site, play),
         Part::Shots { w, dark } => shots(b, site, play, w, dark, &out.join("shots").join(&play.applet)),
+        Part::ShotsLong => shots_long(b, site, play, &out.join("shots").join(&play.applet)),
         Part::Speed => speed::speed(b, site, play),
     }
 }
@@ -335,7 +354,19 @@ fn offline(b: &mut Browser, site: &Site, play: &Play) -> Result<Report, String> 
     let end = p.play(play, Way::new(Hand::Mouse), 0..play.steps.len(), &mut |_, _| Ok(()));
     let mut log = p.b.log();
     let asked: BTreeSet<String> = log.requests.iter().filter(|r| site.has(&r.url) && !r.cached).map(|r| r.url.clone()).collect();
-    let asked: Vec<String> = asked.into_iter().take(3).collect();
+    let (sounds, asked): (Vec<String>, Vec<String>) = asked.into_iter().partition(|u| u.contains("/audio/"));
+    if let Some(first) = sounds.first() {
+        out.fail(
+            "offline",
+            "recordings",
+            format!("{} recordings were not loaded before the network went away, such as {first}", sounds.len()),
+        );
+    }
+    let more = asked.len().saturating_sub(3);
+    let mut asked: Vec<String> = asked.into_iter().take(3).collect();
+    if more > 0 {
+        asked.push(format!("{more} more"));
+    }
     let end = match end {
         End::Fail(why) if !asked.is_empty() => {
             End::Fail(format!("{why}. Without the network the applet asked for {}", asked.join(" and ")))
@@ -430,41 +461,72 @@ fn reload(b: &mut Browser, site: &Site, play: &Play) -> Result<Report, String> {
     Ok(out)
 }
 
-fn shots(b: &mut Browser, site: &Site, play: &Play, w: u32, dark: bool, dir: &Path) -> Result<Report, String> {
-    let theme = if dark { "dark" } else { "light" };
-    let h = if w < 500 { 740 } else { 768 };
-    let mobile = w < 500;
-    let mut p = Page::new(b, &play.applet, View { scale: 1.5, mobile, dark, ..View::new(w, h) })?;
-    p.open(&own_page(site, play, &format!("shots-{w}-{theme}"), &[])?)?;
-    let mut seen: BTreeSet<(String, usize)> = BTreeSet::new();
-    let mut take = |p: &mut Page, results: usize| -> Result<(), String> {
+struct Shots<'a> {
+    dir: &'a Path,
+    view: View,
+    name: String,
+    seen: BTreeSet<(String, usize)>,
+}
+
+impl Shots<'_> {
+    fn take(&mut self, p: &mut Page, turn: usize) -> Result<(), String> {
+        let View { w, h, scale, mobile, .. } = self.view;
         let state = p.text("C.host().dataset.state")?;
-        if !seen.insert((state.clone(), results)) {
+        if !self.seen.insert((state.clone(), turn)) {
             return Ok(());
         }
         p.freeze(true)?;
         p.ask("(C.root().getAnimations().forEach(a=>{try{a.finish()}catch{}}),C.y=scrollY,1)")?;
         let tall = p.ask("document.scrollingElement.scrollHeight")?.as_u64().unwrap_or(0).min(3000) as u32;
         if tall > h {
-            p.b.size(w, tall, 1.5, mobile)?;
+            p.b.size(w, tall, scale, mobile)?;
         }
         p.ask("C.frame().then(C.frame).then(()=>1)")?;
         let state: String = state.chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '-' }).collect();
-        p.b.shot(&dir.join(format!("{:02}-{state}-{w}-{theme}.png", seen.len())))?;
+        p.b.shot(&self.dir.join(format!("{:02}-{state}-{w}-{}.png", self.seen.len(), self.name)))?;
         if tall > h {
-            p.b.size(w, h, 1.5, mobile)?;
+            p.b.size(w, h, scale, mobile)?;
             p.ask("C.frame().then(()=>(scrollTo({top:C.y,behavior:'instant'}),1))")?;
         }
         p.freeze(false)
-    };
-    take(&mut p, 0)?;
-    let end = p.play(play, Way::new(Hand::Mouse), 0..play.steps.len(), &mut |p, i| take(p, play.steps[i].results));
-    let mut out = Report::default();
-    let place = format!("{} pictures, {w} px wide, {theme}, in {}", seen.len(), dir.display());
-    match end {
-        End::Done => out.note("screen", "pictures", place),
-        End::Fail(why) | End::Stop(why) => out.fail("screen", "pictures", format!("{place}. Not all screens are there: {why}")),
     }
+
+    fn told(&self) -> String {
+        format!("{} pictures, {} px wide, {}, in {}", self.seen.len(), self.view.w, self.name, self.dir.display())
+    }
+}
+
+fn shots(b: &mut Browser, site: &Site, play: &Play, w: u32, dark: bool, dir: &Path) -> Result<Report, String> {
+    let theme = if dark { "dark" } else { "light" };
+    let mobile = w < 500;
+    let view = View { scale: 1.5, mobile, dark, ..View::new(w, if mobile { 740 } else { 768 }) };
+    let mut p = Page::new(b, &play.applet, view)?;
+    p.open(&own_page(site, play, &format!("shots-{w}-{theme}"), &[])?)?;
+    let mut s = Shots { dir, view, name: theme.into(), seen: BTreeSet::new() };
+    s.take(&mut p, 0)?;
+    let end = p.play(play, Way::new(Hand::Mouse), 0..play.steps.len(), &mut |p, i| s.take(p, play.steps[i].results));
+    let mut out = Report::default();
+    match end {
+        End::Done => out.note("screen", "pictures", s.told()),
+        End::Fail(why) | End::Stop(why) => out.fail("screen", "pictures", format!("{}. Not all screens are there: {why}", s.told())),
+    }
+    Ok(out)
+}
+
+fn shots_long(b: &mut Browser, site: &Site, play: &Play, dir: &Path) -> Result<Report, String> {
+    let view = View { scale: 1.5, ..View::new(screen::WIDTH, screen::HEIGHT) };
+    let mut p = Page::new(b, &play.applet, view)?;
+    p.open(&own_page(site, play, "shots-long", &[("vocab", (*play.wordy).clone())])?)?;
+    let mut s = Shots { dir, view, name: "long".into(), seen: BTreeSet::new() };
+    s.take(&mut p, 0)?;
+    for n in 0..screen::PRESSES {
+        if !p.onward(n)? {
+            break;
+        }
+        s.take(&mut p, n)?;
+    }
+    let mut out = Report::default();
+    out.note("screen", "pictures", s.told());
     Ok(out)
 }
 
