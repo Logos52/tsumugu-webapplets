@@ -177,7 +177,7 @@ An applet is a value with a few functions. `init` reads the data and the saved s
 The recordings in this repository were made with the Qwen3-TTS speech model on a computer, before they were published. They are not recordings of people. There are six voices, named 沈文, 金多恩, 白龍, 星野, 阿迪 and 阮草. The files are MP3 files in `packs/audio/`.
 
 - 沈文 says every word: the 326 words of the word list and the 45 words of `sounds.json` that are not in it. The other five voices say the 312 words of the list that have one or two syllables, and the 10 words with 一 or 不.
-- 97 of the 191 sentences, all 43 lines of the texts and 16 sentences about grammar have one recording each, in one of the six voices. No applet plays these yet.
+- 97 of the 191 sentences, all 43 lines of the texts and 16 sentences about grammar have one recording each, in one of the six voices. Sentence unjumble plays the sentences. No applet plays the texts or the grammar sentences yet.
 
 The applets make no speech while they run, and they do not use the speech of your device. A play button appears only when there is a recording. An exercise that cannot do without sound says on its first screen that recordings are missing. The short sounds for a right or a wrong answer are tones, not speech.
 
