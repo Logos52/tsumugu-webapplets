@@ -156,7 +156,7 @@ impl App {
     fn also_right(&self, env: &Env) -> Option<Vec<Tok>> {
         let (item, s) = self.now();
         let shown = text(&in_order(s, &item.row()));
-        let recorded = Some(s.t.clone()).filter(|_| !self.wrong() || self.clip(env).is_some());
+        let recorded = (!self.wrong() || self.clip(env).is_some()).then(|| s.t.clone());
         let others = s.orders.iter().filter(|_| !self.wrong()).map(|o| in_order(s, o));
         recorded.into_iter().chain(others).find(|t| text(t) != shown)
     }
@@ -168,7 +168,7 @@ impl Applet for App {
         no: 60,
         slug: "sentence-unjumble",
         title: "Sentence unjumble",
-        how: "Read the sentence in English. Press the Chinese words in order, or drag them into the row. When all of them are in the row, press Check.",
+        how: "Read the sentence in English. Press the Chinese words in order, or drag them into the row. To take a word back, press it again.",
         packs: &["sentences"],
         states: &["idle", "ordering", "checked", "done", "error"],
         note: "",
