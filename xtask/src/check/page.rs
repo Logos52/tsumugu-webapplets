@@ -79,7 +79,7 @@ HTMLMediaElement.prototype.play = function () {
 };
 C.quietly = async host => {
   const read = () => host.shadowRoot.querySelector('.ts').innerHTML;
-  for (let last = read(), same = 0, i = 0; same < 6 && i < 200; i++) {
+  for (let last = read(), same = 0, i = 0; same < 12 && i < 200; i++) {
     await C.pause(50);
     const now = read();
     same = now == last && !sounds.size ? same + 1 : 0;

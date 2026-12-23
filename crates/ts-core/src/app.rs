@@ -419,6 +419,13 @@ pub enum Fx {
     Float { at: String, text: String, ink: Ink },
 }
 
+impl Fx {
+    pub fn at(&self) -> &str {
+        let (Fx::Stamp { at, .. } | Fx::Burst { at, .. } | Fx::Shake { at } | Fx::Pop { at } | Fx::Float { at, .. }) = self;
+        at
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum Loaded {
     Part { got: usize, of: usize },

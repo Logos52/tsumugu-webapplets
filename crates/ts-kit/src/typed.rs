@@ -115,6 +115,7 @@ impl Typed {
 
     pub fn view<M: Clone + 'static>(&self, vx: &Vx, look: Look, wrap: impl Fn(TypedMsg) -> M + Clone + 'static) -> Node<M> {
         let w = wrap.clone();
+        let open = look.keys && self.keys && !look.off;
         let input = if look.long { area(look.label.clone(), self.text.clone()) } else { field(look.label.clone(), self.text.clone()) };
         let mark = match look.mark {
             Some(true) => "right",
@@ -127,8 +128,8 @@ impl Typed {
             .attr_if(look.zh, "lang", "zh-Hant-TW")
             .attr_if(!look.hint.is_empty(), "placeholder", look.hint)
             .attr_if(look.off, "readonly", "")
+            .attr_if(open, "inputmode", "none")
             .on_input(move |t| w(TypedMsg::Text(t)));
-        let open = look.keys && self.keys && !look.off;
         div()
             .class("col wide field")
             .kid(el("label").attr("for", "answer").text(look.label))

@@ -81,6 +81,7 @@ pub struct TestHost<A: Applet> {
 
     pub played: Vec<Play>,
     pub not_preloaded: Vec<Clip>,
+    lost: BTreeSet<String>,
     ahead: BTreeSet<String>,
     sounds_load: bool,
     pub played_back: usize,
@@ -151,6 +152,7 @@ impl<A: Applet> TestHost<A> {
             errors: vec![],
             played: vec![],
             not_preloaded: vec![],
+            lost: BTreeSet::new(),
             ahead: BTreeSet::new(),
             sounds_load: true,
             played_back: 0,
@@ -338,7 +340,12 @@ impl<A: Applet> TestHost<A> {
                 self.hear(&on, m);
             }
             Effect::Sfx(s) => self.sfx.push(s),
-            Effect::Fx(f) => self.fx.push(f),
+            Effect::Fx(f) => {
+                if self.by_id(f.at()).is_none() {
+                    self.lost.insert(f.at().to_string());
+                }
+                self.fx.push(f);
+            }
             Effect::Buzz(_) | Effect::Tell | Effect::Announce(_) => {}
             Effect::Print => self.printed += 1,
             Effect::Download { name, bytes, .. } => self.downloads.push((name, bytes)),
@@ -617,7 +624,9 @@ impl<A: Applet> TestHost<A> {
         let p = self.control(label);
         let checked = value == "true";
         self.steps.push(Step { act: "set", path: Some(p.clone()), name: label.into(), text: Some(value.into()), ..Step::default() });
-        self.fire(&p, On::Change, Event { value: value.into(), checked, ..Event::default() });
+        for on in [On::Input, On::Change] {
+            self.fire(&p, on, Event { value: value.into(), checked, ..Event::default() });
+        }
         self.did();
     }
 
@@ -813,7 +822,8 @@ impl<A: Applet> TestHost<A> {
 
     pub fn audit(&self) -> Vec<String> {
         let t = self.view();
-        let mut bad = Vec::new();
+        let mut bad: Vec<String> =
+            self.lost.iter().map(|id| format!("a stamp or another effect goes to the id {id:?}, which is not on the screen")).collect();
         let list = all(&t);
         let mut ids = BTreeMap::new();
         for (_, e) in &list {
@@ -1191,7 +1201,9 @@ impl<A: Applet> TestHost<A> {
                 self.did();
             }
             Try::Set(p, value) => {
-                self.fire(&p, On::Change, Event { checked: value == "true", value, ..Event::default() });
+                for on in [On::Input, On::Change] {
+                    self.fire(&p, on, Event { checked: value == "true", value: value.clone(), ..Event::default() });
+                }
                 self.did();
             }
             Try::Key(key, at) => {

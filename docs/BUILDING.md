@@ -78,7 +78,7 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | `dock(..)`, `check(..)`, `verdict(..)` | the bar at the bottom: a note, a check button, the result with its reason |
 | `choice(..)` | a setting with two to four values |
 | `options(..)` | pick one of several; number keys work |
-| `Tiles` | put tiles in order, from a bank or as a list. The other tiles make room for a dragged one. After a wrong order set `tiles.row` to the right order: the tiles slide there. Keep the learner's order in a field of its own and name it in the result |
+| `Tiles` | put tiles in order, from a bank or as a list. The other tiles make room for a dragged one. After a wrong order set `tiles.row` to the right order: the tiles slide there. Keep the learner's order in a field of its own and name it in the result. `row_view(..)` and `bank_view(..)` give the two parts alone, for example to put a full stop at the end of the row |
 | `Bins` | sort tiles into groups |
 | `Gaps` | fill gaps from a shared bank |
 | `Columns` | join two columns with lines |
@@ -86,7 +86,7 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | `diff::..` | check a typed answer and correct it in its place: the right answer stands in the line, and under it what the learner wrote instead |
 | `Speaker`, `Recorder`, `Ears` | play a recording, record the learner, recognise speech. `Play::after_the_answer()` waits until the sound for right or wrong is over |
 | `voice::..` | the learner's recording: end it after a pause, know silence, cut off clicks and noise, draw how loud it is |
-| `tone::..` | tones as pictures: `shape(..)` is small, `chart(..)` has five lines and shows the learner's tones and the dictionary's beside the spoken ones. `others(..)` and `others_in_one_place(..)` give wrong tones, never one that people use and never one that sounds like the word. `is_wrong(..)` judges a reading, `sounds_right(..)` judges by ear: 牛奶 with two third tones is a wrong reading that sounds right. `has_one_reading(..)` is true when no other tone is in use for the word and none changes in speech |
+| `tone::..` | tones as pictures: `shape(..)` is small, `chart(..)` has five lines and shows the learner's tones and the dictionary's beside the spoken ones. `others(..)` and `others_in_one_place(..)` give wrong tones, never one that people use and never one that sounds like the word. `is_wrong(..)` judges a reading, `sounds_right(..)` judges by ear: 牛奶 with two third tones is a wrong reading that sounds right. `has_one_reading(..)` is true when no other tone is in use for the word and none changes in speech. Words such as 學生, whose last syllable is said with its full tone or lightly, have two readings |
 | `Glyphs`, `Pad`, `Player`, `Quiz` | stroke data, drawing, showing the strokes, checking them. `Player::bar(..)` has play, steps and a slider through the strokes. `glyphs.practice(..)` gives the characters that can be written now. Without a connection these are only the loaded ones, so ask it again for each round, and return `Glyphs::why_none(..)` when it is empty |
 | `texts::..`, `paste::..` | passages, stories from the host page and texts that the learner pastes: their words, where a word stands, how many words are known, recordings with the number of their line |
 | `record::..` | pages that show results over time: a day, a list by day, the citation of a lesson, an example with a way out, a panel to try results |
@@ -181,6 +181,8 @@ The look is a Taiwanese exercise book: white paper cells with green grid lines, 
 - A sentence inside a button must not open the dictionary card: use `zh::line(..).plain()` there.
 - A word of the learner's own list may be missing from a pack. Look it up and handle `None`; do not `unwrap`.
 - Text that the learner has to recall must not be in the page before the answer, not even for screen readers. The same goes for ids, drag payloads and hotkeys: number the things on the screen by their place, not by their answer.
+- A button that takes the place of another one is the same element for the browser and keeps its focus. Give both a `.key(..)`. The main button of `check(..)` and `verdict(..)` has the key `go`.
+- A part with `data-fly` needs a `.key(..)` for each item, or the tiles of the next item fly in from the places of the last one.
 - An example in a hint can be the answer. "ma3, mǎ or ㄇㄚˇ" gives it away when the word is read mǎ.
 - A test with a word list of its own can hide that the real packs lack something. Each criterion that depends on the data needs one test with the real packs.
 

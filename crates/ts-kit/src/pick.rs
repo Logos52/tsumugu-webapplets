@@ -3,9 +3,17 @@ use std::collections::BTreeMap;
 use ts_core::prelude::*;
 
 pub fn record(store: &Store, applet: &str) -> BTreeMap<String, i32> {
+    past(store, applet, |r| r.note("word"))
+}
+
+pub fn record_of_items(store: &Store, applet: &str) -> BTreeMap<String, i32> {
+    past(store, applet, |r| Some(&r.item_id))
+}
+
+fn past(store: &Store, applet: &str, of: impl Fn(&AppletResult) -> Option<&str>) -> BTreeMap<String, i32> {
     let mut out: BTreeMap<String, Vec<bool>> = BTreeMap::new();
     for r in store.log().iter().filter(|r| r.applet == applet) {
-        if let (Some(c), Some(w)) = (r.correct, r.note("word")) {
+        if let (Some(c), Some(w)) = (r.correct, of(r)) {
             out.entry(w.to_string()).or_default().push(c);
         }
     }

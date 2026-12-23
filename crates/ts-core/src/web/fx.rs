@@ -19,8 +19,7 @@ fn ink_var(i: crate::draw::Ink) -> String {
 }
 
 pub fn show(fx: &Fx, root: &w::ShadowRoot, layer: &w::Element, n: u64) {
-    let (Fx::Stamp { at, .. } | Fx::Burst { at, .. } | Fx::Shake { at } | Fx::Pop { at } | Fx::Float { at, .. }) = fx;
-    let Some(el) = root.get_element_by_id(at) else { return };
+    let Some(el) = root.get_element_by_id(fx.at()) else { return };
     let (r, o) = (el.get_bounding_client_rect(), layer.get_bounding_client_rect());
     let (cx, cy) = (r.left() - o.left() + r.width() / 2.0, r.top() - o.top() + r.height() / 2.0);
     let piece = |class: &str, x: f64, y: f64, text: &str, frames: &str, ms: f64, ease: &str| {

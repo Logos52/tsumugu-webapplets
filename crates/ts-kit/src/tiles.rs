@@ -88,7 +88,7 @@ impl Tiles {
 
                     let from = self.bank.iter().position(|x| *x == i).unwrap_or(0);
                     let next = free(&self.row, &self.bank[from..]).or_else(|| free(&self.row, &self.bank));
-                    cx.focus(format!("tile-{}", next.unwrap_or(i)));
+                    cx.focus(next.map_or("check".to_string(), |n| format!("tile-{n}")));
                 }
             }
             TilesMsg::Put(i, at) => {
@@ -180,26 +180,50 @@ impl Tiles {
         wrap: impl Fn(TilesMsg) -> M + 'static,
     ) -> Node<M> {
         let wrap: Rc<dyn Fn(TilesMsg) -> M> = Rc::new(wrap);
-        let (w1, w2) = (wrap.clone(), wrap.clone());
-        let drop = move |e: &Event| e.payload.parse().ok().map(|i| w1(TilesMsg::Put(i, e.index)));
-        let back = move |e: &Event| e.payload.parse().ok().map(|i| w2(TilesMsg::Back(i)));
+        let (w1, w2) = (wrap.clone(), wrap);
+        div().class("col wide").attr("data-fly", "").kid(self.row_view(open, hint, &face, move |m| w1(m))).kid(self.bank_view(
+            open,
+            &face,
+            move |m| w2(m),
+        ))
+    }
+
+    pub fn row_view<M: Clone + 'static>(
+        &self,
+        open: bool,
+        hint: &'static str,
+        face: impl Fn(usize) -> Face<M>,
+        wrap: impl Fn(TilesMsg) -> M + 'static,
+    ) -> Node<M> {
+        let wrap: Rc<dyn Fn(TilesMsg) -> M> = Rc::new(wrap);
+        let w = wrap.clone();
         let mut rail = div().class("rail").attr("data-hint", hint).role("group").aria("Your answer").id("row");
+        if open {
+            let drop = move |e: &Event| e.payload.parse().ok().map(|i| w(TilesMsg::Put(i, e.index)));
+            rail = rail.class("zone").attr("data-ordered", "").zone("row", drop);
+        }
+        rail.kids(self.row.iter().map(|i| self.tile(*i, face(*i), open, &wrap, false)))
+    }
+
+    pub fn bank_view<M: Clone + 'static>(
+        &self,
+        open: bool,
+        face: impl Fn(usize) -> Face<M>,
+        wrap: impl Fn(TilesMsg) -> M + 'static,
+    ) -> Node<M> {
+        let wrap: Rc<dyn Fn(TilesMsg) -> M> = Rc::new(wrap);
+        let w = wrap.clone();
         let mut bank = div().class("bank").role("group").aria("Tiles to use").id("bank");
         if open {
-            rail = rail.class("zone").attr("data-ordered", "").zone("row", drop);
-            bank = bank.class("zone").zone("bank", back);
+            bank = bank.class("zone").zone("bank", move |e: &Event| e.payload.parse().ok().map(|i| w(TilesMsg::Back(i))));
         }
-        div()
-            .class("col wide")
-            .attr("data-fly", "")
-            .kid(rail.kids(self.row.iter().map(|i| self.tile(*i, face(*i), open, &wrap, false))))
-            .kid(bank.kids(self.bank.iter().map(|i| {
-                if self.row.contains(i) {
-                    let f = face(*i);
-                    return span().class("tile used").key(format!("u{i}")).hidden_from_readers().kid(f.node);
-                }
-                self.tile(*i, face(*i), open, &wrap, false)
-            })))
+        bank.kids(self.bank.iter().map(|i| {
+            if self.row.contains(i) {
+                let f = face(*i);
+                return span().class("tile used").key(format!("u{i}")).hidden_from_readers().kid(f.node);
+            }
+            self.tile(*i, face(*i), open, &wrap, false)
+        }))
     }
 
     pub fn list_view<M: Clone + 'static>(

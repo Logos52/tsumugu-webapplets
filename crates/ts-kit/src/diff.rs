@@ -1,5 +1,6 @@
 use ts_core::prelude::*;
 use ts_lang::compare::{Edit, SylDiff, diff_chars, diff_words};
+use ts_lang::script::is_han;
 
 type Pieces = Vec<(String, bool)>;
 
@@ -31,7 +32,7 @@ fn corrected<M>(want: String, got: Pieces, what: &str) -> Node<M> {
 
 pub fn syllables<M>(d: &[SylDiff], zhuyin: bool) -> Node<M> {
     let show = |s: &Syl| if zhuyin { s.zhuyin() } else { s.pinyin() };
-    span().class("diff").class_if(zhuyin, "zh").attr_if(zhuyin, "lang", "zh-Hant-TW").kids(d.iter().map(|x| match x {
+    span().class("diff syl").class_if(zhuyin, "zh").attr_if(zhuyin, "lang", "zh-Hant-TW").kids(d.iter().map(|x| match x {
         SylDiff::Same(s) => right(show(s)),
         SylDiff::Tone { want, got } => corrected(show(want), pieces(want, got, zhuyin), "wrong tone"),
         SylDiff::Syllable { want, got } => corrected(show(want), pieces(want, got, zhuyin), "wrong"),
@@ -76,7 +77,13 @@ pub fn words<M>(want: &[String], got: &[String]) -> Node<M> {
 }
 
 fn edits<M>(d: impl Iterator<Item = Edit<String>>) -> Node<M> {
-    span().class("diff").zh().kids(d.map(|e| match e {
+    let d: Vec<Edit<String>> = d.collect();
+    let chinese = d.iter().any(|e| match e {
+        Edit::Same(s) | Edit::Missing(s) | Edit::Extra(s) => s.chars().any(is_han),
+        Edit::Wrong { want, got } => want.chars().chain(got.chars()).any(is_han),
+    });
+    let line = if chinese { span().zh() } else { span() };
+    line.class("diff").kids(d.into_iter().map(|e| match e {
         Edit::Same(c) => right(c),
         Edit::Wrong { want, got } => corrected(want, vec![(got, true)], "wrong"),
         Edit::Missing(c) => missing(c),
