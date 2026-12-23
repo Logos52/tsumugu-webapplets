@@ -614,12 +614,16 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
   .opt .n { display: none; }
 }
 
+/* The whole square stays above the bar, also when a verdict makes the bar higher. */
+@media (max-height: 740px) { .pad { width: min(100%, 340px, 44vh); } }
+
+/* On a low screen the bar would cover the place to write, and on a phone that lies on its side every exercise.
+   There it follows the exercise, and the program brings a verdict into view. */
 @media (max-height: 640px) {
+  .stage:has(.pad) .dock { position: static; }
   .pad { width: min(100%, 340px, 50vh); }
   .strip { min-height: 26px; }
 }
-
-/* On a phone that lies on its side the bar at the bottom would cover the exercise, so it follows it. The program brings a verdict into view. */
 @media (max-height: 500px) { .dock { position: static; } }
 
 @media (prefers-reduced-motion: reduce) {
