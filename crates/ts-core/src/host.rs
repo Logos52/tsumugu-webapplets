@@ -683,6 +683,7 @@ impl<A: Applet> TestHost<A> {
             index: Some(index),
             ..Step::default()
         });
+        self.go_to(Some("ts-stage".into()));
         self.fire(&p, On::Drop, Event { payload: payload.into(), index, ..Event::default() });
         self.did();
     }

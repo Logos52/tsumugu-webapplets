@@ -237,13 +237,13 @@ fn slide(moved: Vec<Moved>) {
     for (m, to) in moved.iter().zip(now) {
         let (x, y) = (m.from.0 - to.0, m.from.1 - to.1);
         if x.abs() > 1.0 || y.abs() > 1.0 {
-            let press = if m.flies { "none" } else { "auto" };
+            let (id, press) = if m.flies { ("fly", "none") } else { ("slide", "auto") };
             js::animate(
                 &m.el,
                 &format!(
                     r#"[{{"transform":"translate({x:.1}px,{y:.1}px)","zIndex":1,"pointerEvents":"{press}"}},{{"transform":"none","zIndex":1,"pointerEvents":"{press}"}}]"#
                 ),
-                &format!(r#"{{"id":"slide","duration":{:.0},"easing":"cubic-bezier(.2,.8,.3,1)"}}"#, (150.0 + x.hypot(y) * 0.5).min(360.0)),
+                &format!(r#"{{"id":"{id}","duration":{:.0},"easing":"cubic-bezier(.2,.8,.3,1)"}}"#, (150.0 + x.hypot(y) * 0.5).min(360.0)),
             );
         }
     }
@@ -294,7 +294,8 @@ fn movable(el: &w::Element) -> Vec<(String, w::Element)> {
 }
 
 pub fn places_in(el: &w::Element) -> Places {
-    movable(el).into_iter().map(|(k, e)| (k, Spot { at: corner(&e), open: is_open(&e), zone: zone_of(&e) })).collect()
+    let spot = |e: &w::Element| Spot { at: corner(e), open: is_open(e), zone: zone_of(e).filter(|_| !js::is_flying(e)) };
+    movable(el).into_iter().map(|(k, e)| (k, spot(&e))).collect()
 }
 
 fn corner(e: &w::Element) -> (f64, f64) {
