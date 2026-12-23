@@ -1,43 +1,112 @@
 use ts_core::prelude::*;
+use ts_packs::Sentence;
 
-fn rank(r: Role) -> Option<u8> {
-    Some(match r {
-        Role::Subject | Role::Time => 0,
-        Role::Place => 1,
-        Role::Manner => 2,
-        Role::Verb => 3,
-        Role::Object | Role::Complement => 4,
-
-        _ => return None,
-    })
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Reason {
+    pub first: usize,
+    pub then: usize,
+    pub rule: Option<Role>,
+    pub text: String,
 }
 
-pub fn misplaced(roles: &[Role]) -> Option<(usize, String)> {
-    let mut last: Option<(u8, Role)> = None;
-    for (i, r) in roles.iter().enumerate() {
-        let Some(k) = rank(*r) else { continue };
-        match last {
-            Some((before, other)) if k < before => {
-                return Some((i, format!("The {} goes before the {}.", r.label(), other.label())));
+fn accepted(s: &Sentence) -> impl Iterator<Item = Vec<usize>> + '_ {
+    std::iter::once((0..s.words().len()).collect()).chain(s.orders.iter().cloned())
+}
+
+pub fn is_right(s: &Sentence, laid: &[usize]) -> bool {
+    let words = s.words();
+    s.accepts(&laid.iter().filter_map(|i| words.get(*i)).map(|t| t.w.clone()).collect::<Vec<_>>())
+}
+
+pub fn why(s: &Sentence, laid: &[usize]) -> Option<Reason> {
+    if is_right(s, laid) {
+        return None;
+    }
+    let words = s.words();
+    let alone = |i: usize| words.iter().filter(|t| t.w == words[i].w).count() == 1;
+    let all: Vec<Vec<usize>> = accepted(s).collect();
+    let place = |order: &[usize], i: usize| order.iter().position(|x| *x == i);
+    let mut found: Vec<(bool, usize, usize, usize)> = vec![];
+    for (at, first) in laid.iter().enumerate() {
+        for (before, then) in laid[..at].iter().enumerate() {
+            let always = all.iter().all(|o| place(o, *first) < place(o, *then));
+            if always && [*first, *then].into_iter().all(|i| i < words.len() && alone(i)) {
+                let rule = matches!(words[*first].r, Some(Role::Time | Role::Place | Role::Manner)) && words[*then].r == Some(Role::Verb);
+                found.push((!rule, first.abs_diff(*then), before, at));
             }
-            _ => last = Some((k, *r)),
         }
     }
-    None
+    let (plain, _, then, first) = found.into_iter().min()?;
+    let (first, then) = (laid[first], laid[then]);
+    let (a, b) = (&words[first].w, &words[then].w);
+    let rule = words[first].r.filter(|_| !plain);
+    let text = match rule {
+        Some(r) => format!("The {} goes before the verb: {a} before {b}.", r.label()),
+        None => format!("{a} goes before {b}."),
+    };
+    Some(Reason { first, then, rule, text })
+}
+
+pub fn nearest(s: &Sentence, laid: &[usize]) -> Vec<usize> {
+    let words = s.words();
+    let text = |i: usize| words.get(i).map_or("", |t| t.w.as_str());
+    let kept = |order: &[usize]| {
+        let mut row = vec![0; laid.len() + 1];
+        for i in order {
+            let mut corner = 0;
+            for (n, j) in laid.iter().enumerate() {
+                let up = row[n + 1];
+                row[n + 1] = if text(*i) == text(*j) { corner + 1 } else { up.max(row[n]) };
+                corner = up;
+            }
+        }
+        row[laid.len()]
+    };
+    let mut best: Vec<usize> = vec![];
+    let mut most = None;
+    for o in accepted(s) {
+        let n = kept(&o);
+        if most.is_none_or(|m| n > m) {
+            (best, most) = (o, Some(n));
+        }
+    }
+    let mut left = laid.to_vec();
+    let mut take = |i: usize| left.iter().position(|j| text(*j) == text(i)).map_or(i, |at| left.remove(at));
+    best.into_iter().map(&mut take).collect()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use Role::*;
+
+    fn sentence(words: &[(&str, Role)], orders: &[&[usize]]) -> Sentence {
+        let t = words.iter().map(|(w, r)| Tok { w: (*w).into(), r: Some(*r), ..Tok::default() }).collect();
+        Sentence { t, orders: orders.iter().map(|o| o.to_vec()).collect(), ..Sentence::default() }
+    }
+
+    fn home() -> Sentence {
+        use Role::{Marker, Place, Subject, Time, Verb};
+        sentence(&[("我", Subject), ("明天", Time), ("在", Marker), ("家", Place), ("休息", Verb)], &[&[1, 0, 2, 3, 4]])
+    }
 
     #[test]
-    fn the_rule() {
-        assert_eq!(misplaced(&[Subject, Time, Place, Manner, Verb, Object]), None);
-        assert_eq!(misplaced(&[Time, Subject, Verb]), None);
-        assert_eq!(misplaced(&[Subject, Verb, Object, Time]), Some((3, "The time goes before the object.".into())));
-        assert_eq!(misplaced(&[Subject, Verb, Particle, Place]).map(|m| m.0), Some(3));
-        assert_eq!(misplaced(&[Subject, Place, Time, Verb]), Some((2, "The time goes before the place.".into())));
-        assert_eq!(misplaced(&[Subject, Adverb, Verb, Complement]), None);
+    fn the_rule_comes_first() {
+        let s = home();
+        assert!(is_right(&s, &[0, 1, 2, 3, 4]) && is_right(&s, &[1, 0, 2, 3, 4]));
+        assert_eq!(why(&s, &[1, 0, 2, 3, 4]), None);
+        let of = |laid: &[usize]| why(&s, laid).map(|r| (r.rule, r.text));
+        assert_eq!(of(&[0, 4, 1, 2, 3]), Some((Some(Role::Place), "The place goes before the verb: 家 before 休息.".into())));
+        assert_eq!(of(&[0, 2, 3, 4, 1]), Some((Some(Role::Time), "The time goes before the verb: 明天 before 休息.".into())));
+        assert_eq!(of(&[0, 1, 3, 2, 4]), Some((None, "在 goes before 家.".into())));
+    }
+
+    #[test]
+    fn the_nearest_order_keeps_what_was_right() {
+        let s = home();
+        assert_eq!(nearest(&s, &[1, 0, 4, 2, 3]), [1, 0, 2, 3, 4]);
+        assert_eq!(nearest(&s, &[0, 4, 1, 2, 3]), [0, 1, 2, 3, 4]);
+        use Role::{Object, Verb};
+        let twice = sentence(&[("看", Verb), ("一", Role::Number), ("看", Verb), ("書", Object)], &[]);
+        assert_eq!(nearest(&twice, &[2, 1, 3, 0]), [2, 1, 0, 3]);
     }
 }

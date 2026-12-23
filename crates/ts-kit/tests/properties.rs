@@ -4,6 +4,8 @@ use serde_json::json;
 use ts_core::host::TestHost;
 use ts_core::prelude::*;
 use ts_kit::gaps::Gaps;
+use ts_kit::order;
+use ts_kit::packs::SentencePack;
 use ts_kit::run::{Mark, Run, Stage};
 
 struct Round {
@@ -100,4 +102,38 @@ proptest! {
             }
         }
     }
+}
+
+#[test]
+fn a_reason_for_a_wrong_order_holds_in_every_accepted_order() {
+    let pack: SentencePack = serde_json::from_str(include_str!("../../../packs/sentences.json")).unwrap();
+    let mut rng = ts_core::prelude::Rng::new(3);
+    let (mut wrong, mut silent) = (0, vec![]);
+    for s in &pack.sentences {
+        let words = s.words();
+        for _ in 0..40 {
+            let mut laid: Vec<usize> = (0..words.len()).collect();
+            rng.shuffle(&mut laid);
+            let near = order::nearest(s, &laid);
+            assert!(order::is_right(s, &near), "{}: {near:?}", s.id);
+            let mut same = near.clone();
+            same.sort_unstable();
+            assert_eq!(same, (0..words.len()).collect::<Vec<_>>(), "{}", s.id);
+            if order::is_right(s, &laid) {
+                assert_eq!(order::why(s, &laid), None);
+                assert!(near == laid, "{}: a right order stays as it is", s.id);
+                continue;
+            }
+            wrong += 1;
+            let Some(r) = order::why(s, &laid) else {
+                silent.push(s.id.clone());
+                continue;
+            };
+            let at = |o: &[usize], i: usize| o.iter().position(|x| *x == i).unwrap();
+            assert!(at(&laid, r.first) > at(&laid, r.then), "{}: {}", s.id, r.text);
+            let model: Vec<usize> = (0..words.len()).collect();
+            assert!(std::iter::once(&model).chain(&s.orders).all(|o| at(o, r.first) < at(o, r.then)), "{}: {}", s.id, r.text);
+        }
+    }
+    assert!(wrong > 6000 && silent.len() * 100 < wrong, "{} of {wrong} wrong orders have no reason: {silent:?}", silent.len());
 }
