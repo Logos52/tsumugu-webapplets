@@ -1,6 +1,8 @@
-/* What stands above the buttons takes the same height before and after the answer, so the buttons stay in their place. */
+/* What stands above the buttons takes the same height before and after the answer, so the buttons stay in their place.
+   424 px is what the rest of the screen needs when the bar at the bottom is at its highest. */
 .above {
-  display: grid; align-content: center; justify-items: center; gap: 10px; width: 100%; min-height: clamp(224px, 42vh, 380px);
+  display: grid; align-content: center; justify-items: center; gap: 10px; width: 100%;
+  min-height: clamp(224px, 100svh - 424px, 440px);
 }
 .above .speaker:not(.small) { width: 104px; height: 104px; }
 .above .speaker:not(.small) .icon { width: 52px; height: 52px; }

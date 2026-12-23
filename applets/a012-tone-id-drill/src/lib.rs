@@ -104,6 +104,7 @@ impl App {
 
         self.draw(cx, tone::Part::Sound, WAIT_FOR_THE_VOICE);
         self.speaker.play(cx, Play::one(t.clip()).after_the_answer(), Msg::Sound);
+        cx.focus("next");
     }
 }
 
@@ -208,10 +209,12 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
-            Stage::Idle => start("You hear a word. Press the tone it has. The voice changes with every question.", Msg::Start)
-                .mark(vx, "調", "ㄉㄧㄠˋ", "tone")
-                .needs_recordings(vx, self.pool.iter().any(|t| t.can_play(vx.env)))
-                .view(),
+            Stage::Idle => {
+                start("You hear a word. Press the tone of its last syllable. The voice changes with every question.", Msg::Start)
+                    .mark(vx, "調", "ㄉㄧㄠˋ", "tone")
+                    .needs_recordings(vx, self.pool.iter().any(|t| t.can_play(vx.env)))
+                    .view()
+            }
             Stage::Done => self.result(vx),
             Stage::Ask => self.question(),
             Stage::Told => self.told(vx),

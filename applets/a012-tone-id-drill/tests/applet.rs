@@ -473,6 +473,19 @@ fn a_result_names_the_tones_and_the_voice() {
 }
 
 #[test]
+fn after_an_answer_the_focus_is_on_next() {
+    let mut h = seeded(7);
+    h.click("Start");
+    answer(&mut h, true);
+    assert_eq!(h.focused(), Some("next"));
+    h.key("Enter");
+    assert_eq!(h.state(), "playing");
+    assert_eq!(h.focused(), Some("ts-stage"));
+    h.key("2");
+    assert_eq!(h.focused(), Some("next"));
+}
+
+#[test]
 fn a_reload_keeps_the_question() {
     let mut h = seeded(1);
     h.click("Start");
