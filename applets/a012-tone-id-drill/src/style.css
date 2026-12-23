@@ -1,0 +1,30 @@
+/* What stands above the buttons takes the same height before and after the answer, so the buttons stay in their place.
+   424 px is what the rest of the screen needs when the bar at the bottom is at its highest. */
+.above {
+  display: grid; align-content: center; justify-items: center; gap: 10px; width: 100%;
+  min-height: clamp(224px, 100svh - 424px, 440px);
+}
+.above .speaker:not(.small) { width: 104px; height: 104px; }
+.above .speaker:not(.small) .icon { width: 52px; height: 52px; }
+.above .row { gap: 10px 20px; }
+.prompt.one { flex-wrap: nowrap; }
+.prompt > .speaker { flex: none; }
+.dock > .btn { padding-inline: 14px; }
+
+/* The five tones stay in one row at every width, so their lines can be compared. */
+.tones { max-width: 560px; }
+.tones > .opts.five { --cols: 5; gap: 8px; }
+.tones .opt { min-height: 88px; padding: 12px 2px 10px; }
+.tones .tone { display: grid; justify-items: center; gap: 4px; font-size: 15px; line-height: 1.2; }
+.tones .shape, .bars .shape { color: var(--accent); }
+.tones .opt.right .shape { color: var(--ok); }
+.tones .opt.wrong .shape { color: var(--bad); }
+.tones .opt.dim .shape { color: var(--faint); }
+/* The name already holds the number of the tone. Only the neutral tone needs its key. */
+.tones .opt:not(:last-child) > .n, .tones .opt > .tag { display: none; }
+.tones .tag { right: auto; left: 50%; translate: -50%; }
+
+.bars { margin-top: 8px; }
+.bars .name { display: inline-flex; align-items: center; gap: 8px; min-width: 108px; }
+
+@container applet (max-width: 350px) { .tones .tone { font-size: 13.5px; } }
