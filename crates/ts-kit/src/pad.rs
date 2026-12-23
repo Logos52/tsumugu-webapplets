@@ -648,15 +648,11 @@ impl Player {
         false
     }
 
-    fn is_the_last_one(&self, i: usize) -> bool {
-        self.playing && i + 1 == self.done() && self.part(i + 1) <= 0.0
-    }
-
     pub fn draw(&self, at: Xf, ink: Ink, now: Ink) -> Vec<Draw> {
         (0..self.glyph.count())
             .filter_map(|i| match self.part(i) {
                 p if p <= 0.0 => None,
-                p if p >= 1.0 => Some(self.glyph.stroke(i, at, if self.is_the_last_one(i) { now } else { ink })),
+                p if p >= 1.0 => Some(self.glyph.stroke(i, at, ink)),
                 p => Some(self.glyph.part(i, p, at, now)),
             })
             .collect()
