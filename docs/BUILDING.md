@@ -27,7 +27,7 @@ cargo test -p a008-listen-and-pick          run its tests
 cargo clippy -p a008-listen-and-pick --all-targets -- -D warnings
 cargo fmt --all
 cargo xtask look listen-and-pick            build it, replay play.json in Chrome, and put a picture of every
-                                            state on one sheet: target/look/listen-and-pick/play-390.png
+                                            state on one sheet: target/look/listen-and-pick/play-390x780.png
 cargo xtask look listen-and-pick --size=1100x760 --dark
 cargo xtask check listen-and-pick           the full browser check: mouse, finger, keyboard, every screen, offline,
                                             reload, embedding, requests, size. It must pass
@@ -78,7 +78,7 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | `dock(..)`, `check(..)`, `verdict(..)` | the bar at the bottom: a note, a check button, the result with its reason |
 | `choice(..)` | a setting with two to four values |
 | `options(..)` | pick one of several; number keys work |
-| `Tiles` | put tiles in order, from a bank or as a list. The other tiles make room for a dragged one. After a wrong order set `tiles.row` to the right order: the tiles slide there. Keep the learner's order in a field of its own and name it in the result. `row_view(..)` and `bank_view(..)` give the two parts alone, for example to put a full stop at the end of the row |
+| `Tiles` | put tiles in order, from a bank or as a list. The other tiles make room for a dragged one. After a wrong order set `tiles.row` to the right order: the tiles slide there. Keep the learner's order in a field of its own and name it in the result. `row_view(..)` and `bank_view(..)` give the two parts alone, for example to put a full stop at the end of the row. Then put both into a `div().class("board")`: it gives the row the height that it needs in the end, so the bank stays where it is while the learner presses one word after another. `--room` and `--gap` on the board set the margins of both |
 | `Bins` | sort tiles into groups |
 | `Gaps` | fill gaps from a shared bank |
 | `Columns` | join two columns with lines |

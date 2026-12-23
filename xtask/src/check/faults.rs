@@ -25,7 +25,7 @@ const fn later(fault: &'static str, part: Part, group: &'static str, check: &'st
     Planted { fault, part, group, check, at_the_start: false }
 }
 
-const PLANTED: [Planted; 29] = [
+const PLANTED: [Planted; 30] = [
     at_start("small", LIGHT, "screen", "size"),
     at_start("grey", LIGHT, "screen", "contrast"),
     at_start("icon", LIGHT, "screen", "contrast"),
@@ -45,6 +45,7 @@ const PLANTED: [Planted; 29] = [
     later("tab", Part::Play(Hand::Keys), "keyboard", "steps"),
     later("touch", Part::Play(Hand::Touch), "touch", "steps"),
     later("crash", MOUSE, "mouse", "steps"),
+    later("bank", MOUSE, "mouse", "steps"),
     later("result", MOUSE, "mouse", "steps"),
     later("late", Part::Offline, "offline", "steps"),
     later("unloaded", Part::Offline, "offline", "recordings"),

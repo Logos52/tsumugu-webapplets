@@ -184,7 +184,7 @@ impl Tiles {
     ) -> Node<M> {
         let wrap: Rc<dyn Fn(TilesMsg) -> M> = Rc::new(wrap);
         let (w1, w2) = (wrap.clone(), wrap);
-        div().class("col wide").attr("data-fly", "").kid(self.row_view(open, hint, &face, move |m| w1(m))).kid(self.bank_view(
+        div().class("board").attr("data-fly", "").kid(self.row_view(open, hint, &face, move |m| w1(m))).kid(self.bank_view(
             open,
             &face,
             move |m| w2(m),

@@ -56,7 +56,7 @@ pub fn look(root: &Path, args: &[String]) -> Result<(), String> {
         let text = fs::read_to_string(&file).map_err(|e| format!("{}: {e}. Run the applet's tests first.", file.display()))?;
         let plan: Value = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", file.display()))?;
         for (w, h) in &sizes {
-            let name = format!("{steps_name}-{w}{}", if has("--dark") { "-dark" } else { "" });
+            let name = format!("{steps_name}-{w}x{h}{}", if has("--dark") { "-dark" } else { "" });
             let out = root.join("target/look").join(&c.slug).join(&name);
             let _ = fs::remove_dir_all(&out);
             b.size(*w, *h, 1.0, *w < 600)?;
@@ -109,7 +109,7 @@ fn view(b: &mut Browser) -> Result<String, String> {
 }
 
 fn calm(b: &mut Browser) -> Result<(), String> {
-    let slides = "root.getAnimations().some(a=>a.id=='slide'&&a.playState=='running')";
+    let slides = "root.getAnimations().some(a=>/^(slide|fly)$/.test(a.id)&&a.playState=='running')";
     b.eval(&format!("(async()=>{{{FIND}for(let i=0;i<60&&{slides};i++)await new Promise(requestAnimationFrame)}})()")).map(|_| ())
 }
 
@@ -193,6 +193,7 @@ pub fn act(b: &mut Browser, s: &Value) -> Result<(), String> {
     let text = s["text"].as_str().unwrap_or_default();
     match s["act"].as_str().unwrap_or_default() {
         "click" => {
+            calm(b)?;
             let [x, y, w, h] = rect(b, &s["path"], &s["name"])?;
             b.click(x + w / 2.0, y + h / 2.0)
         }
