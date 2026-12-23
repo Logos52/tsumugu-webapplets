@@ -1,4 +1,5 @@
 use ts_kit::ink::grid::GridKind;
+use ts_kit::lang::script::is_han;
 use ts_kit::lang::syllable::parse_zhuyin;
 use ts_kit::packs::{LexEntry, RegionNote, WritingPack};
 use ts_kit::pad::{Did, Fetched, SIDE, Written, full, grid};
@@ -12,16 +13,22 @@ const CSS: &str = "
 .work { gap: 12px; }
 .work > .about, .work > .sheet { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 .work > .sheet { gap: 6px; }
-.work .cellbox.here > .cell { box-shadow: inset 0 0 0 3px var(--accent); }
+.work .prompt { flex-wrap: nowrap; }
+.work .prompt > .en { max-width: 24ch; min-width: 0; }
 .work .prompt small { display: block; margin-top: 2px; }
 .speed > .set { display: flex; align-items: center; gap: 12px; }
 .speed h3 { margin: 0; font-size: 15px; font-weight: 400; color: var(--muted); }
 .speed .seg > button { min-width: 78px; }
+.work ~ .dock > .say { flex-basis: 190px; }
 .end > .set { width: min(100%, 420px); }
-.set > .note { margin-top: 8px; }
+.start .note { margin-top: 8px; text-wrap: balance; }
 @container applet (min-width: 640px) {
-  .work { display: grid; grid-template-columns: minmax(0, 1fr) min(400px, 52vh); gap: 0 32px; align-content: start; }
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) min(440px, 56vh); gap: 0 32px; align-items: start; align-content: start; }
+  .work > .about { justify-content: center; min-height: min(440px, 56vh); }
   .work .pad { width: 100%; }
+  .work .prompt { flex-direction: column; gap: 14px; }
+  .work .prompt > .cells { --cell: 116px; }
+  .work .prompt > .en { text-align: center; }
 }
 ";
 
@@ -89,7 +96,10 @@ pub struct App {
     moe: String,
     chars: BTreeMap<String, LexEntry>,
     glyphs: Glyphs,
+
+    own: bool,
     leniency: f32,
+
     lead: f64,
 
     written: Written,
@@ -123,6 +133,10 @@ fn list(of: &[String]) -> String {
         [one] => one.clone(),
         [more @ .., last] => format!("{} and {last}", more.join(", ")),
     }
+}
+
+fn han_before(t: &Target) -> usize {
+    t.word.chars().take(t.place).filter(|c| is_han(*c)).count()
 }
 
 impl App {
@@ -242,12 +256,13 @@ impl Applet for App {
             region,
             moe: pack.moe_url,
             chars,
+            own: !glyphs.practice(&env).is_empty(),
             glyphs,
             leniency: env.option("leniency", 1.0),
             lead: 0.0,
             written: Written::default(),
         };
-        if app.glyphs.practice(&env).is_empty() {
+        if !app.own {
             app.deck = Deck::Taiwan;
         }
         let known = |t: &Target| app.glyphs.exists(&t.c) && (env.word(&t.word).is_some() || app.chars.contains_key(&t.word));
@@ -325,9 +340,10 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
-            Stage::Idle => start("Watch how a character is written, then trace it stroke by stroke.", Msg::Start)
+            Stage::Idle => start("Watch how a character is written. Then trace it.", Msg::Start)
                 .mark(vx, "筆", "ㄅㄧˇ", "brush")
-                .kid(self.decks(vx))
+                .kid(self.decks())
+                .kid(self.about())
                 .view(),
             Stage::Done => self.result(vx),
             stage => self.work(vx, stage == Stage::Told),
@@ -376,23 +392,18 @@ impl Applet for App {
 }
 
 impl App {
-    fn decks(&self, vx: &Vx) -> Node<Msg> {
-        let own = !self.glyphs.practice(vx.env).is_empty();
-        let about = match self.deck {
+    fn decks(&self) -> Node<Msg> {
+        let of = [("My words", Deck::Words), ("Different in Taiwan", Deck::Taiwan)];
+        when(self.own, || choice("Characters", of.into_iter().map(|(name, d)| (name.into(), self.deck == d, Msg::Deck(d))).collect()))
+    }
+
+    fn about(&self) -> Node<Msg> {
+        let deck = match self.deck {
             Deck::Words => "The characters of the words that you are learning.".to_string(),
             Deck::Taiwan => format!("{} characters whose strokes are taught differently in mainland China.", self.region.len()),
         };
-        let of = vec![
-            ("My words".into(), self.deck == Deck::Words, Msg::Deck(Deck::Words)),
-            ("Different in Taiwan".into(), self.deck == Deck::Taiwan, Msg::Deck(Deck::Taiwan)),
-        ];
-        let set = if own { choice("Characters", of) } else { div().class("set") };
-        set.kid(p(about).class("note")).kid(
-            p("The order is the one taught in Taiwan, set by the ")
-                .class("note")
-                .kid(link("Ministry of Education", self.moe.clone()))
-                .kid(text(".")),
-        )
+        let order = p("The order is the one taught in Taiwan, set by the ").class("note");
+        div().kid(p(deck).class("note")).kid(order.kid(link("Ministry of Education", self.moe.clone())).kid(text(".")))
     }
 
     fn work(&self, vx: &Vx, told: bool) -> Node<Msg> {
@@ -408,21 +419,17 @@ impl App {
     }
 
     fn prompt(&self, vx: &Vx, t: &Target) -> Node<Msg> {
-        let own = self.chars.get(&t.c);
-        let (syl, en) = match (vx.env.word(&t.word), own) {
-            (Some(w), _) => (w.syl.clone(), w.en.clone()),
-            (None, Some(e)) => (parse_zhuyin(&e.zy).unwrap_or_default(), e.en.clone()),
-            _ => return empty(),
+        let (word, own) = (vx.env.word(&t.word), self.chars.get(&t.c));
+        let alone = t.word == t.c;
+        let (syl, en) = match (word, own) {
+            (Some(w), _) if alone => (w.syl.clone(), w.en.as_str()),
+            (_, Some(e)) => (parse_zhuyin(&e.zy).unwrap_or_default(), e.en.as_str()),
+            (Some(w), None) => (w.syl.get(han_before(t)).cloned().into_iter().collect(), ""),
+            (None, None) => return empty(),
         };
-        let part = own.filter(|_| t.word != t.c).map(|e| format!("{}: {}", t.c, e.en));
-        let mut cells = zh::cells(&t.word, &syl, vx.ruby.always()).class("small");
-        if let (Node::El(e), true) = (&mut cells, t.word != t.c)
-            && let Some(Node::El(cell)) = e.kids.get_mut(t.place)
-        {
-            cell.class.push_str(" here");
-        }
-        let en = span().class("en").text(en).kid(part.map_or_else(empty, |s| el("small").kid(zh::mixed(&s))));
-        div().class("prompt").kid(cells).kid(en)
+        let around = word.filter(|_| !alone).map(|w| el("small").kid(zh::mixed(&format!("in {}, {}", w.w, w.en))));
+        let en = span().class("en").kid(zh::mixed(en)).kid(around.unwrap_or_else(empty));
+        div().class("prompt").kid(zh::cells(&t.c, &syl, vx.ruby.always()).class("small")).kid(en)
     }
 
     fn sheet(&self, vx: &Vx, told: bool) -> Node<Msg> {
@@ -476,9 +483,9 @@ impl App {
                 (0, _) => (String::new(), "Trace it"),
                 _ => (format!("You have traced {next} of {n} strokes."), "Go on tracing"),
             };
-            return dock(note, vec![btn(label).class("go").id("trace").hotkey("Enter").on_click(Msg::Trace)]);
+            return dock(note, vec![btn(label).class("go").id("trace").key("trace").hotkey("Enter").on_click(Msg::Trace)]);
         }
-        let again = btn("Watch again").class("btn").id("watch").hotkey("w").on_click(Msg::Watch);
+        let again = btn("Watch again").class("btn").id("watch").key("watch").hotkey("w").on_click(Msg::Watch);
         match &self.said {
             Some(say) => verdict(Told::Bad, say.clone()).button(again).view(),
             None => dock(format!("Stroke {} of {n}. Start at the dot and follow the arrow.", next + 1), vec![again]),
@@ -508,7 +515,7 @@ impl App {
             .share(clean as f32 / strokes.max(1) as f32)
             .fact("strokes right at once", format!("{clean} of {strokes}"))
             .review("Look at these again", rows.collect())
-            .kid(self.decks(vx))
+            .kid(self.decks())
             .only_missed(Msg::OnlyMissed)
             .view()
     }
