@@ -3,8 +3,6 @@ use ts_kit::prelude::*;
 
 const ROUND: usize = 8;
 
-const NAMED: [Role; 4] = [Role::Time, Role::Place, Role::Manner, Role::Verb];
-
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Item {
     pub id: String,
@@ -97,6 +95,9 @@ impl App {
         let item = &self.items[self.run.at()];
         (item, &self.pack[&item.id])
     }
+    fn wrong(&self) -> bool {
+        self.run.told() == Some(Mark::Wrong)
+    }
     fn clip(&self, env: &Env) -> Option<Clip> {
         env.say(Voice::default(), self.now().1)
     }
@@ -154,11 +155,10 @@ impl App {
 
     fn also_right(&self, env: &Env) -> Option<Vec<Tok>> {
         let (item, s) = self.now();
-        let right = self.run.told() == Some(Mark::Right);
         let shown = text(&in_order(s, &item.row()));
-        let others = s.orders.iter().filter(|_| right).map(|o| in_order(s, o));
-        let heard = right || self.clip(env).is_some();
-        std::iter::once(s.t.clone()).filter(|_| heard).chain(others).find(|t| text(t) != shown)
+        let recorded = Some(s.t.clone()).filter(|_| !self.wrong() || self.clip(env).is_some());
+        let others = s.orders.iter().filter(|_| !self.wrong()).map(|o| in_order(s, o));
+        recorded.into_iter().chain(others).find(|t| text(t) != shown)
     }
 }
 
@@ -275,10 +275,10 @@ impl App {
     fn exercise(&self, vx: &Vx, told: bool) -> Node<Msg> {
         let (item, s) = self.now();
         let body = div()
-            .class("scene")
-            .kid(h2("Put the words in order").class("ask"))
+            .class("scene top")
+            .kid(h2(if self.wrong() { "The right order" } else { "Put the words in order" }).class("ask"))
             .kid(p(s.en.clone()).class("meaning"))
-            .kid(self.board(vx, told));
+            .kid(self.board(vx, told).key(self.run.at().to_string()));
         let dock = if told { self.verdict(vx) } else { check("Check", item.tiles.left() == 0, Msg::Check) };
         screen::scene(self.run.strip(), body, dock)
     }
@@ -286,10 +286,12 @@ impl App {
     fn board(&self, vx: &Vx, told: bool) -> Node<Msg> {
         let (item, s) = self.now();
         let words = s.words();
+        let before = |r: Role| matches!(r, Role::Time | Role::Place | Role::Manner);
+        let explain = self.wrong() && words.iter().any(|t| t.r.is_some_and(before));
         let face = |tile: usize| {
             let t = words[item.mix[tile]];
             let mut f = Face::word(vx, t);
-            if let Some(role) = t.r.filter(|r| told && NAMED.contains(r)) {
+            if let Some(role) = t.r.filter(|r| explain && (*r == Role::Verb || before(*r))) {
                 f.name = f.name.replacen(&t.w, &format!("{}, {}", t.w, role.label()), 1).into();
                 f.node = span().class("part").kid(f.node).kid(span().class("label").text(role.label()));
                 f = f.role(Some(role));
@@ -315,31 +317,31 @@ impl App {
         };
         div()
             .class("lines")
-            .kid(when(self.run.told() == Some(Mark::Wrong), || line("Your order:", &in_order(s, &item.laid)).id("yours")))
+            .kid(when(self.wrong(), || line("Your order:", &in_order(s, &item.laid)).id("yours")))
             .kid(self.also_right(vx.env).map_or_else(empty, |t| line("Also right:", &t)))
     }
 
     fn verdict(&self, vx: &Vx) -> Node<Msg> {
         let (item, s) = self.now();
-        let right = self.run.told() == Some(Mark::Right);
-        let mut v = verdict(right, if right { "Right" } else { "Wrong order" });
-        if !right {
+        let mut v = verdict(!self.wrong(), if self.wrong() { "Wrong order" } else { "Right" });
+        if self.wrong() {
             v = v.kid(match order::why(s, &item.laid) {
                 Some(why) => el("p").kid(zh::mixed(&why.text)),
                 None => p("Compare it with the right order."),
             });
         }
         v.kid(self.speaker.problem())
-            .button(self.speaker.small("Play the sentence", self.clip(vx.env).map(|_| Msg::Play)).hotkey("p"))
+            .button(self.speaker.small("Play the sentence", self.clip(vx.env).map(|_| Msg::Play)).id("play").key("play").hotkey("p"))
             .next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next)
             .view()
     }
 }
 
 const CSS: &str = "
+.scene.top { padding-top: 24px; }
 .meaning { max-width: 32ch; font-size: 22px; line-height: 1.3; text-wrap: balance; }
 .board { --high: 52px; display: grid; grid-auto-rows: 1fr; gap: 14px; width: 100%; }
-.board .rail { position: relative; gap: 18px 10px; padding: 12px 40px 24px 12px; }
+.board .rail { position: relative; border-radius: 8px; gap: 18px 10px; padding: 12px 40px 24px 12px; }
 .board .rail:not(:has(.tile, .hole)) { align-content: center; }
 .board .rail:not(:has(.tile, .hole))::after { content: attr(data-hint); margin: auto; color: var(--muted); }
 .board .closing { position: absolute; right: 7px; bottom: 24px; display: grid; place-items: center; width: 27px; height: var(--high); font-size: 27px; }
@@ -352,6 +354,7 @@ const CSS: &str = "
   font-weight: 700; transform: translateX(-50%); animation: named .2s .3s both;
 }
 @keyframes named { from { opacity: 0; } }
+.dock > .say { flex-basis: 130px; }
 .lines { display: grid; gap: 6px; padding-inline: 12px; text-align: start; }
 .said { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
 @container applet (max-width: 430px) {
