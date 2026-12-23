@@ -246,7 +246,7 @@ impl Applet for App {
             Stage::Done => {
                 let row = |id: &str| {
                     let s = &self.pack[id];
-                    span().class("said").kid(zh::line(&s.t).view(vx).class("small")).kid(span().class("muted").text(s.en.clone()))
+                    div().kid(zh::line(&s.t).view(vx).class("small")).kid(p(s.en.clone()).class("muted"))
                 };
                 end(&self.run, Msg::Start)
                     .review("Look at these again", self.run.missed().into_iter().map(row).collect())
@@ -300,14 +300,14 @@ impl App {
         };
         let Node::El(both) = item.tiles.view(!told, "Press a word or drag it here", face, Msg::Tiles) else { return empty() };
         let mut both = both.kids.into_iter();
-        let (row, bank) = (both.next().unwrap_or(Node::Empty), both.next().unwrap_or(Node::Empty));
-        let mark = s.t.last().map_or("", |t| t.w.as_str()).to_string();
-        let row = row.class_if(told, "told").kid(span().class("closing").zh().key("closing").attr("data-tile", "closing").text(mark));
-        let mut under = div().class("under").kid(bank);
-        if told {
-            under = under.kid(self.lines(vx));
+        let mut row = both.next().unwrap_or(Node::Empty).class_if(told, "told");
+        if self.wrong() {
+            row = row.aria("The right order");
         }
-        div().class("board").attr("data-fly", "").kid(row).kid(under)
+        let mark = s.t.last().map_or("", |t| t.w.as_str()).to_string();
+        let row = row.kid(span().class("closing").zh().key("closing").attr("data-tile", "closing").text(mark));
+        let below = if told { self.lines(vx) } else { both.next().unwrap_or(Node::Empty) };
+        div().class("board").attr("data-fly", "").kid(row).kid(below)
     }
 
     fn lines(&self, vx: &Vx) -> Node<Msg> {
@@ -340,27 +340,40 @@ impl App {
 const CSS: &str = "
 .scene.top { padding-top: 24px; }
 .meaning { max-width: 32ch; font-size: 22px; line-height: 1.3; text-wrap: balance; }
-.board { --high: 52px; display: grid; grid-auto-rows: 1fr; gap: 14px; width: 100%; }
-.board .rail { position: relative; border-radius: 8px; gap: 18px 10px; padding: 12px 40px 24px 12px; }
+.board { --word: 27px; --high: 52px; --side: 13px; display: grid; grid-auto-rows: 1fr; gap: 14px; width: 100%; }
+.board:has(> .told) { grid-auto-rows: auto; }
+.board .tile { min-width: var(--high); min-height: var(--high); padding-inline: var(--side); font-size: var(--word); }
+.board .rail {
+  position: relative; gap: 18px 10px; min-height: calc(var(--high) + 39px); padding: 16px 40px 20px 12px; border-radius: 8px;
+}
 .board .rail:not(:has(.tile, .hole)) { align-content: center; }
 .board .rail:not(:has(.tile, .hole))::after { content: attr(data-hint); margin: auto; color: var(--muted); }
-.board .closing { position: absolute; right: 7px; bottom: 24px; display: grid; place-items: center; width: 27px; height: var(--high); font-size: 27px; }
+.board .closing {
+  position: absolute; right: 7px; bottom: 20px; display: grid; place-items: center; width: 27px; height: var(--high); font-size: 27px;
+}
 .board .told > .closing { position: static; align-self: flex-end; margin: 0 -40px 0 -6px; }
-.under { display: grid; align-items: start; }
-.under > * { grid-area: 1 / 1; }
-.part { display: contents; }
 .board .label {
   position: absolute; left: 50%; bottom: -13px; padding: 0 6px 1px; border: 1.5px solid; border-radius: 5px; background: var(--paper);
   font-weight: 700; transform: translateX(-50%); animation: named .2s .3s both;
 }
 @keyframes named { from { opacity: 0; } }
-.dock > .say { flex-basis: 130px; }
+.part { display: contents; }
 .lines { display: grid; gap: 6px; padding-inline: 12px; text-align: start; }
 .said { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.dock > .say { flex-basis: 130px; }
+.dock.ok > .say { flex-basis: 60px; }
+.dock .zh { white-space: nowrap; }
+@container applet (min-width: 640px) {
+  .scene.top { padding-top: 40px; }
+  .meaning { font-size: 24px; }
+  .board { --word: 32px; --high: 62px; --side: 16px; }
+}
 @container applet (max-width: 430px) {
   .meaning { font-size: 20px; }
-  .board { --high: 46px; }
-  .board .tile { min-width: 46px; min-height: 46px; padding: 3px 9px 5px; font-size: 24px; }
+  .board { --word: 24px; --high: 46px; --side: 9px; }
+}
+@container applet (max-width: 340px) {
+  .board { --word: 22px; --high: 44px; --side: 7px; }
 }
 ";
 
