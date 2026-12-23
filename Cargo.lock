@@ -13,6 +13,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "a002-typed-answer-recall"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a008-listen-and-pick"
 version = "0.1.0"
 dependencies = [
