@@ -317,7 +317,8 @@ impl Shell {
         let left = (t.rect.x + t.rect.w / 2.0 - wide / 2.0).clamp(8.0, (room - wide - 8.0).max(8.0));
         let above = t.rect.y > 300.0 && t.room.1 - (t.rect.y + t.rect.h) < 300.0;
         let place = if above {
-            format!("left:{left:.0}px;width:{wide:.0}px;bottom:{:.0}px", t.room.1 - t.rect.y + 8.0)
+            let most = (t.rect.y - 16.0).min(480.0);
+            format!("left:{left:.0}px;width:{wide:.0}px;bottom:{:.0}px;max-height:{most:.0}px", t.room.1 - t.rect.y + 8.0)
         } else {
             format!("left:{left:.0}px;width:{wide:.0}px;top:{:.0}px", t.rect.y + t.rect.h + 8.0)
         };

@@ -1,5 +1,15 @@
 use a000_smoke::App;
 use ts_core::host::TestHost;
+use ts_core::prelude::*;
+
+#[test]
+fn another_applet_sends_a_result() {
+    let mut h = TestHost::<App>::new();
+    h.other_result("listen-and-pick", Scored::new("茶").right(true).word("茶"));
+    assert_eq!(h.state(), "told");
+    h.click("Start");
+    h.keep("play-told");
+}
 
 #[test]
 fn play() {

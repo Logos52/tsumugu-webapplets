@@ -27,6 +27,13 @@ addEventListener('message', e => C.posts.push(e.data));
 addEventListener('click', () => C.clicks++, true);
 window.requestAnimationFrame = f => (C.loops++, raf(f));
 C.frame = () => new Promise(ok => raf(() => later(ok)));
+// A result of another applet, as it comes from another tab.
+C.other = r => {
+  const k = 'tsumugu:' + r.learnerId + ':shared-log-';
+  const at = Object.keys(localStorage).filter(x => x.startsWith(k)).sort().pop() || k + '0001', old = localStorage.getItem(at);
+  localStorage.setItem(at, (old ? old + '\n' : '') + JSON.stringify(r));
+  dispatchEvent(new StorageEvent('storage', {key: at}));
+};
 C.pause = ms => new Promise(ok => later(ok, ms));
 C.until = async (f, ms) => {
   for (const end = real() + ms; !f(); await C.frame()) if (real() > end) return false;
@@ -174,17 +181,20 @@ C.both = () => {
 // A point of the zone C.z where the dragged tile gets the position i. The rule for positions
 // is the one of index_at in ts-core/src/web/drag.rs.
 C.spot = i => {
-  const b = C.z.getBoundingClientRect(), R = [...C.z.querySelectorAll('[data-drag]')].filter(e => e.dataset.drag != C.load).map(e => e.getBoundingClientRect());
-  const n = Math.min(i, R.length), column = R.length > 1 && R.slice(1).every((r, k) => r.top >= R[k].bottom - 2);
+  const b = C.z.getBoundingClientRect(), all = [...C.z.querySelectorAll('[data-drag]')].filter(e => e.dataset.drag != C.load), n = Math.min(i, all.length);
+  const hole = C.z.querySelector('.hole'), last = C.pen;
+  if (last && hole && all.filter(e => e.compareDocumentPosition(hole) & 4).length == n) return last;
+  const at = e => new DOMRect(b.x + C.z.clientLeft + e.offsetLeft, b.y + C.z.clientTop + e.offsetTop, e.offsetWidth, e.offsetHeight);
+  const R = all.map(e => e.offsetParent === C.z ? at(e) : e.getBoundingClientRect()), column = R.length > 1 && R.slice(1).every((r, k) => r.top >= R[k].bottom - 2);
   const before = (x, y) => R.filter(r => column ? y > r.top + r.height / 2 : y > r.bottom || y >= r.top - 4 && x > r.left + r.width / 2).length;
   const good = ([x, y]) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight && before(x, y) == n && C.root().elementFromPoint(x, y)?.closest('[data-zone]') === C.z;
-  if (C.pen && good(C.pen)) return C.pen;
+  if (last && !hole && good(last)) return last;
   const l = [], r = R.at(-1);
   if (!r) l.push([b.x + b.width / 2, b.y + b.height / 2]);
   else if (n < R.length) l.push([R[n].x + R[n].width / 4, R[n].y + R[n].height / 4]);
   else l.push([(r.right + b.right) / 2, r.y + r.height / 2], [r.x + r.width * .8, r.y + r.height * .8]);
   for (let y = 1; y < 16; y++) for (let x = 1; x < 16; x++) l.push([b.x + b.width * x / 16, b.y + b.height * y / 16]);
-  return C.pen = l.find(good) || null;
+  return C.pen = l.find(p => good(p) && !(last && Math.hypot(p[0] - last[0], p[1] - last[1]) < 3)) || null;
 };
 C.side = () => { const b = C.z.getBoundingClientRect(); return b.y + b.height / 2 < innerHeight / 2 ? -1 : 1; };
 C.sheet = () => {
@@ -272,6 +282,7 @@ pub struct Page<'a> {
     pub b: &'a mut Browser,
     pub helper: &'static str,
     pub clock: bool,
+    pub strokes: usize,
 }
 
 #[derive(Clone, Copy)]
@@ -301,7 +312,7 @@ impl<'a> Page<'a> {
         if v.clock {
             b.before(&CLOCK.replace("START", &START.to_string()))?;
         }
-        Ok(Page { b, helper: "window.__c", clock: v.clock })
+        Ok(Page { b, helper: "window.__c", clock: v.clock, strokes: 0 })
     }
 
     pub fn ask(&mut self, js: &str) -> Result<Value, String> {
@@ -355,7 +366,7 @@ impl<'a> Page<'a> {
 pub fn own_page(site: &Site, play: &Play, name: &str, extra: &[(&str, Value)]) -> Result<String, String> {
     let tag = format!("<tsumugu-applet-{} standalone>", play.applet);
     let (head, tail) = play.page.split_once(&tag).ok_or("index.html does not hold the applet's element")?;
-    let path = format!("/{}/check-{name}.html", play.applet);
+    let path = format!("/{}/check-{}-{name}.html", play.applet, play.name);
     site.put(&path, format!("{head}{tag}{}{tail}", config_child(&play.config(extra))));
     Ok(site.url(&path))
 }

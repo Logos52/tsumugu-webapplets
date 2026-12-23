@@ -318,14 +318,20 @@ pub struct Play {
     pub rate: f32,
 
     pub gap: f32,
+    pub wait: f32,
 }
 
 impl Play {
     pub fn one(clip: Clip) -> Play {
-        Play { clips: vec![clip], rate: 1.0, gap: 0.0 }
+        Play { clips: vec![clip], rate: 1.0, gap: 0.0, wait: 0.0 }
     }
     pub fn many(clips: Vec<Clip>) -> Play {
-        Play { clips, rate: 1.0, gap: 350.0 }
+        Play { clips, rate: 1.0, gap: 350.0, wait: 0.0 }
+    }
+
+    pub fn after_the_answer(mut self) -> Play {
+        self.wait = 420.0;
+        self
     }
     pub fn rate(mut self, r: f32) -> Play {
         self.rate = r;

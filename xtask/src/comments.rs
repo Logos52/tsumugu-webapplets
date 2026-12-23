@@ -25,9 +25,9 @@ fn rust_files(root: &Path) -> Result<Vec<PathBuf>, String> {
         for entry in entries {
             let entry = entry.map_err(|e| e.to_string())?;
             let path = entry.path();
-            let name = entry.file_name();
+            let name = entry.file_name().to_string_lossy().into_owned();
             if path.is_dir() {
-                if name == "target" || name == "dist" || name == ".git" {
+                if name.starts_with('.') || name.starts_with("target") || name == "dist" {
                     continue;
                 }
                 stack.push(path);

@@ -231,6 +231,7 @@ impl<A: Applet> TestHost<A> {
         self.steps.push(Step { act: "other", name: applet.into(), result: serde_json::to_value(&r).ok(), ..Step::default() });
         let out = self.engine.store_changed(self.now);
         self.take(out);
+        self.did();
     }
 
     fn take(&mut self, out: Vec<Out<M<A>>>) {
@@ -272,8 +273,8 @@ impl<A: Applet> TestHost<A> {
             Effect::Cancel(id) => self.due.retain(|(_, _, d)| !matches!(d, Due::Msg(i, _) if *i == id)),
             Effect::Play { what, on } => {
                 self.hush();
-                self.at(0.0, Due::Sound(Sound::Started, on.clone()));
-                let mut t = 0.0;
+                let mut t = f64::from(what.wait);
+                self.at(t, Due::Sound(Sound::Started, on.clone()));
                 for (i, c) in what.clips.iter().enumerate() {
                     self.at(t, Due::Sound(Sound::At(i), on.clone()));
                     t += clip_ms(c, what.rate) + f64::from(what.gap);
@@ -710,7 +711,8 @@ impl<A: Applet> TestHost<A> {
         assert!(!pts.is_empty());
         let path = self.by_id(id);
         let size = self.canvas_size(id);
-        self.steps.push(Step { act: "draw", path, name: id.into(), points: pts.to_vec(), size, ..Step::default() });
+        let pts: Vec<[f32; 2]> = pts.iter().map(|p| p.map(|x| (x * 10.0).round() / 10.0)).collect();
+        self.steps.push(Step { act: "draw", path, name: id.into(), points: pts.clone(), size, ..Step::default() });
         for (i, p) in pts.iter().enumerate() {
             let on = if i == 0 { On::Down } else { On::Move };
             self.pointer(id, on, *p, kind, pressure);

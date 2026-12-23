@@ -78,6 +78,13 @@ pub fn animate(el: &w::Element, frames: &str, options: &str) {
     call(el, "animate", &[parse(frames), parse(options)]);
 }
 
+pub fn stop_sliding(el: &w::Element) {
+    let all = call(el, "getAnimations", &[]).and_then(|a| a.dyn_into::<Array>().ok()).unwrap_or_default();
+    for a in all.iter().filter(|a| get(a, "id") == "slide") {
+        call(&a, "cancel", &[]);
+    }
+}
+
 pub fn sleep(ms: f64) -> Promise {
     Promise::new(&mut |done, _| {
         let _ = win().set_timeout_with_callback_and_timeout_and_arguments_0(&done, ms as i32);

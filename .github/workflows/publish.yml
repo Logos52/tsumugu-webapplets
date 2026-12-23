@@ -29,6 +29,7 @@ jobs:
       - run: cargo xtask no-comments
       - run: cargo xtask packs
       - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo clippy -p ts-core -p ts-kit --target wasm32-unknown-unknown -- -D warnings
 
   test:
     runs-on: ubuntu-latest
@@ -39,6 +40,8 @@ jobs:
         with:
           cache-on-failure: true
       - run: cargo test --workspace --quiet
+      - name: Each applet's play.json is the one its tests write
+        run: git diff --exit-code -- applets
 
   build:
     runs-on: ubuntu-latest
@@ -74,6 +77,8 @@ jobs:
           echo "$HOME/tools/bin" >> "$GITHUB_PATH"
       - run: cargo xtask build
       - run: cargo xtask site
+      - name: The list of applets in README.md is up to date
+        run: git diff --exit-code -- README.md
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

@@ -14,6 +14,8 @@ pub struct Play {
     config: Value,
     pub steps: Vec<Step>,
     #[serde(skip)]
+    pub name: String,
+    #[serde(skip)]
     pub page: String,
     #[serde(skip)]
     pub wordy: Arc<Value>,
@@ -49,6 +51,7 @@ pub struct Step {
     pub index: Option<usize>,
     pub points: Vec<[f64; 2]>,
     pub size: Option<[f64; 2]>,
+    pub result: Value,
     pub ms: Option<f64>,
     pub state: String,
     pub results: usize,
@@ -56,14 +59,25 @@ pub struct Step {
 }
 
 impl Play {
-    pub fn read(dir: &Path, dist: &Path) -> Result<Play, String> {
-        let file = dir.join("play.json");
+    pub fn all(dir: &Path, dist: &Path) -> Result<Vec<Play>, String> {
+        let files = fs::read_dir(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+        let mut names: Vec<String> = files
+            .filter_map(|f| f.ok()?.file_name().to_str()?.strip_suffix(".json").map(String::from))
+            .filter(|n| n.starts_with("play-"))
+            .collect();
+        names.push("play".into());
+        names.sort();
+        names.iter().map(|n| Play::read(dir, n, dist)).collect()
+    }
+    pub fn read(dir: &Path, name: &str, dist: &Path) -> Result<Play, String> {
+        let file = dir.join(format!("{name}.json"));
         let text = fs::read_to_string(&file)
             .map_err(|e| format!("{}: {e}. The applet's tests write it: run cargo test for the applet first", file.display()))?;
         let mut p: Play = serde_json::from_str(&text).map_err(|e| format!("{}: {e}", file.display()))?;
         if p.steps.is_empty() {
             return Err(format!("{}: there are no steps in it", file.display()));
         }
+        p.name = name.into();
         let page = dist.join(&p.applet).join("index.html");
         p.page = fs::read_to_string(&page).map_err(|e| format!("{}: {e}. Build the applet first", page.display()))?;
         p.wordy = Arc::new(wordy(dist)?);
@@ -106,6 +120,7 @@ impl Step {
             "draw" => format!("draw a stroke on \"{}\"", self.name),
             "wait" => format!("wait {:.0} ms", self.ms.unwrap_or(0.0)),
             "device" => format!("the device answers: {text}"),
+            "other" => format!("a result of {}", self.name),
             other => other.to_string(),
         }
     }
@@ -172,7 +187,7 @@ impl Page<'_> {
             let r = self.mark(way).and_then(|(from, sig)| {
                 self.act(s, way)?;
                 let stop = self.compare(play, i, from)?;
-                if stop.is_none() && !matches!(s.act.as_str(), "wait" | "device") && !sig.is_null() && self.mark(way)?.1 == sig {
+                if stop.is_none() && !matches!(s.act.as_str(), "wait" | "device" | "other") && !sig.is_null() && self.mark(way)?.1 == sig {
                     idle.push(i);
                 }
                 Ok(stop)
@@ -270,6 +285,9 @@ impl Page<'_> {
                 return Ok(());
             }
             "device" => return Ok(()),
+            "other" => {
+                self.ask(&format!("(C.other({{...{},learnerId:\"check\"}}),1)", s.result))?;
+            }
             other => return wrong(format!("this checker does not know the step \"{other}\"")),
         }
         if self.clock {
@@ -536,7 +554,11 @@ impl Page<'_> {
         let (x, y, w, h) = (num(&r[0]), num(&r[1]), num(&r[2]), num(&r[3]));
         let [sw, sh] = s.size.unwrap_or([w, h]);
         let at: Vec<_> = s.points.iter().map(|p| (x + p[0] / sw * w, y + p[1] / sh * h)).collect();
-        self.point(way.hand, way.human, &at)
+        self.strokes += 1;
+        self.b.pen = self.strokes.is_multiple_of(2);
+        let drawn = self.point(way.hand, way.human, &at);
+        self.b.pen = false;
+        drawn
     }
 
     fn draw_with_keys(&mut self, s: &Step) -> Result<(), Wrong> {

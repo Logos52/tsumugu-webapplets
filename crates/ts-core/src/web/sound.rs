@@ -81,7 +81,7 @@ impl Speaker {
             #[allow(deprecated)]
             let _ = s.stop();
         }
-        if let Some(e) = self.element.borrow_mut().take() {
+        if let Some(e) = &*self.element.borrow() {
             let _ = e.pause();
         }
     }
@@ -121,8 +121,9 @@ impl Speaker {
         let turn = self.turn.get();
         spawn_local(async move {
             for (i, clip) in what.clips.iter().enumerate() {
-                if i > 0 && what.gap > 0.0 {
-                    let _ = JsFuture::from(js::sleep(f64::from(what.gap))).await;
+                let pause = if i == 0 { what.wait } else { what.gap };
+                if pause > 0.0 {
+                    let _ = JsFuture::from(js::sleep(f64::from(pause))).await;
                 }
                 let address = me.address(&clip.url).await;
                 if me.turn.get() != turn {
@@ -148,11 +149,14 @@ impl Speaker {
     }
 
     async fn recording(&self, url: &str, rate: f32, begin: &dyn Fn()) -> Result<(), ()> {
-        let el = w::HtmlAudioElement::new_with_src(url).map_err(|_| ())?;
+        let el = match &mut *self.element.borrow_mut() {
+            Some(el) => el.clone(),
+            none => none.insert(w::HtmlAudioElement::new().map_err(|_| ())?).clone(),
+        };
+        el.set_src(url);
         el.set_playback_rate(f64::from(rate));
-        *self.element.borrow_mut() = Some(el.clone());
-        let done = once(&el, &["ended", "pause", "error"]);
         JsFuture::from(el.play().map_err(|_| ())?).await.map_err(|_| ())?;
+        let done = once(&el, &["ended", "pause", "error"]);
         begin();
         let end = JsFuture::from(done).await.map_err(|_| ())?;
         if js::get(&end, "type") == "error" { Err(()) } else { Ok(()) }

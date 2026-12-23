@@ -4,7 +4,7 @@
  "steps": [
   {"act":"click","path":[1,0,1,0,1,0],"name":"在圖書館, at the library","state":"idle","results":0,"completes":0},
   {"act":"key","path":[2],"key":"Escape","state":"idle","results":0,"completes":0},
-  {"act":"click","path":[1,0,2],"name":"Start","state":"ask","results":0,"completes":0},
+  {"act":"click","path":[1,0,3],"name":"Start","state":"ask","results":0,"completes":0},
   {"act":"key","path":[1],"key":"4","state":"ask","results":0,"completes":0},
   {"act":"type","path":[1,0,1,2,1],"name":"Its sound in zhuyin","text":"ㄕㄨ","state":"ask","results":0,"completes":0},
   {"act":"click","path":[1,0,2,0],"name":"Check","state":"order","results":1,"completes":0},

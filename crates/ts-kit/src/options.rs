@@ -69,7 +69,7 @@ impl<M: Clone> Options<M> {
             if let Some(r) = &self.right {
                 (state, tag) = match (r.contains(&i), self.chosen == Some(i)) {
                     (true, true) => ("right", "Right"),
-                    (true, false) => ("right", "Right answer"),
+                    (true, false) => (if self.chosen.is_some() { "right shows" } else { "right" }, "Right answer"),
                     (false, true) => ("wrong", "Your answer"),
                     (false, false) => ("dim", ""),
                 };

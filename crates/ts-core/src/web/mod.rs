@@ -73,8 +73,12 @@ fn folder(name: &str) -> String {
     w::Url::new_with_base(&format!("../{name}"), &js::module_url()).map(|u| u.href()).unwrap_or_else(|_| format!("../{name}"))
 }
 
-fn version() -> String {
-    js::module_url().split_once('?').map(|(_, q)| format!("?{q}")).unwrap_or_default()
+include!(concat!(env!("OUT_DIR"), "/packs.rs"));
+
+fn pack_address(path: &str) -> String {
+    let of = path.split_inclusive('/').next().unwrap_or_default().trim_end_matches(".json");
+    let version = PACKS.iter().find(|(name, _)| *name == of).map(|(_, hash)| format!("?v={hash}")).unwrap_or_default();
+    format!("{}{path}{version}", folder("packs/"))
 }
 
 fn emit(host: &w::HtmlElement, name: &str, detail: &Value) {
@@ -153,7 +157,7 @@ struct Rt<A: Applet> {
     after: RefCell<AfterPaint<A>>,
     drag: RefCell<Option<drag::Drag>>,
 
-    dropped: RefCell<Option<(String, (f64, f64))>>,
+    dropped: RefCell<Option<dom::Places>>,
 
     held: RefCell<HashMap<i32, (Vec<usize>, w::DomRect)>>,
     swallow_click: Cell<bool>,
@@ -222,7 +226,7 @@ impl<A: Applet> Rt<A> {
         let seed = (js_sys::Math::random() * 9.0e15) as u64;
         let engine = Engine::new(kv::open(), seed);
         let tree = engine.view(js::now());
-        let dom = Patch { doc: &doc, composing: false, changed: false, still: true, dropped: None }.create(&tree);
+        let dom = Patch { doc: &doc, composing: false, changed: false, still: true }.create(&tree);
         let _ = mount.append_child(&dom.node);
         let rt = Rc::new(Rt::<A> {
             host,
@@ -322,7 +326,7 @@ impl<A: Applet> Rt<A> {
                 .map(|p| match &p.given {
                     Some(PackRef::Inline(v)) => Ok(v.to_string()),
                     Some(PackRef::Url(u)) => Err(fetch(u.clone())),
-                    None => Err(fetch(format!("{}{}.json{}", folder("packs/"), p.name, version()))),
+                    None => Err(fetch(pack_address(&format!("{}.json", p.name)))),
                 })
                 .collect();
             let mut packs: BTreeMap<String, Rc<str>> = BTreeMap::new();
@@ -459,7 +463,7 @@ impl<A: Applet> Rt<A> {
                 let tell = self.sender(on);
                 spawn_local(async move {
                     let r = match (url.strip_prefix("pack:"), body) {
-                        (Some(p), _) => fetch(format!("{}{p}{}", folder("packs/"), version())).await.map_err(|e| Fault::pack(p, e)),
+                        (Some(p), _) => fetch(pack_address(p)).await.map_err(|e| Fault::pack(p, e)),
                         (None, b) => send(&url, b).await.map_err(|e| Fault::new(ErrorCode::NetworkNeeded, e)),
                     };
                     tell(r);
@@ -547,11 +551,15 @@ impl<A: Applet> Rt<A> {
             let mut tree = self.tree.borrow_mut();
             let mut dom = self.dom.borrow_mut();
             let doc = js::doc();
-            let mut p =
-                Patch { doc: &doc, composing: self.composing.get(), changed: false, still: engine.still, dropped: self.dropped.take() };
+            let dropped = self.dropped.take().filter(|_| !engine.still);
+            let still = engine.still || dropped.is_some();
+            let mut p = Patch { doc: &doc, composing: self.composing.get(), changed: false, still };
             self.busy.set(true);
             let before = dom.node.clone();
             p.patch(&tree, &new, &mut dom);
+            if let Some(places) = dropped {
+                dom::glide(&self.mount, &places);
+            }
             debug_assert!(before == dom.node, "the frame around the applet is always the same element");
             self.busy.set(false);
             *tree = new;

@@ -1,0 +1,290 @@
+use ts_audio::contour;
+use ts_core::prelude::*;
+use ts_lang::{sandhi, script::is_han};
+
+const ALSO_HEARD: [(char, &str, u8); 11] = [
+    ('期', "qi", 1),
+    ('究', "jiu", 1),
+    ('危', "wei", 1),
+    ('息', "xi", 1),
+    ('識', "shi", 2),
+    ('髮', "fa", 4),
+    ('質', "zhi", 4),
+    ('匹', "pi", 3),
+    ('室', "shi", 3),
+    ('教', "jiao", 1),
+    ('教', "jiao", 4),
+];
+
+pub fn name(tone: u8) -> String {
+    if (1..=4).contains(&tone) { format!("tone {tone}") } else { "the neutral tone".into() }
+}
+
+pub fn does(tone: u8) -> &'static str {
+    match tone {
+        1 => "stays high and level",
+        2 => "rises from the middle to the top",
+        3 => "is low, then rises a little",
+        4 => "falls from high to low",
+        _ => "is short and light",
+    }
+}
+
+pub fn is_wrong(w: &Word, read: &[Syl]) -> bool {
+    let spoken = sandhi::apply(&[(w.w.clone(), w.syl.clone())]);
+    let as_spoken =
+        read.len() == spoken.len() && read.iter().zip(&w.syl).zip(&spoken).all(|((r, s), t)| r.base == s.base && r.tone == t.spoken);
+    let mut each = w.w.chars().filter(|c| is_han(*c)).zip(read).zip(&w.syl);
+    let also_heard = each.any(|((c, r), own)| r != own && ALSO_HEARD.contains(&(c, r.base.as_str(), r.tone)));
+    read != w.syl && !as_spoken && !also_heard
+}
+
+fn with(read: &[Syl], at: usize, tone: u8) -> Vec<Syl> {
+    let mut read = read.to_vec();
+    read[at].tone = tone;
+    read
+}
+
+fn full(w: &Word) -> Vec<usize> {
+    (0..w.syl.len()).filter(|i| w.syl[*i].tone != 5).collect()
+}
+
+pub fn others(w: &Word) -> Vec<Vec<Syl>> {
+    let mut all = vec![w.syl.clone()];
+    for at in full(w).into_iter().take(3) {
+        all = all.iter().flat_map(|r| (1..=4).map(move |t| with(r, at, t))).collect();
+    }
+    all.retain(|r| is_wrong(w, r));
+    all
+}
+
+pub fn others_in_one_place(rng: &mut Rng, w: &Word) -> Vec<Vec<Syl>> {
+    let mut places = full(w);
+    rng.shuffle(&mut places);
+    let three = |at: usize| (1..=4).filter(|t| *t != w.syl[at].tone).map(|t| with(&w.syl, at, t)).collect::<Vec<_>>();
+    places.into_iter().map(three).find(|all| all.iter().all(|r| is_wrong(w, r))).unwrap_or_else(|| {
+        let mut any = others(w);
+        rng.shuffle(&mut any);
+        any.truncate(3);
+        any
+    })
+}
+
+const SPACE: f32 = 0.1;
+
+fn lines(tones: &[u8]) -> Vec<Vec<Pt>> {
+    if let [t] = tones
+        && !(1..=4).contains(t)
+    {
+        return vec![vec![[0.36, 3.0], [0.64, 3.0]]];
+    }
+    contour::word(tones).into_iter().map(|s| s.pts).collect()
+}
+
+pub fn shape<M>(tones: &[u8], w: f32, h: f32) -> Node<M> {
+    const EDGE: f32 = 4.5;
+    let space = if tones.len() > 1 { SPACE / tones.len() as f32 } else { 0.0 };
+    let at = |[x, y]: Pt| format!("{:.1} {:.1}", EDGE + x * (w - 2.0 * EDGE), h - EDGE - (y - 1.0) / 4.0 * (h - 2.0 * EDGE));
+    let line = |l: Vec<Pt>| {
+        let (from, to) = (l[0][0], l[l.len() - 1][0]);
+        let k = if to > from { (to - from - space).max(0.0) / (to - from) } else { 1.0 };
+        let pts = l.into_iter().map(|[x, y]| at([from + (x - from) * k, y]));
+        format!("M{}", pts.collect::<Vec<_>>().join("L"))
+    };
+    let d: String = lines(tones).into_iter().map(line).collect();
+    svg(w, h).class("shape").attr("width", format!("{w}")).attr("height", format!("{h}")).hidden_from_readers().kid(sv("path").attr("d", d))
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Part {
+    Sound,
+    Yours,
+    Change,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Pen {
+    now: Option<(Part, f64, f64)>,
+    done: f32,
+}
+
+impl Pen {
+    pub fn draw(&mut self, what: Part, now: f64, ms: f64) {
+        *self = Pen { now: Some((what, now, ms)), done: 0.0 };
+    }
+    pub fn moves(&self) -> bool {
+        self.now.is_some()
+    }
+    pub fn tick(&mut self, now: f64) {
+        if let Some((_, since, ms)) = self.now {
+            self.done = ((now - since) / ms).clamp(0.0, 1.0) as f32;
+            if self.done >= 1.0 {
+                self.now = None;
+            }
+        }
+    }
+    fn part(&self, what: Part) -> f32 {
+        match self.now {
+            Some((w, _, _)) if w == what => self.done,
+            _ => 1.0,
+        }
+    }
+}
+
+pub struct Chart<'a> {
+    tones: &'a [u8],
+    written: Option<&'a [u8]>,
+    yours: Option<&'a [u8]>,
+    from: usize,
+    named: bool,
+}
+
+pub fn chart(tones: &[u8]) -> Chart<'_> {
+    Chart { tones, written: None, yours: None, from: 0, named: false }
+}
+
+impl<'a> Chart<'a> {
+    pub fn written(mut self, tones: &'a [u8]) -> Self {
+        self.written = (tones != self.tones && tones.len() == self.tones.len()).then_some(tones);
+        self
+    }
+    pub fn yours(mut self, tones: &'a [u8]) -> Self {
+        self.yours = (tones != self.tones).then_some(tones);
+        self
+    }
+    pub fn only_the_last(mut self) -> Self {
+        self.from = self.tones.len().saturating_sub(1);
+        self
+    }
+    pub fn named(mut self) -> Self {
+        self.named = true;
+        self
+    }
+
+    pub fn view<M>(&self, pen: &Pen) -> Node<M> {
+        const W: f32 = 420.0;
+        const LEFT: f32 = 46.0;
+        const STEP: f32 = 26.0;
+        const TOP: f32 = 20.0;
+        let low = TOP + 4.0 * STEP;
+        let at = |[x, y]: Pt| [LEFT + 18.0 + x * (W - LEFT - 36.0), low - (y - 1.0) * STEP];
+        let mut ops: Vec<Draw> = (0..5)
+            .map(|l| Draw::line(vec![[LEFT, low - l as f32 * STEP], [W - 2.0, low - l as f32 * STEP]], Ink::Grid, 1.0).alpha(0.6))
+            .collect();
+        ops.push(Draw::text([LEFT - 8.0, TOP], "high", 14.0, Ink::Muted).align(Align::Right));
+        ops.push(Draw::text([LEFT - 8.0, low], "low", 14.0, Ink::Muted).align(Align::Right));
+        let shown = |l: Vec<Pt>, part: f32| -> Vec<Pt> { l.into_iter().filter(|p| p[0] <= part + 1e-3).map(at).collect() };
+
+        for l in self.written.into_iter().flat_map(lines) {
+            ops.push(Draw::dashed(shown(l, 1.0), Ink::Muted, 4.0, 8.0, 7.0));
+        }
+        for l in self.yours.into_iter().flat_map(|t| lines(t).into_iter().skip(self.from)) {
+            let l = shown(l, pen.part(Part::Yours));
+            if l.len() > 1 {
+                ops.push(Draw::dashed(l, Ink::Bad, 5.0, 9.0, 8.0));
+            }
+        }
+        let change = pen.part(Part::Change);
+        let change = change * change * (3.0 - 2.0 * change);
+        for (i, (a, b)) in lines(self.written.unwrap_or(self.tones)).into_iter().zip(lines(self.tones)).enumerate() {
+            let l = a.iter().zip(&b).map(|(a, b)| [b[0], a[1] + (b[1] - a[1]) * change]).collect();
+            let l = shown(l, pen.part(Part::Sound));
+            if l.len() > 1 {
+                ops.push(Draw::line(l, if i < self.from { Ink::Faint } else { Ink::Ok }, 8.0));
+            }
+        }
+        if self.named {
+            for (l, t) in lines(self.tones).iter().zip(self.tones) {
+                let x = at([(l[0][0] + l[l.len() - 1][0]) / 2.0, 1.0])[0];
+                let name = if (1..=4).contains(t) { format!("tone {t}") } else { "neutral".into() };
+                ops.push(Draw::text([x, low + 28.0], name, 15.0, Ink::Ok));
+            }
+        }
+        canvas(W, low + if self.named { 46.0 } else { TOP }, ops).class("tone-chart").aria(self.said())
+    }
+
+    fn said(&self) -> String {
+        let list = |tones: &[u8]| {
+            let all: Vec<String> = tones.iter().skip(self.from).map(|t| format!("{}, which {}", name(*t), does(*t))).collect();
+            all.join("; then ")
+        };
+        let mut said = format!("The sound: {}.", list(self.tones));
+        if let Some(t) = self.written {
+            said += &format!(" In the dictionary: {}.", list(t));
+        }
+        if let Some(t) = self.yours {
+            said += &format!(" Your answer: {}.", list(t));
+        }
+        said
+    }
+
+    pub fn legend<M>(&self, sound: &'static str) -> Node<M> {
+        when(self.written.is_some() || self.yours.is_some(), || {
+            div()
+                .class("legend")
+                .hidden_from_readers()
+                .kid(span().text(sound))
+                .kid(when(self.written.is_some(), || span().class("written").text("dictionary")))
+                .kid(when(self.yours.is_some(), || span().class("yours").text("your answer")))
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ts_lang::syllable::parse_pinyin;
+
+    fn word(w: &str, py: &str) -> Word {
+        Word { w: w.into(), syl: parse_pinyin(py).unwrap(), ..Word::default() }
+    }
+    fn read(all: &[Vec<Syl>]) -> Vec<String> {
+        all.iter().map(|r| r.iter().map(Syl::pinyin_number).collect::<Vec<_>>().join(" ")).collect()
+    }
+
+    #[test]
+    fn a_tone_that_some_speakers_use_is_never_a_wrong_answer() {
+        for (w, py, never) in [
+            ("星期", "xīng qí", "xing1 qi1"),
+            ("研究", "yán jiù", "yan2 jiu1"),
+            ("學期", "xué qí", "xue2 qi1"),
+            ("老闆", "lǎo bǎn", "lao2 ban3"),
+            ("不是", "bù shì", "bu2 shi4"),
+            ("教室", "jiào shì", "jiao4 shi3"),
+        ] {
+            let all = read(&others(&word(w, py)));
+            assert!(all.len() > 3, "{w}: {all:?}");
+            assert!(!all.contains(&never.to_string()), "{w}: {never}");
+            for seed in 0..20 {
+                let three = read(&others_in_one_place(&mut Rng::new(seed), &word(w, py)));
+                assert_eq!(three.len(), 3, "{w}: {three:?}");
+                assert!(!three.contains(&never.to_string()), "{w}: {never}");
+            }
+        }
+    }
+
+    #[test]
+    fn neutral_syllables_stay_as_they_are() {
+        let w = word("東西", "dōng xi");
+        assert_eq!(read(&others(&w)), ["dong2 xi5", "dong3 xi5", "dong4 xi5"]);
+        assert!(others(&word("嗎", "ma")).is_empty());
+        assert!(others_in_one_place(&mut Rng::new(1), &word("嗎", "ma")).is_empty());
+    }
+
+    #[test]
+    fn the_pen_draws_from_left_to_right_and_stops() {
+        let points = |pen: &Pen| -> usize {
+            let n: Node<()> = chart(&[2, 4]).yours(&[2, 3]).view(pen);
+            let c = n.el().and_then(|e| e.canvas.clone()).unwrap();
+            c.ops.iter().filter_map(|d| if let Draw::Line { pts, ink: Ink::Ok, .. } = d { Some(pts.len()) } else { None }).sum()
+        };
+        let mut pen = Pen::default();
+        let all = points(&pen);
+        pen.draw(Part::Sound, 0.0, 400.0);
+        assert_eq!(points(&pen), 0);
+        pen.tick(200.0);
+        assert!(points(&pen) > 0 && points(&pen) < all && pen.moves());
+        pen.tick(400.0);
+        assert!(points(&pen) == all && !pen.moves());
+    }
+}

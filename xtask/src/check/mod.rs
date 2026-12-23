@@ -132,7 +132,7 @@ fn options(args: &[String]) -> Result<Options, String> {
 
 struct Subject {
     of: Crate,
-    play: Play,
+    plays: Vec<Play>,
     left: usize,
     found: Vec<(Part, Report)>,
     seconds: BTreeMap<&'static str, f64>,
@@ -207,20 +207,24 @@ pub fn check(root: &Path, args: &[String]) -> Result<(), String> {
     }
 
     let mut subjects = vec![];
-    for of in list {
-        let play = Play::read(&of.dir, &dist)?;
+    let mut queue: Vec<(usize, usize, Part)> = vec![];
+    for (i, of) in list.into_iter().enumerate() {
+        let plays = Play::all(&of.dir, &dist)?;
         if o.shots {
             let _ = fs::remove_dir_all(out.join("shots").join(&of.slug));
         }
-        subjects.push(Mutex::new(Subject { of, play, left: parts.len(), found: vec![], seconds: BTreeMap::new() }));
+        let before = queue.len();
+        queue.extend(parts.iter().map(|p| (i, 0, *p)));
+        let again = parts.iter().filter(|p| matches!(p, Part::Play(_) | Part::Screen { .. }));
+        queue.extend((1..plays.len()).flat_map(|n| again.clone().map(move |p| (i, n, *p))));
+        subjects.push(Mutex::new(Subject { of, plays, left: queue.len() - before, found: vec![], seconds: BTreeMap::new() }));
     }
-    let queue: Vec<(usize, Part)> = (0..subjects.len()).flat_map(|i| parts.iter().map(move |p| (i, *p))).collect();
     let site = Site::with_short_sounds(dist.clone())?;
     let next = AtomicUsize::new(0);
     let work = || {
         let mut browser = None;
-        while let Some((i, part)) = queue.get(next.fetch_add(1, Ordering::Relaxed)) {
-            run(&mut browser, &site, &subjects[*i], *part, &out);
+        while let Some((i, n, part)) = queue.get(next.fetch_add(1, Ordering::Relaxed)) {
+            run(&mut browser, &site, &subjects[*i], *n, *part, &out);
         }
     };
     std::thread::scope(|s| {
@@ -231,7 +235,7 @@ pub fn check(root: &Path, args: &[String]) -> Result<(), String> {
     if want("speed") {
         let mut browser = None;
         for s in &subjects {
-            run(&mut browser, &site, s, Part::Speed, &out);
+            run(&mut browser, &site, s, 0, Part::Speed, &out);
         }
     }
 
@@ -249,9 +253,9 @@ pub fn check(root: &Path, args: &[String]) -> Result<(), String> {
     if bad == 0 { Ok(()) } else { Err(format!("{bad} of {} applets failed. The details are in {}", rows.len(), out.display())) }
 }
 
-fn run(browser: &mut Option<Browser>, site: &Site, subject: &Mutex<Subject>, part: Part, out: &Path) {
+fn run(browser: &mut Option<Browser>, site: &Site, subject: &Mutex<Subject>, n: usize, part: Part, out: &Path) {
     let begin = Instant::now();
-    let play = subject.lock().unwrap_or_else(PoisonError::into_inner).play.clone();
+    let play = subject.lock().unwrap_or_else(PoisonError::into_inner).plays[n].clone();
     let mut report = Err(String::new());
     for _ in 0..2 {
         report = match browser.take().map_or_else(Browser::launch, Ok) {
@@ -268,11 +272,14 @@ fn run(browser: &mut Option<Browser>, site: &Site, subject: &Mutex<Subject>, par
             break;
         }
     }
-    let report = report.unwrap_or_else(|e| {
+    let mut report = report.unwrap_or_else(|e| {
         let mut r = Report::default();
         r.fail(part.group(), "run", e);
         r
     });
+    if n > 0 {
+        report.checks.iter_mut().for_each(|c| c.text = format!("{}.json: {}", play.name, c.text));
+    }
     let mut s = subject.lock().unwrap_or_else(PoisonError::into_inner);
     *s.seconds.entry(part.group()).or_default() += (begin.elapsed().as_secs_f64() * 100.0).round() / 100.0;
     s.found.push((part, report));

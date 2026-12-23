@@ -6,13 +6,18 @@ pub mod gaps;
 pub mod options;
 pub mod order;
 pub mod pad;
+pub mod paste;
 pub mod pick;
+pub mod record;
 pub mod review;
 pub mod run;
 pub mod screen;
 pub mod sound;
+pub mod texts;
 pub mod tiles;
+pub mod tone;
 pub mod typed;
+pub mod voice;
 
 #[cfg(not(target_arch = "wasm32"))]
 pub use ts_core::host;
@@ -24,13 +29,13 @@ pub mod prelude {
     pub use crate::columns::{Columns, ColumnsMsg};
     pub use crate::gaps::{Gaps, GapsMsg};
     pub use crate::options::options;
-    pub use crate::pad::{Glyph, Glyphs, Pad, PadMsg, Player, Quiz, Target, Under};
+    pub use crate::pad::{Glyph, Glyphs, Pad, PadMsg, Player, PlayerMsg, Quiz, Target, Under};
     pub use crate::review::{Rating, Recall};
     pub use crate::run::{Mark, Run, Stage};
     pub use crate::screen::{Told, check, choice, dock, end, scene, start, verdict};
     pub use crate::sound::{Ears, Recorder, Speaker};
     pub use crate::tiles::{Face, Tiles, TilesMsg};
     pub use crate::typed::{Typed, TypedMsg};
-    pub use crate::{diff, feel, order, pick, review, screen};
+    pub use crate::{diff, feel, order, pick, record, review, screen, tone};
     pub use ts_core::prelude::*;
 }

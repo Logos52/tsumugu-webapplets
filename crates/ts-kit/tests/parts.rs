@@ -3,7 +3,9 @@ use ts_ink::grid::GridKind;
 use ts_kit::bins::Bin;
 use ts_kit::columns::Side;
 use ts_kit::pad::{Did, Under};
+use ts_kit::paste::Own;
 use ts_kit::prelude::*;
+use ts_kit::texts::{self, Source};
 use ts_kit::typed::Look;
 
 struct Parts {
@@ -33,7 +35,8 @@ const WORDS: [&str; 4] = ["我", "喜歡", "喝", "茶"];
 
 impl Applet for Parts {
     type Msg = Msg;
-    const META: Meta = Meta { no: 0, slug: "parts", title: "Parts", how: "Try them.", packs: &["strokes"], states: &["idle"], note: "" };
+    const META: Meta =
+        Meta { no: 0, slug: "parts", title: "Parts", how: "Try them.", packs: &["strokes", "sentences"], states: &["idle"], note: "" };
 
     fn init(cx: &mut Cx<Msg>, _: Option<Value>) -> Result<Self, Fault> {
         let which: String = cx.env.option("part", "tiles".to_string());
@@ -297,6 +300,34 @@ fn after_three_misses_the_stroke_is_shown() {
     }
     assert_eq!(h.app().quiz.helped(), 1);
     assert!(h.said().contains("Showing stroke 1"), "{}", h.said());
+}
+
+#[test]
+fn a_recording_keeps_the_number_of_its_line() {
+    let env = host("tiles").env();
+    let mut all = texts::passages(&env).unwrap();
+    assert!(all.len() >= 10 && all.windows(2).all(|w| w[0].level <= w[1].level));
+    let numbers = |t: &texts::Text, from| t.clips(&env, Voice::default(), from).into_iter().map(|c| c.0).collect::<Vec<_>>();
+    for t in &mut all {
+        assert!(t.source == Source::Original && t.words().count() > 5, "{}", t.id);
+        assert_eq!(numbers(t, 0), (0..t.lines.len()).collect::<Vec<_>>(), "{}", t.id);
+        t.lines[0].audio.clear();
+        assert_eq!(numbers(t, 0), (1..t.lines.len()).collect::<Vec<_>>(), "{}", t.id);
+    }
+}
+
+#[test]
+fn a_pasted_text_is_read_like_a_passage() {
+    let env = host("tiles").env();
+    let own = Own::new("Mine", "我喜歡喝茶。你呢？OK");
+    let text = own.read(&env);
+    let words: Vec<&str> = text.words().collect();
+    assert_eq!(words, ["我", "喜歡", "喝", "茶", "你", "呢"]);
+    assert_eq!((text.lines.len(), text.places("喝"), text.clips(&env, Voice::default(), 0).len()), (2, vec![(0, 2)], 0));
+    assert_eq!(text.facts(), "Your own text, 6 words");
+    let mut notes = texts::Notes::new();
+    notes.insert("我".into(), WordNote { status: Some(Status::Known), ..WordNote::default() });
+    assert_eq!((text.tally(&notes).known, text.tally(&notes).all()), (1, 6));
 }
 
 #[test]

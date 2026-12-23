@@ -1,5 +1,7 @@
 # Sources of the stroke, radical and writing data
 
+The recordings are described in the section "Sound" of `README.md`.
+
 All files were downloaded on 2026-12-17. `cargo xtask strokes` downloads them into
 `target/sources`, which is not part of the repository, and stops when a checksum differs.
 

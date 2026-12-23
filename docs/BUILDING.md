@@ -15,6 +15,7 @@ applets/a008-listen-and-pick/
   src/lib.rs        the applet; split it into modules when it grows past about 600 lines
   tests/applet.rs   the tests
   play.json         written by the tests, replayed by the browser check; commit it
+  play-typing.json  the same for a further mode, when there is one
 ```
 
 The folder is `a` + three digits + `-` + the slug from `catalog/applets.json`. The workspace finds it by itself.
@@ -77,14 +78,18 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | `dock(..)`, `check(..)`, `verdict(..)` | the bar at the bottom: a note, a check button, the result with its reason |
 | `choice(..)` | a setting with two to four values |
 | `options(..)` | pick one of several; number keys work |
-| `Tiles` | put tiles in order, from a bank or as a list |
+| `Tiles` | put tiles in order, from a bank or as a list. The other tiles make room for a dragged one. After a wrong order set `tiles.row` to the right order: the tiles slide there. Keep the learner's order in a field of its own and name it in the result |
 | `Bins` | sort tiles into groups |
 | `Gaps` | fill gaps from a shared bank |
 | `Columns` | join two columns with lines |
 | `Typed` | a text field with a zhuyin keyboard |
-| `diff::..` | check a typed answer and show what was wrong |
-| `Speaker`, `Recorder`, `Ears` | play a recording, record the learner, recognise speech |
-| `Glyphs`, `Pad`, `Player`, `Quiz` | stroke data, drawing, showing the strokes, checking them |
+| `diff::..` | check a typed answer and correct it in its place: the right answer stands in the line, and under it what the learner wrote instead |
+| `Speaker`, `Recorder`, `Ears` | play a recording, record the learner, recognise speech. `Play::after_the_answer()` waits until the sound for right or wrong is over |
+| `voice::..` | the learner's recording: end it after a pause, know silence, cut off clicks and noise, draw how loud it is |
+| `tone::..` | tones as pictures: `shape(..)` is small, `chart(..)` has five lines and shows the learner's tones and the dictionary's beside the spoken ones. `others(..)` and `others_in_one_place(..)` give wrong tones, never one that people use in Taiwan |
+| `Glyphs`, `Pad`, `Player`, `Quiz` | stroke data, drawing, showing the strokes, checking them. `Player::bar(..)` has play, steps and a slider through the strokes |
+| `texts::..`, `paste::..` | passages, stories from the host page and texts that the learner pastes: their words, where a word stands, how many words are known, recordings with the number of their line |
+| `record::..` | pages that show results over time: a day, a list by day, the citation of a lesson, an example with a way out, a panel to try results |
 | `pick::..` | words for a round (words that went badly come first), wrong answers that are easy to mix up |
 | `review::..` | dates of the next review, shared by all applets |
 | `order::misplaced` | time, place and manner before the verb |
@@ -97,8 +102,8 @@ Attributes the runtime understands, for parts of your own:
 | Attribute | Effect |
 |---|---|
 | `.key(..)` on children and `data-flip` on their parent | children slide to their new place when the order changes |
-| `data-fly` on a common parent | a keyed child that moves to another list inside it flies there |
-| `.drag(payload)`, `.zone(id, f)`, `data-ordered` on a zone | dragging with mouse, finger and keyboard; `data-ordered` shows where the tile will land |
+| `data-fly` on a common parent | a tile that moves to another list or place inside it flies there. A tile that can no longer be dragged needs `data-tile` with the same payload |
+| `.drag(payload)`, `.zone(id, f)`, `data-ordered` on a zone | dragging with mouse, finger and keyboard; in a `data-ordered` zone the tiles open a place where the dragged one will land |
 | `.hotkey(key)` | this key presses the control from anywhere in the applet |
 | `.focus_here()` | takes the focus when the focused control disappears |
 | `data-roving` | one stop for the Tab key; the arrow keys move between the controls inside |
@@ -121,7 +126,8 @@ Attributes the runtime understands, for parts of your own:
 
 4. `.word(w)` takes the word the action was about, in characters. When a character is written by hand, it takes that one character, and `.with("in", word)` the word around it. `.skill(..)`: `Recognise` picked it among several, `Recall` gave it from memory, `Produce` used it in a sentence, `Tone`, `Listen`, `Trace`, `Copy`, `Write` (from memory), `Component`, `Grammar`, `Read`, `Speak`, `Type`, `Plan`.
 5. `.with(..)` adds details. Use these names: `sentence` (its id), `pattern` (its id), `chosen`, `expected`, `replays`, `mode`.
-6. Dates of reviews go through `review::rate`, so a word that was reviewed in one applet is not asked again in the next.
+6. `Mark::Half` is for the learner's eyes: right, but with help or after a mistake that the learner corrected. The result then says `right(true)` with the number of `.hints(n)`. When the answer was shown, or was only nearly right, the result says `right(false)` with the kind of mistake.
+7. Dates of reviews go through `review::rate`, so a word that was reviewed in one applet is not asked again in the next.
 
 **Controls**
 1. Everything works with a mouse, with a finger and with the keyboard alone. A control is a `btn`, `button`, `field` or a part from the kit. A canvas needs an `.aria(..)` text, and everything that can be done on it must also be possible from the keyboard or with a control beside it.
@@ -131,7 +137,7 @@ Attributes the runtime understands, for parts of your own:
 5. Anything that moves by itself stops when `still` is true, except stroke playback.
 
 **Sound**
-1. No speech is made while an applet runs: never make speech in the program, and never use the speech of the device or the browser. Every voice is a recording, and none of them is a recording of a person, so do not say that one is. A test fails when a source file names that interface.
+1. No speech is made while an applet runs: never make speech in the program, and never use the speech of the device or the browser. Every voice is a recording made with a speech model before it was published, not a recording of a person, so never write that a person speaks or that a word was "recorded by a person". A test fails when a source file names that interface.
 2. `env.say(voice, &thing)` gives the recording of a word, a sentence, a line of a text or a word of `sounds.json`, or nothing. `Voice::turn(n)` picks the voice: let it change from question to question and stay the same inside one question. `Voice::for_tones(n)` leaves out the voices whose tones are not checked yet; use it where the learner listens for a tone. `env.clip_word(w)` is the first voice.
 3. Without a connection `env.say` gives only what is already loaded. So load ahead: pick the items of the next round while the first and the last screen show, and give all their clips to `cx.preload(..)`. A shared test fails when a clip plays that was not loaded ahead.
 4. `Speaker::button(name, Option<Msg>)` shows no button when there is no recording. An exercise must make sense without it.
@@ -174,7 +180,9 @@ The look is a Taiwanese exercise book: white paper cells with green grid lines, 
 - Two elements with the same id break focus and effects. Ids inside a list carry the index.
 - A sentence inside a button must not open the dictionary card: use `zh::line(..).plain()` there.
 - A word of the learner's own list may be missing from a pack. Look it up and handle `None`; do not `unwrap`.
-- Text that the learner has to recall must not be in the page before the answer, not even for screen readers.
+- Text that the learner has to recall must not be in the page before the answer, not even for screen readers. The same goes for ids, drag payloads and hotkeys: number the things on the screen by their place, not by their answer.
+- An example in a hint can be the answer. "ma3, mǎ or ㄇㄚˇ" gives it away when the word is read mǎ.
+- A test with a word list of its own can hide that the real packs lack something. Each criterion that depends on the data needs one test with the real packs.
 
 ## Tests
 
@@ -189,7 +197,7 @@ fn shared() {
 
 `shared_checks` also presses, types, drags, draws and waits at random, with the built-in list, one word, five words, long meanings, no recordings and no connection. After every step the screen must be sound, something must be there to go on with, and a round must send `applet:complete` once. When a walk stops, it prints its last steps.
 
-`play` is a function that plays a whole round as a learner would. Let it use every control at least once, answer some items wrong, and end on the last screen. The browser check repeats it with a real mouse, a finger and the keyboard. If the applet has several modes, add `h.keep("play-typing")` at the end of a test of its own for each further mode.
+`play` is a function that plays a whole round as a learner would. Let it use every control at least once, answer some items wrong, and end on the last screen. The browser check repeats it with a real mouse, a finger and the keyboard, and draws every second stroke with a pen. If the applet has several modes, write a test of its own for each further mode and end it with `h.keep("play-typing")`. The check then plays that file too, with every hand and in light and dark.
 
 Then write one test for each acceptance criterion of the specification, named after what it says. Test what the learner sees (`h.text()`, `h.controls()`, `h.state()`, `h.last()`), and go through all items of a pack when the criterion speaks about every item.
 

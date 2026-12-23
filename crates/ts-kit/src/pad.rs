@@ -518,6 +518,15 @@ pub struct Player {
 
 const PAUSE: f64 = 260.0;
 
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum PlayerMsg {
+    Play,
+    Pause,
+    Next,
+    Back,
+    To(f32),
+}
+
 impl Player {
     pub fn new(glyph: Rc<Glyph>) -> Player {
         let mut t = 0.0;
@@ -544,11 +553,64 @@ impl Player {
     }
 
     pub fn show(&mut self, n: usize) {
+        self.go_to(n as f32);
+    }
+
+    pub fn place(&self) -> f32 {
+        let done = self.done();
+        done as f32 + self.part(done)
+    }
+
+    pub fn go_to(&mut self, place: f32) {
         self.playing = false;
-        self.at = match n {
-            0 => 0.0,
-            n => self.spans.get(n - 1).or(self.spans.last()).map_or(0.0, |s| s.1),
+        let place = place.clamp(0.0, self.spans.len() as f32);
+        let (whole, part) = (place as usize, f64::from(place.fract()));
+        self.at = match (self.spans.get(whole), whole.checked_sub(1).and_then(|i| self.spans.get(i))) {
+            (Some((a, b)), _) if part > 0.0 => a + (b - a) * part,
+            (_, Some(last)) => last.1,
+            _ => 0.0,
         };
+    }
+
+    pub fn update(&mut self, m: PlayerMsg, now: f64) {
+        match m {
+            PlayerMsg::Play => self.play(now),
+            PlayerMsg::Pause => self.pause(),
+            PlayerMsg::Next => self.go_to(self.place().floor() + 1.0),
+            PlayerMsg::Back => self.go_to((self.place().ceil() - 1.0).max(0.0)),
+            PlayerMsg::To(place) => self.go_to(place),
+        }
+    }
+
+    pub fn bar<M: Clone + 'static>(&self, wrap: impl Fn(PlayerMsg) -> M + 'static) -> Node<M> {
+        let wrap: Rc<dyn Fn(PlayerMsg) -> M> = Rc::new(wrap);
+        let n = self.glyph.count();
+        let press = |name: &'static str, face: &str, m| button().class("tool").aria(name).kid(icon(face)).on_click(wrap(m));
+        let (play, m) = if self.playing { ("Pause", PlayerMsg::Pause) } else { ("Play", PlayerMsg::Play) };
+        let (to, keys) = (wrap.clone(), wrap.clone());
+        div()
+            .class("player")
+            .kid(press(play, if self.playing { "pause" } else { "play" }, m).id("player-play").hotkey(" "))
+            .kid(press("Back one stroke", "back", PlayerMsg::Back).id("player-back"))
+            .kid(
+                el("input")
+                    .attr("type", "range")
+                    .attr("min", "0")
+                    .attr("max", n.to_string())
+                    .attr("step", "0.05")
+                    .id("player-place")
+                    .aria("Strokes")
+                    .attr("aria-valuetext", format!("{} of {n} strokes", self.done()))
+                    .value(((self.place() * 20.0).round() / 20.0).to_string())
+                    .on_input(move |v| to(PlayerMsg::To(v.parse().unwrap_or(0.0))))
+                    .on_key(move |e| match e.key.as_str() {
+                        "ArrowLeft" | "ArrowDown" => Some(keys(PlayerMsg::Back)),
+                        "ArrowRight" | "ArrowUp" => Some(keys(PlayerMsg::Next)),
+                        _ => None,
+                    }),
+            )
+            .kid(press("On one stroke", "next", PlayerMsg::Next).id("player-next"))
+            .kid(span().class("num").hidden_from_readers().text(format!("{}/{n}", self.done())))
     }
     pub fn finished(&self) -> bool {
         self.spans.last().is_none_or(|s| self.at >= s.1)
@@ -871,6 +933,24 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn the_player_goes_to_any_place_and_steps_by_whole_strokes() {
+        let mut p = Player::new(glyph("永"));
+        for i in 0..=100 {
+            let to = i as f32 * 0.05;
+            p.go_to(to);
+            assert!((p.place() - to).abs() < 0.001, "{} instead of {to}", p.place());
+        }
+        p.go_to(2.4);
+        let steps =
+            [(PlayerMsg::Next, 3.0), (PlayerMsg::Next, 4.0), (PlayerMsg::Back, 3.0), (PlayerMsg::To(0.5), 0.5), (PlayerMsg::Back, 0.0)];
+        for (m, to) in steps.into_iter().chain([(PlayerMsg::Back, 0.0), (PlayerMsg::To(9.0), 5.0), (PlayerMsg::Next, 5.0)]) {
+            p.update(m, 0.0);
+            assert_eq!((p.place(), p.playing), (to, false), "{m:?}");
+        }
+        assert!(p.finished());
     }
 
     #[test]

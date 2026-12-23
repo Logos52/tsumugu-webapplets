@@ -32,6 +32,7 @@ pub struct App {
     right: u32,
     rounds: u64,
     cards: u32,
+    told: usize,
 }
 
 #[derive(Clone, Debug)]
@@ -76,6 +77,7 @@ impl App {
             right: 0,
             rounds,
             cards: 0,
+            told: 0,
         }
     }
 
@@ -172,7 +174,7 @@ impl Applet for App {
         title: "Smoke test",
         how: "Choose the word, put the sentence in order, draw a stroke and listen.",
         packs: &[],
-        states: &["idle", "ask", "order", "write", "listen", "heard", "rest", "done", "error"],
+        states: &["idle", "told", "ask", "order", "write", "listen", "heard", "rest", "done", "error"],
         note: "This applet is for testing the browser check.",
     };
     const CSS: &'static str =
@@ -192,6 +194,10 @@ impl Applet for App {
         }
         misbehave(&me.fault);
         Ok(me)
+    }
+
+    fn store_changed(&mut self, cx: &mut Cx<Msg>) {
+        self.told = cx.store.log().iter().filter(|r| r.applet != Self::META.slug).count();
     }
 
     fn update(&mut self, msg: Msg, cx: &mut Cx<Msg>) {
@@ -287,6 +293,7 @@ impl Applet for App {
             Page::Start => div().class("start").kids([
                 p("One of everything a learner can do.").class("lead"),
                 sentence(),
+                if self.told > 0 { p(format!("Results of other applets: {}", self.told)) } else { empty() },
                 btn("Start").class("go").id("start").hotkey("Enter").attr_if(self.is("tab"), "tabindex", "-1").on_click(Msg::Start),
                 self.broken(vx),
             ]),
@@ -359,6 +366,7 @@ impl Applet for App {
 
     fn state(&self) -> &'static str {
         match self.page {
+            Page::Start if self.told > 0 => "told",
             Page::Start => "idle",
             Page::Ask => "ask",
             Page::Order => "order",

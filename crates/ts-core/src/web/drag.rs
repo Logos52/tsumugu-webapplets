@@ -1,4 +1,4 @@
-use super::{Rt, js};
+use super::{Rt, dom, js};
 use crate::app::Applet;
 use crate::engine::Root;
 use crate::node::{Event, On};
@@ -17,10 +17,71 @@ pub struct Drag {
 
     ghost: Option<w::HtmlElement>,
     over: Option<(w::Element, usize)>,
-    caret: Option<w::HtmlElement>,
+    hole: Option<w::HtmlElement>,
 }
 
 const START: f64 = 7.0;
+
+impl Drag {
+    fn lift(&mut self, layer: &w::Element) -> Option<()> {
+        let r = self.el.get_bounding_client_rect();
+        let ghost: w::HtmlElement = self.el.clone_node_with_deep(true).ok()?.unchecked_into();
+        for a in ["id", "data-drag", "data-hotkey"] {
+            let _ = ghost.remove_attribute(a);
+        }
+        let _ = ghost.class_list().add_1("ghost");
+        size(&ghost, r.width(), r.height());
+        let _ = layer.append_child(&ghost);
+        self.ghost = Some(ghost);
+        let in_a_row = self.el.closest("[data-ordered]").is_ok_and(|z| z.is_some());
+        let _ = self.el.set_attribute("data-held", if in_a_row { "out" } else { "" });
+        Some(())
+    }
+
+    fn go_over(&mut self, over: Option<(w::Element, usize)>) {
+        if let Some((z, _)) = &self.over {
+            let _ = z.remove_attribute("data-over");
+        }
+        if let Some(h) = self.hole.take() {
+            h.remove();
+        }
+        if let Some((z, n)) = &over {
+            let _ = z.set_attribute("data-over", "");
+            self.hole = self.open(z, *n);
+        }
+        self.over = over;
+    }
+
+    fn open(&self, zone: &w::Element, n: usize) -> Option<w::HtmlElement> {
+        if !zone.has_attribute("data-ordered") {
+            return None;
+        }
+        let hole: w::HtmlElement = js::doc().create_element("div").ok()?.unchecked_into();
+        hole.set_class_name("hole");
+        let g = self.ghost.as_ref()?;
+        size(&hole, f64::from(g.offset_width()), f64::from(g.offset_height()));
+        let list = tiles(zone, &self.payload);
+        let _ = match (list.get(n), list.last()) {
+            (Some(e), _) => e.before_with_node_1(&hole),
+            (None, Some(e)) => e.after_with_node_1(&hole),
+            (None, None) => zone.append_child(&hole).map(|_| ()),
+        };
+        Some(hole)
+    }
+
+    fn put_down(&mut self) {
+        self.go_over(None);
+        let _ = self.el.remove_attribute("data-held");
+        if let Some(g) = self.ghost.take() {
+            g.remove();
+        }
+    }
+}
+
+fn size(e: &w::HtmlElement, width: f64, height: f64) {
+    let _ = e.style().set_property("width", &format!("{width}px"));
+    let _ = e.style().set_property("height", &format!("{height}px"));
+}
 
 impl<A: Applet> Rt<A> {
     pub(super) fn drag_start(&self, e: &w::PointerEvent) -> bool {
@@ -39,7 +100,7 @@ impl<A: Applet> Rt<A> {
             grip: (p.0 - r.left(), p.1 - r.top()),
             ghost: None,
             over: None,
-            caret: None,
+            hole: None,
         });
         true
     }
@@ -48,27 +109,9 @@ impl<A: Applet> Rt<A> {
         let mut slot = self.drag.borrow_mut();
         let Some(d) = slot.as_mut().filter(|d| d.pointer == e.pointer_id()) else { return };
         let p = (f64::from(e.client_x()), f64::from(e.client_y()));
-        let mut lifted = None;
-        if d.ghost.is_none() {
-            if (p.0 - d.from.0).hypot(p.1 - d.from.1) < START {
-                return;
-            }
-            let r = d.el.get_bounding_client_rect();
-            let Ok(g) = d.el.clone_node_with_deep(true) else { return };
-            let g: w::HtmlElement = g.unchecked_into();
-            for a in ["id", "data-drag", "data-hotkey"] {
-                let _ = g.remove_attribute(a);
-            }
-            let _ = g.class_list().add_1("ghost");
-            let s = g.style();
-            for (k, v) in
-                [("width", format!("{}px", r.width())), ("height", format!("{}px", r.height())), ("left", "0".into()), ("top", "0".into())]
-            {
-                let _ = s.set_property(k, &v);
-            }
-            let _ = self.layer.append_child(&g);
-            d.ghost = Some(g);
-            lifted = Some(d.payload.clone());
+        let lifted = d.ghost.is_none();
+        if lifted && ((p.0 - d.from.0).hypot(p.1 - d.from.1) < START || d.lift(&self.layer).is_none()) {
+            return;
         }
         if let Some(g) = &d.ghost {
             let o = self.layer.get_bounding_client_rect();
@@ -80,18 +123,12 @@ impl<A: Applet> Rt<A> {
             let n = index_at(&z, &d.payload, p);
             (z, n)
         });
-        if over != d.over {
-            if let Some((z, _)) = &d.over {
-                let _ = z.class_list().remove_1("over");
+        if lifted || over != d.over {
+            let before = (!self.engine.borrow().still).then(|| dom::places_in(&self.mount));
+            d.go_over(over);
+            if let Some(before) = before {
+                dom::glide(&self.mount, &before);
             }
-            if let Some(c) = d.caret.take() {
-                c.remove();
-            }
-            if let Some((z, n)) = &over {
-                let _ = z.class_list().add_1("over");
-                d.caret = caret(z, &self.layer, &d.payload, *n);
-            }
-            d.over = over;
         }
 
         let win = js::win();
@@ -99,100 +136,82 @@ impl<A: Applet> Rt<A> {
         if h > 0.0 && (p.1 < 44.0 || p.1 > h - 44.0) {
             win.scroll_by_with_x_and_y(0.0, if p.1 < 44.0 { -10.0 } else { 10.0 });
         }
+        let payload = lifted.then(|| d.payload.clone());
         drop(slot);
         e.prevent_default();
-        if let Some(payload) = lifted {
+        if let Some(payload) = payload {
             self.post(vec![Root::Shell(ShellMsg::Pick(payload))]);
         }
     }
 
     pub(super) fn drag_end(self: &Rc<Self>, e: &w::PointerEvent, dropped: bool) {
-        let d = {
+        let mut d = {
             let mut slot = self.drag.borrow_mut();
             if slot.as_ref().is_none_or(|d| d.pointer != e.pointer_id()) {
                 return;
             }
             slot.take().expect("checked above")
         };
-        if let Some((z, _)) = &d.over {
-            let _ = z.class_list().remove_1("over");
-        }
-        if let Some(c) = d.caret {
-            c.remove();
-        }
-        let Some(g) = d.ghost else { return };
+        let Some(g) = &d.ghost else { return };
 
         self.swallow_click.set(true);
         let me = self.clone();
         js::later(0.0, move || me.swallow_click.set(false));
-        if let (true, Some((z, n))) = (dropped, d.over) {
-            let r = g.get_bounding_client_rect();
-            *self.dropped.borrow_mut() = Some((d.payload.clone(), (r.left(), r.top())));
-            g.remove();
-            if let Some(path) = self.path_of(&z) {
-                let ev = Event { payload: d.payload, index: n, ..Event::default() };
-                self.fire(&path, On::Drop, &ev, e.time_stamp());
-                return;
-            }
+        let mut places = dom::places_in(&self.mount);
+        let r = g.get_bounding_client_rect();
+        places.insert(d.payload.clone(), (r.left(), r.top()));
+        *self.dropped.borrow_mut() = Some(places);
+        let to = d.over.clone().filter(|_| dropped);
+        d.put_down();
+        if let Some((zone, index)) = to
+            && let Some(path) = self.path_of(&zone)
+        {
+            let ev = Event { payload: d.payload, index, ..Event::default() };
+            self.fire(&path, On::Drop, &ev, e.time_stamp());
+        } else {
+            self.post(vec![Root::Shell(ShellMsg::Unpick)]);
         }
-
-        let (r, o) = (d.el.get_bounding_client_rect(), self.layer.get_bounding_client_rect());
-        let now = g.style().get_property_value("transform").unwrap_or_default();
-        js::animate(
-            &g,
-            &format!(
-                r#"[{{"transform":"{now}"}},{{"transform":"translate3d({:.1}px,{:.1}px,0)"}}]"#,
-                r.left() - o.left(),
-                r.top() - o.top()
-            ),
-            r#"{"duration":160,"easing":"ease-out","fill":"forwards"}"#,
-        );
-        js::later(165.0, move || g.remove());
-        self.post(vec![Root::Shell(ShellMsg::Unpick)]);
     }
 }
 
-fn tiles(zone: &w::Element, without: &str) -> Vec<w::DomRect> {
+fn tiles(zone: &w::Element, without: &str) -> Vec<w::HtmlElement> {
     let Ok(l) = zone.query_selector_all("[data-drag]") else { return vec![] };
     (0..l.length())
-        .filter_map(|i| l.get(i)?.dyn_into::<w::Element>().ok())
+        .filter_map(|i| l.get(i)?.dyn_into::<w::HtmlElement>().ok())
         .filter(|e| e.get_attribute("data-drag").as_deref() != Some(without))
-        .map(|e| e.get_bounding_client_rect())
         .collect()
 }
 
-fn index_at(zone: &w::Element, payload: &str, p: (f64, f64)) -> usize {
-    let list = tiles(zone, payload);
-
-    let column = list.len() > 1 && list.windows(2).all(|w| w[1].top() >= w[0].bottom() - 2.0);
-    list.iter()
-        .filter(|r| {
-            if column {
-                p.1 > r.top() + r.height() / 2.0
-            } else {
-                p.1 > r.bottom() || (p.1 >= r.top() - 4.0 && p.0 > r.left() + r.width() / 2.0)
-            }
-        })
-        .count()
+struct Place {
+    left: f64,
+    top: f64,
+    width: f64,
+    height: f64,
 }
 
-fn caret(zone: &w::Element, layer: &w::Element, payload: &str, n: usize) -> Option<w::HtmlElement> {
-    if !zone.has_attribute("data-ordered") {
-        return None;
+fn at_rest(e: &w::HtmlElement, zone: &w::Element) -> Place {
+    if e.offset_parent().as_ref() != Some(zone) {
+        let r = e.get_bounding_client_rect();
+        return Place { left: r.left(), top: r.top(), width: r.width(), height: r.height() };
     }
-    let list = tiles(zone, payload);
-    let o = layer.get_bounding_client_rect();
-    let column = list.len() > 1 && list.windows(2).all(|w| w[1].top() >= w[0].bottom() - 2.0);
-    let (x, y, wd, h) = match (list.get(n), list.last()) {
-        (Some(r), _) if column => (r.left(), r.top() - 5.0, r.width(), 4.0),
-        (None, Some(r)) if column => (r.left(), r.bottom() + 1.0, r.width(), 4.0),
-        (Some(r), _) => (r.left() - 5.0, r.top(), 4.0, r.height()),
-        (None, Some(r)) => (r.right() + 1.0, r.top(), 4.0, r.height()),
-        (None, None) => return None,
-    };
-    let c: w::HtmlElement = js::doc().create_element("div").ok()?.unchecked_into();
-    c.set_class_name("caret");
-    c.style().set_css_text(&format!("left:{:.1}px;top:{:.1}px;width:{wd:.1}px;height:{h:.1}px", x - o.left(), y - o.top()));
-    let _ = layer.append_child(&c);
-    Some(c)
+    let z = zone.get_bounding_client_rect();
+    Place {
+        left: z.left() + f64::from(zone.client_left() + e.offset_left()),
+        top: z.top() + f64::from(zone.client_top() + e.offset_top()),
+        width: f64::from(e.offset_width()),
+        height: f64::from(e.offset_height()),
+    }
+}
+
+fn index_at(zone: &w::Element, payload: &str, p: (f64, f64)) -> usize {
+    let list: Vec<Place> = tiles(zone, payload).iter().map(|e| at_rest(e, zone)).collect();
+    let bottom = |r: &Place| r.top + r.height;
+    let column = list.len() > 1 && list.windows(2).all(|w| w[1].top >= bottom(&w[0]) - 2.0);
+    list.iter()
+        .filter(
+            |r| {
+                if column { p.1 > r.top + r.height / 2.0 } else { p.1 > bottom(r) || (p.1 >= r.top - 4.0 && p.0 > r.left + r.width / 2.0) }
+            },
+        )
+        .count()
 }

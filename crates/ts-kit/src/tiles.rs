@@ -134,7 +134,7 @@ impl Tiles {
             None => n,
         };
         if !open {
-            return n.class("still").disabled(true).kid(f.node);
+            return n.class("still").disabled(true).attr("data-tile", i.to_string()).kid(f.node);
         }
         n = n.drag(i.to_string());
         let reorder = self.bank.is_empty();

@@ -83,7 +83,7 @@ pub fn faults(root: &Path, jobs: usize) -> Result<(), String> {
     build::build(root, &["smoke".to_string()])?;
     let dist = build::dist(root);
     let of = build::chosen(root, &["smoke".to_string()])?.remove(0);
-    let play = Play::read(&of.dir, &dist)?;
+    let play = Play::read(&of.dir, "play", &dist)?;
     let out = root.join("target/check/faults");
     let clean = CLEAN.iter().map(|p| Job { planted: None, part: *p });
     let planted = PLANTED.iter().chain([&JANK]).map(|p| Job { planted: Some(p), part: p.part });

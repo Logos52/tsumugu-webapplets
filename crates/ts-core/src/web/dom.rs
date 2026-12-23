@@ -13,6 +13,8 @@ pub struct Dom {
 
 const SVG: &str = "http://www.w3.org/2000/svg";
 
+pub type Places = HashMap<String, (f64, f64)>;
+
 pub struct Patch<'a> {
     pub doc: &'a w::Document,
 
@@ -20,8 +22,6 @@ pub struct Patch<'a> {
     pub changed: bool,
 
     pub still: bool,
-
-    pub dropped: Option<(String, (f64, f64))>,
 }
 
 impl Patch<'_> {
@@ -133,14 +133,10 @@ impl Patch<'_> {
         }
         if b.markup.is_none() {
             let fly = !self.still && b.get("data-fly").is_some() && places(&a.kids) != places(&b.kids);
-            let before = if fly { corners(el) } else { HashMap::new() };
+            let before = fly.then(|| places_in(el));
             self.kids(&a.kids, &b.kids, dom, b.get("data-flip").is_some() && !self.still);
-            if fly {
-                let dropped = self.dropped.take();
-                for (k, e) in draggables(dom.node.unchecked_ref()) {
-                    let from = dropped.as_ref().filter(|(d, _)| *d == k).map(|(_, p)| *p).or_else(|| before.get(&k).copied());
-                    slide(&e, from);
-                }
+            if let Some(before) = before {
+                glide(dom.node.unchecked_ref(), &before);
             }
         }
         let el: &w::Element = dom.node.unchecked_ref();
@@ -180,10 +176,10 @@ impl Patch<'_> {
         }
 
         self.changed = true;
-        let before: HashMap<String, (f64, f64)> = if flip {
-            a.iter().zip(&dom.kids).filter_map(|(n, d)| Some((key(n)?.into_owned(), corner(&d.node)?))).collect()
+        let before: Places = if flip {
+            a.iter().zip(&dom.kids).filter_map(|(n, d)| Some((key(n)?.into_owned(), corner(d.node.dyn_ref()?)))).collect()
         } else {
-            HashMap::new()
+            Places::new()
         };
         let mut old: Vec<Option<Dom>> = dom.kids.drain(..).map(Some).collect();
         let old_owned: Vec<Option<String>> = a.iter().map(|n| key(n).map(|k| k.into_owned())).collect();
@@ -213,32 +209,38 @@ impl Patch<'_> {
             }
             next = Some(d.node.clone());
         }
-        for (n, d) in b.iter().zip(&kids) {
-            if let (Some(k), Some(e)) = (key(n), d.node.dyn_ref::<w::Element>()) {
-                slide(e, before.get(&*k).copied());
-            }
+        if flip {
+            let moved = |(n, d): (&Node<M>, &Dom)| Some((*before.get(&*key(n)?)?, d.node.dyn_ref::<w::Element>()?.clone()));
+            slide(b.iter().zip(&kids).filter_map(moved).collect());
         }
         dom.kids = kids;
     }
 }
 
-fn slide(e: &w::Element, from: Option<(f64, f64)>) {
-    if let (Some((x, y)), Some((nx, ny))) = (from, corner(e))
-        && ((x - nx).abs() > 1.0 || (y - ny).abs() > 1.0)
-    {
-        js::animate(
-            e,
-            &format!(r#"[{{"transform":"translate({:.1}px,{:.1}px)"}},{{"transform":"none"}}]"#, x - nx, y - ny),
-            r#"{"duration":170,"easing":"cubic-bezier(.2,.8,.3,1)"}"#,
-        );
+fn slide(moved: Vec<((f64, f64), w::Element)>) {
+    moved.iter().for_each(|(_, e)| js::stop_sliding(e));
+    let now: Vec<(f64, f64)> = moved.iter().map(|(_, e)| corner(e)).collect();
+    for ((from, e), to) in moved.iter().zip(now) {
+        let (x, y) = (from.0 - to.0, from.1 - to.1);
+        if x.abs() > 1.0 || y.abs() > 1.0 {
+            js::animate(
+                e,
+                &format!(r#"[{{"transform":"translate({x:.1}px,{y:.1}px)","zIndex":1}},{{"transform":"none","zIndex":1}}]"#),
+                &format!(r#"{{"id":"slide","duration":{:.0},"easing":"cubic-bezier(.2,.8,.3,1)"}}"#, (150.0 + x.hypot(y) * 0.5).min(360.0)),
+            );
+        }
     }
+}
+
+pub fn glide(within: &w::Element, before: &Places) {
+    slide(movable(within).into_iter().filter_map(|(k, e)| Some((*before.get(&k)?, e))).collect());
 }
 
 fn places<M>(kids: &[Node<M>]) -> Vec<&str> {
     fn walk<'a, M>(kids: &'a [Node<M>], out: &mut Vec<&'a str>) {
         for e in kids.iter().filter_map(Node::el) {
             out.extend(e.get("data-zone"));
-            out.extend(e.get("data-drag"));
+            out.extend(e.get("data-drag").or(e.get("data-tile")));
             walk(&e.kids, out);
         }
     }
@@ -247,21 +249,21 @@ fn places<M>(kids: &[Node<M>]) -> Vec<&str> {
     out
 }
 
-fn draggables(el: &w::Element) -> Vec<(String, w::Element)> {
-    let Ok(l) = el.query_selector_all("[data-drag]") else { return vec![] };
+fn movable(el: &w::Element) -> Vec<(String, w::Element)> {
+    let Ok(l) = el.query_selector_all("[data-drag],[data-tile]") else { return vec![] };
     (0..l.length())
         .filter_map(|i| l.get(i)?.dyn_into::<w::Element>().ok())
-        .filter_map(|e| Some((e.get_attribute("data-drag")?, e)))
+        .filter_map(|e| Some((e.get_attribute("data-drag").or_else(|| e.get_attribute("data-tile"))?, e)))
         .collect()
 }
 
-fn corners(el: &w::Element) -> HashMap<String, (f64, f64)> {
-    draggables(el).into_iter().filter_map(|(k, e)| Some((k, corner(&e)?))).collect()
+pub fn places_in(el: &w::Element) -> Places {
+    movable(el).into_iter().map(|(k, e)| (k, corner(&e))).collect()
 }
 
-fn corner(n: &w::Node) -> Option<(f64, f64)> {
-    let r = n.dyn_ref::<w::Element>()?.get_bounding_client_rect();
-    Some((r.left(), r.top()))
+fn corner(e: &w::Element) -> (f64, f64) {
+    let r = e.get_bounding_client_rect();
+    (r.left(), r.top())
 }
 
 fn set_style(el: &w::Element, css: &str) {

@@ -192,6 +192,7 @@ pub struct Browser {
     answers: HashMap<u64, Value>,
     events: VecDeque<Value>,
     home: PathBuf,
+    pub pen: bool,
 }
 
 #[derive(Clone, Debug)]
@@ -273,6 +274,7 @@ impl Browser {
             answers: HashMap::new(),
             events: VecDeque::new(),
             home,
+            pen: false,
         };
         b.page()?;
         Ok(b)
@@ -404,9 +406,13 @@ impl Browser {
     pub fn send_mouse(&mut self, kind: &str, x: f64, y: f64, held: bool) -> Result<u64, String> {
         let moved = kind == "mouseMoved";
         let button = if moved && !held { "none" } else { "left" };
+        let (pointer, force) = if self.pen { ("pen", 0.5) } else { ("mouse", 0.0) };
         self.send(
             "Input.dispatchMouseEvent",
-            json!({ "type": kind, "x": x, "y": y, "button": button, "buttons": i32::from(held), "clickCount": i32::from(!moved) }),
+            json!({
+                "type": kind, "x": x, "y": y, "button": button, "buttons": i32::from(held), "clickCount": i32::from(!moved),
+                "pointerType": pointer, "force": force
+            }),
         )
     }
 

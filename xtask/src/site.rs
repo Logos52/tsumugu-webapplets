@@ -69,7 +69,7 @@ pub fn site(root: &Path, args: &[String]) -> Result<(), String> {
     build::copy(&root.join("catalog"), &out.join("catalog"), &|_| true)?;
     let put = |name: &str, text: String| fs::write(out.join(name), text).map_err(|e| format!("{name}: {e}"));
     put("index.html", gallery(&all, &missing))?;
-    put("why.html", why(&all, &refs))?;
+    put("why.html", why(&all, &refs, &missing))?;
     put("404.html", lost())?;
 
     put(".nojekyll", String::new())?;
@@ -179,7 +179,7 @@ fn gallery(all: &[Entry], missing: &[&str]) -> String {
     )
 }
 
-fn why(all: &[Entry], refs: &[Source]) -> String {
+fn why(all: &[Entry], refs: &[Source], missing: &[&str]) -> String {
     let list: Vec<&Entry> = all.iter().collect();
     let by: BTreeMap<&str, &Source> = refs.iter().map(|s| (s.id.as_str(), s)).collect();
     let mut body = String::from(
@@ -198,13 +198,9 @@ fn why(all: &[Entry], refs: &[Source]) -> String {
                 .map(|s| format!(r##"<a href="#{}">{}</a>"##, s.id, esc(if s.cite == "Wikipedia" { &s.title } else { &s.cite })))
                 .collect();
             let cites = if cites.is_empty() { String::new() } else { format!(" {}.", cites.join("; ")) };
-            let _ = write!(
-                body,
-                r#"<dt><a href="./{}/">{}</a></dt><dd>{} <small><b>{from}.</b>{cites}</small></dd>"#,
-                e.slug,
-                esc(&e.title),
-                esc(&e.why)
-            );
+            let title = esc(&e.title);
+            let title = if missing.contains(&e.slug.as_str()) { title } else { format!(r#"<a href="./{}/">{title}</a>"#, e.slug) };
+            let _ = write!(body, r#"<dt>{title}</dt><dd>{} <small><b>{from}.</b>{cites}</small></dd>"#, esc(&e.why));
         }
         body.push_str("</dl>");
     }
