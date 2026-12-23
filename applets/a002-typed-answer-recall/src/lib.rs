@@ -92,8 +92,11 @@ impl App {
         self.speaker.reset();
         self.to_the_field(cx);
     }
+    fn keys_are_open(&self) -> bool {
+        self.ask == Ask::Sound && self.typed.keys
+    }
     fn to_the_field(&self, cx: &mut Cx<Msg>) {
-        if !self.typed.keys {
+        if !self.keys_are_open() {
             cx.focus("answer");
         }
     }
@@ -292,7 +295,7 @@ impl App {
                 .aria(format!("{}, {}", w.w, w.en)),
             false => cells,
         };
-        let small = !told && sound && self.typed.keys;
+        let small = !told && self.keys_are_open();
         let long = w.w.chars().count();
         let word = div()
             .class("word")
@@ -308,7 +311,7 @@ impl App {
     }
 
     fn play_button(&self, vx: &Vx) -> Node<Msg> {
-        self.speaker.small("Play the word", self.clip(vx.env).map(|_| Msg::Play)).id("play").attr("data-hotkey", "p")
+        self.speaker.small("Play the word", self.clip(vx.env).map(|_| Msg::Play)).id("play").hotkey("p")
     }
 
     fn book(&self, vx: &Vx, w: &Word, told: bool) -> Node<Msg> {
