@@ -17,13 +17,14 @@ const CSS: &str = "
 .work .prompt > .en { align-self: start; max-width: 24ch; }
 .work small { display: block; }
 .work > .sheet { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
-.work .pad { width: min(100%, 440px, max(45svh, 100svh - 365px)); }
+.work .pad { width: min(100%, 440px, max(44svh, 100svh - 372px)); }
 .pad.shown { cursor: default; }
 .pad.shown > canvas { touch-action: auto; }
 .speed { flex: 1 1 160px; max-width: 220px; margin-inline-end: auto; }
 .speed > button { flex: 4 1 0; padding-inline: 4px; font-size: 15px; }
 .speed > button:nth-child(2) { flex-grow: 5; }
 .work ~ .dock > .say { flex-basis: 140px; }
+.work ~ .dock > .say:has(b) { flex-basis: 190px; }
 .end > .set { width: min(100%, 420px); }
 .start .lead { max-width: 300px; }
 .start .note { margin-top: 8px; text-wrap: balance; }
