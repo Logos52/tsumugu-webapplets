@@ -1,5 +1,13 @@
-/* What stands above the buttons has the same height before and after the answer, so the buttons stay in their place. */
-.above { display: grid; align-content: center; justify-items: center; gap: 12px; width: 100%; min-height: 262px; }
+/* What stands above the buttons takes the same height before and after the answer, so the buttons stay in their place. */
+.above {
+  display: grid; align-content: center; justify-items: center; gap: 10px; width: 100%; min-height: clamp(224px, 42vh, 380px);
+}
+.above .speaker:not(.small) { width: 104px; height: 104px; }
+.above .speaker:not(.small) .icon { width: 52px; height: 52px; }
+.above .row { gap: 10px 20px; }
+.prompt.one { flex-wrap: nowrap; }
+.prompt > .speaker { flex: none; }
+.dock > .btn { padding-inline: 14px; }
 
 /* The five tones stay in one row at every width, so their lines can be compared. */
 .tones { max-width: 560px; }

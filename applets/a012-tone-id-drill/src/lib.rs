@@ -266,7 +266,7 @@ impl App {
 
     fn scene(&self, above: Node<Msg>, dock: Node<Msg>) -> Node<Msg> {
         let above = above.class("above").kid(self.speaker.problem());
-        scene(self.run.strip(), div().class("scene").kid(above).kid(self.buttons()), dock)
+        scene(self.run.strip(), div().class("scene top").kid(above).kid(self.buttons()), dock)
     }
 
     fn question(&self) -> Node<Msg> {
@@ -279,10 +279,9 @@ impl App {
         };
         let above = div()
             .kid(h2(if two { "Which tone does the second syllable have?" } else { "Which tone do you hear?" }).class("ask"))
-            .kid(when(two, cells))
-            .kid(self.speaker.button("Play the word", Some(Msg::Play)))
+            .kid(div().class("row mid").kid(self.speaker.button("Play the word", Some(Msg::Play))).kid(when(two, cells)))
             .kid(p("").class("voice").kid(zh::mixed(&format!("Voice: {}", t.voice))));
-        let slow = btn("Play slowly").class("btn").id("slow").hotkey("s").on_click(Msg::Slow);
+        let slow = btn("Play slowly").class("btn").id("slow").key("slow").hotkey("s").on_click(Msg::Slow);
         self.scene(above, dock("Play it as often as you like.", vec![slow]))
     }
 
@@ -296,7 +295,8 @@ impl App {
         let chart = tone::chart(&tones).only_the_last().yours(&yours);
         let word = div()
             .class("prompt")
-            .kid(self.speaker.small("Play the word", Some(Msg::Play)).hotkey("p"))
+            .class_if(t.syl.len() == 1, "one")
+            .kid(Speaker::default().small("Play the word", Some(Msg::Play)).hotkey("p"))
             .kid(zh::cells(&t.w, &t.syl, vx.ruby.always()).class("small"))
             .kid(span().class("en").text(t.en.clone()));
         let above = div().kid(word).kid(chart.view(&self.pen).id("chart")).kid(chart.legend("the right tone"));

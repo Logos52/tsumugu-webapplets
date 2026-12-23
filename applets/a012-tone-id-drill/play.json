@@ -14,7 +14,7 @@
   {"act":"wait","ms":300.0,"state":"choosing","results":1,"completes":0},
   {"act":"key","path":[1],"key":" ","state":"playing","results":1,"completes":0},
   {"act":"wait","ms":300.0,"state":"choosing","results":1,"completes":0},
-  {"act":"click","path":[1,0,1,0,2],"name":"Play the word","state":"playing","results":1,"completes":0},
+  {"act":"click","path":[1,0,1,0,1,0],"name":"Play the word","state":"playing","results":1,"completes":0},
   {"act":"wait","ms":300.0,"state":"choosing","results":1,"completes":0},
   {"act":"click","path":[1,0,2,1],"name":"Play slowly","state":"playing","results":1,"completes":0},
   {"act":"wait","ms":450.0,"state":"choosing","results":1,"completes":0},
