@@ -114,7 +114,7 @@ impl Applet for App {
         no: 12,
         slug: "tone-id-drill",
         title: "Tone ID drill",
-        how: "Listen and press the tone you hear. The lines on the buttons show how the voice moves: up is high, down is low. In words of two syllables, listen to the second one.",
+        how: "Listen and press the tone you hear. The line on each button shows the pitch of the voice: up is high, down is low. In words of two syllables, listen to the second one.",
         packs: &[],
         states: &["idle", "playing", "choosing", "feedback", "done", "error"],
         note: "",
@@ -245,7 +245,7 @@ impl App {
         let first = first.mark(vx, "調", "ㄉㄧㄠˋ", "tone");
         let first = if self.pool.is_empty() && vx.env.words.iter().any(|w| !w.audio.is_empty()) {
             first.closed(
-                "No word in this list can be asked here. This drill needs words of one or two syllables whose last tone is always the same.",
+                "No word in this list can be asked here. This drill needs recordings of words with one or two syllables whose last tone is clear and always the same.",
             )
         } else {
             first.needs_recordings(vx, self.pool.iter().any(|t| t.can_play(vx.env)))

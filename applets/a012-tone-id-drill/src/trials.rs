@@ -98,7 +98,7 @@ pub fn pool(env: &Env) -> Result<Vec<Trial>, Fault> {
     let voices = voices.len();
     if voices < VOICES && recordings().next().is_some() {
         let what = format!(
-            "There are not enough voices. This drill needs recordings of short words in at least {VOICES} voices, and this word list has {voices}."
+            "There are not enough voices. This drill needs recordings of short words with clear tones in at least {VOICES} voices, and this word list has {voices}."
         );
         return Err(Fault::new(ErrorCode::MissingPack, what));
     }

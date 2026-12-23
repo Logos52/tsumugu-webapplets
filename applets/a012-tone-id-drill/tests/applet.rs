@@ -162,7 +162,7 @@ fn fewer_than_three_speakers_shows_not_ready() {
         let mut h = Host::with(only_voices(voices));
         assert_eq!(h.state(), "error", "{voices:?}");
         assert!(h.shows("There are not enough voices."), "{}", h.text());
-        assert!(h.shows(&format!("in at least 3 voices, and this word list has {n}.")), "{}", h.text());
+        assert!(h.shows(&format!("with clear tones in at least 3 voices, and this word list has {n}.")), "{}", h.text());
         assert_eq!(h.errors().len(), 1);
         assert_eq!(h.errors()[0].code, ErrorCode::MissingPack);
         h.key("Enter");
@@ -261,12 +261,14 @@ fn every_word_that_is_asked_has_one_clear_tone() {
 
 #[test]
 fn a_list_without_a_fitting_word_says_so() {
-    let mut h = Host::with(only_words("爸爸 朋友 水果"));
-    assert_eq!(h.state(), "idle");
-    assert!(h.shows("No word in this list can be asked here."), "{}", h.text());
-    assert!(!h.has_id("go"));
-    h.key("Enter");
-    assert!(h.state() == "idle" && h.played.is_empty() && h.errors().is_empty());
+    for words in ["爸爸 朋友 水果", "我 你"] {
+        let mut h = Host::with(only_words(words));
+        assert_eq!(h.state(), "idle");
+        assert!(h.shows("No word in this list can be asked here."), "{}", h.text());
+        assert!(!h.has_id("go"));
+        h.key("Enter");
+        assert!(h.state() == "idle" && h.played.is_empty() && h.errors().is_empty());
+    }
 }
 
 #[test]
