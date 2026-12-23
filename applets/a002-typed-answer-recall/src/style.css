@@ -18,7 +18,7 @@
 .small { --big: clamp(44px, 100vh - 607px, 112px); gap: 8px; }
 .small > .scene { gap: 8px; }
 .small .word { row-gap: 4px; }
-.small .field { gap: 4px; }
+.small .field { gap: 4px; max-width: 560px; }
 .small .keys-zy.paged .key { min-height: 44px; }
 .small .beside { --side: 130px; --big: clamp(44px, 100vh - 577px, 112px); flex-wrap: nowrap; }
 .beside > .cells { flex: none; }

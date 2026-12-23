@@ -122,7 +122,7 @@ impl App {
         self.gave_up = out.is_none();
         self.not_counted = None;
         if let Some(clip) = self.clip(&env) {
-            self.speaker.play(cx, Play::one(clip).after_the_answer(), Msg::Sound);
+            cx.play(Play::one(clip).after_the_answer(), |_| None);
         }
         cx.focus("next");
     }
@@ -298,7 +298,8 @@ impl App {
             .kid(cells)
             .kid(if sound { p(w.en.clone()).class("en") } else { self.play_button(vx) });
         let answer = if told { self.answer(vx, w) } else { self.typed.view(vx, look, Msg::Type) };
-        let body = div().class("scene").class_if(sound, "sound").style(format!("--n:{long}")).kid(word).kid(answer);
+        let body =
+            div().class("scene").class_if(sound, "sound").style(format!("--n:{long}")).kid(word).kid(answer).kid(self.speaker.problem());
         let dock = if told { self.verdict(w) } else { self.help() };
         screen::scene(self.run.strip(), body, dock).class_if(small, "small")
     }
