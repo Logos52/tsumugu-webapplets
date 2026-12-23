@@ -14,8 +14,11 @@ pub struct Item {
 impl Item {
     fn new(s: &Sentence, rng: &mut Rng) -> Item {
         let mut mix: Vec<usize> = (0..s.words().len()).collect();
-        while order::is_right(s, &mix) {
+        for _ in 0..20 {
             rng.shuffle(&mut mix);
+            if !order::is_right(s, &mix) {
+                break;
+            }
         }
         Item { id: s.id.clone(), tiles: Tiles::bank((0..mix.len()).collect()), mix, laid: vec![] }
     }
@@ -40,16 +43,16 @@ impl Item {
     }
 }
 
-pub fn suits(s: &Sentence) -> bool {
+fn suits(s: &Sentence) -> bool {
     s.t.iter().position(Tok::is_punct).is_some_and(|at| at + 1 == s.t.len() && (4..=10).contains(&at))
 }
 
-pub fn has_time_or_place(s: &Sentence) -> bool {
+fn has_time_or_place(s: &Sentence) -> bool {
     let first = |of: &[Role]| s.t.iter().position(|t| t.r.is_some_and(|r| of.contains(&r)));
     matches!((first(&[Role::Time, Role::Place]), first(&[Role::Verb])), (Some(at), Some(verb)) if at < verb)
 }
 
-pub fn in_order(s: &Sentence, order: &[usize]) -> Vec<Tok> {
+fn in_order(s: &Sentence, order: &[usize]) -> Vec<Tok> {
     let words = s.words();
     order.iter().filter_map(|i| words.get(*i).copied()).chain(s.t.last()).cloned().collect()
 }
@@ -75,8 +78,8 @@ pub struct App {
     pub pack: BTreeMap<String, Sentence>,
     pub run: Run,
     pub items: Vec<Item>,
-    pub next: Vec<Item>,
-    pub speaker: Speaker,
+    next: Vec<Item>,
+    speaker: Speaker,
 }
 
 #[derive(Clone, Debug)]

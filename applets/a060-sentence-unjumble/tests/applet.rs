@@ -6,8 +6,11 @@ use ts_kit::prelude::*;
 type Host = TestHost<App>;
 
 fn suitable() -> Vec<Sentence> {
-    let pack: SentencePack = Host::new().env().pack("sentences").unwrap();
-    let all: Vec<Sentence> = pack.sentences.into_iter().filter(suits).collect();
+    let h = Host::new();
+    let pack: SentencePack = h.env().pack("sentences").unwrap();
+    let one_clause = |s: &Sentence| s.t.iter().position(Tok::is_punct) == Some(s.t.len() - 1);
+    let all: Vec<Sentence> = pack.sentences.into_iter().filter(|s| one_clause(s) && (4..=10).contains(&s.words().len())).collect();
+    assert_eq!(h.app().pack.values().map(|s| &s.id).collect::<BTreeSet<_>>(), all.iter().map(|s| &s.id).collect());
     assert!(all.len() > 100, "{} sentences", all.len());
     all
 }
@@ -150,14 +153,12 @@ fn tiles_are_segmented_words() {
 fn time_and_place_before_the_verb_are_checked() {
     let mut refused = [0, 0];
     for s in suitable() {
-        let (words, orders) = (s.words(), accepted(&s));
+        let words = s.words();
         for (word, t) in words.iter().enumerate() {
             let Some(role @ (Role::Time | Role::Place)) = t.r else { continue };
-            let follows = |v: &usize| words[*v].r == Some(Role::Verb) && orders.iter().all(|o| place(o, word) < place(o, *v));
-            let Some(verb) = (0..words.len()).find(follows) else { continue };
-            let mut late: Vec<usize> = recorded(&s);
-            late.remove(word);
-            late.insert(place(&late, verb) + 1, word);
+            let Some(verb) = (word..words.len()).find(|v| words[*v].r == Some(Role::Verb)) else { continue };
+            let mut late = recorded(&s);
+            late[word..=verb].rotate_left(1);
 
             let mut h = only(&s);
             lay(&mut h, &late);
@@ -296,9 +297,15 @@ fn only_the_missed_sentences_are_practised_again() {
         answer(&mut h, n % 3 != 0);
         h.key("Enter");
     }
+    h.reload();
     h.click("Practise the 3 you missed");
     assert_eq!(h.app().run.ids, missed);
     assert!(h.app().items.iter().all(|i| i.tiles.row.is_empty() && i.laid.is_empty()));
+    while h.state() != "done" {
+        answer(&mut h, true);
+        h.key("Enter");
+    }
+    assert!(!h.played.is_empty() && h.not_preloaded.is_empty(), "{:?}", h.not_preloaded);
 }
 
 #[test]
@@ -378,4 +385,12 @@ fn a_pack_without_a_suitable_sentence_is_an_error() {
     let h = Host::with(json!({ "packs": { "sentences": { "version": 1, "sentences": [] } } }));
     assert_eq!(h.state(), "error");
     assert_eq!(h.errors()[0].code, ErrorCode::MissingPack);
+}
+
+#[test]
+fn a_sentence_without_a_wrong_order_does_not_stop_the_applet() {
+    let mut s = suitable().remove(0);
+    let (first, n) = (s.t[0].clone(), s.words().len());
+    s.t[..n].fill(first);
+    assert_eq!(only(&s).state(), "ordering");
 }
