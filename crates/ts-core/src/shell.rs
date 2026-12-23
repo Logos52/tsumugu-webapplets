@@ -396,6 +396,9 @@ fn help(meta: &Meta) -> Node<ShellMsg> {
             li().text("Tab moves between controls, and Enter or Space presses one."),
             li().text("Number keys choose an option."),
             li().text("Space picks up a tile. Tab to a place, or to the tile it should stand before, and press Enter to put it down."),
+            li().text(
+                "On a square to write in, the arrow keys move the pen, Space sets a point, Enter ends the stroke, and Escape drops it.",
+            ),
             li().text("In a sentence, the arrow keys move from word to word, and Enter opens the dictionary."),
             li().text("Escape closes a card or puts a tile back."),
         ]),

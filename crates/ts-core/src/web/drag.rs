@@ -201,7 +201,7 @@ impl<A: Applet> Rt<A> {
         js::later(0.0, move || me.swallow_click.set(false));
         let mut places = dom::places_in(&self.mount);
         let r = g.get_bounding_client_rect();
-        places.insert(d.payload.clone(), dom::Spot { at: (r.left(), r.top()), open: true });
+        places.insert(d.payload.clone(), dom::Spot { at: (r.left(), r.top()), open: true, zone: None });
         *self.dropped.borrow_mut() = Some(places);
         let to = d.over.clone().filter(|_| dropped && d.is_still_there());
         d.put_down();

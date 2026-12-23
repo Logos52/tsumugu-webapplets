@@ -13,10 +13,16 @@ pub struct Dom {
 
 const SVG: &str = "http://www.w3.org/2000/svg";
 
-#[derive(Clone, Copy)]
 pub struct Spot {
     pub at: (f64, f64),
     pub open: bool,
+    pub zone: Option<String>,
+}
+
+struct Moved {
+    from: (f64, f64),
+    el: w::Element,
+    flies: bool,
 }
 
 pub type Places = HashMap<String, Spot>;
@@ -216,22 +222,27 @@ impl Patch<'_> {
             next = Some(d.node.clone());
         }
         if flip {
-            let moved = |(n, d): (&Node<M>, &Dom)| Some((*before.get(&*key(n)?)?, d.node.dyn_ref::<w::Element>()?.clone()));
+            let moved = |(n, d): (&Node<M>, &Dom)| {
+                Some(Moved { from: *before.get(&*key(n)?)?, el: d.node.dyn_ref::<w::Element>()?.clone(), flies: false })
+            };
             slide(b.iter().zip(&kids).filter_map(moved).collect());
         }
         dom.kids = kids;
     }
 }
 
-fn slide(moved: Vec<((f64, f64), w::Element)>) {
-    moved.iter().for_each(|(_, e)| js::stop_sliding(e));
-    let now: Vec<(f64, f64)> = moved.iter().map(|(_, e)| corner(e)).collect();
-    for ((from, e), to) in moved.iter().zip(now) {
-        let (x, y) = (from.0 - to.0, from.1 - to.1);
+fn slide(moved: Vec<Moved>) {
+    moved.iter().for_each(|m| js::stop_sliding(&m.el));
+    let now: Vec<(f64, f64)> = moved.iter().map(|m| corner(&m.el)).collect();
+    for (m, to) in moved.iter().zip(now) {
+        let (x, y) = (m.from.0 - to.0, m.from.1 - to.1);
         if x.abs() > 1.0 || y.abs() > 1.0 {
+            let press = if m.flies { "none" } else { "auto" };
             js::animate(
-                e,
-                &format!(r#"[{{"transform":"translate({x:.1}px,{y:.1}px)","zIndex":1}},{{"transform":"none","zIndex":1}}]"#),
+                &m.el,
+                &format!(
+                    r#"[{{"transform":"translate({x:.1}px,{y:.1}px)","zIndex":1,"pointerEvents":"{press}"}},{{"transform":"none","zIndex":1,"pointerEvents":"{press}"}}]"#
+                ),
                 &format!(r#"{{"id":"slide","duration":{:.0},"easing":"cubic-bezier(.2,.8,.3,1)"}}"#, (150.0 + x.hypot(y) * 0.5).min(360.0)),
             );
         }
@@ -239,16 +250,21 @@ fn slide(moved: Vec<((f64, f64), w::Element)>) {
 }
 
 pub fn glide(within: &w::Element, before: &Places) {
-    let moved = |(k, e): (String, w::Element)| {
+    let moved = |(k, el): (String, w::Element)| {
         let from = before.get(&k)?;
-        let next_question = !from.open && is_open(&e);
-        (!next_question).then_some((from.at, e))
+        let next_question = !from.open && is_open(&el);
+        let flies = from.zone != zone_of(&el);
+        (!next_question).then_some(Moved { from: from.at, el, flies })
     };
     slide(movable(within).into_iter().filter_map(moved).collect());
 }
 
 fn is_open(e: &w::Element) -> bool {
     e.has_attribute("data-drag")
+}
+
+fn zone_of(e: &w::Element) -> Option<String> {
+    e.closest("[data-zone]").ok()??.get_attribute("data-zone")
 }
 
 fn places<M>(kids: &[Node<M>]) -> Vec<&str> {
@@ -278,7 +294,7 @@ fn movable(el: &w::Element) -> Vec<(String, w::Element)> {
 }
 
 pub fn places_in(el: &w::Element) -> Places {
-    movable(el).into_iter().map(|(k, e)| (k, Spot { at: corner(&e), open: is_open(&e) })).collect()
+    movable(el).into_iter().map(|(k, e)| (k, Spot { at: corner(&e), open: is_open(&e), zone: zone_of(&e) })).collect()
 }
 
 fn corner(e: &w::Element) -> (f64, f64) {

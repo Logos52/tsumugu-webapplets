@@ -134,7 +134,14 @@ fn a_character_outside_the_practice_set_is_fetched() {
     ]}}));
     h.click("Start");
     assert!(h.app().quiz.is_some(), "the strokes of 龜 arrived");
+    write_one(&mut h);
+    wrong(&mut h);
+    let written = h.app().quiz.as_ref().unwrap().written();
+    h.reload();
+    assert_eq!(h.app().quiz.as_ref().unwrap().written(), written, "the strokes of 龜 arrive after the reload");
     write_rest(&mut h);
+    h.reload();
+    assert!(h.state() == "complete" && h.app().quiz.as_ref().unwrap().done());
     h.key("Enter");
     assert_eq!(h.state(), "done");
 }

@@ -582,7 +582,9 @@ impl<A: Applet> Rt<A> {
             }
             let pal = self.pal.borrow();
             dom.surfaces(&mut |s| s.paint(&pal));
-            mirror(&self.host, "data-state", engine.state());
+            if mirror(&self.host, "data-state", engine.state()) {
+                self.layer.set_text_content(None);
+            }
             mirror(&self.host, "data-theme", theme_name(engine.shell.theme()));
             p.changed
         };
@@ -1052,10 +1054,12 @@ fn theme_name(t: Theme) -> &'static str {
     }
 }
 
-fn mirror(el: &w::HtmlElement, name: &str, v: &str) {
-    if el.get_attribute(name).as_deref() != Some(v) {
+fn mirror(el: &w::HtmlElement, name: &str, v: &str) -> bool {
+    let new = el.get_attribute(name).as_deref() != Some(v);
+    if new {
         let _ = el.set_attribute(name, v);
     }
+    new
 }
 
 fn style(root: &w::ShadowRoot, css: &[&str]) {

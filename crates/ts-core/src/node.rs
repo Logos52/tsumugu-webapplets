@@ -200,6 +200,7 @@ pub fn field<M>(label: impl Into<Str>, value: impl Into<Str>) -> Node<M> {
         .attr("type", "text")
         .attr("autocomplete", "off")
         .attr("autocapitalize", "off")
+        .attr("autocorrect", "off")
         .attr("spellcheck", "false")
         .aria(label)
         .value(value)

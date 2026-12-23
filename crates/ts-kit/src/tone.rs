@@ -6,6 +6,13 @@ const IN_USE: &str = "期12 究14 危12 息12 識24 髮34 質24 匹13 室34 教1
 跌12 跡14 寂24 擁13 帆12 淑12 穴24 誼24 框14 卓12 綜14 檔34 諷34 儘34 較34 骨23 蹈34 偽34 拙12 昔12 熄12 錫12 俱14 悄13 載34 傍14 場23 \
 樸23 椰12 菌14 鞠12 頗13 暈14 法34國 法34文 法34語 因為24 答12應";
 
+const LIGHT_OR_FULL: &str = "爸爸45 媽媽15 哥哥15 姐姐35 弟弟45 妹妹45 爺爺25 奶奶35 太太45 先生15 小姐35 丈夫15 姑娘25 朋友35 學生15 客人25 \
+別人25 眼睛15 耳朵35 嘴巴15 頭髮35 衣服25 窗戶45 東西15 名字45 意思15 事情25 時候45 地方15 早上45 晚上45 太陽25 月亮45 星星15 石頭25 \
+行李35 豆腐35 葡萄25 消息25 故事45 知識45 見識45 關係45 生意45 年紀45 態度45 力氣45 脾氣45 運氣45 味道45 護士45 指甲35 咳嗽45 \
+休息25 認識45 知道45 喜歡15 覺得25 記得25 謝謝45 告訴45 招呼15 商量25 答應45 漂亮45 便宜25 舒服25 清楚35 明白25 聰明25 客氣45 \
+麻煩25 熱鬧45 涼快45 裡面45 外面45 上面45 下面45 前面45 後面45 這裡35 那裡35 哪裡35 起來25 出來25 進來25 回來25 過來25 下來25 出去45 \
+進去45 上去45 回去45 過去45 多少35 對不45起 差不45多 差14不多";
+
 pub fn name(tone: u8) -> String {
     if (1..=4).contains(&tone) { format!("tone {tone}") } else { "the neutral tone".into() }
 }
@@ -35,7 +42,8 @@ fn readings_in_use(w: &Word) -> Vec<Vec<Syl>> {
         return all;
     }
     for (at, own) in w.syl.iter().enumerate() {
-        let known = IN_USE.split_whitespace().filter_map(|e| tones_in_use(e, &han, at)).filter(|t| t.contains(&own.tone));
+        let entries = IN_USE.split_whitespace().chain(LIGHT_OR_FULL.split_whitespace());
+        let known = entries.filter_map(|e| tones_in_use(e, &han, at)).filter(|t| t.contains(&own.tone));
         let written = match han[at] {
             '一' => Some(1),
             '不' => Some(4),
@@ -326,6 +334,19 @@ mod tests {
         {
             assert_eq!(has_one_reading(&word(w, py)), one, "{w}");
         }
+        for (w, py, also) in [
+            ("學生", "xué shēng", "xue2 sheng5"),
+            ("洗衣服", "xǐ yī fú", "xi3 yi1 fu5"),
+            ("對不起", "duì bù qǐ", "dui4 bu5 qi3"),
+            ("看起來", "kàn qǐ lái", "kan4 qi3 lai5"),
+            ("謝謝", "xiè xie", "xie4 xie4"),
+            ("名字", "míng zi", "ming2 zi4"),
+        ] {
+            let w = word(w, py);
+            assert!(!is_wrong(&w, &parse_pinyin(also).unwrap()) && !has_one_reading(&w), "{also}");
+        }
+        assert!(is_wrong(&word("老師", "lǎo shī"), &parse_pinyin("lao3 shi5").unwrap()));
+        assert!(is_wrong(&word("謝謝", "xiè xie"), &parse_pinyin("xie5 xie4").unwrap()));
         assert!(sounds_right(&word("牛奶", "niú nǎi"), &parse_pinyin("niu3 nai3").unwrap()));
         assert!(!sounds_right(&word("牛奶", "niú nǎi"), &parse_pinyin("niu4 nai3").unwrap()));
     }

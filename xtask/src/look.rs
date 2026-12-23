@@ -11,10 +11,21 @@ const HELP: &str = "usage: cargo xtask look <applet> [--steps=play] [--size=390x
   --steps=NAME   replay NAME.json from the applet's folder (default: play)
   --size=WxH     size of the window; may be given several times (default: 390x780)
   --dark         dark colours
-  --all          a picture after every step, not only when the state changes
+  --all          a picture after every step, not only the first of each state and of each verdict
   --no-build     use what is in dist/";
 
-const FIND: &str = "const root=document.querySelector('[standalone]').shadowRoot;const at=p=>p.reduce((n,i)=>n&&n.childNodes[i],root.querySelector('.ts').firstChild);";
+const FIND: &str = r#"
+const root = document.querySelector('[standalone]').shadowRoot;
+const at = p => p.reduce((n, i) => n && n.childNodes[i], root.querySelector('.ts').firstChild);
+const text = n => n.nodeType == 3 ? n.data : n.nodeType != 1 || n.getAttribute('aria-hidden') == 'true' ? '' : [...n.childNodes].map(text).join(' ');
+const flat = s => s.replace(/\s+/g, '');
+const named = (p, name) => {
+  const e = at(p), same = e => flat(e.getAttribute('aria-label') ?? text(e)) == flat(name);
+  if (!name || e?.nodeType == 1 && same(e)) return e;
+  const l = [...root.querySelectorAll('button,input,select,textarea,a[href],summary,[role=button]')].filter(e => same(e) && e.getClientRects().length);
+  return l.length == 1 ? l[0] : e;
+};
+"#;
 
 pub fn look(root: &Path, args: &[String]) -> Result<(), String> {
     let (flags, names): (Vec<String>, Vec<String>) = args.iter().cloned().partition(|a| a.starts_with("--"));
@@ -92,6 +103,16 @@ pub fn state(b: &mut Browser) -> Result<String, String> {
     Ok(b.eval("document.querySelector('[standalone]').getAttribute('data-state')||''")?.as_str().unwrap_or_default().to_string())
 }
 
+fn view(b: &mut Browser) -> Result<String, String> {
+    let v = b.eval(&format!("(()=>{{{FIND}return root.host.dataset.state+' '+(root.querySelector('.dock')?.className||'')}})()"))?;
+    Ok(v.as_str().unwrap_or_default().to_string())
+}
+
+fn calm(b: &mut Browser) -> Result<(), String> {
+    let slides = "root.getAnimations().some(a=>a.id=='slide'&&a.playState=='running')";
+    b.eval(&format!("(async()=>{{{FIND}for(let i=0;i<60&&{slides};i++)await new Promise(requestAnimationFrame)}})()")).map(|_| ())
+}
+
 pub fn settle(b: &mut Browser, want: &str) -> Result<String, String> {
     let mut now = state(b)?;
     for _ in 0..80 {
@@ -117,7 +138,7 @@ fn replay(b: &mut Browser, url: &str, plan: &Value, out: &Path, all: bool) -> Re
     };
     let first = state(b)?;
     shot(b, &first)?;
-    seen.push(first);
+    seen.push(view(b)?);
     let steps: Vec<Value> = plan["steps"].as_array().cloned().unwrap_or_default();
     for (i, s) in steps.iter().enumerate() {
         let what =
@@ -134,11 +155,11 @@ fn replay(b: &mut Browser, url: &str, plan: &Value, out: &Path, all: bool) -> Re
 
         let want = s["state"].as_str().unwrap_or_default();
         let now = settle(b, want)?;
-        let fresh = !seen.contains(&now);
-        if all || fresh || i + 1 == steps.len() {
+        let view = view(b)?;
+        if all || !seen.contains(&view) || i + 1 == steps.len() {
             sleep(Duration::from_millis(380));
             shot(b, &now)?;
-            seen.push(now.clone());
+            seen.push(view);
         }
         if now != want {
             faults.push(format!("{what}: the state is {now:?}, not {want:?}"));
@@ -155,9 +176,9 @@ fn replay(b: &mut Browser, url: &str, plan: &Value, out: &Path, all: bool) -> Re
     Ok((pictures, faults))
 }
 
-fn rect(b: &mut Browser, path: &Value) -> Result<[f64; 4], String> {
+fn rect(b: &mut Browser, path: &Value, name: &Value) -> Result<[f64; 4], String> {
     let v = b.eval(&format!(
-        "(()=>{{{FIND}const e=at({path});if(!e||!e.getBoundingClientRect)return null;e.scrollIntoView({{block:'nearest',inline:'nearest'}});const r=e.getBoundingClientRect();\
+        "(()=>{{{FIND}const e=named({path},{name});if(!e||!e.getBoundingClientRect)return null;e.scrollIntoView({{block:'nearest',inline:'nearest'}});const r=e.getBoundingClientRect();\
          const d=root.querySelector('.dock');if(d&&!d.contains(e)){{const t=d.getBoundingClientRect().top;if(getComputedStyle(d).position=='sticky'&&r.bottom>t)scrollBy(0,r.bottom-t+8)}}\
          const q=e.getBoundingClientRect();return [q.x,q.y,q.width,q.height]}})()"
     ))?;
@@ -172,11 +193,11 @@ pub fn act(b: &mut Browser, s: &Value) -> Result<(), String> {
     let text = s["text"].as_str().unwrap_or_default();
     match s["act"].as_str().unwrap_or_default() {
         "click" => {
-            let [x, y, w, h] = rect(b, &s["path"])?;
+            let [x, y, w, h] = rect(b, &s["path"], &s["name"])?;
             b.click(x + w / 2.0, y + h / 2.0)
         }
         "type" => {
-            rect(b, &s["path"])?;
+            rect(b, &s["path"], &Value::Null)?;
             b.eval(&format!("(()=>{{{FIND}const e=at({});e.focus();e.select&&e.select()}})()", s["path"]))?;
             if text.is_empty() {
                 return b.key("Backspace", "", false);
@@ -192,8 +213,9 @@ pub fn act(b: &mut Browser, s: &Value) -> Result<(), String> {
             .map(|_| ()),
         "key" => b.key(s["key"].as_str().unwrap_or_default(), s["code"].as_str().unwrap_or_default(), false),
         "drag" => {
-            let [x, y, w, h] = rect(b, &s["path"])?;
-            let [zx, zy, zw, zh] = rect(b, &s["to"])?;
+            calm(b)?;
+            let [x, y, w, h] = rect(b, &s["path"], &Value::Null)?;
+            let [zx, zy, zw, zh] = rect(b, &s["to"], &Value::Null)?;
             let from = (x + w / 2.0, y + h / 2.0);
 
             let spot = b.eval(&format!(
@@ -215,7 +237,7 @@ pub fn act(b: &mut Browser, s: &Value) -> Result<(), String> {
             b.mouse("mouseReleased", to.0, to.1)
         }
         "draw" => {
-            let [x, y, w, h] = rect(b, &s["path"])?;
+            let [x, y, w, h] = rect(b, &s["path"], &Value::Null)?;
             let size = |i: usize| s["size"][i].as_f64().unwrap_or(1024.0);
             let pts: Vec<(f64, f64)> = s["points"]
                 .as_array()

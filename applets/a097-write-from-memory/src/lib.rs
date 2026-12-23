@@ -22,6 +22,7 @@ pub struct App {
     next_voice: usize,
 
     pub quiz: Option<Quiz>,
+    written: Written,
 
     pub said: Option<String>,
     pub speaker: Speaker,
@@ -79,12 +80,19 @@ impl App {
             self.speaker.play(cx, Play::one(clip), Msg::Sound);
         }
     }
-    fn quiz(&self, g: Rc<Glyph>) -> Quiz {
-        Quiz::new(g, self.leniency).help_after(HELP_AFTER)
+    fn open(&mut self, written: Written, cx: &mut Cx<Msg>) {
+        let c = self.item().c.clone();
+        (self.quiz, self.written) = (None, written);
+        if let Some(g) = self.glyphs.want(&c, cx, Msg::Strokes) {
+            self.set_up(g);
+        }
+    }
+    fn set_up(&mut self, g: Rc<Glyph>) {
+        let written = std::mem::take(&mut self.written);
+        self.quiz = Some(Quiz::new(g, self.leniency).help_after(HELP_AFTER).resume(written));
     }
     fn ask(&mut self, cx: &mut Cx<Msg>) {
-        let c = self.item().c.clone();
-        self.quiz = self.glyphs.want(&c, cx, Msg::Strokes).map(|g| self.quiz(g));
+        self.open(Written::default(), cx);
         self.said = None;
         self.speaker.reset();
         self.say(cx);
@@ -122,6 +130,7 @@ impl Applet for App {
             voice: 0,
             next_voice: 0,
             quiz: None,
+            written: Written::default(),
             said: None,
             speaker: Speaker::default(),
             glyphs: Glyphs::new(&cx.env)?,
@@ -137,8 +146,7 @@ impl Applet for App {
             (app.run, app.items, app.voice) = (s.run, s.items, s.voice);
             app.run.resume(cx.now);
             if matches!(app.run.stage, Stage::Ask | Stage::Told) {
-                let c = app.item().c.clone();
-                app.quiz = app.glyphs.want(&c, cx, Msg::Strokes).map(|g| app.quiz(g).resume(s.written));
+                app.open(s.written, cx);
                 app.load(cx, &app.items, app.voice);
             }
         }
@@ -164,7 +172,7 @@ impl Applet for App {
             Msg::Strokes(f) => {
                 let here = f.c == self.items.get(self.run.at()).map_or("", |t| t.c.as_str());
                 match self.glyphs.take(f) {
-                    Ok(g) if here && self.quiz.is_none() => self.quiz = Some(self.quiz(g)),
+                    Ok(g) if here && self.quiz.is_none() => self.set_up(g),
                     Ok(_) => {}
                     Err(e) if here => cx.fail(e),
                     Err(_) => {}
@@ -221,7 +229,7 @@ impl Applet for App {
     }
 
     fn save(&self) -> Value {
-        let written = self.quiz.as_ref().map(Quiz::written).unwrap_or_default();
+        let written = self.quiz.as_ref().map_or_else(|| self.written.clone(), Quiz::written);
         json!(Saved { run: self.run.clone(), items: self.items.clone(), voice: self.voice, written })
     }
 

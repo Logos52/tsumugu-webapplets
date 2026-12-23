@@ -27,17 +27,18 @@ pub fn why(s: &Sentence, laid: &[usize]) -> Option<Reason> {
     let alone = |i: usize| words.iter().filter(|t| t.w == words[i].w).count() == 1;
     let all: Vec<Vec<usize>> = accepted(s).collect();
     let place = |order: &[usize], i: usize| order.iter().position(|x| *x == i);
-    let mut found: Vec<(bool, usize, usize, usize)> = vec![];
+    let small = |i: usize| matches!(words[i].r, Some(Role::Particle | Role::Marker));
+    let mut found: Vec<(bool, bool, usize, usize, usize)> = vec![];
     for (at, first) in laid.iter().enumerate() {
         for (before, then) in laid[..at].iter().enumerate() {
             let always = all.iter().all(|o| place(o, *first) < place(o, *then));
             if always && [*first, *then].into_iter().all(|i| i < words.len() && alone(i)) {
                 let rule = matches!(words[*first].r, Some(Role::Time | Role::Place | Role::Manner)) && words[*then].r == Some(Role::Verb);
-                found.push((!rule, first.abs_diff(*then), before, at));
+                found.push((!rule, small(*first) || small(*then), first.abs_diff(*then), before, at));
             }
         }
     }
-    let (plain, _, then, first) = found.into_iter().min()?;
+    let (plain, _, _, then, first) = found.into_iter().min()?;
     let (first, then) = (laid[first], laid[then]);
     let (a, b) = (&words[first].w, &words[then].w);
     let rule = words[first].r.filter(|_| !plain);
@@ -99,6 +100,14 @@ mod tests {
         assert_eq!(of(&[0, 4, 1, 2, 3]), Some((Some(Role::Place), "The place goes before the verb: 家 before 休息.".into())));
         assert_eq!(of(&[0, 2, 3, 4, 1]), Some((Some(Role::Time), "The time goes before the verb: 明天 before 休息.".into())));
         assert_eq!(of(&[0, 1, 3, 2, 4]), Some((None, "在 goes before 家.".into())));
+    }
+
+    #[test]
+    fn a_reason_names_a_particle_only_when_nothing_else_is_wrong() {
+        use Role::{Object, Particle, Subject, Verb};
+        let s = sentence(&[("他", Subject), ("打開", Verb), ("了", Particle), ("禮物", Object)], &[]);
+        assert_eq!(why(&s, &[0, 3, 1, 2]).unwrap().text, "打開 goes before 禮物.");
+        assert_eq!(why(&s, &[0, 2, 1, 3]).unwrap().text, "打開 goes before 了.");
     }
 
     #[test]

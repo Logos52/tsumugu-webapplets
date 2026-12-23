@@ -167,7 +167,7 @@ pub fn out_of_reach<M>(vx: &Vx, strip: Node<M>, leave_out: M) -> Node<M> {
     } else {
         "There is no connection, and this recording has not been loaded. The question opens when you are online again."
     };
-    let go = btn("Leave it out").class("go").id("next").hotkey("Enter").focus_here().on_click(leave_out);
+    let go = btn("Leave it out").class("go").id("next").key("go").hotkey("Enter").focus_here().on_click(leave_out);
     scene(strip, div().class("scene").kid(p(why).class("closed")), dock("", vec![go]))
 }
 
@@ -191,7 +191,7 @@ pub fn dock<M>(note: impl Into<Str>, buttons: Vec<Node<M>>) -> Node<M> {
 }
 
 pub fn check<M>(label: impl Into<Str>, ready: bool, m: M) -> Node<M> {
-    dock("", vec![btn(label).class("go").id("check").hotkey("Enter").disabled(!ready).on_click(m)])
+    dock("", vec![btn(label).class("go").id("check").key("go").hotkey("Enter").disabled(!ready).on_click(m)])
 }
 
 pub struct Verdict<M> {
@@ -231,7 +231,9 @@ impl<M> Verdict<M> {
             Told::Info => "info",
         };
         let go = match self.next {
-            Some((label, m)) => btn(label).class("go").class_if(kind != "info", kind).id("next").hotkey("Enter").focus_here().on_click(m),
+            Some((label, m)) => {
+                btn(label).class("go").class_if(kind != "info", kind).id("next").key("go").hotkey("Enter").focus_here().on_click(m)
+            }
             None => empty(),
         };
         div()
