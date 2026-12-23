@@ -182,6 +182,9 @@ impl<A: Applet> Rt<A> {
         drop(slot);
         e.prevent_default();
         if let Some(payload) = payload {
+            if let Some(stage) = self.root.get_element_by_id("ts-stage") {
+                js::call(&stage, "focus", &[js::object(&[("preventScroll", true.into())])]);
+            }
             self.post(vec![Root::Shell(ShellMsg::Pick(payload))]);
         }
     }

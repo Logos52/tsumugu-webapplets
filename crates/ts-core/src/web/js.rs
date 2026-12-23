@@ -78,10 +78,18 @@ pub fn animate(el: &w::Element, frames: &str, options: &str) {
     call(el, "animate", &[parse(frames), parse(options)]);
 }
 
-pub fn stop_sliding(el: &w::Element) {
+fn animations(el: &w::Element, id: &str) -> Vec<JsValue> {
     let all = call(el, "getAnimations", &[]).and_then(|a| a.dyn_into::<Array>().ok()).unwrap_or_default();
-    for a in all.iter().filter(|a| get(a, "id") == "slide") {
-        call(&a, "cancel", &[]);
+    all.iter().filter(|a| get(a, "id") == id).collect()
+}
+
+pub fn is_flying(el: &w::Element) -> bool {
+    !animations(el, "fly").is_empty()
+}
+
+pub fn stop_sliding(el: &w::Element) {
+    for a in animations(el, "slide").iter().chain(&animations(el, "fly")) {
+        call(a, "cancel", &[]);
     }
 }
 

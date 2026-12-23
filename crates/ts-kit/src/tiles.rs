@@ -99,6 +99,9 @@ impl Tiles {
                 if was != Some(at) {
                     cx.sfx(Sfx::Drop);
                 }
+                if !self.bank.is_empty() && free(&self.row, &self.bank).is_none() {
+                    cx.focus("check");
+                }
             }
             TilesMsg::Back(i) => {
                 if !self.bank.is_empty() && self.row.contains(&i) {
