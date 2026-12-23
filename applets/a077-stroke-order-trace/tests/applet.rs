@@ -92,7 +92,7 @@ fn play(h: &mut Host) {
             h.wait(700.0);
             h.click("Watch again");
             h.wait(900.0);
-            h.click("Go on tracing");
+            h.click("Trace it");
         }
         if n == 2 {
             wrong(h);
@@ -261,18 +261,39 @@ fn completion_emits_applet_complete_with_a_mistake_count() {
 }
 
 #[test]
+fn the_other_characters_can_be_chosen_on_the_last_screen() {
+    let mut h = Host::new();
+    h.click("Start");
+    round(&mut h, |_| {});
+    h.click("Different in Taiwan");
+    h.click("Practise again");
+    assert_eq!(h.state(), "animating");
+    let region: Vec<&String> = h.app().region.iter().map(|r| &r.c).collect();
+    assert!(h.app().items.iter().all(|t| region.contains(&&t.c)));
+    round(&mut h, |_| {});
+    let modes: Vec<&Value> = h.completes().iter().map(|c| &c["mode"]).collect();
+    assert_eq!(modes, ["words", "taiwan"]);
+}
+
+#[test]
 fn the_strokes_are_written_one_after_another() {
     let mut h = Host::new();
     h.click("Start");
-    let (g, mut done) = (quiz(&h).glyph.clone(), 0);
+    let (g, mut done, mut seen) = (quiz(&h).glyph.clone(), 0, BTreeSet::new());
     assert_eq!((h.state(), strokes_in(&h, Ink::Line), strokes_in(&h, Ink::Fg)), ("animating", g.count(), 0));
     while player(&h).playing {
         h.wait(50.0);
         let now = player(&h).done();
         assert!(now == done || now == done + 1, "{done}, then {now}");
         done = now;
+        assert_eq!(strokes_in(&h, Ink::Fg), done, "the finished strokes are black");
+        let blue = drawn(&h).iter().filter(|d| matches!(d, Draw::Reveal { ink: Ink::Accent, part, .. } if *part > 0.0)).count();
+        assert!(blue < 2, "only the stroke that is being written is blue");
+        if blue == 1 {
+            seen.insert(done);
+        }
     }
-    assert_eq!((done, strokes_in(&h, Ink::Fg)), (g.count(), g.count()));
+    assert_eq!((done, seen), (g.count(), (0..g.count()).collect()));
     assert_eq!(h.state(), "animating", "the learner decides when to trace");
     h.click("Trace it");
     assert_eq!(h.state(), "tracing");
@@ -326,7 +347,7 @@ fn nothing_starts_by_itself_for_a_learner_who_asked_for_less_motion() {
     h.click("Start");
     h.wait(2000.0);
     assert_eq!((h.state(), player(&h).playing, player(&h).place()), ("animating", false, 0.0));
-    assert!(h.shows("Press Play to see the strokes."), "{}", h.text());
+    assert!(h.shows("Press Play to see how"), "{}", h.text());
     h.click("Play");
     h.wait(300.0);
     assert!(player(&h).place() > 0.0);
@@ -364,9 +385,8 @@ fn watching_again_keeps_the_traced_strokes() {
     let before = quiz(&h).written();
     h.key("w");
     assert_eq!((h.state(), player(&h).playing), ("animating", true));
-    assert!(h.shows("You have traced 2 of"), "{}", h.text());
     h.wait(1500.0);
-    h.click("Go on tracing");
+    h.click("Trace it");
     assert_eq!((h.state(), quiz(&h).next()), ("tracing", 2));
     assert_eq!(quiz(&h).written(), before);
 }

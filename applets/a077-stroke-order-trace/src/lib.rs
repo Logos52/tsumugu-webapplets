@@ -6,29 +6,38 @@ use ts_kit::pad::{Did, Fetched, SIDE, Written, full, grid};
 use ts_kit::prelude::*;
 
 const ROUND: usize = 5;
-
 const LEAD: f64 = 400.0;
 
 const CSS: &str = "
-.work { gap: 12px; }
-.work > .about, .work > .sheet { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
-.work > .sheet { gap: 6px; }
-.work .prompt { flex-wrap: nowrap; }
-.work .prompt > .en { max-width: 24ch; min-width: 0; }
-.work .prompt small { display: block; margin-top: 2px; }
-.speed > .set { display: flex; align-items: center; gap: 12px; }
-.speed h3 { margin: 0; font-size: 15px; font-weight: 400; color: var(--muted); }
-.speed .seg > button { min-width: 78px; }
-.work ~ .dock > .say { flex-basis: 190px; }
+.work { gap: 10px; }
+.work > .about { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 2px 14px; text-align: start; }
+.work .prompt { display: contents; }
+.work .prompt > .cells { grid-area: 1 / 1 / span 2; }
+.work .ask { grid-area: 1 / 2; align-self: end; }
+.work .prompt > .en { align-self: start; max-width: 24ch; }
+.work small { display: block; }
+.work > .sheet { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.work .pad { width: min(100%, 440px, max(45svh, 100svh - 365px)); }
+.speed { flex: 1 1 160px; max-width: 220px; margin-inline-end: auto; }
+.speed > button { flex: 4 1 0; padding-inline: 4px; font-size: 15px; }
+.speed > button:nth-child(2) { flex-grow: 5; }
+.work ~ .dock > .say { flex-basis: 140px; }
 .end > .set { width: min(100%, 420px); }
+.start .lead { max-width: 300px; }
 .start .note { margin-top: 8px; text-wrap: balance; }
+.card-pop { scroll-margin: 12px; }
+@media (max-height: 640px) {
+  .start { gap: 12px; }
+  .start .cells { --cell: 88px; }
+}
 @container applet (min-width: 640px) {
-  .work { display: grid; grid-template-columns: minmax(0, 1fr) min(440px, 56vh); gap: 0 32px; align-items: start; align-content: start; }
-  .work > .about { justify-content: center; min-height: min(440px, 56vh); }
-  .work .pad { width: 100%; }
-  .work .prompt { flex-direction: column; gap: 14px; }
+  .work { --pad: min(440px, 58svh, 100cqw - 276px); display: grid; grid-template-columns: minmax(0, 1fr) var(--pad); gap: 0 32px; align-items: start; align-content: start; }
+  .work > .about { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; row-gap: 14px; min-height: var(--pad); text-align: center; }
+  .work .prompt > .cells, .work .ask { grid-area: auto; }
   .work .prompt > .cells { --cell: 116px; }
   .work .prompt > .en { text-align: center; }
+  .work .pad { width: 100%; }
+  .speed { margin-inline: auto 0; }
 }
 ";
 
@@ -90,18 +99,14 @@ pub struct App {
     pub watching: bool,
     pub player: Option<Player>,
     pub quiz: Option<Quiz>,
-
     pub said: Option<String>,
     pub region: Vec<RegionNote>,
     moe: String,
     chars: BTreeMap<String, LexEntry>,
     glyphs: Glyphs,
-
     own: bool,
     leniency: f32,
-
     lead: f64,
-
     written: Written,
 }
 
@@ -216,6 +221,9 @@ impl App {
     }
     fn mistakes(&self) -> u32 {
         self.tally.iter().map(|t| t.mistakes).sum()
+    }
+    fn waiting(&self) -> bool {
+        self.player.as_ref().is_some_and(|p| !p.playing && p.place() <= 0.0)
     }
 }
 
@@ -410,6 +418,7 @@ impl App {
         let t = self.item();
         let ask = match (told, self.watching) {
             (true, _) => format!("You have traced {}", t.c),
+            (_, true) if self.waiting() => format!("Press Play to see how {} is written", t.c),
             (_, true) => format!("Watch how {} is written", t.c),
             _ => format!("Trace {}", t.c),
         };
@@ -437,7 +446,7 @@ impl App {
         let Some(q) = &self.quiz else { return p("Loading the strokes.").class("muted") };
         let sheet = div().class("sheet").id("sheet");
         if let Some(p) = self.player.as_ref().filter(|_| self.watching) {
-            return sheet.attr("data-playback", "").kid(self.brush(p)).kid(p.bar(Msg::Player)).kid(self.speeds());
+            return sheet.attr("data-playback", "").kid(self.brush(p)).kid(p.bar(Msg::Player));
         }
         if told && !q.animating() {
             return sheet.kid(self.finished(q));
@@ -451,7 +460,10 @@ impl App {
         let begun = done + usize::from(p.part(done) > 0.0);
         let mut ops = grid(GridKind::Tian, 0.0, 0.0, SIDE);
         ops.extend(g.all(at, Ink::Line));
-        ops.extend(p.draw(at, Ink::Fg, Ink::Accent));
+        ops.extend((0..g.count()).map(|i| {
+            let part = p.part(i);
+            g.part(i, part, at, if part < 1.0 { Ink::Accent } else { Ink::Fg })
+        }));
         ops.extend(g.numbers(0..begun, at, Ink::Accent));
         let said = format!("{}, {done} of {} strokes written", g.c, g.count());
         div().class("pad").kid(canvas(SIDE, SIDE, ops).aria(said))
@@ -467,28 +479,26 @@ impl App {
 
     fn speeds(&self) -> Node<Msg> {
         let of = [("Slow", Speed::Slow), ("Normal", Speed::Normal), ("Fast", Speed::Fast)];
-        let of = of.into_iter().map(|(name, s)| (name.into(), self.speed == s, Msg::Speed(s))).collect();
-        div().class("speed").kid(choice("Speed", of))
+        let of = of.into_iter().map(|(name, s)| btn(name).pressed(self.speed == s).on_click(Msg::Speed(s)));
+        div().class("seg speed").role("group").aria("Speed").kids(of)
     }
 
     fn foot(&self, told: bool) -> Node<Msg> {
         let Some(q) = &self.quiz else { return dock("", vec![]) };
-        let (next, n) = (q.next(), q.glyph.count());
         if told {
             return self.verdict(q);
         }
         if self.watching {
-            let (note, label) = match (next, &self.player) {
-                (0, Some(p)) if !p.playing && p.place() <= 0.0 => ("Press Play to see the strokes.".to_string(), "Trace it"),
-                (0, _) => (String::new(), "Trace it"),
-                _ => (format!("You have traced {next} of {n} strokes."), "Go on tracing"),
-            };
-            return dock(note, vec![btn(label).class("go").id("trace").key("trace").hotkey("Enter").on_click(Msg::Trace)]);
+            let trace = btn("Trace it").class("go").id("trace").key("trace").hotkey("Enter").on_click(Msg::Trace);
+            return dock("", vec![self.speeds(), trace]);
         }
         let again = btn("Watch again").class("btn").id("watch").key("watch").hotkey("w").on_click(Msg::Watch);
         match &self.said {
             Some(say) => verdict(Told::Bad, say.clone()).button(again).view(),
-            None => dock(format!("Stroke {} of {n}. Start at the dot and follow the arrow.", next + 1), vec![again]),
+            None => {
+                let (i, n) = (q.next() + 1, q.glyph.count());
+                dock(format!("Stroke {i} of {n}. Start at the dot and follow the arrow."), vec![again])
+            }
         }
     }
 
