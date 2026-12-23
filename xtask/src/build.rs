@@ -14,6 +14,8 @@ pub struct Crate {
     pub name: String,
 }
 
+pub const SMOKE: u32 = 0;
+
 pub fn crates(root: &Path) -> Result<Vec<Crate>, String> {
     let dir = root.join("applets");
     let mut all = Vec::new();
@@ -34,7 +36,7 @@ pub fn chosen(root: &Path, args: &[String]) -> Result<Vec<Crate>, String> {
     let all = crates(root)?;
     let names: Vec<&String> = args.iter().filter(|a| !a.starts_with("--")).collect();
     if names.is_empty() {
-        return Ok(all);
+        return Ok(all.into_iter().filter(|c| c.no != SMOKE).collect());
     }
     names
         .into_iter()
@@ -189,8 +191,12 @@ pub fn gzip(b: &[u8]) -> Result<usize, String> {
 }
 
 fn page(c: &Crate, catalog: &[Entry], v: &str) -> Result<String, String> {
-    let e = catalog.iter().find(|e| e.slug == c.slug).ok_or("the applet is not in catalog/applets.json")?;
-    let (title, about, slug) = (&e.title, &e.about, &e.slug);
+    let slug = &c.slug;
+    let (title, about) = match catalog.iter().find(|e| e.slug == c.slug) {
+        Some(e) => (e.title.as_str(), e.about.as_str()),
+        None if c.no == SMOKE => ("Smoke test", "An applet for testing the browser check."),
+        None => return Err("the applet is not in catalog/applets.json".into()),
+    };
     Ok(format!(
         r#"<!doctype html>
 <html lang="en">

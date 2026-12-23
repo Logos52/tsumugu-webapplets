@@ -1,0 +1,26 @@
+{
+ "applet": "smoke",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,1,1,0],"name":"在圖書館, at the library","state":"idle","results":0,"completes":0},
+  {"act":"key","path":[2],"key":"Escape","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,2],"name":"Start","state":"ask","results":0,"completes":0},
+  {"act":"key","path":[1],"key":"4","state":"ask","results":0,"completes":0},
+  {"act":"type","path":[1,0,1,2,1],"name":"Its sound in zhuyin","text":"ㄕㄨ","state":"ask","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,0],"name":"Check","state":"order","results":1,"completes":0},
+  {"act":"drag","path":[1,0,1,2,1],"name":"我","to":[1,0,1,1],"index":0,"state":"order","results":1,"completes":0},
+  {"act":"drag","path":[1,0,1,2,1],"name":"書","to":[1,0,1,1],"index":1,"state":"order","results":1,"completes":0},
+  {"act":"click","path":[1,0,1,2,0],"name":"看","state":"order","results":1,"completes":0},
+  {"act":"drag","path":[1,0,1,1,2],"name":"看","to":[1,0,1,1],"index":1,"state":"order","results":1,"completes":0},
+  {"act":"key","path":[1,0,1,2,0],"key":" ","state":"order","results":1,"completes":0},
+  {"act":"key","path":[1,0,1,1,1],"key":"Enter","state":"order","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,0],"name":"Check","state":"write","results":2,"completes":0},
+  {"act":"draw","path":[1,0,1,1,0],"name":"pad","points":[[160.0,300.0],[480.0,310.0],[860.0,290.0]],"size":[1024.0,1024.0],"state":"write","results":2,"completes":0},
+  {"act":"draw","path":[1,0,1,1,0],"name":"pad","points":[[500.0,120.0],[510.0,520.0],[500.0,880.0],[420.0,800.0]],"size":[1024.0,1024.0],"state":"write","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,0],"name":"Check","state":"listen","results":3,"completes":0},
+  {"act":"click","path":[1,0,1,0],"name":"Play the word","state":"listen","results":3,"completes":0},
+  {"act":"wait","ms":2500.0,"state":"heard","results":3,"completes":0},
+  {"act":"click","path":[1,0,2,0],"name":"Go on","state":"rest","results":3,"completes":0},
+  {"act":"wait","ms":1300.0,"state":"done","results":3,"completes":1}
+ ]
+}

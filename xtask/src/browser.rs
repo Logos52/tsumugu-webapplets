@@ -1,69 +1,100 @@
 use serde_json::{Value, json};
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::fs;
-use std::io::{BufRead, BufReader, Read, Write};
+use std::io::{BufRead, BufReader, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 use tungstenite::{Message, WebSocket};
 
-pub fn serve(dir: PathBuf, port: u16) -> Result<u16, String> {
-    let l = TcpListener::bind(("127.0.0.1", port)).map_err(|e| format!("port {port}: {e}"))?;
-    let port = l.local_addr().map_err(|e| e.to_string())?.port();
-    std::thread::spawn(move || {
-        for s in l.incoming().flatten() {
-            let dir = dir.clone();
-            std::thread::spawn(move || {
-                let _ = answer(s, &dir);
-            });
-        }
-    });
-    Ok(port)
+#[derive(Clone)]
+pub struct Site {
+    port: u16,
+    pages: Arc<Mutex<HashMap<String, String>>>,
 }
 
-fn answer(mut s: TcpStream, dir: &Path) -> std::io::Result<()> {
-    let mut r = BufReader::new(s.try_clone()?);
-    loop {
-        let mut first = String::new();
-        if r.read_line(&mut first)? == 0 {
-            return Ok(());
-        }
-        loop {
-            let mut h = String::new();
-            if r.read_line(&mut h)? == 0 || h.trim().is_empty() {
-                break;
+impl Site {
+    pub fn serve(dir: PathBuf, port: u16) -> Result<Site, String> {
+        let l = TcpListener::bind(("127.0.0.1", port)).map_err(|e| format!("port {port}: {e}"))?;
+        let port = l.local_addr().map_err(|e| e.to_string())?.port();
+        let site = Site { port, pages: Arc::default() };
+        let me = site.clone();
+        std::thread::spawn(move || {
+            for s in l.incoming().flatten() {
+                let (me, dir) = (me.clone(), dir.clone());
+                std::thread::spawn(move || {
+                    let _ = me.answer(s, &dir);
+                });
             }
-        }
-        let path = first.split(' ').nth(1).unwrap_or("/").split('?').next().unwrap_or("/");
-        let path = decode(path);
-        let mut file = dir.join(path.trim_start_matches('/'));
-        if path.contains("..") {
-            file = dir.join("none");
-        }
-        if file.is_dir() {
-            file = file.join("index.html");
-        }
-        let kind = match file.extension().and_then(|e| e.to_str()).unwrap_or("") {
-            "html" => "text/html; charset=utf-8",
-            "js" => "text/javascript; charset=utf-8",
-            "wasm" => "application/wasm",
-            "json" => "application/json; charset=utf-8",
-            "css" => "text/css; charset=utf-8",
-            "woff2" => "font/woff2",
-            "svg" => "image/svg+xml",
-            "png" => "image/png",
-            _ => "application/octet-stream",
-        };
-        let (code, body) = match fs::read(&file) {
-            Ok(b) => ("200 OK", b),
-            Err(_) => ("404 Not Found", b"not found".to_vec()),
-        };
-        write!(s, "HTTP/1.1 {code}\r\nContent-Type: {kind}\r\nContent-Length: {}\r\nCache-Control: max-age=600\r\n\r\n", body.len())?;
-        s.write_all(&body)?;
-        s.flush()?;
+        });
+        Ok(site)
     }
+    pub fn url(&self, path: &str) -> String {
+        format!("http://127.0.0.1:{}{path}", self.port)
+    }
+    pub fn has(&self, url: &str) -> bool {
+        url.strip_prefix(&self.url("")).is_some_and(|rest| rest.starts_with('/'))
+    }
+    pub fn put(&self, path: &str, html: String) {
+        self.pages.lock().unwrap_or_else(PoisonError::into_inner).insert(path.to_string(), html);
+    }
+
+    fn answer(&self, mut s: TcpStream, dir: &Path) -> std::io::Result<()> {
+        s.set_nodelay(true)?;
+        let mut r = BufReader::new(s.try_clone()?);
+        loop {
+            let mut first = String::new();
+            if r.read_line(&mut first)? == 0 {
+                return Ok(());
+            }
+            loop {
+                let mut h = String::new();
+                if r.read_line(&mut h)? == 0 || h.trim().is_empty() {
+                    break;
+                }
+            }
+            let path = decode(first.split(' ').nth(1).unwrap_or("/").split('?').next().unwrap_or("/"));
+            let mut file = dir.join(path.trim_start_matches('/'));
+            if path.contains("..") {
+                file = dir.join("none");
+            }
+            if file.is_dir() {
+                file = file.join("index.html");
+            }
+            let page = self.pages.lock().unwrap_or_else(PoisonError::into_inner).get(&path).cloned();
+            let kind = match file.extension().and_then(|e| e.to_str()).unwrap_or("") {
+                "html" => "text/html; charset=utf-8",
+                "js" => "text/javascript; charset=utf-8",
+                "wasm" => "application/wasm",
+                "json" => "application/json; charset=utf-8",
+                "css" => "text/css; charset=utf-8",
+                "woff2" => "font/woff2",
+                "svg" => "image/svg+xml",
+                "png" => "image/png",
+                "mp3" => "audio/mpeg",
+                _ => "application/octet-stream",
+            };
+            let made = page.is_some();
+            let (code, body) = match page.map(String::into_bytes).map_or_else(|| fs::read(&file), Ok) {
+                Ok(b) => ("200 OK", b),
+                Err(_) => ("404 Not Found", b"not found".to_vec()),
+            };
+            let keep = if made { "no-store" } else { "max-age=600" };
+            let mut all =
+                format!("HTTP/1.1 {code}\r\nContent-Type: {kind}\r\nContent-Length: {}\r\nCache-Control: {keep}\r\n\r\n", body.len())
+                    .into_bytes();
+            all.extend(body);
+            s.write_all(&all)?;
+        }
+    }
+}
+
+#[allow(dead_code, reason = "the command `look` uses it")]
+pub fn serve(dir: PathBuf, port: u16) -> Result<u16, String> {
+    Site::serve(dir, port).map(|s| s.port)
 }
 
 fn decode(s: &str) -> String {
@@ -117,6 +148,7 @@ fn find() -> Result<PathBuf, String> {
     }
     [
         "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
         "/usr/bin/google-chrome",
         "/usr/bin/chromium",
         "/usr/bin/chromium-browser",
@@ -132,10 +164,27 @@ pub struct Browser {
     ws: WebSocket<TcpStream>,
     id: u64,
     session: String,
-
-    pub events: VecDeque<Value>,
+    context: Value,
+    answers: HashMap<u64, Value>,
+    events: VecDeque<Value>,
     home: PathBuf,
 }
+
+#[derive(Clone, Debug)]
+pub struct Request {
+    pub url: String,
+    pub load: String,
+    pub cached: bool,
+    pub mime: String,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct Log {
+    pub requests: Vec<Request>,
+    pub lines: Vec<String>,
+}
+
+const LAUNCH: Duration = Duration::from_secs(60);
 
 impl Browser {
     pub fn launch() -> Result<Browser, String> {
@@ -159,6 +208,8 @@ impl Browser {
                 "--use-fake-ui-for-media-stream",
                 "--disable-background-timer-throttling",
                 "--disable-renderer-backgrounding",
+                "--disable-backgrounding-occluded-windows",
+                "--force-color-profile=srgb",
             ])
             .arg(format!("--user-data-dir={}", home.display()))
             .arg("about:blank")
@@ -167,76 +218,110 @@ impl Browser {
             .spawn()
             .map_err(|e| format!("the browser did not start: {e}"))?;
         let err = child.stderr.take().ok_or("no browser output")?;
-        let mut lines = BufReader::new(err);
-        let mut addr = String::new();
-        for _ in 0..200 {
-            let mut l = String::new();
-            if lines.read_line(&mut l).map_err(|e| e.to_string())? == 0 {
-                break;
-            }
-            if let Some(u) = l.trim().strip_prefix("DevTools listening on ") {
-                addr = u.to_string();
-                break;
-            }
-        }
-
+        let (tell, address) = std::sync::mpsc::channel();
         std::thread::spawn(move || {
-            let mut rest = [0u8; 4096];
-            while lines.read(&mut rest).is_ok_and(|n| n > 0) {}
+            let mut lines = BufReader::new(err);
+            let mut l = vec![];
+            while lines.read_until(b'\n', &mut l).is_ok_and(|n| n > 0) {
+                if let Some(u) = String::from_utf8_lossy(&l).trim().strip_prefix("DevTools listening on ") {
+                    let _ = tell.send(u.to_string());
+                }
+                l.clear();
+            }
         });
+        let Ok(addr) = address.recv_timeout(LAUNCH) else {
+            let _ = child.kill();
+            let _ = child.wait();
+            let _ = fs::remove_dir_all(&home);
+            return Err(format!("the browser gave no address within {} seconds", LAUNCH.as_secs()));
+        };
         let host = addr.strip_prefix("ws://").and_then(|a| a.split('/').next()).ok_or("the browser gave no address")?;
         let tcp = TcpStream::connect(host).map_err(|e| e.to_string())?;
         tcp.set_nodelay(true).map_err(|e| e.to_string())?;
+        tcp.set_read_timeout(Some(Duration::from_secs(30))).map_err(|e| e.to_string())?;
         let (ws, _) = tungstenite::client(&addr, tcp).map_err(|e| e.to_string())?;
-        let mut b = Browser { child, ws, id: 0, session: String::new(), events: VecDeque::new(), home };
+        let mut b = Browser {
+            child,
+            ws,
+            id: 0,
+            session: String::new(),
+            context: Value::Null,
+            answers: HashMap::new(),
+            events: VecDeque::new(),
+            home,
+        };
         b.page()?;
         Ok(b)
     }
 
     pub fn page(&mut self) -> Result<(), String> {
         self.session.clear();
+        let old = std::mem::take(&mut self.context);
+        if !old.is_null() {
+            self.call("Target.disposeBrowserContext", json!({ "browserContextId": old }))?;
+        }
         self.events.clear();
-        let cx = self.call("Target.createBrowserContext", json!({}))?["browserContextId"].clone();
-        let t = self.call("Target.createTarget", json!({ "url": "about:blank", "browserContextId": cx }))?["targetId"].clone();
+        self.answers.clear();
+        self.context = self.call("Target.createBrowserContext", json!({}))?["browserContextId"].clone();
+        self.call("Browser.setDownloadBehavior", json!({ "behavior": "deny", "browserContextId": self.context }))?;
+        let t = self.call("Target.createTarget", json!({ "url": "about:blank", "browserContextId": self.context }))?["targetId"].clone();
         let s = self.call("Target.attachToTarget", json!({ "targetId": t, "flatten": true }))?;
         self.session = s["sessionId"].as_str().unwrap_or_default().to_string();
         for d in ["Page", "Runtime", "Network", "Log"] {
             self.call(&format!("{d}.enable"), json!({}))?;
         }
-        Ok(())
+        self.call("Emulation.setFocusEmulationEnabled", json!({ "enabled": true })).map(|_| ())
     }
 
-    pub fn call(&mut self, method: &str, params: Value) -> Result<Value, String> {
+    pub fn send(&mut self, method: &str, params: Value) -> Result<u64, String> {
         self.id += 1;
-        let id = self.id;
-        let mut m = json!({ "id": id, "method": method, "params": params });
+        let mut m = json!({ "id": self.id, "method": method, "params": params });
         if !self.session.is_empty() {
             m["sessionId"] = self.session.clone().into();
         }
         self.ws.send(Message::text(m.to_string())).map_err(|e| format!("{method}: {e}"))?;
-        let _ = self.ws.get_ref().set_read_timeout(Some(Duration::from_secs(90)));
+        Ok(self.id)
+    }
+
+    pub fn answer(&mut self, id: u64) -> Result<Value, String> {
         loop {
-            let v = self.read().map_err(|e| format!("{method}: {e}"))?;
-            if v["id"] == id {
+            if let Some(v) = self.answers.remove(&id) {
                 return match v.get("error") {
-                    Some(e) => Err(format!("{method}: {}", e["message"].as_str().unwrap_or("failed"))),
+                    Some(e) => Err(e["message"].as_str().unwrap_or("the browser refused a command").to_string()),
                     None => Ok(v["result"].clone()),
                 };
             }
-            if v.get("method").is_some() {
-                self.events.push_back(v);
+            match self.ws.read() {
+                Ok(Message::Text(t)) => {
+                    let v: Value = serde_json::from_str(&t).map_err(|e| e.to_string())?;
+                    match v["id"].as_u64() {
+                        Some(n) => drop(self.answers.insert(n, v)),
+                        None => self.events.push_back(v),
+                    }
+                }
+                Ok(_) => {}
+                Err(tungstenite::Error::Io(e)) if matches!(e.kind(), std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut) => {
+                    return Err("the page did not answer for 30 seconds".into());
+                }
+                Err(e) => return Err(format!("the browser stopped: {e}")),
             }
         }
     }
 
-    fn read(&mut self) -> Result<Value, String> {
-        loop {
-            match self.ws.read() {
-                Ok(Message::Text(t)) => return serde_json::from_str(&t).map_err(|e| e.to_string()),
-                Ok(_) => {}
-                Err(e) => return Err(e.to_string()),
-            }
-        }
+    pub fn alive(&mut self) -> bool {
+        let page = std::mem::take(&mut self.session);
+        let ok = matches!(self.child.try_wait(), Ok(None)) && self.call("Target.getTargets", json!({})).is_ok();
+        self.session = page;
+        ok
+    }
+
+    pub fn call(&mut self, method: &str, params: Value) -> Result<Value, String> {
+        let id = self.send(method, params)?;
+        self.answer(id).map_err(|e| format!("{method}: {e}"))
+    }
+
+    pub fn all(&mut self, ids: Vec<u64>) -> Result<(), String> {
+        ids.into_iter().try_for_each(|id| self.answer(id).map(|_| ()))
     }
 
     pub fn eval(&mut self, js: &str) -> Result<Value, String> {
@@ -251,15 +336,18 @@ impl Browser {
     pub fn until(&mut self, js: &str, ms: u64) -> Result<(), String> {
         let end = Instant::now() + Duration::from_millis(ms);
         loop {
-            let v = self.eval(js)?;
-            if v == true {
+            if self.eval(js)? == true {
                 return Ok(());
             }
             if Instant::now() > end {
                 return Err(format!("waited {ms} ms for: {}", js.chars().take(200).collect::<String>()));
             }
-            std::thread::sleep(Duration::from_millis(25));
+            std::thread::sleep(Duration::from_millis(10));
         }
+    }
+
+    pub fn before(&mut self, js: &str) -> Result<(), String> {
+        self.call("Page.addScriptToEvaluateOnNewDocument", json!({ "source": js })).map(|_| ())
     }
 
     pub fn open(&mut self, url: &str) -> Result<(), String> {
@@ -271,8 +359,9 @@ impl Browser {
     }
 
     pub fn size(&mut self, w: u32, h: u32, scale: f64, mobile: bool) -> Result<(), String> {
-        self.call("Emulation.setDeviceMetricsOverride", json!({ "width": w, "height": h, "deviceScaleFactor": scale, "mobile": mobile }))
-            .map(|_| ())
+        self.call("Emulation.setDeviceMetricsOverride", json!({ "width": w, "height": h, "deviceScaleFactor": scale, "mobile": mobile }))?;
+        let touch = if mobile { json!({ "enabled": true, "maxTouchPoints": 5 }) } else { json!({ "enabled": false }) };
+        self.call("Emulation.setTouchEmulationEnabled", touch).map(|_| ())
     }
 
     pub fn media(&mut self, dark: bool, still: bool) -> Result<(), String> {
@@ -283,22 +372,26 @@ impl Browser {
         self.call("Emulation.setEmulatedMedia", json!({ "features": f })).map(|_| ())
     }
 
-    pub fn mouse(&mut self, kind: &str, x: f64, y: f64) -> Result<(), String> {
-        let down = kind != "mouseMoved";
-        let p = json!({ "type": kind, "x": x, "y": y, "button": if down { "left" } else { "none" }, "buttons": i32::from(kind != "mouseReleased"), "clickCount": i32::from(down) });
-        self.call("Input.dispatchMouseEvent", p).map(|_| ())
+    pub fn offline(&mut self, yes: bool) -> Result<(), String> {
+        let p = json!({ "offline": yes, "latency": 0, "downloadThroughput": -1, "uploadThroughput": -1 });
+        self.call("Network.emulateNetworkConditions", p).map(|_| ())
     }
 
-    pub fn drag_to(&mut self, x: f64, y: f64) -> Result<(), String> {
-        self.call("Input.dispatchMouseEvent", json!({ "type": "mouseMoved", "x": x, "y": y, "button": "left", "buttons": 1 })).map(|_| ())
-    }
-    pub fn click(&mut self, x: f64, y: f64) -> Result<(), String> {
-        self.call("Input.dispatchMouseEvent", json!({ "type": "mouseMoved", "x": x, "y": y, "button": "none", "buttons": 0 }))?;
-        self.mouse("mousePressed", x, y)?;
-        self.mouse("mouseReleased", x, y)
+    pub fn send_mouse(&mut self, kind: &str, x: f64, y: f64, held: bool) -> Result<u64, String> {
+        let moved = kind == "mouseMoved";
+        let button = if moved && !held { "none" } else { "left" };
+        self.send(
+            "Input.dispatchMouseEvent",
+            json!({ "type": kind, "x": x, "y": y, "button": button, "buttons": i32::from(held), "clickCount": i32::from(!moved) }),
+        )
     }
 
-    pub fn key(&mut self, key: &str, code: &str, shift: bool) -> Result<(), String> {
+    pub fn send_touch(&mut self, kind: &str, at: Option<(f64, f64)>) -> Result<u64, String> {
+        let points: Vec<Value> = at.iter().map(|(x, y)| json!({ "x": x, "y": y })).collect();
+        self.send("Input.dispatchTouchEvent", json!({ "type": kind, "touchPoints": points }))
+    }
+
+    pub fn send_key(&mut self, key: &str, code: &str, shift: bool) -> Result<[u64; 2], String> {
         let vk = match key {
             "Enter" => 13,
             "Tab" => 9,
@@ -312,14 +405,15 @@ impl Browser {
             "ArrowDown" => 40,
             "Home" => 36,
             "End" => 35,
-            k => k.chars().next().map_or(0, |c| c.to_ascii_uppercase() as u32),
+            k if k.chars().count() == 1 => k.chars().next().map_or(0, |c| c.to_ascii_uppercase() as u32),
+            _ => 0,
         };
         let text = match key {
             "Enter" => "\r".to_string(),
             k if k.chars().count() == 1 => k.to_string(),
             _ => String::new(),
         };
-        let code = if code.is_empty() && key.len() == 1 && key.is_ascii() {
+        let code = if code.is_empty() && key.len() == 1 {
             match key.chars().next().unwrap_or(' ') {
                 c if c.is_ascii_digit() => format!("Digit{c}"),
                 c if c.is_ascii_alphabetic() => format!("Key{}", c.to_ascii_uppercase()),
@@ -336,55 +430,119 @@ impl Browser {
         if !text.is_empty() {
             down["text"] = text.into();
         }
-        self.call("Input.dispatchKeyEvent", down)?;
+        let up = json!({ "type": "keyUp", "key": key, "code": code, "windowsVirtualKeyCode": vk, "modifiers": m });
+        Ok([self.send("Input.dispatchKeyEvent", down)?, self.send("Input.dispatchKeyEvent", up)?])
+    }
+
+    pub fn key(&mut self, key: &str, code: &str, shift: bool) -> Result<(), String> {
+        let ids = self.send_key(key, code, shift)?;
+        self.all(ids.into())
+    }
+
+    pub fn type_over(&mut self, text: &str) -> Result<(), String> {
+        let a = json!({ "type": "rawKeyDown", "key": "a", "code": "KeyA", "windowsVirtualKeyCode": 65, "modifiers": 4, "commands": ["selectAll"] });
+        self.call("Input.dispatchKeyEvent", a)?;
         self.call(
             "Input.dispatchKeyEvent",
-            json!({ "type": "keyUp", "key": key, "code": code, "windowsVirtualKeyCode": vk, "modifiers": m }),
-        )
-        .map(|_| ())
+            json!({ "type": "keyUp", "key": "a", "code": "KeyA", "windowsVirtualKeyCode": 65, "modifiers": 4 }),
+        )?;
+        if text.is_empty() {
+            return self.key("Backspace", "", false);
+        }
+        let mut word = String::new();
+        for c in text.chars().map(Some).chain([None]) {
+            let plain = c.is_none_or(|c| c.is_ascii());
+            if plain && !word.is_empty() {
+                self.call("Input.insertText", json!({ "text": std::mem::take(&mut word) }))?;
+            }
+            match c {
+                Some('\n') => self.key("Enter", "", false)?,
+                Some(c) if plain => self.key(c.encode_utf8(&mut [0; 4]), "", false)?,
+                Some(c) => word.push(c),
+                None => {}
+            }
+        }
+        Ok(())
+    }
+
+    pub fn picture(&mut self, quick: bool) -> Result<Vec<u8>, String> {
+        let r = self.call("Page.captureScreenshot", json!({ "format": "png", "optimizeForSpeed": quick }))?;
+        Ok(base64(r["data"].as_str().unwrap_or_default()))
     }
 
     pub fn shot(&mut self, to: &Path) -> Result<(), String> {
-        let r = self.call("Page.captureScreenshot", json!({ "format": "png" }))?;
-        let b = base64(r["data"].as_str().unwrap_or_default());
-        if let Some(d) = to.parent() {
-            fs::create_dir_all(d).map_err(|e| e.to_string())?;
-        }
-        fs::write(to, b).map_err(|e| format!("{}: {e}", to.display()))
+        let png = self.picture(false)?;
+        to.parent().map_or(Ok(()), fs::create_dir_all).and_then(|()| fs::write(to, png)).map_err(|e| format!("{}: {e}", to.display()))
     }
 
-    pub fn errors(&mut self) -> Vec<String> {
-        let mut out = Vec::new();
-        self.events.retain(|e| {
+    pub fn open_requests(&self) -> usize {
+        let count = |names: &[&str]| self.events.iter().filter(|e| e["method"].as_str().is_some_and(|m| names.contains(&m))).count();
+        count(&["Network.requestWillBeSent"])
+            .saturating_sub(count(&["Network.loadingFinished", "Network.loadingFailed"]))
+            .saturating_sub(self.events.iter().filter(|e| e["params"].get("redirectResponse").is_some()).count())
+    }
+
+    pub fn log(&mut self) -> Log {
+        let mut log = Log::default();
+        let mut place: HashMap<String, usize> = HashMap::new();
+        let text = |v: &Value| v.as_str().unwrap_or_default().to_string();
+        for e in self.events.drain(..) {
             let p = &e["params"];
+            let at = place.get(p["requestId"].as_str().unwrap_or_default()).copied();
             match e["method"].as_str().unwrap_or_default() {
+                "Network.requestWillBeSent" => {
+                    place.insert(text(&p["requestId"]), log.requests.len());
+                    let url = text(&p["request"]["url"]);
+                    log.requests.push(Request { url, load: text(&p["loaderId"]), cached: false, mime: String::new() });
+                }
+                "Network.requestServedFromCache" => {
+                    if let Some(i) = at {
+                        log.requests[i].cached = true;
+                    }
+                }
+                "Network.responseReceived" => {
+                    if let Some(i) = at {
+                        let r = &p["response"];
+                        log.requests[i].cached |= r["fromDiskCache"] == true;
+                        log.requests[i].mime = text(&r["mimeType"]);
+                    }
+                }
                 "Runtime.exceptionThrown" => {
                     let d = &p["exceptionDetails"];
-                    out.push(d["exception"]["description"].as_str().or(d["text"].as_str()).unwrap_or("exception").to_string());
-                    false
+                    let all = d["exception"]["description"].as_str().or(d["text"].as_str()).unwrap_or("exception");
+                    log.lines.push(all.lines().next().unwrap_or_default().to_string());
                 }
-                "Runtime.consoleAPICalled" if p["type"] == "error" || p["type"] == "assert" => {
-                    let t: Vec<String> = p["args"]
-                        .as_array()
-                        .into_iter()
-                        .flatten()
-                        .map(|a| a["value"].as_str().map_or_else(|| a["description"].as_str().unwrap_or_default().into(), String::from))
-                        .collect();
-                    out.push(t.join(" "));
-                    false
+                "Runtime.consoleAPICalled" if matches!(p["type"].as_str(), Some("error" | "warning" | "assert")) => {
+                    let args = p["args"].as_array().into_iter().flatten();
+                    let t: Vec<String> = args.map(|a| a["value"].as_str().map_or_else(|| text(&a["description"]), String::from)).collect();
+                    log.lines.push(t.join(" "));
                 }
-                "Log.entryAdded" if p["entry"]["level"] == "error" => {
-                    out.push(format!(
-                        "{} {}",
-                        p["entry"]["text"].as_str().unwrap_or_default(),
-                        p["entry"]["url"].as_str().unwrap_or_default()
-                    ));
-                    false
+                "Log.entryAdded" if matches!(p["entry"]["level"].as_str(), Some("error" | "warning")) => {
+                    log.lines.push(format!("{} {}", text(&p["entry"]["text"]), text(&p["entry"]["url"])).trim().to_string());
                 }
-                _ => true,
+                "Inspector.targetCrashed" => log.lines.push("the page crashed".into()),
+                _ => {}
             }
-        });
-        out
+        }
+        log
+    }
+}
+
+#[allow(dead_code, reason = "the command `look` uses them")]
+impl Browser {
+    pub fn mouse(&mut self, kind: &str, x: f64, y: f64) -> Result<(), String> {
+        let id = self.send_mouse(kind, x, y, kind == "mousePressed")?;
+        self.answer(id).map(|_| ())
+    }
+    pub fn drag_to(&mut self, x: f64, y: f64) -> Result<(), String> {
+        let id = self.send_mouse("mouseMoved", x, y, true)?;
+        self.answer(id).map(|_| ())
+    }
+    pub fn click(&mut self, x: f64, y: f64) -> Result<(), String> {
+        ["mouseMoved", "mousePressed", "mouseReleased"].iter().try_for_each(|k| self.mouse(k, x, y))
+    }
+    pub fn errors(&mut self) -> Vec<String> {
+        self.log().lines
     }
 }
 
