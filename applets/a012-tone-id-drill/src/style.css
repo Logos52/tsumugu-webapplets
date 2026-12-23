@@ -1,0 +1,20 @@
+/* What stands above the buttons has the same height before and after the answer, so the buttons stay in their place. */
+.above { display: grid; align-content: center; justify-items: center; gap: 12px; width: 100%; min-height: 262px; }
+
+/* The five tones stay in one row at every width, so their lines can be compared. */
+.tones { max-width: 560px; }
+.tones > .opts.five { --cols: 5; gap: 8px; }
+.tones .opt { min-height: 88px; padding: 12px 2px 10px; }
+.tones .tone { display: grid; justify-items: center; gap: 4px; font-size: 15px; line-height: 1.2; }
+.tones .shape, .bars .shape { color: var(--accent); }
+.tones .opt.right .shape { color: var(--ok); }
+.tones .opt.wrong .shape { color: var(--bad); }
+.tones .opt.dim .shape { color: var(--faint); }
+/* The name already holds the number of the tone. Only the neutral tone needs its key. */
+.tones .opt:not(:last-child) > .n, .tones .opt > .tag { display: none; }
+.tones .tag { right: auto; left: 50%; translate: -50%; }
+
+.bars { margin-top: 8px; }
+.bars .name { display: inline-flex; align-items: center; gap: 8px; min-width: 108px; }
+
+@container applet (max-width: 350px) { .tones .tone { font-size: 13.5px; } }
