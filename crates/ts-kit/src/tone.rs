@@ -54,6 +54,10 @@ fn as_spoken(w: &Word, read: &[Syl]) -> Vec<Syl> {
     read.iter().zip(spoken).map(|(s, t)| Syl { tone: t.spoken, ..s.clone() }).collect()
 }
 
+pub fn has_one_reading(w: &Word) -> bool {
+    readings_in_use(w).len() == 1 && as_spoken(w, &w.syl) == w.syl
+}
+
 pub fn is_wrong(w: &Word, read: &[Syl]) -> bool {
     let fits = |own: &Vec<Syl>| {
         let spoken = as_spoken(w, own);
@@ -317,6 +321,10 @@ mod tests {
             [("我很好", "wǒ hěn hǎo", "wo3 hen2 hao3"), ("我很好", "wǒ hěn hǎo", "wo2 hen2 hao3"), ("星期", "xīng qī", "xing1 qi2")]
         {
             assert!(!is_wrong(&word(w, py), &parse_pinyin(right).unwrap()), "{w} {right}");
+        }
+        for (w, py, one) in [("牛奶", "niú nǎi", true), ("星期", "xīng qí", false), ("你好", "nǐ hǎo", false), ("不是", "bù shì", false)]
+        {
+            assert_eq!(has_one_reading(&word(w, py)), one, "{w}");
         }
         assert!(sounds_right(&word("牛奶", "niú nǎi"), &parse_pinyin("niu3 nai3").unwrap()));
         assert!(!sounds_right(&word("牛奶", "niú nǎi"), &parse_pinyin("niu4 nai3").unwrap()));
