@@ -149,7 +149,7 @@ impl App {
         }
         cx.result(r);
         if let Some(clip) = self.clip(&cx.env) {
-            self.speaker.play(cx, Play::one(clip).after_the_answer(), Msg::Sound);
+            cx.play(Play::one(clip).after_the_answer(), |s| matches!(s, Sound::Failed(_)).then_some(Msg::Sound(s)));
         }
     }
 
@@ -342,7 +342,7 @@ const CSS: &str = "
 .meaning { max-width: 32ch; font-size: 22px; line-height: 1.3; text-wrap: balance; }
 .board { --word: 27px; --high: 52px; --side: 13px; display: grid; grid-auto-rows: 1fr; gap: 14px; width: 100%; }
 .board:has(> .told) { grid-auto-rows: auto; }
-.board .tile { min-width: var(--high); min-height: var(--high); padding-inline: var(--side); font-size: var(--word); }
+.board .tile { z-index: 2; min-width: var(--high); min-height: var(--high); padding-inline: var(--side); font-size: var(--word); }
 .board .rail {
   position: relative; gap: 18px 10px; min-height: calc(var(--high) + 39px); padding: 16px 40px 20px 12px; border-radius: 8px;
 }

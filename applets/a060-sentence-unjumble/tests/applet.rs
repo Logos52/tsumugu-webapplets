@@ -1,6 +1,6 @@
 use a060_sentence_unjumble::*;
 use ts_kit::host::{TestHost, shared_checks, unrecorded};
-use ts_kit::packs::{Sentence, SentencePack, text};
+use ts_kit::packs::{Sentence, SentencePack};
 use ts_kit::prelude::*;
 
 type Host = TestHost<App>;
@@ -29,13 +29,12 @@ fn place(order: &[usize], word: usize) -> usize {
     order.iter().position(|i| *i == word).unwrap()
 }
 fn wrong(s: &Sentence) -> Vec<usize> {
-    let mut order = recorded(s);
-    let at = order.iter().position(|i| matches!(s.words()[*i].r, Some(Role::Time | Role::Place)));
-    match at {
-        Some(at) => order[at..].rotate_left(1),
-        None => order.reverse(),
+    let mut late = recorded(s);
+    if let Some(at) = late.iter().position(|i| matches!(s.words()[*i].r, Some(Role::Time | Role::Place))) {
+        late[at..].rotate_left(1);
     }
-    order
+    let back: Vec<usize> = recorded(s).into_iter().rev().collect();
+    [late, back].into_iter().find(|o| !order::is_right(s, o)).unwrap()
 }
 
 fn tile(h: &Host, word: usize) -> usize {
@@ -190,4 +189,193 @@ fn every_valid_order_listed_in_the_item_is_accepted() {
         }
     }
     assert!(laid > 280, "{laid}");
+}
+
+#[test]
+fn a_wrong_order_moves_the_tiles_into_the_nearest_right_order() {
+    let mut named = 0;
+    for s in suitable() {
+        let (mut h, laid, words_of) = (only(&s), wrong(&s), s.words());
+        lay(&mut h, &laid);
+        h.click("Check");
+        let near = order::nearest(&s, &laid);
+        assert!(order::is_right(&s, &near) && h.app().now().0.row() == near, "{}", s.id);
+
+        let before = |t: &Tok| matches!(t.r, Some(Role::Time | Role::Place | Role::Manner));
+        let explained = words_of.iter().any(|t| before(t));
+        let mut row = String::new();
+        for word in &near {
+            let t = words_of[*word];
+            row += &t.w;
+            if explained && (before(t) || t.r == Some(Role::Verb)) {
+                row += t.r.unwrap().label();
+                let name = h.attr(&format!("tile-{}", tile(&h, *word)), "aria-label").unwrap();
+                assert!(name.starts_with(&format!("{}, {}", t.w, t.r.unwrap().label())), "{name}");
+                named += 1;
+            }
+        }
+        let end = &s.t.last().unwrap().w;
+        assert_eq!(squeezed(&h.text_in("row")), row + end, "{}", s.id);
+        assert_eq!(squeezed(&h.text_in("yours")), format!("Yourorder:{}{end}", words(&s, &laid)), "{}", s.id);
+
+        let spoken = h.env().say(Voice::default(), &s).is_some();
+        assert_eq!(h.shows("Also right:"), spoken && words(&s, &near) != words(&s, &recorded(&s)), "{}", s.id);
+        match order::why(&s, &laid) {
+            Some(why) => assert!(squeezed(&h.text()).contains(&squeezed(&why.text)), "{}", s.id),
+            None => assert!(h.shows("Compare it with the right order."), "{}", s.id),
+        }
+    }
+    assert!(named > 200, "{named}");
+}
+
+#[test]
+fn a_right_order_shows_another_one_when_the_sentence_has_it() {
+    let mut shown = 0;
+    for s in suitable() {
+        let all = accepted(&s);
+        for order in &all {
+            let mut h = only(&s);
+            lay(&mut h, order);
+            h.click("Check");
+            let end = &s.t.last().unwrap().w;
+            let other: Vec<String> = all.iter().map(|o| words(&s, o)).filter(|w| *w != words(&s, order)).collect();
+            match squeezed(&h.text()).split_once("Alsoright:") {
+                Some((_, rest)) => assert!(other.iter().any(|w| rest.starts_with(&format!("{w}{end}"))), "{}: {rest}", s.id),
+                None => assert!(other.is_empty(), "{}", s.id),
+            }
+            shown += usize::from(!other.is_empty());
+        }
+    }
+    assert!(shown > 200, "{shown}");
+}
+
+#[test]
+fn a_round_has_8_sentences_from_easy_to_hard_and_half_have_a_time_or_a_place() {
+    for seed in 0..60 {
+        let mut h = Host::with(json!({ "seed": seed }));
+        h.click("Start");
+        let a = h.app();
+        let round: Vec<&Sentence> = a.items.iter().map(|i| &a.pack[&i.id]).collect();
+        assert_eq!((round.len(), a.items.iter().map(|i| &i.id).collect::<BTreeSet<_>>().len()), (8, 8));
+        assert!(round.windows(2).all(|p| (p[0].level, p[0].words().len()) <= (p[1].level, p[1].words().len())), "seed {seed}");
+        let marks = |s: &Sentence| s.t.iter().filter(|t| t.is_punct()).count();
+        assert!(round.iter().all(|s| marks(s) == 1 && (4..=10).contains(&s.words().len())), "seed {seed}");
+        let early = |s: &Sentence| s.words().iter().any(|t| matches!(t.r, Some(Role::Time | Role::Place)));
+        assert!(round.iter().filter(|s| early(s)).count() >= 4, "seed {seed}");
+    }
+}
+
+#[test]
+fn sentences_that_went_badly_come_back_first() {
+    for seed in 0..12 {
+        let mut h = Host::with(json!({ "seed": seed }));
+        h.click("Start");
+        let ids = |h: &Host| h.app().run.ids.iter().cloned().collect::<BTreeSet<String>>();
+        let (first, mut missed) = (ids(&h), BTreeSet::new());
+        for n in 0..8 {
+            if n % 3 == 0 {
+                missed.insert(h.app().run.id().to_string());
+            }
+            answer(&mut h, n % 3 != 0);
+            h.key("Enter");
+        }
+        h.click("Practise again");
+        assert_eq!(ids(&h).intersection(&first).cloned().collect::<BTreeSet<_>>(), missed, "seed {seed}");
+    }
+}
+
+#[test]
+fn only_the_missed_sentences_are_practised_again() {
+    let mut h = Host::new();
+    h.click("Start");
+    let mut missed = vec![];
+    for n in 0..8 {
+        if n % 3 == 0 {
+            missed.push(h.app().run.id().to_string());
+        }
+        answer(&mut h, n % 3 != 0);
+        h.key("Enter");
+    }
+    h.click("Practise the 3 you missed");
+    assert_eq!(h.app().run.ids, missed);
+    assert!(h.app().items.iter().all(|i| i.tiles.row.is_empty() && i.laid.is_empty()));
+}
+
+#[test]
+fn each_sentence_gives_one_result() {
+    let mut h = Host::new();
+    h.click("Start");
+    for n in 0..8 {
+        let s = h.app().now().1.clone();
+        let (right, end) = (n % 2 == 0, &s.t.last().unwrap().w);
+        let laid = if right { recorded(&s) } else { wrong(&s) };
+        lay(&mut h, &laid);
+        assert_eq!(h.focused(), Some("check"));
+        h.key("Enter");
+        let r = h.last().clone();
+        assert_eq!((h.results().len(), r.item_id.as_str(), r.note("sentence")), (n + 1, s.id.as_str(), Some(s.id.as_str())));
+        assert_eq!((r.correct, r.error_type), (Some(right), (!right).then_some(ErrorType::Order)));
+        assert_eq!(r.skill(), Some(Skill::Grammar));
+        let written = |order: &[usize]| format!("{}{end}", words(&s, order));
+        assert_eq!(r.note("chosen"), Some(written(&laid).as_str()));
+        assert_eq!(r.note("expected"), Some(written(&order::nearest(&s, &laid)).as_str()));
+        assert_eq!(r.note("rule"), order::why(&s, &laid).and_then(|w| w.rule).map(Role::label));
+        h.key("Enter");
+    }
+    assert_eq!((h.state(), h.completes().len()), ("done", 1));
+}
+
+#[test]
+fn the_page_does_not_give_the_order_away() {
+    for s in suitable() {
+        let h = only(&s);
+        let places: Vec<String> = (0..s.words().len()).map(|i| i.to_string()).collect();
+        assert_eq!(h.drags(), places, "{}", s.id);
+        assert!(!order::is_right(&s, &h.app().now().0.mix), "{}", s.id);
+        assert!(!h.has_id("play") && !h.all_text().contains(&words(&s, &recorded(&s))), "{}", s.id);
+    }
+}
+
+#[test]
+fn a_recorded_sentence_is_heard_after_the_answer() {
+    let mut heard = 0;
+    for s in suitable() {
+        let mut h = only(&s);
+        lay(&mut h, &recorded(&s));
+        assert!(h.played.is_empty(), "{}", s.id);
+        h.click("Check");
+        let Some(clip) = h.env().say(Voice::default(), &s) else {
+            assert!(h.played.is_empty() && !h.has_id("play"), "{}", s.id);
+            continue;
+        };
+        assert_eq!(h.played, [Play::one(clip.clone()).after_the_answer()], "{}", s.id);
+        h.settle(9000.0);
+        h.click("Play the sentence");
+        assert_eq!(h.played[1..], [Play::one(clip)], "{}", s.id);
+        assert!(h.not_preloaded.is_empty(), "{}", s.id);
+        heard += 1;
+    }
+    assert!(heard > 90, "{heard}");
+}
+
+#[test]
+fn without_recordings_nothing_speaks_of_sound() {
+    let mut h = Host::with(unrecorded());
+    h.click("Start");
+    while h.state() != "done" {
+        let (n, en) = (h.app().run.at(), h.app().now().1.en.to_lowercase());
+        answer(&mut h, n % 2 == 0);
+        let shown = h.text().to_lowercase().replace(&en, "");
+        assert!(["play", "sound", "record", "listen", "hear"].iter().all(|w| !shown.contains(w)), "{shown}");
+        assert!(!h.has_id("play"));
+        h.key("Enter");
+    }
+    assert!(h.played.is_empty());
+}
+
+#[test]
+fn a_pack_without_a_suitable_sentence_is_an_error() {
+    let h = Host::with(json!({ "packs": { "sentences": { "version": 1, "sentences": [] } } }));
+    assert_eq!(h.state(), "error");
+    assert_eq!(h.errors()[0].code, ErrorCode::MissingPack);
 }
