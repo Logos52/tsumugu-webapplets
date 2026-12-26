@@ -213,10 +213,10 @@ impl<'a> Chart<'a> {
         let low = TOP + 4.0 * STEP;
         let at = |[x, y]: Pt| [LEFT + 18.0 + x * (W - LEFT - 36.0), low - (y - 1.0) * STEP];
         let mut ops: Vec<Draw> = (0..5)
-            .map(|l| Draw::line(vec![[LEFT, low - l as f32 * STEP], [W - 2.0, low - l as f32 * STEP]], Ink::Grid, 1.0).alpha(0.6))
+            .map(|l| Draw::line(vec![[LEFT, low - l as f32 * STEP], [W - 2.0, low - l as f32 * STEP]], Ink::Line, 1.0))
             .collect();
-        ops.push(Draw::text([LEFT - 8.0, TOP], "high", 14.0, Ink::Muted).align(Align::Right));
-        ops.push(Draw::text([LEFT - 8.0, low], "low", 14.0, Ink::Muted).align(Align::Right));
+        ops.push(Draw::text([LEFT - 8.0, TOP], "high", 13.0, Ink::Muted).align(Align::Right));
+        ops.push(Draw::text([LEFT - 8.0, low], "low", 13.0, Ink::Muted).align(Align::Right));
         let shown = |l: Vec<Pt>, part: f32| -> Vec<Pt> { l.into_iter().filter(|p| p[0] <= part + 1e-3).map(at).collect() };
 
         for l in self.written.into_iter().flat_map(lines) {
@@ -225,7 +225,7 @@ impl<'a> Chart<'a> {
         for l in self.yours.into_iter().flat_map(|t| lines(t).into_iter().skip(self.from)) {
             let l = shown(l, pen.part(Part::Yours));
             if l.len() > 1 {
-                ops.push(Draw::dashed(l, Ink::Bad, 5.0, 9.0, 8.0));
+                ops.push(Draw::dashed(l, Ink::Muted, 4.0, 9.0, 8.0));
             }
         }
         let change = pen.part(Part::Change);
@@ -234,7 +234,7 @@ impl<'a> Chart<'a> {
             let l = a.iter().zip(&b).map(|(a, b)| [b[0], a[1] + (b[1] - a[1]) * change]).collect();
             let l = shown(l, pen.part(Part::Sound));
             if l.len() > 1 {
-                ops.push(Draw::line(l, if i < self.from { Ink::Faint } else { Ink::Ok }, 8.0));
+                ops.push(Draw::line(l, if i < self.from { Ink::Grid } else { Ink::Ok }, 6.0));
             }
         }
         if self.named {

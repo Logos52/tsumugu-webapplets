@@ -136,7 +136,7 @@ impl Typed {
             .kid(input)
             .kid(when(look.keys && !look.off, || {
                 div().class("row mid").kid(
-                    btn(if self.keys { "Hide zhuyin keys" } else { "Show zhuyin keys" })
+                    btn(if self.keys { "Hide Zhuyin keys" } else { "Show Zhuyin keys" })
                         .class("quiet")
                         .id("keys")
                         .attr("aria-expanded", if self.keys { "true" } else { "false" })
@@ -188,7 +188,7 @@ pub fn keyboard<M: Clone + 'static>(vx: &Vx, keys: &Keys, wrap: impl Fn(TypedMsg
             })
             .on_click(wrap(TypedMsg::Key(c)))
     };
-    let back = button().class("key").id("key-back").aria("Delete").kid(icon("undo")).on_click(wrap(TypedMsg::Back));
+    let back = button().class("key").id("key-back").aria("Delete").kid(icon("delete")).on_click(wrap(TypedMsg::Back));
     let row = |n: usize, kids: Vec<Node<M>>| div().style(format!("--n:{n}")).kids(kids);
     let all = div().class("keys-zy").role("group").aria("Zhuyin keys");
     if vx.width >= STANDARD {

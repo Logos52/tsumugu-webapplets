@@ -78,6 +78,10 @@ impl App {
         self.next = words.into_iter().map(|w| w.id).collect();
         self.next_voice = cx.rng.below(Voice::COUNT);
         App::load(cx, &self.next, self.next_voice);
+        App::load(cx, &self.missed(), self.voice);
+    }
+    fn missed(&self) -> Vec<String> {
+        self.run.missed().into_iter().map(String::from).collect()
     }
     fn begin(&mut self, ids: Vec<String>, voice: usize, cx: &mut Cx<Msg>) {
         self.run = Run::start(ids, cx.now);
@@ -140,7 +144,7 @@ impl Applet for App {
         no: 2,
         slug: "typed-answer-recall",
         title: "Typed-answer recall",
-        how: "Look at the word and type how it sounds or what it means, from memory. You can type the sound in pinyin with tone numbers, in pinyin with tone marks, or in zhuyin. After you check, the right answer is shown, and the part you typed wrong stands under it in red.",
+        how: "Look at the word and type how it sounds or what it means, from memory. You can type the sound in pinyin with tone numbers, in pinyin with tone marks, or in Zhuyin. After you check, the right answer is shown, and what you typed stands under it with the wrong part crossed out.",
         packs: &[],
         states: &["idle", "prompt", "typing", "correct", "wrong", "done", "error"],
         note: "",
@@ -176,8 +180,7 @@ impl Applet for App {
                 self.begin(ids, self.next_voice, cx);
             }
             Msg::OnlyMissed => {
-                let ids: Vec<String> = self.run.missed().into_iter().map(String::from).collect();
-                App::load(cx, &ids, self.voice);
+                let ids = self.missed();
                 self.begin(ids, self.voice, cx);
             }
             Msg::Type(m) => {
@@ -227,16 +230,13 @@ impl Applet for App {
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
             Stage::Idle => start("You see a word. Type its sound or its meaning from memory.", Msg::Start)
-                .mark(vx, "打", "ㄉㄚˇ", "type")
+                .sign("keyboard")
                 .kid(self.what())
                 .view(),
             Stage::Done => {
                 let missed = self.run.missed().into_iter().filter_map(|id| find(vx.env, id));
-                let mut e = end(&self.run, Msg::Start);
-                if let Some(n) = self.errors {
-                    e = e.fact("wrong tone", n.tone.to_string()).fact("wrong syllable", n.syllable.to_string());
-                }
-                e.review("Look at these again", missed.map(|w| screen::word_row(vx, &w.w, &w.en)).collect())
+                end(&self.run, Msg::Start)
+                    .review("Look at these again", missed.map(|w| screen::word_row(vx, &w.w, &w.en)).collect())
                     .kid(self.what())
                     .only_missed(Msg::OnlyMissed)
                     .view()
@@ -358,7 +358,7 @@ impl App {
         let (why, text) = match self.not_counted {
             None => return dock("", vec![give, check]),
             Some(Outcome::NoTones) => ("Add the tones", "Type a number after each syllable, or use tone marks. 5 is the neutral tone."),
-            Some(_) => ("This is not pinyin or zhuyin", "Check the spelling. Nothing has been counted yet."),
+            Some(_) => ("This is not pinyin or Zhuyin", "Check the spelling. Nothing has been counted yet."),
         };
         verdict(Told::Info, why).text(text).button(give).button(check).view()
     }
@@ -377,7 +377,7 @@ impl App {
         let typed = read(&self.typed.text, &w.syl).filter(|_| !self.gave_up);
         let (script, got) = typed.unwrap_or_else(|| {
             let beside = vx.ruby_for(&w.w).always();
-            (if beside == Ruby::Pinyin { Script::Zhuyin } else { Script::Pinyin }, w.syl.clone())
+            (if beside == Ruby::Pinyin { Script::Pinyin } else { Script::Zhuyin }, w.syl.clone())
         });
         let line = diff::syllables(&compare(if right { &got } else { &w.syl }, &got), script == Script::Zhuyin);
         told.kid(line).kid(self.play_button(vx))

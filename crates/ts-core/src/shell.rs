@@ -147,7 +147,7 @@ impl Shell {
                     mime: "application/json",
                     bytes: std::rc::Rc::new(store.export(now).into_bytes()),
                 });
-                self.note = "Saved your records as a file.".into();
+                self.note = "Your progress is saved as a file.".into();
                 self.announce(self.note.clone());
             }
             ShellMsg::Import(text) => match store.import(&text) {
@@ -268,22 +268,19 @@ impl Shell {
         let ruby = self.ruby();
         let theme = self.theme();
         panel("Settings").kids([
+            choice("Above the words", RUBY.map(|(l, r)| (l, r == ruby, ShellMsg::Ruby(r)))),
             choice(
-                "Reading beside characters",
-                [("Zhuyin", Ruby::Zhuyin), ("Pinyin", Ruby::Pinyin), ("None", Ruby::None)].map(|(l, r)| (l, r == ruby, ShellMsg::Ruby(r))),
-            ),
-            choice(
-                "Colours",
-                [("As on this device", Theme::Auto), ("Light", Theme::Light), ("Dark", Theme::Dark)]
+                "Look",
+                [("Light", Theme::Light), ("Charcoal", Theme::Dark), ("Match my device", Theme::Auto)]
                     .map(|(l, t)| (l, t == theme, ShellMsg::Theme(t))),
             ),
-            choice("Sound effects", [("On", true), ("Off", false)].map(|(l, v)| (l, v == self.prefs.sound, ShellMsg::Sound(v)))),
+            choice("Sounds when you answer", [("On", true), ("Off", false)].map(|(l, v)| (l, v == self.prefs.sound, ShellMsg::Sound(v)))),
             div().class("set").kids([
-                h3("Your records"),
+                h3("Your progress"),
                 p(if store.is_none_or(Store::lasting) {
-                    "Your progress in all applets is kept in this browser only."
+                    "What you practiced is kept in this browser only."
                 } else {
-                    "This browser does not keep records for this page. Save them as a file before you leave."
+                    "This browser does not keep your progress for this page. Save it as a file before you leave."
                 }),
                 div().class("row").kids([
                     btn("Save as a file").class("quiet").on_click(ShellMsg::Export),
@@ -291,7 +288,7 @@ impl Shell {
                         el("input")
                             .attr("type", "file")
                             .attr("accept", ".json,application/json")
-                            .aria("Load a records file")
+                            .aria("Load a progress file")
                             .on(On::Change, |e| Some(ShellMsg::Import(e.value.clone()))),
                     ),
                     btn(if self.sure { "Press again to erase" } else { "Erase this applet's progress" })
@@ -312,7 +309,7 @@ impl Shell {
         let mine = env.word(&t.w);
         let mw: Vec<String> =
             mine.map(|w| w.mw.clone()).filter(|m| !m.is_empty()).or_else(|| entry.map(|e| e.mw.clone())).unwrap_or_default();
-        let show = if self.ruby() == Ruby::Pinyin { Ruby::Pinyin } else { Ruby::Zhuyin };
+        let show = if self.ruby() == Ruby::Zhuyin { Ruby::Zhuyin } else { Ruby::Pinyin };
         let status = note.status.unwrap_or(Status::New);
         let room = if t.room.0 > 0.0 { t.room.0 } else { width };
         let wide = (room - 16.0).clamp(240.0, 320.0);
@@ -363,14 +360,14 @@ impl Shell {
                         .map(|(l, s)| (l, s == status, ShellMsg::CardStatus(s))),
                 ),
                 choice(
-                    "Reading beside this word",
-                    [("Zhuyin", Ruby::Zhuyin), ("Pinyin", Ruby::Pinyin), ("None", Ruby::None)]
-                        .map(|(l, r)| (l, note.ruby.unwrap_or_else(|| self.ruby()) == r, ShellMsg::CardRuby(Some(r)))),
+                    "Above this word",
+                    RUBY.map(|(l, r)| (l, note.ruby.unwrap_or_else(|| self.ruby()) == r, ShellMsg::CardRuby(Some(r)))),
                 ),
-                mine.and_then(|w| w.lesson).map_or_else(empty, |l| p(Vx::citation(l)).class("cite")),
             ])
     }
 }
+
+const RUBY: [(&str, Ruby); 3] = [("Pinyin", Ruby::Pinyin), ("Zhuyin", Ruby::Zhuyin), ("Off", Ruby::None)];
 
 fn tok_of(t: &WordTap) -> Tok {
     Tok { w: t.w.clone(), en: t.en.clone(), zy: t.zy.clone(), py: t.py.clone(), ..Tok::default() }
@@ -397,7 +394,7 @@ fn help(meta: &Meta) -> Node<ShellMsg> {
             li().text("Number keys choose an option."),
             li().text("Space picks up a tile. Tab to a place, or to the tile it should stand before, and press Enter to put it down."),
             li().text(
-                "On a square to write in, the arrow keys move the pen, Space sets a point, Enter ends the stroke, and Escape drops it.",
+                "In the square to write in, the arrow keys move the pen, Space sets a point, Enter ends the stroke, and Escape drops it.",
             ),
             li().text("In a sentence, the arrow keys move from word to word, and Enter opens the dictionary."),
             li().text("Escape closes a card or puts a tile back."),
@@ -414,28 +411,44 @@ fn choice<const N: usize>(title: &'static str, of: [(&'static str, bool, ShellMs
 
 pub fn icon<M>(name: &str) -> Node<M> {
     let d: &'static str = match name {
-        "help" => "M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5M12 17.5v.1",
-        "settings" => "M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5",
-        "close" => "M6 6l12 12M18 6L6 18",
-        "sound" => "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4zM15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11",
-        "mic" => "M12 3.5a2.5 2.5 0 0 0-2.5 2.5v5.5a2.5 2.5 0 0 0 5 0V6A2.5 2.5 0 0 0 12 3.5zM6.5 11a5.5 5.5 0 0 0 11 0M12 16.5V20M9 20h6",
-        "stop" => "M7 7h10v10H7z",
-        "play" => "M8 5.5v13l10.5-6.5z",
-        "pause" => "M8.5 6v12M15.5 6v12",
-        "undo" => "M9 6L5 10l4 4M5 10h9a5 5 0 0 1 0 10h-3",
-        "bin" => "M5 7h14M10 7V5h4v2M7 7l1 12.5h8L17 7M10.5 10.5v6M13.5 10.5v6",
-        "check" => "M5 12.5l4.5 4.5L19 7.5",
-        "cross" => "M7 7l10 10M17 7L7 17",
-        "next" => "M9 5.5l6.5 6.5L9 18.5",
-        "back" => "M15 5.5L8.5 12l6.5 6.5",
-        "up" => "M6 15l6-6 6 6",
-        "down" => "M6 9l6 6 6-6",
-        "lock" => "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v8.5H6z",
-        "camera" => "M4 8h3.5L9 5.5h6L16.5 8H20v11H4zM12 16.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z",
-        "print" => "M7 9V4h10v5M7 17H4.5V9h15v8H17M7 14h10v6H7z",
-        "flag" => "M6 20V5h11l-2 3.5L17 12H6",
-        "star" => "M12 4l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z",
-        "clock" => "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 7.5V12l3 2",
+        "help" => "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01",
+        "settings" => "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0",
+        "close" => "M18 6 6 18M0 0m6 6 12 12",
+        "sound" => "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728",
+        "mic" => "M12 19v3M19 10v2a7 7 0 0 1-14 0v-2M12 2h0a3 3 0 0 1 3 3v7a3 3 0 0 1 -3 3h-0a3 3 0 0 1 -3 -3v-7a3 3 0 0 1 3 -3z",
+        "stop" => "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2z",
+        "play" => "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
+        "pause" => "M15 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM6 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z",
+        "undo" => "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11",
+        "bin" => "M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2",
+        "check" => "M20 6 9 17l-5-5",
+        "cross" => "M18 6 6 18M0 0m6 6 12 12",
+        "next" => "m9 18 6-6-6-6",
+        "back" => "m15 18-6-6 6-6",
+        "up" => "m18 15-6-6-6 6",
+        "down" => "m6 9 6 6 6-6",
+        "lock" => "M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-7a2 2 0 0 1 2 -2zM7 11V7a5 5 0 0 1 10 0v4",
+        "camera" => "M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4zM9 13a3 3 0 1 0 6 0a3 3 0 1 0 -6 0",
+        "print" => "M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6M7 14h10a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1z",
+        "flag" => "M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528",
+        "star" => "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z",
+        "clock" => "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M12 6v6l4 2",
+        "headphones" => "M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3",
+        "tones" => "M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3",
+        "keyboard" => "M10 8h.01M12 12h.01M14 8h.01M16 12h.01M18 8h.01M6 8h.01M7 16h10M8 12h.01M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2z",
+        "order" => "M8 3 4 7l4 4M4 7h16M0 0m16 21 4-4-4-4M20 17H4",
+        "pencil" => "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM0 0m15 5 4 4",
+        "pen" => "M13 21h8M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
+        "cards" => "M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83zM2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17",
+        "blank" => "M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1M9 6v12",
+        "link" => "M17 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M3 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M5 17A12 12 0 0 1 17 5",
+        "chat" => "M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719",
+        "book" => "M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z",
+        "eye" => "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0",
+        "delete" => "M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM0 0m12 9 6 6M0 0m18 9-6 6",
+        "grip" => "M11 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M18 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M4 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M11 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M18 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M4 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0",
+        "again" => "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5",
+        "right" => "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M0 0m16 9-5.5 5.5L8 12",
         _ => "",
     };
     svg(24.0, 24.0).class("icon").hidden_from_readers().kid(sv("path").attr("d", d))
@@ -461,8 +474,5 @@ pub(crate) fn error_view(f: &Fault) -> Node<ShellMsg> {
 }
 
 pub(crate) fn loading_view() -> Node<ShellMsg> {
-    div().class("loading").role("status").kids([
-        span().class("cells").hidden_from_readers().kids((0..3).map(|_| span().class("cellbox").kid(span().class("cell")))),
-        p("Loading"),
-    ])
+    div().class("loading").role("status").kid(p("Loading"))
 }

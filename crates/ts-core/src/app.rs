@@ -1,4 +1,3 @@
-use crate::draw::Ink;
 use crate::node::{Node, Rect, Str};
 use crate::rng::Rng;
 use crate::store::{Prefs, Store, WordNote};
@@ -131,6 +130,7 @@ pub struct Env {
 pub struct Reach {
     offline: Cell<bool>,
     loaded: RefCell<BTreeSet<String>>,
+    waiting: RefCell<BTreeSet<String>>,
 }
 
 impl Reach {
@@ -148,6 +148,19 @@ impl Reach {
     }
     pub fn add(&self, url: &str) {
         self.loaded.borrow_mut().insert(url.to_string());
+    }
+
+    pub fn loading(&self) -> bool {
+        self.online() && !self.waiting.borrow().is_empty()
+    }
+    pub fn ask(&self, what: &str) -> bool {
+        self.waiting.borrow_mut().insert(what.to_string())
+    }
+    pub fn settle(&self, what: &str) {
+        self.waiting.borrow_mut().remove(what);
+    }
+    pub fn stop_waiting(&self) {
+        self.waiting.borrow_mut().clear();
     }
 }
 
@@ -340,7 +353,7 @@ impl Play {
     }
 
     pub fn after_the_answer(mut self) -> Play {
-        self.wait = 420.0;
+        self.wait = 220.0;
         self
     }
     pub fn rate(mut self, r: f32) -> Play {
@@ -410,18 +423,13 @@ pub enum Photo {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Fx {
-    Stamp { at: String, text: &'static str },
-
-    Burst { at: String, ink: Ink },
     Shake { at: String },
     Pop { at: String },
-
-    Float { at: String, text: String, ink: Ink },
 }
 
 impl Fx {
     pub fn at(&self) -> &str {
-        let (Fx::Stamp { at, .. } | Fx::Burst { at, .. } | Fx::Shake { at } | Fx::Pop { at } | Fx::Float { at, .. }) = self;
+        let (Fx::Shake { at } | Fx::Pop { at }) = self;
         at
     }
 }
@@ -463,6 +471,7 @@ pub enum Effect<M> {
     },
     Hush,
     Preload(Vec<Clip>),
+    Letters(String),
 
     OpenMic {
         on: OnFn<Mic, M>,
@@ -532,6 +541,7 @@ impl<M: 'static> Effect<M> {
             Effect::PlayBack { what, on: g } => Effect::PlayBack { what, on: on(g, f) },
             Effect::Hush => Effect::Hush,
             Effect::Preload(c) => Effect::Preload(c),
+            Effect::Letters(s) => Effect::Letters(s),
             Effect::OpenMic { on: g } => Effect::OpenMic { on: on(g, f) },
             Effect::Record { max_ms, on: g } => Effect::Record { max_ms, on: on(g, f) },
             Effect::StopRecord => Effect::StopRecord,
@@ -721,6 +731,9 @@ impl<M: 'static> Cx<M> {
     }
     pub fn preload(&mut self, clips: impl IntoIterator<Item = Clip>) {
         self.out.push(Effect::Preload(clips.into_iter().collect()));
+    }
+    pub fn letters(&mut self, text: impl Into<String>) {
+        self.out.push(Effect::Letters(text.into()));
     }
     pub fn open_mic(&mut self, on: impl Fn(Mic) -> Option<M> + 'static) {
         self.out.push(Effect::OpenMic { on: Rc::new(on) });

@@ -283,6 +283,9 @@ impl<A: Applet> Engine<A> {
         if let Some(p) = &self.shell.picked {
             mark_picked(&mut n, p);
         }
+        if self.reach.loading() {
+            hold(&mut n);
+        }
         n
     }
 
@@ -423,6 +426,15 @@ fn click<M: Clone>(chain: &[&El<Root<M>>], picked: Option<&str>, ev: &Event) -> 
 
 fn drags<M>(e: &El<M>) -> Vec<&str> {
     e.kids.iter().filter_map(Node::el).flat_map(|k| k.get("data-drag").into_iter().chain(drags(k)).collect::<Vec<_>>()).collect()
+}
+
+fn hold<M>(n: &mut Node<M>) {
+    let Node::El(e) = n else { return };
+    if e.get("data-start").is_some() && !e.is_disabled() {
+        e.attrs.push(("disabled", "".into()));
+        e.attrs.push(("aria-busy", "true".into()));
+    }
+    e.kids.iter_mut().for_each(hold);
 }
 
 fn mark_picked<M>(n: &mut Node<M>, picked: &str) {

@@ -139,6 +139,8 @@ impl Applet for App {
         note: "",
     };
 
+    const CSS: &'static str = ".opt { min-height: 94px; }";
+
     fn init(cx: &mut Cx<Msg>, saved: Option<Value>) -> Result<Self, Fault> {
         let mut app = App {
             show: cx.env.option("show", Show::default()),
@@ -232,7 +234,7 @@ impl Applet for App {
                     ("Meanings".into(), self.show == Show::Meanings, Msg::Show(Show::Meanings)),
                 ];
                 start("You hear a word. Find it among four words that sound alike.", Msg::Start)
-                    .mark(vx, "聽", "ㄊㄧㄥ", "listen")
+                    .sign("headphones")
                     .kid(when(there_are, || choice("The options show", shows)))
                     .needs_recordings(vx, there_are)
                     .view()

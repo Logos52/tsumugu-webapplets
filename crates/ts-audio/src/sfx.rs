@@ -14,7 +14,6 @@ pub enum Sfx {
 
     Wrong,
 
-    Combo(u8),
 
     Level,
 
@@ -76,10 +75,6 @@ pub fn render(s: Sfx, rate: f32) -> Vec<f32> {
         Sfx::Right => (play(&[note(0.0, scale(2), 0.22, 0.8, BELL), note(0.08, scale(5), 0.30, 1.0, BELL)], rate), 0.30),
 
         Sfx::Wrong => (play(&[note(0.0, 247.0, 0.18, 1.0, SOFT), note(0.12, 220.0, 0.24, 0.9, SOFT)], rate), 0.20),
-        Sfx::Combo(n) => {
-            let k = n.clamp(1, 12) - 1;
-            (play(&[note(0.0, scale(k) / 2.0, 0.16, 0.7, BELL), note(0.06, scale(k + 2) / 2.0, 0.28, 1.0, BELL)], rate), 0.30)
-        }
         Sfx::Level => {
             let n: Vec<Note> = [0, 2, 3, 5].iter().enumerate().map(|(i, k)| note(i as f32 * 0.1, scale(*k), 0.5, 0.9, BELL)).collect();
             (play(&n, rate), 0.32)
@@ -127,9 +122,7 @@ mod tests {
 
     fn all() -> Vec<Sfx> {
         use Sfx::*;
-        let mut v = vec![Tap, Pick, Drop, Right, Wrong, Level, Finish, Tick, Whoosh];
-        v.extend((0..=20).chain([255]).map(Combo));
-        v
+        vec![Tap, Pick, Drop, Right, Wrong, Level, Finish, Tick, Whoosh]
     }
 
     fn above(v: &[f32], hz: f32, rate: f32) -> f32 {
@@ -153,18 +146,6 @@ mod tests {
                 assert!(dc.abs() < 0.01, "{s:?} {dc}");
             }
         }
-    }
-
-    #[test]
-    fn a_longer_streak_is_higher() {
-        let pitch = |n| {
-            let v = render(Sfx::Combo(n), 48_000.0);
-            v.windows(2).filter(|w| w[0] < 0.0 && w[1] >= 0.0).count()
-        };
-        for n in 1..12 {
-            assert!(pitch(n + 1) > pitch(n), "{n}");
-        }
-        assert_eq!(render(Sfx::Combo(12), 48_000.0), render(Sfx::Combo(200), 48_000.0));
     }
 
     #[test]

@@ -18,8 +18,6 @@ pub enum Ink {
     Warn,
 
     Grid,
-
-    Seal,
     Role(Role),
     Rgb(u8, u8, u8),
 }
@@ -28,8 +26,6 @@ pub enum Ink {
 pub enum Font {
     Ui,
     Zh,
-
-    Kai,
 
     Named(&'static str),
 }

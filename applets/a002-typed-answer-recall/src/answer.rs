@@ -74,7 +74,7 @@ pub fn example(word: &[Syl], turn: usize) -> String {
     let mut all = from.iter().chain(before).filter_map(|(base, tone)| Syl::new(base, *tone));
     match all.find(|e| word.iter().all(|s| s.base != e.base)) {
         Some(s) => format!("Like {}, {} or {}", s.pinyin_number(), s.pinyin(), s.zhuyin()),
-        None => "Pinyin or zhuyin, with tones".into(),
+        None => "Pinyin or Zhuyin, with tones".into(),
     }
 }
 

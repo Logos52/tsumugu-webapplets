@@ -24,7 +24,7 @@ const MAX_ROWS: u32 = 100;
 
 const INSET: f32 = 0.06;
 
-const FONT: &str = "'TS Kai','BiauKai','DFKai-SB',serif";
+const FONT: &str = "'Noto Sans TC Variable','PingFang TC',sans-serif";
 const INK: &str = "#222222";
 const FAINT: &str = "#d4d4d4";
 const STEP_OLD: &str = "#bcbcbc";

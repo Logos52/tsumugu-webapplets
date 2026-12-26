@@ -26,6 +26,7 @@ use web_sys as w;
 pub use {js_sys, wasm_bindgen, web_sys};
 
 const CSS: &str = include_str!("../style.css");
+const LONGEST_WAIT: f64 = 12_000.0;
 const FONTS: &str = include_str!("../../../../fonts/fonts.json");
 
 pub fn register<A: Applet>() {
@@ -59,8 +60,16 @@ fn load_fonts() {
         Ok(f) => f,
         Err(_) => return,
     };
+    let here: BTreeSet<String> = js_sys::Array::from(&set)
+        .iter()
+        .filter_map(|f| js::get(&f, "family").as_string())
+        .map(|f| f.trim_matches(['"', '\'']).to_string())
+        .collect();
     for f in fonts {
         let g = |k: &str| f.get(k).cloned().unwrap_or_default();
+        if here.contains(&g("family")) {
+            continue;
+        }
         let desc = js::object(&[("unicodeRange", g("range").into()), ("weight", g("weight").into()), ("display", "swap".into())]);
         let args = js_sys::Array::of3(&g("family").into(), &format!("url(\"{base}{}\")", g("file")).into(), &desc);
         if let Ok(face) = js_sys::Reflect::construct(&make, &args) {
@@ -164,7 +173,8 @@ struct Rt<A: Applet> {
     swallow_click: Cell<bool>,
     save_due: Cell<bool>,
     ahead: RefCell<BTreeSet<String>>,
-    fx_no: Cell<u64>,
+    letters: RefCell<BTreeSet<char>>,
+    hurry: Cell<bool>,
     inputs: RefCell<Vec<(String, f64)>>,
     probe: Cell<bool>,
 }
@@ -265,7 +275,8 @@ impl<A: Applet> Rt<A> {
             swallow_click: Cell::new(false),
             save_due: Cell::new(false),
             ahead: RefCell::default(),
-            fx_no: Cell::new(seed),
+            letters: RefCell::default(),
+            hurry: Cell::new(false),
             inputs: RefCell::default(),
             probe: Cell::new(false),
         });
@@ -391,7 +402,13 @@ impl<A: Applet> Rt<A> {
         let slug = A::META.slug;
         for o in out {
             match o {
-                Out::Ready => emit(&self.host, "applet:ready", &json!({"applet": slug, "version": env!("CARGO_PKG_VERSION")})),
+                Out::Ready => {
+                    emit(&self.host, "applet:ready", &json!({"applet": slug, "version": env!("CARGO_PKG_VERSION")}));
+                    self.speaker.warm(0);
+                    if js::get(&js::get(&js::win().navigator(), "userActivation"), "hasBeenActive") == true {
+                        self.first_press();
+                    }
+                }
                 Out::Error(f) => emit(&self.host, "applet:error", &json!({"applet": slug, "code": f.code, "message": f.message})),
                 Out::Restart => {
                     self.quiet();
@@ -446,9 +463,11 @@ impl<A: Applet> Rt<A> {
             Effect::PlayBack { what, on } => self.speaker.play_back(what, self.sender(on)),
             Effect::Hush => self.speaker.hush(),
             Effect::Preload(clips) => {
+                self.letters(&clips.iter().map(|c| c.text.as_str()).collect::<String>());
                 self.ahead.borrow_mut().extend(clips.into_iter().map(|c| c.url));
                 self.load_ahead();
             }
+            Effect::Letters(text) => self.letters(&text),
             Effect::OpenMic { on } => self.recorder.prepare(self.sender(on)),
             Effect::Record { max_ms, on } => self.recorder.record(max_ms, self.sender(on)),
             Effect::StopRecord => self.recorder.stop(),
@@ -460,11 +479,13 @@ impl<A: Applet> Rt<A> {
             Effect::PickPhoto { max_side, on } => input::pick_photo(max_side, self.sender(on)),
             Effect::Fetch { url, body, on } => {
                 let tell = self.sender(on);
+                let done = self.wait_for(&url);
                 spawn_local(async move {
                     let r = match (url.strip_prefix("pack:"), body) {
                         (Some(p), _) => fetch(pack_address(p)).await.map_err(|e| Fault::pack(p, e)),
                         (None, b) => send(&url, b).await.map_err(|e| Fault::new(ErrorCode::NetworkNeeded, e)),
                     };
+                    done();
                     tell(r);
                 });
             }
@@ -505,20 +526,67 @@ impl<A: Applet> Rt<A> {
         }
     }
 
-    fn load_ahead(&self) {
+    fn wait_for(self: &Rc<Self>, what: &str) -> impl FnOnce() + use<A> {
+        let reach = self.engine.borrow().reach.clone();
+        reach.ask(what);
+        let (me, what) = (self.clone(), what.to_string());
+        let done = move || {
+            let was = reach.loading();
+            reach.settle(&what);
+            if was && !reach.loading() {
+                me.schedule();
+            }
+        };
+        if !self.hurry.replace(true) {
+            let me = self.clone();
+            js::later(LONGEST_WAIT, move || {
+                me.hurry.set(false);
+                me.engine.borrow().reach.stop_waiting();
+                me.schedule();
+            });
+        }
+        done
+    }
+
+    fn load_ahead(self: &Rc<Self>) {
         let reach = self.engine.borrow().reach.clone();
         if !reach.online() {
             return;
         }
         let packs = folder("packs/");
-        let mut ahead = self.ahead.borrow_mut();
-        ahead.retain(|url| !reach.has(url));
-        for url in ahead.iter() {
-            if let Ok(u) = w::Url::new_with_base(url, &packs) {
-                let (reach, url) = (reach.clone(), url.clone());
-                self.speaker.preload(u.href(), move || reach.add(&url));
+        let ahead: Vec<String> = std::mem::take(&mut *self.ahead.borrow_mut()).into_iter().filter(|url| !reach.has(url)).collect();
+        for url in ahead {
+            if let Ok(u) = w::Url::new_with_base(&url, &packs) {
+                let (reach, done, me) = (reach.clone(), self.wait_for(&url), self.clone());
+                self.speaker.preload(u.href(), move |ok| {
+                    if ok {
+                        reach.add(&url);
+                    } else if !reach.online() {
+                        me.ahead.borrow_mut().insert(url);
+                    }
+                    done();
+                });
             }
         }
+    }
+
+    fn letters(self: &Rc<Self>, text: &str) {
+        let new: String = {
+            let mut have = self.letters.borrow_mut();
+            text.chars().filter(|c| !c.is_ascii() && have.insert(*c)).collect()
+        };
+        if new.is_empty() {
+            return;
+        }
+        let style = js::win().get_computed_style(&self.mount).ok().flatten();
+        let family = style.and_then(|s| s.get_property_value("--font-zh").ok()).unwrap_or_default();
+        let job = js::call(&js::get(&js::doc(), "fonts"), "load", &[format!("500 24px {family}").into(), new.as_str().into()]);
+        let Some(job) = job.and_then(|p| p.dyn_into::<js_sys::Promise>().ok()) else { return };
+        let done = self.wait_for(&format!("letters:{new}"));
+        spawn_local(async move {
+            let _ = JsFuture::from(job).await;
+            done();
+        });
     }
 
     fn quiet(&self) {
@@ -596,8 +664,7 @@ impl<A: Applet> Rt<A> {
         for e in self.after.take() {
             match e {
                 Effect::Fx(f) => {
-                    self.fx_no.set(self.fx_no.get().wrapping_add(1));
-                    fx::show(&f, &self.root, &self.layer, self.fx_no.get());
+                    fx::show(&f, &self.root);
                 }
                 Effect::Web(f) => {
                     let me = Rc::downgrade(self);
@@ -630,7 +697,14 @@ impl<A: Applet> Rt<A> {
         };
 
         let in_layer = |e: &w::Element| e.closest("[data-layer]").is_ok_and(|l| l.is_some());
+        let held = |e: &w::Element| e.has_attribute("aria-busy");
         let wanted = self.focus.borrow_mut().take();
+        if let Some(id) = &wanted
+            && self.root.get_element_by_id(id).is_some_and(|e| held(&e))
+        {
+            *self.focus.borrow_mut() = wanted;
+            return;
+        }
         let to = match wanted.as_deref() {
             Some("") => self.origin.borrow_mut().take().filter(|e| e.is_connected()),
             Some(id) => self.root.get_element_by_id(id),
@@ -650,7 +724,11 @@ impl<A: Applet> Rt<A> {
         if lost {
             let next = self.root.query_selector("[data-layer] [data-focus], [data-focus], #ts-stage").ok().flatten();
             if let Some(e) = next {
-                focus(&e);
+                if held(&e) {
+                    *self.focus.borrow_mut() = Some(e.id());
+                } else {
+                    focus(&e);
+                }
             }
         }
     }
@@ -732,6 +810,7 @@ impl<A: Applet> Rt<A> {
         on(&doc, "visibilitychange", |me, _| {
             if js::doc().visibility_state() == w::VisibilityState::Hidden {
                 me.engine.borrow_mut().save();
+                me.speaker.rest();
             } else {
                 me.schedule();
             }
@@ -827,8 +906,10 @@ impl<A: Applet> Rt<A> {
         }
         if self.probe.get() && matches!(kind, On::Click | On::Key | On::Input | On::Change | On::Down | On::Move | On::Up | On::Drop) {
             self.inputs.borrow_mut().push((format!("{kind:?}").to_lowercase(), js::stamp(at)));
+            self.speaker.asked.set(Some(at));
         }
         self.post(msgs);
+        self.speaker.asked.set(None);
         true
     }
 
@@ -841,7 +922,7 @@ impl<A: Applet> Rt<A> {
     }
 
     fn first_press(self: &Rc<Self>) {
-        if self.pressed.replace(true) || !self.engine.borrow().shell.prefs.sound {
+        if self.pressed.replace(true) {
             return;
         }
         let me = self.clone();
@@ -853,7 +934,6 @@ impl<A: Applet> Rt<A> {
     }
 
     fn on_click(self: &Rc<Self>, e: &w::Event) {
-        self.first_press();
         if self.swallow_click.replace(false) {
             e.prevent_default();
             return;
@@ -965,6 +1045,9 @@ impl<A: Applet> Rt<A> {
     fn on_pointer(self: &Rc<Self>, e: &w::PointerEvent, kind: On) {
         if self.busy.get() {
             return;
+        }
+        if kind == On::Down {
+            self.first_press();
         }
         let id = e.pointer_id();
         if kind == On::Down {

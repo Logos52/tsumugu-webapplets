@@ -1,4 +1,3 @@
-use crate::feel;
 use crate::run::Run;
 use ts_core::prelude::*;
 
@@ -30,9 +29,8 @@ impl<M> Start<M> {
         self
     }
 
-    pub fn mark(self, vx: &Vx, c: &'static str, zy: &str, en: &'static str) -> Self {
-        let syl = ts_lang::syllable::parse_zhuyin(zy).unwrap_or_default();
-        self.scene(div().class("mark-cell").kid(zh::cells(c, &syl, vx.ruby)).kid(span().class("muted").text(en)))
+    pub fn sign(self, name: &str) -> Self {
+        self.scene(div().class("sign").kid(icon(name)))
     }
 
     pub fn kid(mut self, n: Node<M>) -> Self {
@@ -59,15 +57,14 @@ impl<M> Start<M> {
     pub fn view(self) -> Node<M> {
         div().class("start").kid(self.scene).kid(p(self.lead).class("lead")).kids(self.more).kid(match self.closed {
             Some(why) => p(why).class("closed"),
-            None => btn(self.label).class("go").id("go").hotkey("Enter").focus_here().on_click(self.go),
+            None => btn(self.label).class("go").id("go").attr("data-start", "").hotkey("Enter").focus_here().on_click(self.go),
         })
     }
 }
 
 pub struct End<M> {
-    share: f32,
     score: Str,
-    facts: Vec<(Str, Str)>,
+    clean: bool,
     more: Vec<Node<M>>,
     again: M,
     label: Str,
@@ -76,21 +73,14 @@ pub struct End<M> {
 }
 
 pub fn end<M>(run: &Run, again: M) -> End<M> {
-    use crate::run::Mark;
-    let (right, n) = (run.count(Mark::Right), run.marks.len());
-    let mut facts: Vec<(Str, Str)> = Vec::new();
-    if run.best >= 2 {
-        facts.push(("best streak".into(), run.best.to_string().into()));
-    }
-    facts.push(("time".into(), clock(run.spent).into()));
+    let missed = run.missed().len();
     End {
-        share: run.share(),
-        score: format!("{right} of {n} right").into(),
-        facts,
+        score: if missed == 0 { "All of them right".into() } else { format!("{missed} to look at again").into() },
+        clean: missed == 0,
         more: vec![],
         again,
-        label: "Practise again".into(),
-        missed: run.missed().len(),
+        label: "Practice again".into(),
+        missed,
         only_missed: None,
     }
 }
@@ -101,14 +91,6 @@ impl<M> End<M> {
         self
     }
 
-    pub fn share(mut self, s: f32) -> Self {
-        self.share = s;
-        self
-    }
-    pub fn fact(mut self, label: impl Into<Str>, value: impl Into<Str>) -> Self {
-        self.facts.push((label.into(), value.into()));
-        self
-    }
     pub fn kid(mut self, n: Node<M>) -> Self {
         self.more.push(n);
         self
@@ -118,7 +100,7 @@ impl<M> End<M> {
         if rows.is_empty() {
             return self;
         }
-        self.kid(div().class("wide").kid(h3(title)).kid(ul().class("list").kids(rows.into_iter().map(|r| li().kid(r)))))
+        self.kid(ul().class("list").aria(title).kids(rows.into_iter().map(|r| li().kid(r))))
     }
     pub fn label(mut self, s: impl Into<Str>) -> Self {
         self.label = s.into();
@@ -129,28 +111,21 @@ impl<M> End<M> {
         self
     }
     pub fn view(self) -> Node<M> {
-        let (mark, means) = feel::grade(self.share);
         let missed = match self.missed {
-            1 => "Practise the one you missed".to_string(),
-            n => format!("Practise the {n} you missed"),
+            1 => "Practice only this one".to_string(),
+            n => format!("Practice only these {n}"),
         };
         div()
             .class("end")
-            .kid(span().class("stamp").zh().role("img").aria(format!("{mark}, {means}")).kid(span().hidden_from_readers().text(mark)))
+            .kid(when(self.clean, || div().class("sign ok").kid(icon("check"))))
             .kid(h2(self.score).class("score").id("ts-score").attr("tabindex", "-1"))
-            .kid(el("dl").class("facts").kids(self.facts.into_iter().map(|(k, v)| div().kid(el("dt").text(k)).kid(el("dd").text(v)))))
             .kids(self.more)
-            .kid(btn(self.label).class("go").id("again").hotkey("Enter").focus_here().on_click(self.again))
+            .kid(div().class("acts").kid(btn(self.label).class("go").id("again").attr("data-start", "").hotkey("Enter").focus_here().on_click(self.again))
             .kid(match self.only_missed.filter(|_| self.missed > 0) {
-                Some(m) => btn(missed).class("btn").id("missed").hotkey("m").on_click(m),
+                Some(m) => btn(missed).class("btn").id("missed").attr("data-start", "").hotkey("m").on_click(m),
                 None => empty(),
-            })
+            }))
     }
-}
-
-pub fn clock(ms: f64) -> String {
-    let s = (ms / 1000.0).round().max(0.0) as u64;
-    if s < 60 { format!("{s} s") } else { format!("{}:{:02}", s / 60, s % 60) }
 }
 
 pub fn word_row<M>(vx: &Vx, w: &str, en: &str) -> Node<M> {
@@ -230,16 +205,20 @@ impl<M> Verdict<M> {
             Told::Bad => "bad",
             Told::Info => "info",
         };
+        let sign = match self.kind {
+            Told::Ok => icon("right"),
+            Told::Bad | Told::Info => empty(),
+        };
         let go = match self.next {
             Some((label, m)) => {
-                btn(label).class("go").class_if(kind != "info", kind).id("next").key("go").hotkey("Enter").focus_here().on_click(m)
+                btn(label).class("go").id("next").key("go").hotkey("Enter").focus_here().on_click(m)
             }
             None => empty(),
         };
         div()
             .class("dock")
             .class(kind)
-            .kid(div().class("say").role("status").kid(p(self.head).class("head")).kids(self.body))
+            .kid(div().class("say").role("status").kid(p("").class("head").kid(sign).kid(span().text(self.head))).kids(self.body))
             .kids(self.more)
             .kid(go)
     }

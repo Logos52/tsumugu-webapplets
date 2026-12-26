@@ -1,3 +1,4 @@
+pub mod clip;
 pub mod contour;
 mod dsp;
 pub mod pitch;

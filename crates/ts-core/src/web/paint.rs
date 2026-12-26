@@ -12,10 +12,9 @@ pub struct Palette {
     colours: HashMap<&'static str, String>,
     ui: String,
     zh: String,
-    kai: String,
 }
 
-const NAMES: [&str; 28] = [
+const NAMES: [&str; 27] = [
     "fg",
     "muted",
     "faint",
@@ -26,7 +25,6 @@ const NAMES: [&str; 28] = [
     "bad",
     "warn",
     "grid",
-    "seal",
     "role-subject",
     "role-time",
     "role-place",
@@ -59,7 +57,7 @@ impl Palette {
                 out.colours.insert(n, now.get_property_value("color").unwrap_or_default());
             }
             let font = |n: &str| now.get_property_value(n).unwrap_or_default().trim().to_string();
-            (out.ui, out.zh, out.kai) = (font("--font-ui"), font("--font-zh"), font("--font-kai"));
+            (out.ui, out.zh) = (font("--font-ui"), font("--font-zh"));
         }
         probe.remove();
         out
@@ -76,7 +74,6 @@ impl Palette {
             Ink::Bad => "bad",
             Ink::Warn => "warn",
             Ink::Grid => "grid",
-            Ink::Seal => "seal",
             Ink::Role(r) => role_var(r),
             Ink::Rgb(r, g, b) => return format!("rgb({r} {g} {b})"),
         };
@@ -86,7 +83,6 @@ impl Palette {
         match f {
             Font::Ui => &self.ui,
             Font::Zh => &self.zh,
-            Font::Kai => &self.kai,
             Font::Named(n) => n,
         }
     }

@@ -229,7 +229,7 @@ impl Applet for App {
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
             Stage::Idle => start("You get a sentence in English and its words in Chinese. Put the words in order.", Msg::Start)
-                .mark(vx, "理", "ㄌㄧˇ", "put in order")
+                .sign("order")
                 .view(),
             Stage::Done => {
                 let row = |id: &str| {
@@ -324,39 +324,33 @@ impl App {
 }
 
 const CSS: &str = "
-.scene.top { padding-top: 24px; }
-.meaning { max-width: 32ch; font-size: 22px; line-height: 1.3; text-wrap: balance; }
-.board { --word: 27px; --high: 52px; --side: 13px; --gap: 18px 10px; --room: 16px 40px 20px 12px; gap: 14px; }
+.scene.top { padding-top: 16px; }
+.meaning { max-width: 40ch; font-size: 18px; font-weight: 550; line-height: 1.4; text-wrap: balance; }
+.board { --word: 24px; --high: 48px; --side: 13px; --gap: 18px 8px; --room: 14px 40px 18px 14px; gap: 14px; }
 .board:has(> .told) { grid-auto-rows: auto; }
 .board .tile { min-width: var(--high); min-height: var(--high); padding-inline: var(--side); font-size: var(--word); }
-.board > .rail { position: relative; min-height: calc(var(--high) + 39px); border-radius: 8px; }
+.board > .rail { position: relative; min-height: calc(var(--high) + 34px); }
 .board > .bank { padding-inline: 26px; }
 .board .closing {
-  position: absolute; right: 7px; bottom: 20px; display: grid; place-items: center; width: 27px; height: var(--high); font-size: 27px;
+  position: absolute; right: 9px; bottom: 18px; display: grid; place-items: center; width: 27px; height: var(--high); font-size: 24px;
 }
 .board .told > .closing { position: static; align-self: flex-end; margin: 0 -40px 0 -6px; }
-.board .label {
-  position: absolute; left: 50%; bottom: -13px; padding: 0 6px 1px; border: 1.5px solid; border-radius: 5px; background: var(--paper);
-  font-weight: 700; transform: translateX(-50%); animation: named .2s .3s both;
-}
-@keyframes named { from { opacity: 0; } }
+.board .label { position: absolute; left: 50%; bottom: -9px; padding: 0 5px; border-radius: 4px; background: var(--paper); font-weight: 550; transform: translateX(-50%); }
 .part { display: contents; }
-.lines { display: grid; gap: 6px; padding-inline: 12px; text-align: start; }
+.lines { display: grid; gap: 6px; padding-inline: 14px; text-align: start; }
 .said { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
 .dock > .say { flex-basis: 130px; }
 .dock.ok > .say { flex-basis: 60px; }
 .dock .zh { white-space: nowrap; }
 @container applet (min-width: 640px) {
-  .scene.top { padding-top: 40px; }
-  .meaning { font-size: 24px; }
-  .board { --word: 32px; --high: 62px; --side: 16px; }
+  .scene.top { padding-top: 32px; }
+  .board { --word: 28px; --high: 56px; --side: 15px; }
 }
 @container applet (max-width: 430px) {
-  .meaning { font-size: 20px; }
-  .board { --word: 24px; --high: 46px; --side: 9px; }
+  .board { --word: 22px; --high: 46px; --side: 9px; }
 }
 @container applet (max-width: 340px) {
-  .board { --word: 22px; --high: 44px; --side: 7px; }
+  .board { --word: 21px; --high: 44px; --side: 7px; }
 }
 ";
 

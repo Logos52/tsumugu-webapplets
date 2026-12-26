@@ -97,7 +97,7 @@ impl Run {
     pub fn judge<M: 'static>(&mut self, cx: &mut Cx<M>, mark: Mark, at: &str) -> f64 {
         let ms = self.record(mark, cx.now);
         match mark {
-            Mark::Right => feel::right(cx, at, self.streak),
+            Mark::Right => feel::right(cx, at),
             Mark::Half => feel::half(cx, at),
             Mark::Wrong => feel::wrong(cx, at),
             Mark::Skip => {}
@@ -157,32 +157,12 @@ impl Run {
 
     pub fn strip<M>(&self) -> Node<M> {
         let n = self.ids.len();
-        let mut right = self.count(Mark::Right);
-        right += self.count(Mark::Half);
-        let said = format!("{} of {n} answered, {right} right", self.marks.len());
-        let marks = if n <= 20 {
-            let here = if self.stage == Stage::Done { n } else { self.at() };
-            span().class("marks").role("img").aria(said).kids((0..n).map(|i| {
-                let mark = match self.marks.get(i) {
-                    Some(Mark::Right) => "right",
-                    Some(Mark::Half) => "half",
-                    Some(Mark::Wrong) => "wrong",
-                    Some(Mark::Skip) => "skip",
-                    None => "",
-                };
-                el("i").class(mark).class_if(i == here, "at")
-            }))
-        } else {
-            let part = self.marks.len() as f32 / n as f32;
-            span()
-                .class("marks")
-                .kid(span().class("bar-time").role("img").aria(said).kid(el("i").style(format!("transform:scaleX({part:.3})"))))
-        };
+        let said = format!("{} of {n} answered", self.marks.len());
+        let part = self.marks.len() as f32 / n.max(1) as f32;
         div()
             .class("strip")
             .kid(span().class("count").text(format!("{} of {n}", self.at() + 1)))
-            .kid(marks)
-            .kid(span().class("streak").text(if self.streak >= 2 { format!("{} in a row", self.streak) } else { String::new() }))
+            .kid(span().class("bar-time").role("img").aria(said).kid(el("i").style(format!("transform:scaleX({part:.3})"))))
     }
 }
 

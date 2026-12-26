@@ -64,6 +64,11 @@ impl App {
         self.next = all;
         self.next_voice = cx.rng.below(Voice::COUNT);
         self.load(cx, &self.next, self.next_voice);
+        self.load(cx, &self.missed(), self.voice);
+    }
+    fn missed(&self) -> Vec<Target> {
+        let missed = self.run.missed();
+        self.items.iter().filter(|t| missed.contains(&t.id().as_str())).cloned().collect()
     }
     fn load(&self, cx: &mut Cx<Msg>, of: &[Target], voice: usize) {
         let env = cx.env.clone();
@@ -163,10 +168,7 @@ impl Applet for App {
                 self.begin(items, self.next_voice, cx);
             }
             Msg::OnlyMissed => {
-                let missed: Vec<String> = self.run.missed().into_iter().map(String::from).collect();
-                let mut items: Vec<Target> = self.items.iter().filter(|t| missed.contains(&t.id())).cloned().collect();
-                cx.rng.shuffle(&mut items);
-                self.load(cx, &items, self.voice);
+                let items = self.missed();
                 self.begin(items, self.voice, cx);
             }
             Msg::Strokes(f) => {
@@ -206,7 +208,7 @@ impl Applet for App {
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
             Stage::Idle => start("You get the meaning and the reading of a word. Write the missing character from memory.", Msg::Start)
-                .mark(vx, "默", "ㄇㄛˋ", "from memory")
+                .sign("pen")
                 .view(),
             Stage::Done => {
                 let again = self.run.missed().into_iter().filter_map(|id| self.items.iter().find(|t| t.id() == id));
@@ -276,10 +278,14 @@ impl App {
     fn verdict(&self, vx: &Vx, w: &Word) -> Node<Msg> {
         let Some(q) = &self.quiz else { return empty() };
         let (n, clean) = (q.glyph.count(), q.clean());
+        let again = match n - clean {
+            1 => "1 stroke".to_string(),
+            some => format!("{some} strokes"),
+        };
         let (kind, head) = match q.mark() {
             Mark::Right => (Told::Ok, "Every stroke right".to_string()),
-            Mark::Half => (Told::Ok, format!("Written, with {clean} of {n} strokes right at once")),
-            _ => (Told::Bad, format!("{clean} of {n} strokes right without help")),
+            Mark::Half => (Told::Ok, format!("Right, with a second try at {again}")),
+            _ => (Told::Bad, format!("{again} to practice again")),
         };
         verdict(kind, head)
             .kid(screen::word_row(vx, &w.w, &w.en))

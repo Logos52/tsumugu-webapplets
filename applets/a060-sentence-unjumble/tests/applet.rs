@@ -119,7 +119,7 @@ fn play(h: &mut Host) {
             }
         }
     }
-    h.click("Practise the 3 you missed");
+    h.click("Practice only these 3");
     while h.state() != "done" {
         answer(h, true);
         h.key("Enter");
@@ -185,7 +185,7 @@ fn every_valid_order_listed_in_the_item_is_accepted() {
             assert!(h.shows("Right") && !h.shows("Wrong order"));
             assert_eq!(h.last().note("chosen"), h.last().note("expected"));
             h.key("Enter");
-            h.click("Practise again");
+            h.click("Practice again");
             laid += 1;
         }
     }
@@ -280,7 +280,7 @@ fn sentences_that_went_badly_come_back_first() {
             answer(&mut h, n % 3 != 0);
             h.key("Enter");
         }
-        h.click("Practise again");
+        h.click("Practice again");
         assert_eq!(ids(&h).intersection(&first).cloned().collect::<BTreeSet<_>>(), missed, "seed {seed}");
     }
 }
@@ -298,7 +298,7 @@ fn only_the_missed_sentences_are_practised_again() {
         h.key("Enter");
     }
     h.reload();
-    h.click("Practise the 3 you missed");
+    h.click("Practice only these 3");
     assert_eq!(h.app().run.ids, missed);
     assert!(h.app().items.iter().all(|i| i.tiles.row.is_empty() && i.laid.is_empty()));
     while h.state() != "done" {

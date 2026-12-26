@@ -89,7 +89,7 @@ fn play(h: &mut Host) {
     let row = h.controls().into_iter().find(|c| c.starts_with("Play ")).unwrap();
     h.click(&row);
     h.settle(3000.0);
-    h.click("Practise again");
+    h.click("Practice again");
     for n in 0..ROUND {
         h.key(&(n % 5 + 1).to_string());
         h.click_id("next");
@@ -377,7 +377,7 @@ fn without_a_connection_and_without_recordings_the_first_screen_says_so() {
     h.online(false);
     h.reload();
     assert_eq!(h.state(), "done");
-    h.click("Practise again");
+    h.click("Practice again");
     assert_eq!(h.state(), "idle");
     assert!(h.shows("There is no connection, and no recording has been loaded yet."), "{}", h.text());
     h.online(true);
@@ -470,7 +470,7 @@ fn weak_tones_come_back_more_often() {
         let mut h = seeded(u32::from(weak));
         h.click("Start");
         finish(&mut h, |t| t.tone() != weak);
-        h.click("Practise again");
+        h.click("Practice again");
         assert_eq!(h.app().trials.iter().filter(|t| t.tone() == weak).count(), 3);
     }
 }

@@ -4,7 +4,7 @@ use trials::Trial;
 use ts_kit::prelude::*;
 
 const SLOW: f32 = 0.65;
-const SILENCE_IN_A_CLIP: f64 = 90.0;
+const SILENCE_IN_A_CLIP: f64 = ts_kit::audio::clip::LEAD_MS;
 const WAIT_FOR_THE_VOICE: f64 = 3000.0;
 
 #[derive(Default, Serialize, Deserialize)]
@@ -248,7 +248,7 @@ impl Applet for App {
 impl App {
     fn first(&self, vx: &Vx) -> Node<Msg> {
         let first = start("You hear a word. Press the tone of its last syllable. The voice changes with every question.", Msg::Start);
-        let first = first.mark(vx, "調", "ㄉㄧㄠˋ", "tone");
+        let first = first.sign("tones");
         let first = if self.pool.is_empty() && vx.env.words.iter().any(|w| !w.audio.is_empty()) {
             first.closed(
                 "No word in this list can be asked here. This drill needs recordings of words with one or two syllables whose last tone is clear and always the same.",
@@ -263,16 +263,10 @@ impl App {
         let is = self.trial().tone();
         let mut list = options("The five tones", Msg::Pick).cols(5).chosen(self.chosen.map(|c| usize::from(c) - 1));
         for t in 1..=5u8 {
-            let tag = match self.chosen {
-                Some(_) if t == is => "Right",
-                Some(c) if t == c => "Yours",
-                _ => "",
-            };
             let face = span()
                 .class("tone")
                 .kid(tone::shape(&[t], 48.0, 36.0))
-                .kid(span().text(label(t)))
-                .kid(when(!tag.is_empty(), || span().class("tag").hidden_from_readers().text(tag)));
+                .kid(span().text(label(t)));
             list = list.add(format!("{}, {}", label(t), tone::does(t)), face);
         }
         if self.chosen.is_some() {
@@ -331,12 +325,6 @@ impl App {
     }
 
     fn result(&self, vx: &Vx) -> Node<Msg> {
-        let bars = (1..=5u8).zip(self.by_tone()).filter(|(_, (_, n))| *n > 0).map(|(t, (right, n))| {
-            div()
-                .kid(span().class("name").kid(tone::shape(&[t], 40.0, 30.0)).kid(span().text(label(t))))
-                .kid(span().class("track").hidden_from_readers().kid(el("i").style(format!("width:{}%", 100 * right / n))))
-                .kid(span().class("num").text(format!("{right} of {n}")))
-        });
         let missed = self.trials.iter().zip(&self.run.marks).enumerate().filter(|(_, (_, mark))| **mark != Mark::Right);
         let rows = missed.map(|(i, (t, _))| {
             let read: Vec<String> = t.syl.iter().map(Syl::pinyin).collect();
@@ -348,7 +336,6 @@ impl App {
                 .kid(span().text(label(t.tone())))
         });
         end(&self.run, Msg::Start)
-            .kid(div().class("wide").kid(h3("Right answers for each tone")).kid(div().class("bars").id("by-tone").kids(bars)))
             .review("Listen to these again", rows.collect())
             .kid(self.speaker.problem())
             .view()

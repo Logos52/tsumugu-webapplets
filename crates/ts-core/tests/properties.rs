@@ -55,13 +55,32 @@ fn contrast(a: &str, b: &str) -> f64 {
 }
 
 #[test]
-fn raised_blue_and_green_keep_body_contrast() {
+fn text_has_enough_contrast_in_the_standard_design() {
     let css = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/style.css")).unwrap();
-    assert!(css.contains("--accent: var(--ts-accent, #096a86);"));
-    assert!(css.contains("--ok: var(--ts-ok, #176a40);"));
-    assert!(!css.contains("#0b7391"));
-    assert!(!css.contains("#1b7548"));
-    assert!(contrast("#096a86", "#f5f6f8") >= 4.5, "{}", contrast("#096a86", "#f5f6f8"));
-    assert!(contrast("#176a40", "#f5f6f8") >= 4.5, "{}", contrast("#176a40", "#f5f6f8"));
+    let (light, dark) = css.split_once(":host([data-theme=\"dark\"])").unwrap();
+    let color = |of: &str, name: &str| {
+        let line = of.split(&format!("  --{name}: ")).nth(1).unwrap().split(';').next().unwrap();
+        let hex = &line[line.find('#').unwrap()..];
+        let hex: String = hex[1..].chars().take_while(char::is_ascii_hexdigit).collect();
+        if hex.len() == 3 { hex.chars().flat_map(|c| [c, c]).collect() } else { hex }
+    };
+    for (theme, of) in [("light", light), ("dark", dark)] {
+        for (text, on) in [
+            ("fg", "bg"),
+            ("muted", "bg"),
+            ("muted", "hush"),
+            ("muted", "press"),
+            ("faint", "paper"),
+            ("accent", "bg"),
+            ("accent", "accent-tile"),
+            ("ok", "bg"),
+            ("ok", "ok-tile"),
+            ("main-ink", "main"),
+            ("main-ink", "main-press"),
+        ] {
+            let found = contrast(&color(of, text), &color(of, on));
+            assert!(found >= 4.5, "{theme}: {text} on {on} has {found:.2}");
+        }
+    }
     assert!(css.contains(".noprint { display: none !important; }"));
 }

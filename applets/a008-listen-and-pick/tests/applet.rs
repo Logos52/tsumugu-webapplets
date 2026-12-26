@@ -188,7 +188,7 @@ fn a_round_with_nothing_to_hear_goes_back_to_the_start() {
         h.key("Enter");
     }
     assert_eq!(h.state(), "done");
-    h.click("Practise again");
+    h.click("Practice again");
     assert_eq!(h.state(), "idle");
     assert!(h.text().contains("There is no connection"), "{}", h.text());
 }

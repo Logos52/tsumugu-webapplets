@@ -69,7 +69,7 @@ impl<M: Clone> Options<M> {
             if let Some(r) = &self.right {
                 (state, tag) = match (r.contains(&i), self.chosen == Some(i)) {
                     (true, true) => ("right", "Right"),
-                    (true, false) => (if self.chosen.is_some() { "right shows" } else { "right" }, "Right answer"),
+                    (true, false) => ("right", "Right answer"),
                     (false, true) => ("wrong", "Your answer"),
                     (false, false) => ("dim", ""),
                 };
@@ -86,7 +86,7 @@ impl<M: Clone> Options<M> {
                 .disabled(told || self.off)
                 .kid(when(i < 9, || span().class("n").hidden_from_readers().text((i + 1).to_string())))
                 .kid(face)
-                .kid(when(!tag.is_empty(), || span().class("tag").hidden_from_readers().text(tag)))
+                .kid(when(!tag.is_empty(), || span().class("tag").hidden_from_readers().kid(icon(if state == "wrong" { "cross" } else { "check" }))))
                 .on_click(m)
         }))
     }

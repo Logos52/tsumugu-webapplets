@@ -178,7 +178,7 @@ fn a_second_round_without_a_connection_asks_only_what_is_loaded() {
         write_rest(&mut h);
         h.key("Enter");
     }
-    h.click("Practise again");
+    h.click("Practice again");
     assert_eq!(h.state(), "writing", "{:?}", h.errors());
     assert!(!h.app().items.is_empty() && h.app().items.iter().all(|t| first.contains(&t.c)), "{:?}", h.app().items);
     write_rest(&mut h);

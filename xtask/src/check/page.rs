@@ -77,6 +77,12 @@ HTMLMediaElement.prototype.play = function () {
   started?.catch(() => sounds.delete(this));
   return started;
 };
+const start = AudioBufferSourceNode.prototype.start;
+AudioBufferSourceNode.prototype.start = function (...a) {
+  sounds.add(this);
+  this.addEventListener('ended', () => sounds.delete(this), {once: true});
+  return start.apply(this, a);
+};
 C.quietly = async host => {
   const read = () => host.shadowRoot.querySelector('.ts').innerHTML;
   for (let last = read(), same = 0, i = 0; same < 12 && i < 200; i++) {

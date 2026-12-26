@@ -1,29 +1,25 @@
-.word { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; }
-.word > .en { flex-basis: 100%; font-size: 20px; line-height: 1.3; }
-.word > .cells { --cell: clamp(44px, (100cqi - 40px - var(--side, 0px)) / (var(--n) * 1.48), var(--big, 112px)); justify-content: center; }
-.word > [data-word] { cursor: pointer; }
+.word { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; }
+.word > .en { flex-basis: 100%; font-size: 16.5px; line-height: 1.4; }
+.word > .cells { --cell: clamp(44px, (100cqi - 40px - var(--side, 0px)) / (var(--n) * 1.24), var(--big, 92px)); justify-content: center; }
+.word > [data-word] { cursor: pointer; border-radius: 10px; }
+.word > [data-word]:hover { background: var(--hush); }
 .word.heard { --side: 64px; }
-.book .in { animation: written .2s cubic-bezier(.2, .9, .3, 1.2); }
-@keyframes written { from { transform: scale(1.7); opacity: 0; } }
-.scene > .field { max-width: 460px; }
-.field > label { text-align: center; }
-.field > input { text-align: center; }
-.told { display: flex; flex-wrap: wrap; place-content: flex-start center; align-items: flex-start; gap: 8px 16px; min-height: 87px; }
-.told > .diff { justify-content: center; font-size: 30px; overflow-wrap: anywhere; }
-.told > .en { flex-basis: 100%; font-size: 20px; line-height: 1.3; }
-.told > .en:only-child { font-size: 28px; }
-.sound > .told { min-height: 141px; }
-.sound .diff { font-size: clamp(24px, (100cqi - 88px) / (var(--n) * var(--wide, 2.4)), 34px); }
+.scene > .field { max-width: 460px; gap: 8px; }
+.told { display: flex; flex-wrap: wrap; place-content: flex-start center; align-items: flex-start; gap: 8px 12px; min-height: 87px; }
+.told > .diff { justify-content: center; font-size: 26px; overflow-wrap: anywhere; }
+.told > .speaker { margin-top: -3px; }
+.told > .en { flex-basis: 100%; font-size: 16.5px; line-height: 1.4; }
+.told > .en:only-child { font-size: 20px; }
+.sound > .told { min-height: 128px; }
+.sound .diff { font-size: clamp(22px, (100cqi - 88px) / (var(--n) * var(--wide, 2.4)), 28px); }
 .sound .diff.zh { --wide: 4; }
-.keyed { --big: clamp(44px, 100vh - 607px, 112px); gap: 8px; }
+.keyed { --big: clamp(44px, 100vh - 607px, 92px); gap: 8px; }
 .keyed > .scene { gap: 8px; }
 .keyed .word { row-gap: 4px; }
-.keyed .field { gap: 4px; max-width: 560px; }
+.keyed .field { gap: 6px; max-width: 560px; }
 .keyed .keys-zy.paged .key { min-height: 44px; }
-.keyed .beside { --side: 130px; --big: clamp(44px, 100vh - 577px, 112px); flex-wrap: nowrap; }
+.keyed .beside { --side: 130px; --big: clamp(44px, 100vh - 577px, 92px); flex-wrap: nowrap; }
 .beside > .cells { flex: none; }
 .beside > .en { flex: 0 1 auto; text-align: start; }
-.end > .set { width: min(100%, 420px); }
-@container applet (max-width: 370px) { .facts:has(> :nth-child(4)) { display: grid; grid-template-columns: auto auto; } }
-@container applet (min-width: 640px) { .play:not(.keyed) { --big: 140px; } }
-@media (max-height: 640px) { .play:not(.keyed) { --big: 72px; } }
+@container applet (min-width: 640px) { .play:not(.keyed) { --big: 104px; } }
+@media (max-height: 640px) { .play:not(.keyed) { --big: 64px; } }

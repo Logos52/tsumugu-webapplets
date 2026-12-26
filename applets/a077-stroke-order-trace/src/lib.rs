@@ -19,22 +19,16 @@ const CSS: &str = "
 .work > .sheet { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
 .work .pad { width: min(100%, 440px, max(44svh, 100svh - 372px)); }
 .speed { flex: 1 1 160px; max-width: 220px; margin-inline-end: auto; }
-.speed > button { flex: 4 1 0; padding-inline: 4px; font-size: 15px; }
+.speed > button { flex: 4 1 0; padding-inline: 4px; }
 .speed > button:nth-child(2) { flex-grow: 5; }
 .work ~ .dock > .say { flex-basis: 140px; }
 .work ~ .dock > .say:has(b) { flex-basis: 190px; }
-.end > .set { width: min(100%, 420px); }
-.start .lead { max-width: 300px; }
-.start .note { margin-top: 8px; text-wrap: balance; }
-@media (max-height: 640px) {
-  .start { gap: 12px; }
-  .start .cells { --cell: 88px; }
-}
+.start .note + .note { margin-top: 8px; }
 @container applet (min-width: 640px) {
   .work { --pad: min(440px, 58svh, 100cqw - 276px); display: grid; grid-template-columns: minmax(0, 1fr) max(var(--pad), 320px); gap: 0 32px; align-items: start; align-content: start; }
   .work > .about { grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; row-gap: 14px; min-height: var(--pad); text-align: center; }
   .work .prompt > .cells, .work .ask { grid-area: auto; }
-  .work .prompt > .cells { --cell: 116px; }
+  .work .prompt > .cells { --cell: 96px; }
   .work .prompt > .en { text-align: center; }
   .work .pad { width: var(--pad); }
   .speed { margin-inline: auto 0; }
@@ -349,7 +343,7 @@ impl Applet for App {
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
             Stage::Idle => start("Watch how a character is written. Then trace it.", Msg::Start)
-                .mark(vx, "筆", "ㄅㄧˇ", "brush")
+                .sign("pencil")
                 .kid(self.decks())
                 .kid(self.about())
                 .view(),
@@ -469,8 +463,8 @@ impl App {
     fn finished(&self, q: &Quiz) -> Node<Msg> {
         let (g, at) = (&q.glyph, full());
         let mut ops = grid(GridKind::Tian, 0.0, 0.0, SIDE);
-        ops.extend(q.steps.iter().enumerate().map(|(i, s)| g.stroke(i, at, if s.wrong.is_empty() { Ink::Fg } else { Ink::Bad })));
-        ops.extend(g.numbers(0..g.count(), at, Ink::Accent));
+        ops.extend(q.steps.iter().enumerate().map(|(i, s)| g.stroke(i, at, if s.wrong.is_empty() { Ink::Fg } else { Ink::Accent })));
+        ops.extend(g.numbers(0..g.count(), at, Ink::Muted));
         div().class("pad").kid(canvas(SIDE, SIDE, ops).aria(format!("{} with the numbers of its {} strokes", g.c, g.count())))
     }
 
@@ -515,12 +509,8 @@ impl App {
     }
 
     fn result(&self, vx: &Vx) -> Node<Msg> {
-        let (clean, strokes) = self.tally.iter().fold((0, 0), |(c, n), t| (c + t.clean, n + t.strokes));
         let rows = self.items.iter().zip(&self.tally).filter(|(_, t)| t.mistakes > 0).map(|(t, n)| self.row(vx, t, n.mistakes));
         end(&self.run, Msg::Start)
-            .score(count(self.mistakes(), "mistake"))
-            .share(clean as f32 / strokes.max(1) as f32)
-            .fact("strokes right the first time", format!("{clean} of {strokes}"))
             .review("Look at these again", rows.collect())
             .kid(self.decks())
             .only_missed(Msg::OnlyMissed)

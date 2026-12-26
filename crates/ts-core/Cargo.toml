@@ -25,14 +25,14 @@ wasm-bindgen.workspace = true
 wasm-bindgen-futures.workspace = true
 js-sys.workspace = true
 web-sys = { workspace = true, features = [
-  "AnalyserNode", "AudioBuffer", "AudioBufferSourceNode", "AudioContext", "AudioContextState", "AudioDestinationNode",
+  "AnalyserNode", "AudioBuffer", "AudioBufferOptions", "AudioBufferSourceNode", "AudioContext", "AudioContextState", "AudioDestinationNode",
   "AudioNode", "AudioParam", "BaseAudioContext", "Blob", "BlobPropertyBag", "CanvasRenderingContext2d", "CssStyleDeclaration",
   "CustomEvent", "CustomEventInit", "Document", "DocumentFragment", "DomRect", "Element", "Event", "EventInit", "EventTarget",
   "File", "FileList", "FileReader", "FocusEvent", "FocusOptions", "GainNode", "HtmlAnchorElement", "HtmlAudioElement", "HtmlCanvasElement",
   "HtmlCollection", "HtmlElement", "HtmlInputElement", "HtmlMediaElement", "HtmlSelectElement", "HtmlTextAreaElement",
   "HtmlVideoElement", "ImageBitmap", "ImageData", "InputEvent", "KeyboardEvent", "Location", "MediaDevices", "MediaQueryList",
   "MediaRecorder", "MediaRecorderOptions", "MediaStream", "MediaStreamAudioSourceNode", "MediaStreamConstraints",
-  "MediaStreamTrack", "MessageEvent", "MouseEvent", "Navigator", "Node", "NodeList", "Path2d", "Performance", "PointerEvent",
+  "MediaStreamTrack", "MessageEvent", "MouseEvent", "Navigator", "Node", "NodeList", "OfflineAudioContext", "Path2d", "Performance", "PointerEvent",
   "Headers", "RequestInit", "Response", "ScrollIntoViewOptions", "ScrollLogicalPosition", "ShadowRoot", "ShadowRootInit", "ShadowRootMode",
   "Storage", "StorageEvent",
   "Text", "TouchEvent", "Url", "VisibilityState", "Window", "CanvasWindingRule", "BlobEvent",

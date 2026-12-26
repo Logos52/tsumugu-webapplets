@@ -56,15 +56,15 @@ pub enum VocabSource {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Ruby {
-    #[default]
     Zhuyin,
+    #[default]
     Pinyin,
     None,
 }
 
 impl Ruby {
     pub fn always(self) -> Ruby {
-        if self == Ruby::None { Ruby::Zhuyin } else { self }
+        if self == Ruby::None { Ruby::Pinyin } else { self }
     }
 }
 

@@ -300,6 +300,7 @@ impl<A: Applet> TestHost<A> {
                 self.ahead.extend(clips.into_iter().map(|c| c.url));
                 self.load_ahead();
             }
+            Effect::Letters(_) => {}
             Effect::OpenMic { .. } => {}
             Effect::Record { on, .. } => {
                 self.mic = Some(on.clone());
@@ -800,8 +801,14 @@ impl<A: Applet> TestHost<A> {
         self.load_ahead();
     }
     fn load_ahead(&mut self) {
+        for url in &self.ahead {
+            self.engine.reach.ask(url);
+        }
         if self.sounds_load && self.engine.reach.online() {
-            std::mem::take(&mut self.ahead).iter().for_each(|url| self.engine.reach.add(url));
+            for url in std::mem::take(&mut self.ahead) {
+                self.engine.reach.add(&url);
+                self.engine.reach.settle(&url);
+            }
         }
     }
 

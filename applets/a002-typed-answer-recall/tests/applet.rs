@@ -86,10 +86,10 @@ fn play(h: &mut Host) {
             }
             3 => h.type_into(SOUND, "ma3 lu4"),
             4 => {
-                h.click("Show zhuyin keys");
+                h.click("Show Zhuyin keys");
                 h.click("ㄅ");
                 h.click("Delete");
-                h.click("Hide zhuyin keys");
+                h.click("Hide Zhuyin keys");
                 h.type_into(SOUND, &numbers(&w.syl));
             }
             5 => {
@@ -155,7 +155,7 @@ fn tone_numbers_tone_marks_and_zhuyin_are_all_accepted() {
         let mut h = Host::with(horse());
         h.engine.width = width;
         h.click("Start");
-        h.click("Show zhuyin keys");
+        h.click("Show Zhuyin keys");
         let w = word(&h);
         press_keys(&mut h, &w);
         h.click("Check");
@@ -506,7 +506,7 @@ fn the_round_works_without_recordings() {
 fn text_that_is_no_reading_or_has_no_tones_is_not_counted() {
     let mut h = Host::with(horse());
     h.click("Start");
-    for (typed, says) in [("hello", "This is not pinyin or zhuyin"), ("馬", "This is not pinyin or zhuyin"), ("ma", "Add the tones")] {
+    for (typed, says) in [("hello", "This is not pinyin or Zhuyin"), ("馬", "This is not pinyin or Zhuyin"), ("ma", "Add the tones")] {
         h.type_into(SOUND, typed);
         h.key("Enter");
         assert_eq!((h.state(), h.results().len()), ("typing", 0));
@@ -524,7 +524,7 @@ fn the_field_is_ready_for_typing_unless_the_zhuyin_keys_are_open() {
     let mut h = Host::new();
     h.click("Start");
     assert_eq!(h.focused(), Some("answer"));
-    h.click("Show zhuyin keys");
+    h.click("Show Zhuyin keys");
     h.click("Show the answer");
     h.click("Next");
     assert_ne!(h.focused(), Some("answer"), "a phone would put its own keyboard over the keys");
@@ -533,7 +533,7 @@ fn the_field_is_ready_for_typing_unless_the_zhuyin_keys_are_open() {
         h.key("Enter");
     }
     h.click("The meaning");
-    h.click("Practise again");
+    h.click("Practice again");
     assert_eq!(h.focused(), Some("answer"), "there are no keys for the meaning");
 }
 
@@ -563,7 +563,7 @@ fn only_the_missed_words_come_again() {
         }
         h.key("Enter");
     }
-    h.click("Practise the 3 you missed");
+    h.click("Practice only these 3");
     assert_eq!(h.app().run.ids.iter().cloned().collect::<BTreeSet<_>>(), missed);
     for _ in 0..3 {
         h.click("Show the answer");

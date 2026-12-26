@@ -105,7 +105,7 @@ fn play(h: &mut Host) {
         h.key("Enter");
         n += 1;
     }
-    h.click("Practise the 2 you missed");
+    h.click("Practice only these 2");
     round(h, |_| {});
 }
 
@@ -274,7 +274,7 @@ fn the_other_characters_can_be_chosen_on_the_last_screen() {
     h.click("Start");
     round(&mut h, |_| {});
     h.click("Different in Taiwan");
-    h.click("Practise again");
+    h.click("Practice again");
     assert_eq!(h.state(), "animating");
     let region: Vec<&String> = h.app().region.iter().map(|r| &r.c).collect();
     assert!(h.app().items.iter().all(|t| region.contains(&&t.c)));
@@ -504,7 +504,7 @@ fn characters_with_mistakes_come_back() {
         }
     });
     assert!(h.app().next.iter().any(|t| t.c == hard), "it is in the next round");
-    h.click("Practise the one you missed");
+    h.click("Practice only this one");
     assert_eq!(h.app().items.iter().map(|t| t.c.clone()).collect::<Vec<_>>(), [hard]);
 }
 

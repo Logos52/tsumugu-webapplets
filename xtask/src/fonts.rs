@@ -1,5 +1,6 @@
-//! - `TW-Kai.ttf` from <https://data.cns11643.gov.tw/opendata/Fonts_Kai.zip>
-//! - `Andika-Regular.ttf` and `Andika-Bold.ttf` from <https://software.sil.org/andika/>
+//! - `NotoSansTC-Medium.ttf`: `fonttools varLib.instancer NotoSansTC.ttf wght=500` of <https://github.com/google/fonts/tree/main/ofl/notosanstc>
+//! - `NotoSansTC-Regular.ttf`: the same with `wght=400`, for the pinyin letters that Geist lacks
+//! - `Geist.ttf` from <https://github.com/google/fonts/tree/main/ofl/geist>
 
 use fontcull_klippa::{Plan, SubsetFlags, subset_font};
 use fontcull_read_fonts::collections::IntSet;
@@ -9,7 +10,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use ts_lang::script::is_han;
 
-const KAI: &str = "Characters selected from TW-Kai. Copyright Ministry of Digital Affairs, Taiwan; SIL Open Font License 1.1 chosen.";
+const ZH: &str = "Characters selected from Noto Sans TC. Copyright 2014-2021 Adobe; SIL Open Font License 1.1.";
+const UI: &str = "Characters selected from Geist. Copyright 2024 The Geist Project Authors; SIL Open Font License 1.1.";
 
 const PER_FILE: usize = 110;
 
@@ -17,7 +19,7 @@ pub fn fonts(root: &Path, args: &[String]) -> Result<(), String> {
     let from = args
         .first()
         .map(PathBuf::from)
-        .ok_or("usage: cargo xtask fonts <folder with TW-Kai.ttf, Andika-Regular.ttf and Andika-Bold.ttf>")?;
+        .ok_or("usage: cargo xtask fonts <folder with NotoSansTC-Medium.ttf, NotoSansTC-Regular.ttf and Geist.ttf>")?;
     let used = used(root)?;
     let out = root.join("fonts");
     fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
@@ -28,8 +30,8 @@ pub fn fonts(root: &Path, args: &[String]) -> Result<(), String> {
     }
     let mut list: Vec<serde_json::Value> = Vec::new();
 
-    let kai = read(&from.join("TW-Kai.ttf"))?;
-    let has = coverage(&kai)?;
+    let zh = read(&from.join("NotoSansTC-Medium.ttf"))?;
+    let has = coverage(&zh)?;
     let (mut han, mut rest): (Vec<(char, u32)>, BTreeSet<char>) = (vec![], BTreeSet::new());
     for (&c, &n) in &used {
         if is_han(c) {
@@ -39,10 +41,17 @@ pub fn fonts(root: &Path, args: &[String]) -> Result<(), String> {
         }
     }
 
+    let latin: BTreeSet<char> = (' '..='~')
+        .chain("āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüêĀÁǍÀĒÉĚÈŌÓǑÒ’‘“”–—…×÷·•°✓←→↑↓½¼\u{a0}".chars())
+        .chain(used.keys().copied().filter(|c| !c.is_ascii() && !is_han(*c) && !is_cjk(*c)))
+        .collect();
+    let geist = read(&from.join("Geist.ttf"))?;
+    let in_geist = coverage(&geist)?;
+    let (latin, others): (BTreeSet<char>, BTreeSet<char>) = latin.into_iter().partition(|c| in_geist.contains(*c as u32));
     rest.extend(('\u{3105}'..='\u{3129}').chain("ˊˇˋ˙，。、；：？！「」『』（）…—～《》〈〉　".chars()));
     let missing: String = han.iter().map(|h| h.0).chain(rest.iter().copied()).filter(|c| !has.contains(*c as u32)).collect();
     if !missing.is_empty() {
-        println!("not in TW-Kai, so the browser's own font shows them: {missing}");
+        println!("not in Noto Sans TC, so the browser's own font shows them: {missing}");
     }
 
     han.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
@@ -52,28 +61,17 @@ pub fn fonts(root: &Path, args: &[String]) -> Result<(), String> {
     }
     for (i, g) in groups.iter().enumerate() {
         let g: BTreeSet<char> = g.iter().copied().filter(|c| has.contains(*c as u32)).collect();
-        list.push(write(&out, &format!("kai-{i:02}.woff2"), "TS Kai", "400", &kai, &g, KAI)?);
+        list.push(write(&out, &format!("zh-{i:02}.woff2"), "Noto Sans TC Variable", &zh, &g, ZH)?);
     }
 
     let marks: BTreeSet<char> =
         crate::site::catalog(root)?.iter().flat_map(|e| e.mark.chars()).chain(['練']).chain(groups[0].iter().copied()).collect();
-    write(&out, "marks.woff2", "TS Marks", "400", &kai, &marks.into_iter().filter(|c| has.contains(*c as u32)).collect(), KAI)?;
+    write(&out, "marks.woff2", "TS Marks", &zh, &marks.into_iter().filter(|c| has.contains(*c as u32)).collect(), ZH)?;
 
-    let latin: BTreeSet<char> = (' '..='~')
-        .chain("āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüêĀÁǍÀĒÉĚÈŌÓǑÒ’‘“”–—…×÷·•°✓←→↑↓½¼\u{a0}".chars())
-        .chain(used.keys().copied().filter(|c| !c.is_ascii() && !is_han(*c) && !is_cjk(*c)))
-        .collect();
-    for (file, weight, name) in [("Andika-Regular.ttf", "400", "text-400.woff2"), ("Andika-Bold.ttf", "700", "text-700.woff2")] {
-        let font = read(&from.join(file))?;
-        let has = coverage(&font)?;
-        let missing: String = latin.iter().filter(|c| !has.contains(**c as u32)).collect();
-        if !missing.is_empty() {
-            println!("not in {file}: {missing}");
-        }
-        let g = latin.iter().copied().filter(|c| has.contains(*c as u32)).collect();
-        let note = "Characters selected from a font by SIL Global; SIL Open Font License 1.1. Renamed because the licence reserves the original name.";
-        list.push(write(&out, name, "TS Text", weight, &font, &g, note)?);
-    }
+    list.push(write(&out, "ui.woff2", "Geist Variable", &geist, &latin, UI)?);
+    let regular = read(&from.join("NotoSansTC-Regular.ttf"))?;
+    let others = others.into_iter().filter(|c| has.contains(*c as u32)).collect();
+    list.push(write(&out, "ui-more.woff2", "Geist Variable", &regular, &others, ZH)?);
     let json = format!("[\n{}\n]\n", list.iter().map(|v| format!("  {v}")).collect::<Vec<_>>().join(",\n"));
     fs::write(out.join("fonts.json"), json).map_err(|e| e.to_string())?;
     println!("{} Han characters in {} files", han.len(), groups.len() - 1);
@@ -122,7 +120,6 @@ fn write(
     out: &Path,
     file: &str,
     family: &str,
-    weight: &str,
     font: &[u8],
     chars: &BTreeSet<char>,
     note: &str,
@@ -131,7 +128,7 @@ fn write(
     let mut codes: IntSet<u32> = IntSet::empty();
     codes.extend(chars.iter().map(|c| *c as u32));
     let mut drop: IntSet<Tag> = IntSet::empty();
-    for t in [b"FFTM", b"GDEF", b"GPOS", b"GSUB", b"Silt", b"vhea", b"vmtx", b"DSIG", b"cvt ", b"fpgm", b"prep"] {
+    for t in [b"FFTM", b"GDEF", b"GPOS", b"GSUB", b"vhea", b"vmtx", b"DSIG", b"cvt ", b"fpgm", b"prep"] {
         drop.insert(Tag::new(t));
     }
     let none = IntSet::empty();
@@ -147,13 +144,13 @@ fn write(
         &none,
     );
     let small = subset_font(&f, &plan).map_err(|e| format!("{file}: {e:?}"))?;
-    let named = rename(&small, family, weight, note)?;
+    let named = rename(&small, family, note)?;
     let woff = fontcull::compress_to_woff2(&named).map_err(|e| format!("{file}: {e}"))?;
     fs::write(out.join(file), &woff).map_err(|e| format!("{file}: {e}"))?;
 
     let hash = woff.iter().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ u64::from(*b)).wrapping_mul(0x100_0000_01b3));
     println!("{file}: {} characters, {} bytes", chars.len(), woff.len());
-    Ok(serde_json::json!({ "family": family, "file": format!("{file}?{:08x}", hash as u32), "weight": weight, "range": ranges(chars) }))
+    Ok(serde_json::json!({ "family": family, "file": format!("{file}?{:08x}", hash as u32), "weight": "100 900", "range": ranges(chars) }))
 }
 
 fn ranges(chars: &BTreeSet<char>) -> String {
@@ -167,7 +164,7 @@ fn ranges(chars: &BTreeSet<char>) -> String {
     out.iter().map(|(a, b)| if a == b { format!("U+{a:X}") } else { format!("U+{a:X}-{b:X}") }).collect::<Vec<_>>().join(",")
 }
 
-fn rename(font: &[u8], family: &str, weight: &str, note: &str) -> Result<Vec<u8>, String> {
+fn rename(font: &[u8], family: &str, note: &str) -> Result<Vec<u8>, String> {
     let u16_at = |b: &[u8], o: usize| -> usize { b.get(o..o + 2).map_or(0, |x| usize::from(u16::from_be_bytes([x[0], x[1]]))) };
     let u32_at = |b: &[u8], o: usize| -> usize { (u16_at(b, o) << 16) | u16_at(b, o + 2) };
     let n = u16_at(font, 4);
@@ -189,7 +186,7 @@ fn rename(font: &[u8], family: &str, weight: &str, note: &str) -> Result<Vec<u8>
             },
         )
     };
-    let style = if weight == "700" { "Bold" } else { "Regular" };
+    let style = "Regular";
     let post = format!("{}-{style}", family.replace(' ', ""));
     let licence = text(13).unwrap_or_else(|| "This Font Software is licensed under the SIL Open Font License, Version 1.1.".into());
     let names: Vec<(u16, String)> = vec![

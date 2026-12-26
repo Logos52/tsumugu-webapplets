@@ -2,7 +2,7 @@ use crate::app::{Env, Vx, Word};
 use crate::node::*;
 use crate::types::Ruby;
 use ts_lang::script::is_han;
-use ts_lang::syllable::Syl;
+use ts_lang::syllable::{Syl, join_pinyin};
 use ts_packs::Tok;
 
 pub fn chars<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
@@ -10,8 +10,8 @@ pub fn chars<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
     if ruby == Ruby::None || syl.is_empty() {
         return span().class("cs").text(w.to_string());
     }
-    if han != syl.len() {
-        let all = syl.iter().map(|s| if ruby == Ruby::Pinyin { s.pinyin() } else { s.zhuyin() }).collect::<Vec<_>>().join(" ");
+    if han != syl.len() || ruby == Ruby::Pinyin {
+        let all = if ruby == Ruby::Pinyin { join_pinyin(syl) } else { syl.iter().map(Syl::zhuyin).collect::<Vec<_>>().join(" ") };
         return span()
             .class("cs")
             .kid(span().class("c pin").kid(span().class("r").hidden_from_readers().text(all)).kid(span().class("h").text(w.to_string())));
@@ -22,10 +22,6 @@ pub fn chars<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
             return span().class("h").text(c.to_string());
         }
         match next.next() {
-            Some(s) if ruby == Ruby::Pinyin => span()
-                .class("c pin")
-                .kid(span().class("r").hidden_from_readers().text(s.pinyin()))
-                .kid(span().class("h").text(c.to_string())),
             Some(s) => span().class("c zy").kid(span().class("h").text(c.to_string())).kid(zhuyin(s)),
             None => span().class("h").text(c.to_string()),
         }

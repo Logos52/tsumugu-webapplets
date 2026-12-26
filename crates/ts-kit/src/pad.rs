@@ -724,7 +724,7 @@ pub struct Under {
 
 impl Default for Under {
     fn default() -> Self {
-        Under { grid: GridKind::Tian, model: 0.0, ink: Ink::Seal, arrow: false, numbers: false }
+        Under { grid: GridKind::Tian, model: 0.0, ink: Ink::Accent, arrow: false, numbers: false }
     }
 }
 
@@ -833,8 +833,9 @@ impl Quiz {
                     let from = geom::resample(&pts, 24).into_iter().map(|p| at.apply(p)).collect();
                     self.motions.push((cx.now, Motion::Settle { stroke, from }));
                 }
-                let row = self.steps.iter().rev().take_while(|s| s.wrong.is_empty()).count();
-                cx.sfx(Sfx::Combo(row.min(8) as u8));
+                if !self.done() {
+                    cx.sfx(Sfx::Tick);
+                }
                 cx.buzz(10);
                 Some(Did::Right { stroke })
             }

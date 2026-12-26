@@ -18,6 +18,7 @@ C.meter = skip => {
   const play = (a, b) => a >= from && !opened.some(o => a < o[1] && b > o[0]);
   return {
     sound: opened.map(o => o[1] - o[0]),
+    heard: performance.getEntriesByName('tsumugu:sound').filter(e => e.startTime >= from).map(e => e.duration),
     frames: frames.filter(f => play(f[0], f[1])).map(f => f[1] - f[0]),
     long: long.filter(l => play(l[0], l[0] + l[1])).map(l => l[1]),
     probe: (C.host().probe || []).map(p => [p.kind, p.shown - p.at]),
@@ -30,6 +31,7 @@ C.meter = skip => {
 #[serde(default)]
 struct Meter {
     sound: Vec<f64>,
+    heard: Vec<f64>,
     frames: Vec<f64>,
     long: Vec<f64>,
     probe: Vec<(String, f64)>,
@@ -126,7 +128,25 @@ fn slow_steps(rounds: &[Meter]) -> Vec<(&str, f64)> {
     (0..n).map(typical).filter(|t| t.1 >= RESPONSE).collect()
 }
 
+fn judge_sound(rounds: &[Meter], out: &mut Report) {
+    let all: Vec<f64> = rounds.iter().flat_map(|m| m.heard.iter().copied()).collect();
+    if all.is_empty() {
+        return;
+    }
+    let late = |m: &Meter| m.heard.iter().filter(|t| **t >= RESPONSE).count();
+    let mut sorted = all.clone();
+    sorted.sort_by(f64::total_cmp);
+    let (half, worst) = (sorted[sorted.len() / 2], sorted[sorted.len() - 1]);
+    let text = format!("{} sounds began after a press: median {half:.0} ms, worst {worst:.0} ms", all.len());
+    match all.iter().filter(|t| **t >= RESPONSE).count() {
+        0 => out.pass("speed", "P3 sound", text),
+        _ if come_back(rounds, late) => out.fail("speed", "P3 sound", format!("{text}, and less than {RESPONSE:.0} ms is needed")),
+        _ => out.note("speed", "P3 sound", text),
+    }
+}
+
 fn judge(rounds: &[Meter], out: &mut Report) {
+    judge_sound(rounds, out);
     let n = rounds.len();
     let seconds = time(rounds) / 1000.0;
     if seconds * 1000.0 < SESSION {

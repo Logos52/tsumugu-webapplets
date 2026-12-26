@@ -113,6 +113,12 @@ pub fn measured(name: &str, f: impl FnOnce()) {
     call(&p, "measure", &[name.into(), object(&[("start", start.into()), ("end", p.now().into())])]);
 }
 
+pub fn noted(name: &str, from: f64) {
+    if let Some(p) = win().performance() {
+        call(&p, "measure", &[name.into(), object(&[("start", from.into()), ("end", p.now().into())])]);
+    }
+}
+
 pub fn later(ms: f64, f: impl FnOnce() + 'static) -> i32 {
     let c = Closure::once_into_js(f);
     win().set_timeout_with_callback_and_timeout_and_arguments_0(c.unchecked_ref(), ms.max(0.0) as i32).unwrap_or(0)
