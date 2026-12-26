@@ -9,8 +9,15 @@
 .tones.both .tone { gap: 3px; }
 .tones.both .part { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 500; color: var(--muted); text-align: start; }
 @container applet (max-width: 430px) { .above { min-height: 232px; } }
-@media (max-height: 740px) {
+@media (max-height: 860px) {
   .above { gap: 8px; min-height: 204px; }
   .above .tone-chart { width: min(100%, 300px); }
   .tones.both .opt { min-height: 70px; padding: 10px 2px 5px; }
+}
+@media (max-height: 760px) {
+  .above { gap: 6px; min-height: 160px; }
+  .above .tone-chart { width: min(100%, 240px); }
+  .above .legend { display: none; }
+  .tones.both .opt { min-height: 60px; padding: 6px 2px 3px; }
+  .tones.both { gap: 4px; }
 }

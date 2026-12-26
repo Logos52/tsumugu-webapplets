@@ -1,8 +1,8 @@
 /* What stands above the buttons takes the same height before and after the answer, so the buttons stay in their place.
-   424 px is what the rest of the screen needs when the bar at the bottom is at its highest. */
+   --ts-top is where the applet starts on its page, and 340 px is what the rest needs when the bar at the bottom is at its highest. */
 .above {
   display: grid; align-content: center; justify-items: center; gap: 14px; width: 100%;
-  min-height: clamp(224px, 100svh - 424px, 400px);
+  min-height: clamp(224px, 100svh - var(--ts-top, 84px) - 340px, 400px);
 }
 .above .row { gap: 10px 24px; }
 .prompt.one { flex-wrap: nowrap; }

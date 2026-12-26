@@ -615,6 +615,11 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 
 /* On a page that has its own head and its own margins, the applet brings neither. */
 .app.bare { min-height: 0; }
+/* --ts-top is how far down the page the applet starts. The page sets it, so that the square and the bar fit on a low screen. */
+.bare .scene { padding-top: clamp(0px, 9svh - 52px, 40px); }
+.bare .scene.top { padding-top: 0; }
+.bare .pad:not(.small) { width: min(100%, 340px, max(220px, 100svh - var(--ts-top, 84px) - 300px)); }
+.bare .pad.large { width: min(100%, 460px, max(220px, 100svh - var(--ts-top, 84px) - 290px)); }
 .bare > .stage { max-width: none; padding: 0; }
 .bare .play { width: 100%; }
 .bare .scene { max-width: 700px; width: 100%; margin-inline: auto; }
