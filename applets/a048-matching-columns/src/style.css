@@ -16,15 +16,14 @@
 .pairs .opt.wrong:hover { border-color: transparent; }
 .pairs .icon.wave { width: 24px; height: 24px; color: var(--muted); }
 .pairs .opt[aria-pressed="true"] .icon.wave { color: var(--accent); }
-.pairs .ears { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .means { align-items: flex-end; }
 .means .cs { vertical-align: bottom; }
 .means > .speaker { align-self: center; }
 .means > .grow { padding-bottom: 5px; }
+
 @container applet (max-width: 520px) {
   .pairs { --h: 68px; gap: 8px 10px; }
   .pairs .opt { padding-inline: 22px; }
-  .pairs .ears > .wave:not(:only-child) { display: none; }
   .pairs .opt .tag { right: 5px; top: 5px; }
   .pairs .opt .tag .icon { width: 15px; height: 15px; }
 }

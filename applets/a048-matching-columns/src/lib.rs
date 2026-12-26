@@ -388,9 +388,8 @@ impl App {
             (false, With::Meanings) => (w.en.clone(), span().text(w.en.clone())),
             (true, With::Sounds) => {
                 let name = if joined { format!("Sound {}, {}", row + 1, w.en) } else { format!("Sound {}", row + 1) };
-                let on = self.speaking == Some(i);
-                let sound = icon("sound").class("wave").class_if(on, "on");
-                (name, span().class("ears").kid(sound).kid(when(joined, || span().text(w.en.clone()))))
+                let sound = || icon("sound").class("wave").class_if(self.speaking == Some(i), "on");
+                (name, if joined { span().text(w.en.clone()) } else { sound() })
             }
             (false, With::Sounds) => (w.w.clone(), zh::said(w, if joined { vx.ruby } else { Ruby::None })),
         };
@@ -418,17 +417,17 @@ impl App {
         if told {
             return verdict(true, "All matched").next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next).view();
         }
-        let stop = btn("Change words").class("btn").id("stop").on_click(Msg::Stop);
         let Some((word, _)) = self.miss else {
+            let stop = btn("Change words").class("btn").id("stop").on_click(Msg::Stop);
             return dock("You can start on either side.", vec![stop]);
         };
         let w = &self.round.words[word];
-        let (before, after) = match self.with {
-            With::Meanings => ("", " goes with"),
-            With::Sounds => ("You heard ", ", which goes with"),
+        let line = p("").text(if self.with == With::Sounds { "You heard " } else { "" }).kid(zh::said(w, vx.ruby));
+        let line = match self.with {
+            With::Meanings => line.text(format!(" goes with “{}”.", w.en)),
+            With::Sounds => line.text(format!(", “{}”.", w.en)),
         };
-        let line = p("").text(before).kid(zh::said(w, vx.ruby)).text(format!("{after} “{}”.", w.en));
-        verdict(false, "Not a pair").kid(line).button(stop).view()
+        verdict(false, "Not a pair").kid(line).view()
     }
 }
 

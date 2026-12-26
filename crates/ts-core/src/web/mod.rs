@@ -894,7 +894,9 @@ impl<A: Applet> Rt<A> {
         on(&self.host, "tsumugu:help", |me, _| me.post(vec![Root::Shell(ShellMsg::Help)]));
         on(&doc, "keydown", |me, e| {
             let Some(at) = e.target().and_then(|t| t.dyn_into::<w::Element>().ok()) else { return };
-            if me.host.has_attribute("standalone") && me.hears(&at, &js::get(&e, "key").as_string().unwrap_or_default()) {
+            if (me.host.has_attribute("standalone") || me.host.has_attribute("page-keys"))
+                && me.hears(&at, &js::get(&e, "key").as_string().unwrap_or_default())
+            {
                 let stage = me.root.get_element_by_id("ts-stage");
                 me.on_key(e.unchecked_ref(), stage);
             }
