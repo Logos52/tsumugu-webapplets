@@ -275,6 +275,8 @@ fn fill(it: &VocabItem, lex: Option<&LexEntry>) -> Option<Word> {
         .or_else(|| it.pinyin.as_deref().and_then(syllable::parse_pinyin))
         .or_else(|| lex.and_then(|e| syllable::parse_zhuyin(&e.zy)))
         .filter(|s| !s.is_empty())?;
+    let same = lex.filter(|e| syllable::parse_zhuyin(&e.zy).as_ref() == Some(&syl));
+    let en = if it.gloss.trim().is_empty() { same.map(|e| e.en.clone()).unwrap_or_default() } else { it.gloss.clone() };
     let join = |f: fn(&Syl) -> String| syl.iter().map(f).collect::<Vec<_>>().join(" ");
     Some(Word {
         id: it.id.clone(),
@@ -282,7 +284,7 @@ fn fill(it: &VocabItem, lex: Option<&LexEntry>) -> Option<Word> {
         zy: join(Syl::zhuyin),
         py: join(Syl::pinyin),
         syl,
-        en: it.gloss.clone(),
+        en,
         pos: it.pos.clone().or_else(|| lex.and_then(|e| e.pos.clone())).unwrap_or_default(),
         mw: if it.measure_words.is_empty() { lex.map(|e| e.mw.clone()).unwrap_or_default() } else { it.measure_words.clone() },
         tags: it.tags.clone(),

@@ -7,7 +7,6 @@ use ts_kit::prelude::*;
 
 const ROUND: usize = 5;
 const LEAD: f64 = 400.0;
-const NEUTRAL: u8 = 5;
 
 const CSS: &str = "
 .work { gap: 10px; }
@@ -141,7 +140,7 @@ fn list(of: &[String]) -> String {
 
 fn same_reading(here: &Syl, own: &LexEntry) -> bool {
     let own = parse_zhuyin(&own.zy).unwrap_or_default();
-    own.first().is_some_and(|o| o.base == here.base && (o.tone == here.tone || here.tone == NEUTRAL))
+    own.first().is_some_and(|o| o.base == here.base && o.tone == here.tone)
 }
 
 fn han_before(t: &Target) -> usize {
@@ -259,7 +258,8 @@ impl Applet for App {
             return Err(Fault::pack("writing", "a character that differs in Taiwan has no strokes or no reading"));
         }
         let learning = env.option("learning", Vec::<VocabItem>::new());
-        let mine: Vec<Word> = learning.iter().filter_map(|it| env.fill(it)).collect();
+        let bare = |it: &VocabItem| Word { id: it.id.clone(), w: it.hanzi.clone(), en: it.gloss.clone(), ..Word::default() };
+        let mine: Vec<Word> = learning.iter().map(|it| env.fill(it).unwrap_or_else(|| bare(it))).collect();
         let mine = if glyphs.of(&mine, env.online()).is_empty() { vec![] } else { mine };
         let s = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok()).unwrap_or_default();
         let mut app = App {
@@ -461,12 +461,14 @@ impl App {
     fn prompt(&self, vx: &Vx, t: &Target) -> Node<Msg> {
         let (word, own) = (self.word(vx.env, &t.word), self.chars.get(&t.c));
         let alone = t.word == t.c;
-        let here = word.and_then(|w| w.syl.get(han_before(t)));
+        let here = word.filter(|w| w.syl.len() == w.w.chars().filter(|c| is_han(*c)).count()).and_then(|w| w.syl.get(han_before(t)));
         let (syl, en) = match (word, own) {
             (Some(w), _) if alone => (w.syl.clone(), w.en.as_str()),
-            (_, Some(e)) if here.is_none_or(|h| same_reading(h, e)) => (parse_zhuyin(&e.zy).unwrap_or_default(), e.en.as_str()),
-            (Some(_), _) => (here.cloned().into_iter().collect(), ""),
-            (None, Some(_)) => return empty(),
+            (Some(_), e) => {
+                let same = e.filter(|e| here.is_some_and(|h| same_reading(h, e)));
+                (here.cloned().into_iter().collect(), same.map_or("", |e| e.en.as_str()))
+            }
+            (None, Some(e)) => (parse_zhuyin(&e.zy).unwrap_or_default(), e.en.as_str()),
             (None, None) => return empty(),
         };
         let around = word.filter(|_| !alone).map(|w| {
@@ -561,13 +563,17 @@ impl App {
     }
 
     fn row(&self, vx: &Vx, t: &Target, mistakes: u32) -> Node<Msg> {
-        let (tok, en) = match (vx.env.word(&t.word), self.chars.get(&t.c)) {
-            (Some(w), _) if t.word == t.c => (Tok::new(t.c.clone()), w.en.clone()),
+        let whole = |w: &Word| {
+            let known = |s: &String| (!s.is_empty()).then(|| s.clone());
+            (Tok { zy: known(&w.zy), py: known(&w.py), en: known(&w.en), ..Tok::new(w.w.clone()) }, w.en.clone())
+        };
+        let (tok, en) = match (self.word(vx.env, &t.word), self.chars.get(&t.c)) {
+            (Some(w), _) if t.word == t.c => whole(w),
             (_, Some(e)) => {
                 let tok = Tok { zy: Some(e.zy.clone()), py: Some(e.py.clone()), en: Some(e.en.clone()), ..Tok::new(t.c.clone()) };
                 (tok, e.en.clone())
             }
-            (Some(w), None) => (Tok::new(t.word.clone()), w.en.clone()),
+            (Some(w), None) => whole(w),
             _ => return empty(),
         };
         span()

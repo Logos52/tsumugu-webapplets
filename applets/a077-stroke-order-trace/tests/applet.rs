@@ -477,11 +477,18 @@ fn each_character_stands_with_its_reading_and_its_meaning() {
         let t = h.app().item().clone();
         let (own, word) = (chars.iter().find(|e| e.w == t.c).unwrap(), h.env().word(&t.word).unwrap().clone());
         let around = format!("in {}, {}", word.w, word.en);
-        let (en, py) = if t.word == t.c { (word.en, word.py) } else { (own.en.clone(), own.py.clone()) };
+        let here = word.py.split(' ').nth(t.place).unwrap().to_string();
+        let en = if t.word == t.c {
+            word.en
+        } else if own.py == here {
+            own.en.clone()
+        } else {
+            String::new()
+        };
         for screen in ["animating", "tracing", "complete"] {
             assert_eq!(h.state(), screen);
             assert!(h.shows(&en), "{}: {}", t.c, h.text());
-            assert_eq!(reading(&h), py, "{}", t.c);
+            assert_eq!(reading(&h), here, "{}", t.c);
             assert_eq!(h.shows(&around), t.word != t.c, "{}: {}", t.c, h.text());
             match screen {
                 "animating" => h.click("Trace it"),
@@ -594,20 +601,56 @@ fn a_deck_that_was_never_chosen_makes_room_for_my_words() {
 fn a_character_is_read_as_in_its_word() {
     let mut h = learning(json!([{ "id": "銀行", "hanzi": "銀行", "zhuyin": "ㄧㄣˊ ㄏㄤˊ", "gloss": "bank" }]));
     h.click("Start");
-    while h.app().item().c != "行" {
-        h.click("Trace it");
-        trace_rest(&mut h);
-        h.key("Enter");
-    }
+    trace_until(&mut h, "行");
     assert_eq!(reading(&h), "háng");
     assert!(h.shows("in 銀行, bank"), "{}", h.text());
 }
 
+fn trace_until(h: &mut Host, c: &str) {
+    while h.app().item().c != c {
+        h.click("Trace it");
+        trace_rest(h);
+        h.key("Enter");
+    }
+}
+
 #[test]
-fn a_word_with_no_meaning_leaves_no_comma_behind() {
-    let mut h = learning(json!([{ "id": "鼻子", "hanzi": "鼻子", "zhuyin": "ㄅㄧˊ ˙ㄗ", "gloss": "" }]));
+fn a_light_syllable_in_its_word_is_not_shown_with_a_full_tone() {
+    let mut h = learning(json!([{ "id": "桌子", "hanzi": "桌子", "zhuyin": "ㄓㄨㄛ ˙ㄗ", "gloss": "table" }]));
     h.click("Start");
-    assert!(h.shows("in 鼻子") && !h.shows("鼻子,"), "{}", h.text());
+    trace_until(&mut h, "子");
+    assert_eq!(reading(&h), "zi");
+    assert!(h.shows("in 桌子, table") && !h.shows("child"), "{}", h.text());
+}
+
+#[test]
+fn a_marked_word_that_came_without_sound_or_meaning_gets_them_from_the_exercises() {
+    let mut h = learning(json!([{ "id": "鼻子", "hanzi": "鼻子", "gloss": "" }]));
+    h.click("Start");
+    trace_until(&mut h, "子");
+    assert_eq!(reading(&h), "zi");
+    assert!(h.shows("in 鼻子, nose"), "{}", h.text());
+}
+
+#[test]
+fn a_marked_word_nobody_knows_has_no_sound_and_no_loose_comma() {
+    let mut h = learning(json!([{ "id": "塌鼻子", "hanzi": "塌鼻子", "gloss": "" }]));
+    h.click("Start");
+    trace_until(&mut h, "子");
+    assert!(!all(&h.view()).iter().any(|(_, e)| e.class == "cellbox pin"), "no sound");
+    assert!(h.shows("in 塌鼻子") && !h.shows("塌鼻子,") && !h.shows("child"), "{}", h.text());
+}
+
+#[test]
+fn a_missed_character_of_a_marked_word_is_in_the_review() {
+    let mut h = learning(json!([{ "id": "瓷器", "hanzi": "瓷器", "zhuyin": "ㄘˊ ㄑㄧˋ", "gloss": "porcelain" }]));
+    h.click("Start");
+    round(&mut h, |h| {
+        if h.app().item().c == "瓷" {
+            wrong(h);
+        }
+    });
+    assert!(h.shows("1 to look at again") && h.shows("porcelain") && h.shows("1 mistake"), "{}", h.text());
 }
 
 #[test]
