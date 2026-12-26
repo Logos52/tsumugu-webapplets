@@ -21,10 +21,16 @@ fn past(store: &Store, applet: &str, of: impl Fn(&AppletResult) -> Option<&str>)
 }
 
 pub fn words<M: 'static>(cx: &mut Cx<M>, n: usize, fits: impl Fn(&Word) -> bool) -> Vec<Word> {
-    let past = record(&cx.store, cx.env.meta.slug);
     let env = cx.env.clone();
-    let mut all: Vec<(i32, u8, u64, &Word)> = env
-        .words
+    let mut out = ranked(&mut cx.rng, &cx.store, env.meta.slug, &env.words, fits);
+    out.truncate(n);
+    cx.rng.shuffle(&mut out);
+    out
+}
+
+pub fn ranked(rng: &mut Rng, store: &Store, applet: &str, from: &[Word], fits: impl Fn(&Word) -> bool) -> Vec<Word> {
+    let past = record(store, applet);
+    let mut all: Vec<(i32, u8, u64, &Word)> = from
         .iter()
         .filter(|w| fits(w))
         .map(|w| {
@@ -33,13 +39,11 @@ pub fn words<M: 'static>(cx: &mut Cx<M>, n: usize, fits: impl Fn(&Word) -> bool)
                 None => (0, w.level),
                 Some(s) => (1 + s, 0),
             };
-            (rank, level, cx.rng.next_u64(), w)
+            (rank, level, rng.next_u64(), w)
         })
         .collect();
     all.sort_by_key(|(a, b, c, _)| (*a, *b, *c));
-    let mut out: Vec<Word> = all.into_iter().take(n).map(|(_, _, _, w)| w.clone()).collect();
-    cx.rng.shuffle(&mut out);
-    out
+    all.into_iter().map(|(_, _, _, w)| w.clone()).collect()
 }
 
 pub fn sounds_alike(a: &[Syl], b: &[Syl]) -> f32 {

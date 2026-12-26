@@ -51,7 +51,7 @@ const TITLES: [(&str, &str); 114] = [
     ("expansion-drill", "Expansion drill"),
     ("question-answer-drill", "Question-answer drill"),
     ("fill-in-the-blank", "Fill in the blank"),
-    ("matching-columns", "Matching columns"),
+    ("matching-columns", "Match the pairs"),
     ("sentence-slot-machine", "Sentence slot machine"),
     ("open-card-sort", "Open card sort"),
     ("explorable-explainer", "Explorable explainer"),

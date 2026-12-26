@@ -63,6 +63,7 @@ struct Packs {
     pictures: Option<PicturePack>,
     objects: Option<ObjectPack>,
     lessons: Option<LessonPack>,
+    book1: Option<BookPack>,
 
     stroke_files: StrokePack,
 
@@ -255,7 +256,8 @@ fn load(files: &BTreeMap<String, String>, report: &mut Report) -> Packs {
         radicals,
         pictures,
         objects,
-        lessons
+        lessons,
+        book1
     );
     for (name, text) in files {
         let file = format!("{name}.json");
@@ -371,6 +373,7 @@ fn check(p: &Packs, report: &mut Report) {
     };
     c.lexicon();
     c.vocab();
+    c.book();
     c.sentences();
     c.stories();
     c.pattern_pack();
@@ -643,6 +646,44 @@ impl Checker<'_> {
             self.reading(&i.hanzi, &i.zhuyin, &i.pinyin, false);
             if i.gloss.trim().is_empty() {
                 self.error("the gloss is empty");
+            }
+        }
+    }
+
+    fn book(&mut self) {
+        const LONGEST_MEANING: usize = 30;
+        let Some(pack) = &self.p.book1 else { return };
+        self.open("book1.json");
+        let taught: BTreeSet<&str> = pack.lessons.iter().flat_map(|l| &l.words).map(|w| w.w.as_str()).collect();
+        for w in pack.near.iter().flatten().filter(|w| !taught.contains(w.as_str())) {
+            self.at(w);
+            self.error("is in the list of near words and in no lesson");
+        }
+        self.unique("lesson", pack.lessons.iter().map(|l| l.title.as_str()));
+        for l in &pack.lessons {
+            self.at(&format!("lesson {}", l.lesson));
+            self.lesson(Some(LessonRef { book: pack.book, lesson: l.lesson }));
+            if l.title.trim().is_empty() || l.goal.trim().is_empty() {
+                self.error("the title or the goal is empty");
+            }
+            self.unique("word", l.words.iter().map(|w| w.w.as_str()));
+            self.unique("meaning", l.words.iter().map(|w| w.en.as_str()));
+            for w in &l.words {
+                self.at(&w.w);
+                match parse_reading(&w.w, &w.py) {
+                    Some(syl) if syl.len() == w.w.chars().filter(|c| is_han(*c)).count() => {
+                        let zy = join(syl.iter().map(Syl::zhuyin));
+                        self.reading(&w.w, &zy, &w.py, false);
+                    }
+                    _ => self.error(format!("the pinyin \"{}\" of {} cannot be read", w.py, w.w)),
+                }
+                let n = w.en.chars().count();
+                if w.en.trim() != w.en || !(1..=LONGEST_MEANING).contains(&n) {
+                    self.error(format!("the meaning has {n} letters or a space at its end"));
+                }
+                if w.audio.is_empty() {
+                    self.error("there is no recording");
+                }
             }
         }
     }
@@ -1583,6 +1624,7 @@ fn stats(p: &Packs) -> Vec<(&'static str, String)> {
     count!(pictures: pictures, prompts);
     count!(objects: objects);
     count!(lessons: skills);
+    count!(book1: lessons);
     out
 }
 

@@ -841,7 +841,7 @@ impl<A: Applet> TestHost<A> {
             if is_control(e) && name_of(e).trim().is_empty() {
                 bad.push(format!("a <{}> has no name: class {:?}, id {:?}", e.tag, e.class, e.get("id")));
             }
-            if let (true, Some(a)) = (is_control(e), e.get("aria-label")) {
+            if let (true, Some(a)) = (is_control(e) && e.tag != "select", e.get("aria-label")) {
                 let plain = |s: &str| s.chars().filter(|c| c.is_alphanumeric()).collect::<String>().to_lowercase();
                 let seen = plain(&e.kids.iter().map(text_of).collect::<String>());
                 if !plain(a).contains(&seen) {

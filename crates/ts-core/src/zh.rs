@@ -1,6 +1,7 @@
 use crate::app::{Env, Vx, Word};
 use crate::node::*;
 use crate::types::Ruby;
+use ts_lang::sandhi;
 use ts_lang::script::is_han;
 use ts_lang::syllable::{Syl, join_pinyin};
 use ts_packs::Tok;
@@ -26,6 +27,18 @@ pub fn chars<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
             None => span().class("h").text(c.to_string()),
         }
     }))
+}
+
+pub fn as_said(w: &str, syl: &[Syl]) -> Vec<Syl> {
+    let said = sandhi::apply(&[(w.to_string(), syl.to_vec())]);
+    let changes = |s: &sandhi::Spoken| matches!(s.rule, Some(sandhi::Rule::Yi | sandhi::Rule::Bu));
+    syl.iter()
+        .enumerate()
+        .map(|(i, s)| match said.get(i).filter(|x| changes(x)) {
+            Some(x) => Syl { tone: x.spoken, ..s.clone() },
+            None => s.clone(),
+        })
+        .collect()
 }
 
 pub fn zhuyin<M>(s: &Syl) -> Node<M> {

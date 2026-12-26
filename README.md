@@ -256,7 +256,7 @@ The same list as data: [catalog/applets.json](catalog/applets.json).
 | 45 | Expansion drill | Make a sentence longer by one part at a time. | not finished |
 | 46 | Question-answer drill | Answer a short question with the word you are given. | not finished |
 | 47 | Fill in the blank | Fill the blanks of a text from one shared list of words. | not finished |
-| 48 | Matching columns | Join each item on the left with its partner on the right. | not finished |
+| 48 | Match the pairs | Press a word and the meaning or the sound that belongs to it. | not finished |
 | 49 | Sentence slot machine | Spin the parts of a sentence, judge the result and repair it. | not finished |
 | 50 | Open card sort | Sort cards into groups and write down your rule. | not finished |
 | 51 | Explorable explainer | Switch one part of a sentence and watch what changes in its meaning. | not finished |

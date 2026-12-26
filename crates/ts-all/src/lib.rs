@@ -8,8 +8,9 @@ pub fn tsumugu_applets_start() {
     register::<a012_tone_id_drill::App>();
     register::<a013_tone_pair_drill::App>();
     register::<a018_cloze_card::App>();
+    register::<a048_matching_columns::App>();
     register::<a060_sentence_unjumble::App>();
     register::<a077_stroke_order_trace::App>();
     register::<a097_write_from_memory::App>();
-    packs_ahead(&["lexicon", "vocab", "sentences", "strokes", "strokes/index", "writing"]);
+    packs_ahead(&["lexicon", "vocab", "sentences", "strokes", "strokes/index", "writing", "book1"]);
 }

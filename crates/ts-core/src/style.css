@@ -268,6 +268,10 @@ input[type="text"], textarea, select {
   width: 100%; min-height: 48px; padding: 9px 14px; background: var(--paper); border: 1px solid var(--field);
   border-radius: 10px; font-size: 18px; line-height: 1.4; font-family: var(--font-ui);
 }
+.from { width: min(340px, 100%); }
+.from > .pick { position: relative; width: 100%; }
+.pick > select { appearance: none; min-height: 46px; padding-inline-end: 42px; font-size: 15.5px; text-overflow: ellipsis; cursor: pointer; }
+.pick > .icon { position: absolute; right: 13px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--muted); pointer-events: none; }
 textarea { min-height: 96px; resize: vertical; }
 input[lang], textarea[lang] { font-family: var(--font-zh); font-size: 20px; }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; font-size: 15.5px; }

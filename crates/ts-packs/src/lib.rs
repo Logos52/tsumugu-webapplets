@@ -161,6 +161,33 @@ pub struct LessonRef {
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct BookPack {
+    pub version: u32,
+    pub book: u8,
+
+    pub near: Vec<Vec<String>>,
+    pub lessons: Vec<BookLesson>,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct BookLesson {
+    pub lesson: u8,
+    pub title: String,
+
+    pub goal: String,
+    pub words: Vec<BookWord>,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct BookWord {
+    pub w: String,
+    pub py: String,
+    pub en: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub audio: Vec<AudioRef>,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct SentencePack {
     pub version: u32,
     pub sentences: Vec<Sentence>,

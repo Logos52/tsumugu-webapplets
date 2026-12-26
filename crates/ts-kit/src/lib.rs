@@ -1,4 +1,5 @@
 pub mod bins;
+pub mod book;
 pub mod columns;
 pub mod diff;
 pub mod feel;
@@ -36,6 +37,6 @@ pub mod prelude {
     pub use crate::sound::{Ears, Recorder, Speaker};
     pub use crate::tiles::{Face, Tiles, TilesMsg};
     pub use crate::typed::{Typed, TypedMsg};
-    pub use crate::{diff, feel, order, pick, record, review, screen, tone};
+    pub use crate::{book, diff, feel, order, pick, record, review, screen, tone};
     pub use ts_core::prelude::*;
 }

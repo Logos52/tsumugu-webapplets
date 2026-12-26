@@ -63,6 +63,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "a048-matching-columns"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a060-sentence-unjumble"
 version = "0.1.0"
 dependencies = [
@@ -1107,6 +1117,7 @@ dependencies = [
  "a012-tone-id-drill",
  "a013-tone-pair-drill",
  "a018-cloze-card",
+ "a048-matching-columns",
  "a060-sentence-unjumble",
  "a077-stroke-order-trace",
  "a097-write-from-memory",
