@@ -36,6 +36,7 @@ pub struct App {
     pub sentences: Vec<Sentence>,
     speaker: Speaker,
     next: Vec<String>,
+    choices: BTreeMap<String, Vec<String>>,
 }
 
 #[derive(Clone, Debug)]
@@ -73,10 +74,15 @@ impl App {
     }
     fn prepare(&mut self, cx: &mut Cx<Msg>) {
         self.next = candidates(cx, &self.sentences, self.cover, ROUND);
-        self.load(cx, &self.next);
+        self.load(cx, &self.next.clone());
     }
-    fn load(&self, cx: &mut Cx<Msg>, ids: &[String]) {
+    fn load(&mut self, cx: &mut Cx<Msg>, ids: &[String]) {
         let env = cx.env.clone();
+        for (id, i) in ids.iter().filter_map(|id| Some((id, Item::read(id)?))) {
+            let Some(s) = self.sentences.iter().find(|s| s.id == i.sentence) else { continue };
+            self.choices.insert(id.clone(), items::options(&mut cx.rng, &env, s, i.at, i.gap));
+        }
+        cx.letters(self.choices.values().flatten().map(String::as_str).collect::<String>());
         let of = ids.iter().filter_map(|id| Item::read(id)).filter_map(|i| self.sentences.iter().find(|s| s.id == i.sentence));
         cx.preload(of.filter_map(|s| env.say(Voice::default(), s)));
     }
@@ -86,9 +92,10 @@ impl App {
         self.typed.clear();
         self.found.clear();
         self.speaker.reset();
+        let ahead = self.choices.remove(self.run.id());
         let Some((s, _)) = self.here() else { return };
         if self.how == How::Pick {
-            self.item.options = items::options(&mut cx.rng, &env, s, self.item.at, self.item.gap);
+            self.item.options = ahead.unwrap_or_else(|| items::options(&mut cx.rng, &env, s, self.item.at, self.item.gap));
         } else if !self.typed.keys {
             cx.focus("answer");
         }
@@ -168,6 +175,7 @@ impl Applet for App {
             sentences,
             speaker: Speaker::default(),
             next: vec![],
+            choices: BTreeMap::new(),
         };
         if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok()) {
             (app.how, app.cover) = (s.how, s.cover);
@@ -183,7 +191,7 @@ impl Applet for App {
         if matches!(app.run.stage, Stage::Idle | Stage::Done) {
             app.prepare(cx);
         } else {
-            app.load(cx, &app.run.ids);
+            app.load(cx, &app.run.ids.clone());
         }
         Ok(app)
     }
