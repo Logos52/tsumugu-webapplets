@@ -12,12 +12,13 @@
 @media (max-height: 860px) {
   .above { gap: 8px; min-height: 204px; }
   .above .tone-chart { width: min(100%, 300px); }
-  .tones.both .opt { min-height: 70px; padding: 10px 2px 5px; }
+  .tones.both .opt { min-height: 70px; padding: 14px 2px 4px; }
+  .tones.both .opt .tag { top: 0; right: 2px; }
 }
 @media (max-height: 760px) {
   .above { gap: 6px; min-height: 160px; }
   .above .tone-chart { width: min(100%, 240px); }
   .above .legend { display: none; }
-  .tones.both .opt { min-height: 60px; padding: 6px 2px 3px; }
+  .tones.both .opt { min-height: 62px; padding: 10px 2px 1px; }
   .tones.both { gap: 4px; }
 }

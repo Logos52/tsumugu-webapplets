@@ -496,6 +496,7 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 .tones .opt > .n { display: none; }
 .tones .opt .tag { right: 5px; top: 5px; }
 .tones .opt .tag .icon { width: 15px; height: 15px; }
+@container applet (max-width: 430px) { .tones .opt { padding: 17px 2px 8px; } .tones .opt .tag { top: 1px; right: 2px; } }
 @container applet (max-width: 350px) { .tones .tone { font-size: 12.5px; } }
 .tone-chart { width: min(100%, 420px); }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 13.5px; }
@@ -618,6 +619,7 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 /* --ts-top is how far down the page the applet starts. The page sets it, so that the square and the bar fit on a low screen. */
 .bare .scene { padding-top: clamp(0px, 9svh - 52px, 40px); }
 .bare .scene.top { padding-top: 0; }
+@media (max-height: 700px) { .bare .scene:not(.top) { gap: 12px; } .bare .play { gap: 12px; } }
 .bare .pad:not(.small) { width: min(100%, 340px, max(220px, 100svh - var(--ts-top, 84px) - 300px)); }
 .bare .pad.large { width: min(100%, 460px, max(220px, 100svh - var(--ts-top, 84px) - 290px)); }
 .bare > .stage { max-width: none; padding: 0; }
