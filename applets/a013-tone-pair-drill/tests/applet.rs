@@ -137,7 +137,13 @@ fn the_word_is_hidden_before_the_answer_and_a_wrong_one_gets_an_example() {
         let t = h.app().trial().clone();
         assert!(!h.all_text().contains(&t.w) && !h.text().contains(&t.en));
         press(&mut h, wrong(t.pair));
-        assert!(h.text().contains(&t.w) && h.text().contains("Not these two") && h.text().contains("You chose"));
+        let chosen = wrong(t.pair);
+        let head = match (chosen[0] == t.pair[0], chosen[1] == t.pair[1]) {
+            (true, false) => "The first tone is right",
+            (false, true) => "The second tone is right",
+            _ => "Not these two",
+        };
+        assert!(h.text().contains(&t.w) && h.text().contains(head) && h.text().contains("This is "));
         let example = h.app().example(wrong(t.pair)).cloned();
         assert_eq!(h.has_id("both"), example.is_some());
         if let Some(o) = example {
@@ -198,5 +204,19 @@ fn without_clear_recordings_there_is_nothing_to_start() {
 fn random_presses_never_break_it() {
     for seed in 1..=3 {
         walk::<App>("the word list", json!({}), seed);
+    }
+}
+
+#[test]
+fn a_tone_that_was_right_is_called_right() {
+    let mut h = seeded(3);
+    h.click("Start");
+    for (at, head) in [(0, "The first tone is right"), (1, "The second tone is right")] {
+        let t = h.app().trial().clone();
+        let mut chosen = t.pair;
+        chosen[1 - at] = if t.pair[1 - at] == 1 { 2 } else { 1 };
+        press(&mut h, chosen);
+        assert!(h.text().contains(head), "{}", h.text());
+        h.click_id("next");
     }
 }

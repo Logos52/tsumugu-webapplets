@@ -296,11 +296,15 @@ impl App {
             let is = both(t.pair);
             verdict(true, "Right").text(format!("{}{}.", is[..1].to_uppercase(), &is[1..]))
         } else {
-            let v = verdict(false, "Not these two").text(format!("This is {}.", both(t.pair)));
+            let head = match (chosen[0] == t.pair[0], chosen[1] == t.pair[1]) {
+                (true, _) => "The first tone is right",
+                (_, true) => "The second tone is right",
+                _ => "Not these two",
+            };
+            let v = verdict(false, head).text(format!("This is {}.", both(t.pair)));
             match self.example(chosen) {
                 Some(o) => {
-                    let said =
-                        p(format!("You chose {}, as in ", both(chosen))).kid(zh::chars(&o.w, &o.syl, vx.ruby.always()).zh()).kid(text("."));
+                    let said = p("Your answer sounds like ").kid(zh::chars(&o.w, &o.syl, vx.ruby.always()).zh()).kid(text("."));
                     let v = v.kid(said);
                     if o.can_play(vx.env) {
                         v.button(btn("Hear both words").class("btn").id("both").hotkey("b").on_click(Msg::Both))
@@ -308,7 +312,7 @@ impl App {
                         v
                     }
                 }
-                None => v.text(format!("You chose {}.", both(chosen))),
+                None => v,
             }
         };
         self.scene(above, v.next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next).view())

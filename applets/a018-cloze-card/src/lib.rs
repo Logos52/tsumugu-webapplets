@@ -352,7 +352,12 @@ impl App {
         };
         let n = self.item.part(&t.w).chars().count();
         let said = if n == 1 { "blank, 1 character".to_string() } else { format!("blank, {n} characters") };
-        let mut hole = span().class("blank").id("blank").kid(when(!told, || span().class("sr").text(said))).kid(word.zh());
+        let mut hole = span()
+            .class("blank")
+            .id("blank")
+            .style(format!("--n:{}", t.w.chars().count()))
+            .kid(when(!told, || span().class("sr").text(said)))
+            .kid(word.zh());
         if self.how == How::Pick && !told {
             let of = self.item.options.len();
             hole = hole.class("zone").zone("blank", move |e| (0..of).find(|i| payload(*i) == e.payload).map(Msg::Pick));
