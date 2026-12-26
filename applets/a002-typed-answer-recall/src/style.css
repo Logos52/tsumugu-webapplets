@@ -2,7 +2,7 @@
 .word > .en { flex-basis: 100%; font-size: 16.5px; line-height: 1.4; }
 .word > .cells { --cell: clamp(44px, (100cqi - 40px - var(--side, 0px)) / (var(--n) * 1.24), var(--big, 92px)); justify-content: center; }
 .word > [data-word] { cursor: pointer; border-radius: 10px; }
-.word > [data-word]:hover { background: var(--hush); }
+@media (hover: hover) { .word > [data-word]:hover { background: var(--hush); } }
 .word.heard { --side: 64px; }
 .scene > .field { max-width: 460px; gap: 8px; }
 .told { display: flex; flex-wrap: wrap; place-content: flex-start center; align-items: flex-start; gap: 8px 12px; min-height: 87px; }

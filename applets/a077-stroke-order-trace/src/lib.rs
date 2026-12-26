@@ -115,6 +115,7 @@ pub enum Msg {
     Trace,
     Watch,
     Pad(PadMsg),
+    DrawIt,
     Next,
 }
 
@@ -231,6 +232,7 @@ impl Applet for App {
         how: "Watch how the character is written, then press Trace it. Draw each stroke along its arrow. After a wrong stroke you see the right one and try again.",
         packs: &["strokes", "strokes/index", "writing"],
         states: &["idle", "animating", "tracing", "stroke-wrong", "complete", "done", "error"],
+        keys: &[Keys::Pen],
         note: "",
     };
     const CSS: &'static str = CSS;
@@ -327,6 +329,11 @@ impl Applet for App {
             Msg::Watch => self.watch(cx),
             Msg::Pad(m) => {
                 if let Some(did) = self.quiz.as_mut().and_then(|q| q.update(m, cx)) {
+                    self.wrote(did, cx);
+                }
+            }
+            Msg::DrawIt => {
+                if let Some(did) = self.quiz.as_mut().and_then(|q| q.draw_it(cx)) {
                     self.wrote(did, cx);
                 }
             }
@@ -485,11 +492,12 @@ impl App {
             return dock("", vec![self.speeds(), trace]);
         }
         let again = btn("Watch again").class("btn").id("watch").key("watch").hotkey("w").on_click(Msg::Watch);
+        let draw = when(q.stuck(), || btn("Write it for me").class("btn").id("draw").on_click(Msg::DrawIt));
         match &self.said {
-            Some(say) => verdict(Told::Bad, say.clone()).button(again).view(),
+            Some(say) => verdict(Told::Bad, say.clone()).button(again).button(draw).view(),
             None => {
                 let (i, n) = (q.next() + 1, q.glyph.count());
-                dock(format!("Stroke {i} of {n}. Start at the dot and follow the arrow."), vec![again])
+                dock(format!("Stroke {i} of {n}. Start at the dot and follow the arrow."), vec![again, draw])
             }
         }
     }

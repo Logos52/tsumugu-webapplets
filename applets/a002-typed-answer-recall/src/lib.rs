@@ -147,6 +147,7 @@ impl Applet for App {
         how: "Look at the word and type how it sounds or what it means, from memory. You can type the sound in pinyin with tone numbers, in pinyin with tone marks, or in Zhuyin. After you check, the right answer is shown, and what you typed stands under it with the wrong part crossed out.",
         packs: &[],
         states: &["idle", "prompt", "typing", "correct", "wrong", "done", "error"],
+        keys: &[],
         note: "",
     };
     const CSS: &'static str = include_str!("style.css");
@@ -187,8 +188,12 @@ impl Applet for App {
                 if matches!(m, TypedMsg::Key(_) | TypedMsg::Back) {
                     cx.sfx(Sfx::Tap);
                 }
+                let keys_moved = m == TypedMsg::Keys;
                 self.typed.update(m);
                 self.not_counted = None;
+                if keys_moved {
+                    cx.focus("answer");
+                }
             }
             Msg::Check => {
                 let env = cx.env.clone();

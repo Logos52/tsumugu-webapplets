@@ -728,6 +728,8 @@ impl Default for Under {
     }
 }
 
+const STUCK: usize = 3;
+
 #[derive(Clone)]
 pub struct Quiz {
     pub glyph: Rc<Glyph>,
@@ -815,6 +817,22 @@ impl Quiz {
             self.motions.push((cx.now, Motion::Show { stroke: self.next() }));
             cx.announce(format!("Showing stroke {}", self.next() + 1));
         }
+    }
+
+    pub fn stuck(&self) -> bool {
+        !self.done() && self.now.wrong.len() >= STUCK
+    }
+
+    pub fn draw_it<M: 'static>(&mut self, cx: &mut Cx<M>) -> Option<Did> {
+        let stroke = self.next();
+        if !self.grader.force_next() {
+            return None;
+        }
+        self.now.shown = true;
+        self.steps.push(std::mem::take(&mut self.now));
+        self.motions.retain(|(_, m)| !matches!(m, Motion::Show { .. }));
+        cx.announce(format!("Stroke {} is written", stroke + 1));
+        Some(Did::Right { stroke })
     }
 
     pub fn update<M: 'static>(&mut self, m: PadMsg, cx: &mut Cx<M>) -> Option<Did> {

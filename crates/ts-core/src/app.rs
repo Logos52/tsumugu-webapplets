@@ -14,6 +14,13 @@ use ts_packs::{CueItem, LexEntry, Line, Sentence, Tok, TonePairWord};
 
 pub use ts_audio::sfx::Sfx;
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Keys {
+    Numbers,
+    Tiles,
+    Pen,
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct Meta {
     pub no: u16,
@@ -26,6 +33,8 @@ pub struct Meta {
     pub packs: &'static [&'static str],
 
     pub states: &'static [&'static str],
+
+    pub keys: &'static [Keys],
 
     pub note: &'static str,
 }

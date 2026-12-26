@@ -64,10 +64,17 @@ pub fn nearest(s: &Sentence, laid: &[usize]) -> Vec<usize> {
         }
         row[laid.len()]
     };
+    let object_first = |order: &[usize]| {
+        let first = |r: Role| order.iter().position(|i| words[*i].r == Some(r));
+        first(Role::Object).zip(first(Role::Verb)).is_some_and(|(object, verb)| object < verb)
+    };
+    let plain = accepted(s).next().is_some_and(|o| !object_first(&o));
     let mut best: Vec<usize> = vec![];
     let mut most = None;
     for o in accepted(s) {
-        let n = kept(&o);
+        let same: usize = kept(&o);
+        let odd = plain && object_first(&o) && same < words.len();
+        let n = same.saturating_sub(usize::from(odd));
         if most.is_none_or(|m| n > m) {
             (best, most) = (o, Some(n));
         }
@@ -108,6 +115,15 @@ mod tests {
         let s = sentence(&[("他", Subject), ("打開", Verb), ("了", Particle), ("禮物", Object)], &[]);
         assert_eq!(why(&s, &[0, 3, 1, 2]).unwrap().text, "打開 goes before 禮物.");
         assert_eq!(why(&s, &[0, 2, 1, 3]).unwrap().text, "打開 goes before 了.");
+    }
+
+    #[test]
+    fn the_plain_order_is_the_model_and_not_one_with_the_object_in_front() {
+        use Role::{Measure, Number, Object, Subject, Verb};
+        let words = [("你", Subject), ("要", Verb), ("幾", Number), ("杯", Measure), ("咖啡", Object)];
+        let s = sentence(&words, &[&[4, 0, 1, 2, 3], &[0, 4, 1, 2, 3]]);
+        assert_eq!(nearest(&s, &[2, 4, 0, 1, 3]), [0, 1, 2, 3, 4]);
+        assert_eq!(nearest(&s, &[4, 0, 1, 2, 3]), [4, 0, 1, 2, 3], "a right answer stays as it is");
     }
 
     #[test]

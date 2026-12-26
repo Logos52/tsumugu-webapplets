@@ -136,6 +136,7 @@ impl Applet for App {
         how: "Listen to the word and press the option you heard. The four options sound alike, so listen to the tone and to the first sound.",
         packs: &[],
         states: &["idle", "playing", "choosing", "feedback", "done", "error"],
+        keys: &[Keys::Numbers],
         note: "",
     };
 

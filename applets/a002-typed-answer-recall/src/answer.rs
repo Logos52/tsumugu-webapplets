@@ -28,7 +28,11 @@ pub fn read(text: &str, want: &[Syl]) -> Option<(Script, Vec<Syl>)> {
 
 pub fn judge(ask: Ask, w: &Word, text: &str) -> Outcome {
     if ask == Ask::Meaning {
-        return if gloss_match(text, &w.en) { Outcome::Right } else { Outcome::Wrong(ErrorType::Meaning) };
+        return if gloss_match(text, &w.en) || also(&w.w).is_some_and(|more| gloss_match(text, more)) {
+            Outcome::Right
+        } else {
+            Outcome::Wrong(ErrorType::Meaning)
+        };
     }
     let Some((script, got)) = read(text, &w.syl) else { return Outcome::Unreadable };
     let toneless = |s: &[Syl]| s.iter().all(|s| s.tone == 5);
@@ -42,6 +46,10 @@ pub fn judge(ask: Ask, w: &Word, text: &str) -> Outcome {
         Verdict::ToneOnly => Outcome::Wrong(ErrorType::Tone),
         Verdict::SyllableWrong => Outcome::Wrong(ErrorType::Syllable),
     }
+}
+
+fn also(word: &str) -> Option<&'static str> {
+    include_str!("also.txt").lines().find_map(|l| l.split_once('=').filter(|(w, _)| *w == word).map(|(_, more)| more))
 }
 
 fn spoken(w: &Word) -> Vec<Syl> {

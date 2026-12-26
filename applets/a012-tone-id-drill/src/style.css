@@ -16,8 +16,8 @@
 .tones .shape { color: var(--accent); }
 .tones .opt.right .shape { color: var(--ok); }
 .tones .opt:is(.wrong, .dim) .shape { color: var(--faint); }
-/* The name already holds the number of the tone. Only the neutral tone needs its key. */
-.tones .opt:not(:last-child) > .n { display: none; }
+/* The name already holds the number of the tone. */
+.tones .opt > .n { display: none; }
 .tones .opt .tag { right: 5px; top: 5px; }
 .tones .opt .tag .icon { width: 15px; height: 15px; }
 

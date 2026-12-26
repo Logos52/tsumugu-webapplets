@@ -118,6 +118,7 @@ impl Applet for App {
         how: "Listen and press the tone you hear. The line on each button shows the pitch of the voice: up is high, down is low. In words of two syllables, listen to the second one.",
         packs: &[],
         states: &["idle", "playing", "choosing", "feedback", "done", "error"],
+        keys: &[Keys::Numbers],
         note: "",
     };
     const CSS: &'static str = include_str!("style.css");

@@ -599,3 +599,39 @@ fn a_word_without_a_meaning_is_never_asked() {
     assert_eq!(h.app().run.ids, ["馬"]);
     assert_eq!(Host::with(bare(0)).state(), "error");
 }
+
+#[test]
+fn everyday_words_for_the_same_thing_are_right() {
+    let env = Host::new().env();
+    let right = |w: &str, typed: &str| judge(Ask::Meaning, env.word(w).unwrap(), typed) == Outcome::Right;
+    let pairs = [
+        ("漂亮", "beautiful"),
+        ("公車", "bus"),
+        ("腳踏車", "bike"),
+        ("手機", "cell phone"),
+        ("捷運", "the MRT"),
+        ("冰箱", "fridge"),
+        ("會", "can"),
+        ("看", "to see"),
+    ];
+    for (w, typed) in pairs {
+        assert!(right(w, typed), "{typed} for {w}");
+    }
+    assert!(!right("漂亮", "ugly") && !right("公車", "train"));
+    for line in include_str!("../src/also.txt").lines() {
+        let (w, more) = line.split_once('=').unwrap();
+        for typed in more.split("; ") {
+            assert!(right(w, typed), "{typed} for {w}");
+        }
+    }
+}
+
+#[test]
+fn the_field_keeps_the_focus_when_the_keys_open() {
+    let mut h = Host::new();
+    h.click("Start");
+    for keys in ["Show Zhuyin keys", "Hide Zhuyin keys"] {
+        h.click(keys);
+        assert_eq!(h.focused(), Some("answer"));
+    }
+}

@@ -174,6 +174,7 @@ impl Applet for App {
         how: "Choose the word, put the sentence in order, draw a stroke and listen.",
         packs: &[],
         states: &["idle", "told", "ask", "order", "write", "listen", "heard", "rest", "done", "error"],
+        keys: &[Keys::Numbers, Keys::Tiles, Keys::Pen],
         note: "This applet is for testing the browser check.",
     };
     const CSS: &'static str =

@@ -1484,7 +1484,8 @@ mod tests {
 
     impl Applet for Quiet {
         type Msg = ();
-        const META: Meta = Meta { no: 0, slug: "quiet", title: "Quiet", how: "Wait.", packs: &[], states: &["idle", "error"], note: "" };
+        const META: Meta =
+            Meta { no: 0, slug: "quiet", title: "Quiet", how: "Wait.", packs: &[], states: &["idle", "error"], keys: &[], note: "" };
         fn init(_: &mut Cx<()>, _: Option<Value>) -> Result<Self, Fault> {
             Ok(Quiet)
         }

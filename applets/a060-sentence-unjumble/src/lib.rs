@@ -164,6 +164,7 @@ impl Applet for App {
         how: "Read the sentence in English. Press the Chinese words in order, or drag them into the row. To take a word back, press it again.",
         packs: &["sentences"],
         states: &["idle", "ordering", "checked", "done", "error"],
+        keys: &[Keys::Tiles],
         note: "",
     };
     const CSS: &'static str = CSS;

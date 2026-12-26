@@ -238,3 +238,20 @@ fn the_play_button_needs_a_recording() {
     assert!(has(&h));
     assert_eq!(h.played.len(), 1);
 }
+
+#[test]
+fn a_stroke_that_does_not_work_out_can_be_left_to_the_applet() {
+    let mut h = Host::new();
+    h.click("Start");
+    h.settle(3000.0);
+    for _ in 0..3 {
+        assert!(!h.has_id("draw"));
+        wrong(&mut h);
+        h.settle(3000.0);
+    }
+    h.click("Write it for me");
+    assert_eq!(next(&h), 1);
+    assert!(!h.has_id("draw"), "the next stroke is the learner's again");
+    write_rest(&mut h);
+    assert_eq!(h.last().correct, Some(false));
+}

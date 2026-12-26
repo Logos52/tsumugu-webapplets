@@ -204,6 +204,7 @@ struct Rt<A: Applet> {
     origin: RefCell<Option<w::Element>>,
     pressed: Cell<bool>,
     told: Cell<bool>,
+    ruby_told: Cell<Option<Ruby>>,
     after: RefCell<AfterPaint<A>>,
     drag: RefCell<Option<drag::Drag>>,
 
@@ -313,6 +314,7 @@ impl<A: Applet> Rt<A> {
             origin: RefCell::default(),
             pressed: Cell::default(),
             told: Cell::default(),
+            ruby_told: Cell::default(),
             after: RefCell::default(),
             drag: RefCell::default(),
             dropped: RefCell::default(),
@@ -713,6 +715,10 @@ impl<A: Applet> Rt<A> {
         self.eye.attach(&self.root);
         self.place_focus(active);
         self.show_verdict();
+        let ruby = self.engine.borrow().shell.ruby();
+        if self.ruby_told.replace(Some(ruby)).is_some_and(|was| was != ruby) {
+            emit(&self.host, "applet:look", &json!({"ruby": ruby}));
+        }
         for e in self.after.take() {
             match e {
                 Effect::Fx(f) => {
@@ -745,7 +751,10 @@ impl<A: Applet> Rt<A> {
 
     fn place_focus(&self, before: Option<w::Element>) {
         let focus = |e: &w::Element| {
-            let _ = e.unchecked_ref::<w::HtmlElement>().focus();
+            let top = e.get_bounding_client_rect().top();
+            let half = js::win().inner_height().ok().and_then(|h| h.as_f64()).unwrap_or(0.0) / 2.0;
+            let seen = e.id() == "ts-stage" && (0.0..half).contains(&top);
+            js::call(e, "focus", &[js::object(&[("preventScroll", seen.into())])]);
         };
 
         let in_layer = |e: &w::Element| e.closest("[data-layer]").is_ok_and(|l| l.is_some());

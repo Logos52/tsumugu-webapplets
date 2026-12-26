@@ -261,7 +261,7 @@ impl Shell {
             }))
             .kid(main().class("stage").id("ts-stage").attr("tabindex", "-1").kid(body))
             .kid(match (&self.open, env, store) {
-                (Open::Help, ..) => sh(help(meta)),
+                (Open::Help, ..) => sh(help(meta, self.bare.then(|| self.ruby()))),
                 (Open::Settings, ..) => sh(self.settings(store)),
                 (Open::Card(t), Some(env), Some(store)) => sh(self.card(t, env, &store.word(&t.w), width)),
                 _ => empty(),
@@ -277,7 +277,7 @@ impl Shell {
         let ruby = self.ruby();
         let theme = self.theme();
         panel("Settings").kids([
-            choice("Above the words", RUBY.map(|(l, r)| (l, r == ruby, ShellMsg::Ruby(r)))),
+            above_the_words(ruby),
             choice(
                 "Look",
                 [("Light", Theme::Light), ("Charcoal", Theme::Dark), ("Match my device", Theme::Auto)]
@@ -393,22 +393,33 @@ fn panel(title: &'static str) -> Node<ShellMsg> {
         .kid(div().class("panel-top").kids([h2(title), button().class("tool").aria("Close").kid(icon("close")).on_click(ShellMsg::Close)]))
 }
 
-fn help(meta: &Meta) -> Node<ShellMsg> {
-    panel("How to play").kids([
-        p(meta.how),
-        when(!meta.note.is_empty(), || p(meta.note).class("note")),
-        h3("Keys"),
-        ul().class("keys").kids([
-            li().text("Tab moves between controls, and Enter or Space presses one."),
-            li().text("Number keys choose an option."),
-            li().text("Space picks up a tile. Tab to a place, or to the tile it should stand before, and press Enter to put it down."),
-            li().text(
-                "In the square to write in, the arrow keys move the pen, Space sets a point, Enter ends the stroke, and Escape drops it.",
+fn help(meta: &Meta, ruby: Option<Ruby>) -> Node<ShellMsg> {
+    let line = |s: &'static str| li().text(s);
+    let for_what = |k: &Keys| {
+        line(match k {
+            Keys::Numbers => "Number keys choose an option.",
+            Keys::Tiles => "Space picks up a tile. Tab to a place, or to the tile it should stand before, and press Enter to put it down.",
+            Keys::Pen => {
+                "In the square to write in, the arrow keys move the pen, Space sets a point, Enter ends the stroke, and Escape drops it."
+            }
+        })
+    };
+    panel("How to play")
+        .kids([p(meta.how), when(!meta.note.is_empty(), || p(meta.note).class("note"))])
+        .kid(ruby.map_or_else(empty, above_the_words))
+        .kid(
+            div().class("for-keys").kid(h3("Keys")).kid(
+                ul().class("keys")
+                    .kid(line("Tab moves between controls, and Enter or Space presses one."))
+                    .kids(meta.keys.iter().map(for_what))
+                    .kid(line("In a line of Chinese, the arrow keys move from word to word, and Enter opens the dictionary."))
+                    .kid(line("Escape closes a card or puts a tile back.")),
             ),
-            li().text("In a sentence, the arrow keys move from word to word, and Enter opens the dictionary."),
-            li().text("Escape closes a card or puts a tile back."),
-        ]),
-    ])
+        )
+}
+
+fn above_the_words(ruby: Ruby) -> Node<ShellMsg> {
+    choice("Above the words", RUBY.map(|(l, r)| (l, r == ruby, ShellMsg::Ruby(r))))
 }
 
 fn choice<const N: usize>(title: &'static str, of: [(&'static str, bool, ShellMsg); N]) -> Node<ShellMsg> {

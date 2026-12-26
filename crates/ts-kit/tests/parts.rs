@@ -37,8 +37,16 @@ const WORDS: [&str; 4] = ["我", "喜歡", "喝", "茶"];
 
 impl Applet for Parts {
     type Msg = Msg;
-    const META: Meta =
-        Meta { no: 0, slug: "parts", title: "Parts", how: "Try them.", packs: &["strokes", "sentences"], states: &["idle"], note: "" };
+    const META: Meta = Meta {
+        no: 0,
+        slug: "parts",
+        title: "Parts",
+        how: "Try them.",
+        packs: &["strokes", "sentences"],
+        states: &["idle"],
+        keys: &[],
+        note: "",
+    };
 
     fn init(cx: &mut Cx<Msg>, _: Option<Value>) -> Result<Self, Fault> {
         let which: String = cx.env.option("part", "tiles".to_string());

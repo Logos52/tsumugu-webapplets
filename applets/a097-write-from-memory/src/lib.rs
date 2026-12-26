@@ -36,6 +36,7 @@ pub enum Msg {
     Strokes(Fetched),
     Pad(PadMsg),
     Hint,
+    DrawIt,
     Play,
     Sound(Sound),
     Next,
@@ -124,6 +125,7 @@ impl Applet for App {
         how: "Read the meaning and the reading, then write the missing character in the square, stroke by stroke. After two wrong tries you see the next stroke.",
         packs: &["strokes", "strokes/index"],
         states: &["idle", "writing", "mistake", "hint", "complete", "done", "error"],
+        keys: &[Keys::Pen],
         note: "",
     };
 
@@ -182,6 +184,11 @@ impl Applet for App {
             }
             Msg::Pad(m) => {
                 if let Some(did) = self.quiz.as_mut().and_then(|q| q.update(m, cx)) {
+                    self.wrote(did, cx);
+                }
+            }
+            Msg::DrawIt => {
+                if let Some(did) = self.quiz.as_mut().and_then(|q| q.draw_it(cx)) {
                     self.wrote(did, cx);
                 }
             }
@@ -250,27 +257,38 @@ impl App {
         let t = self.item();
         let Some(w) = vx.env.word(&t.word) else { return empty() };
         let gap = if told { usize::MAX } else { t.place };
+        let ruby = if told || self.clip(vx.env).is_none() { vx.ruby.always() } else { vx.ruby };
+        let alone = w.w.chars().count() == 1;
+        let ask = if alone { "Write the character" } else { "Write the missing character" };
         let prompt = div()
             .class("prompt")
-            .kid(zh::cells_gap(&w.w, &w.syl, vx.ruby.always(), gap).class("small"))
+            .kid(zh::cells_gap(&w.w, &w.syl, ruby, gap).class("small"))
             .kid(span().class("en").text(w.en.clone()))
             .kid(match self.clip(vx.env) {
                 Some(_) => self.speaker.small("Play the word", Some(Msg::Play)).hotkey("p"),
                 None => empty(),
             });
         let pad = match &self.quiz {
-            Some(q) => q.view(vx, !told, format!("Write the missing character of {}", w.en), &Under::default(), Msg::Pad),
+            Some(q) => q.view(
+                vx,
+                !told,
+                if alone { format!("Write the character for {}", w.en) } else { format!("Write the missing character of {}", w.en) },
+                &Under::default(),
+                Msg::Pad,
+            ),
             None => p("Loading the strokes.").class("muted"),
         };
-        let body = div().class("scene").kid(h2("Write the missing character").class("ask")).kid(prompt).kid(pad);
+        let body = div().class("scene").kid(h2(ask).class("ask")).kid(prompt).kid(pad);
         screen::scene(self.run.strip(), body, if told { self.verdict(vx, w) } else { self.help() })
     }
 
     fn help(&self) -> Node<Msg> {
+        let stuck = self.quiz.as_ref().is_some_and(Quiz::stuck);
+        let draw = when(stuck, || btn("Write it for me").class("btn").id("draw").on_click(Msg::DrawIt));
         let hint = btn("Show the next stroke").class("btn").id("hint").hotkey("h").disabled(self.quiz.is_none()).on_click(Msg::Hint);
         match (&self.said, &self.quiz) {
-            (Some(say), _) => verdict(Told::Bad, say.clone()).button(hint).view(),
-            (None, Some(q)) => dock(format!("Stroke {} of {}", q.next() + 1, q.glyph.count()), vec![hint]),
+            (Some(say), _) => verdict(Told::Bad, say.clone()).button(hint).button(draw).view(),
+            (None, Some(q)) => dock(format!("Stroke {} of {}", q.next() + 1, q.glyph.count()), vec![hint, draw]),
             _ => dock("", vec![hint]),
         }
     }

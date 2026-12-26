@@ -21,6 +21,7 @@ impl Applet for Round {
         how: "Answer.",
         packs: &[],
         states: &["idle", "ask", "told", "done", "error"],
+        keys: &[],
         note: "",
     };
 
