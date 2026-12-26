@@ -164,6 +164,46 @@ const MIXES: &[Mix] = &[
     Mix { c: '碟', own: false, donor: '染', take: &[6, 7, 8, 9], drop: &[11, 12, 13, 14], at: Some([390.0, -8.0, 900.0, 411.0]) },
     Mix { c: '燦', own: false, donor: '染', take: &[6, 7, 8, 9], drop: &[14, 15, 16, 17], at: Some([415.0, -57.0, 925.0, 447.0]) },
     Mix { c: '梁', own: false, donor: '染', take: &[2], drop: &[6], at: Some([375.0, 575.0, 455.0, 645.0]) },
+    Mix { c: '喚', own: false, donor: '換', take: &[4, 5, 6, 7, 8, 9, 10, 11, 12], drop: &[4, 5, 6, 7, 8, 9, 10, 11, 12], at: None },
+    Mix { c: '喵', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[4, 5, 6], at: None },
+    Mix { c: '妒', own: false, donor: '房', take: &[1, 2, 3, 4], drop: &[4, 5, 6, 7], at: None },
+    Mix { c: '尼', own: false, donor: '呢', take: &[4, 5, 6, 7, 8], drop: &[1, 2, 3, 4, 5], at: None },
+    Mix { c: '屍', own: false, donor: '死', take: &[1, 2, 3, 4, 5, 6], drop: &[4, 5, 6, 7, 8, 9], at: None },
+    Mix { c: '幕', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '慕', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '菲', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '薇', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '悅', own: false, donor: '說', take: &[8, 9, 10, 11, 12, 13, 14], drop: &[4, 5, 6, 7, 8, 9, 10], at: None },
+    Mix { c: '控', own: false, donor: '空', take: &[1, 2, 3, 4, 5, 6, 7, 8], drop: &[4, 5, 6, 7, 8, 9, 10, 11], at: None },
+    Mix { c: '槌', own: false, donor: '迷', take: &[7, 8, 9, 10], drop: &[11, 12, 13], at: None },
+    Mix {
+        c: '獵',
+        own: false,
+        donor: '蠟',
+        take: &[7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+        drop: &[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+        at: None,
+    },
+    Mix {
+        c: '癮',
+        own: false,
+        donor: '隱',
+        take: &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+        drop: &[6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+        at: None,
+    },
+    Mix { c: '禁', own: false, donor: '示', take: &[1, 2, 3, 4, 5], drop: &[9, 10, 11, 12, 13], at: None },
+    Mix { c: '紫', own: false, donor: '些', take: &[1, 2, 3, 4, 5, 6], drop: &[1, 2, 3, 4, 5, 6], at: None },
+    Mix { c: '邦', own: false, donor: '都', take: &[9, 10, 11], drop: &[5, 6], at: None },
+    Mix { c: '邪', own: false, donor: '都', take: &[9, 10, 11], drop: &[5, 6], at: None },
+    Mix { c: '魔', own: false, donor: '麻', take: &[4, 5, 6, 7, 8, 9, 10, 11], drop: &[4, 5, 6, 7, 8, 9, 10, 11], at: None },
+    Mix {
+        c: '魔', own: false, donor: '鬼', take: &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], drop: &[12, 13, 14, 15, 16, 17, 18, 19, 20], at: None
+    },
+    Mix { c: '吳', own: false, donor: '誤', take: &[8, 9, 10, 11, 12, 13, 14], drop: &[1, 2, 3, 4, 5, 6, 7], at: None },
+    Mix { c: '胡', own: false, donor: '肚', take: &[1, 2, 3, 4], drop: &[6, 7, 8, 9], at: None },
+    Mix { c: '棠', own: false, donor: '染', take: &[6, 7, 8, 9], drop: &[9, 10, 11, 12], at: None },
+    Mix { c: '邦', own: false, donor: '房', take: &[1], drop: &[1], at: Some([205.0, 605.0, 505.0, 695.0]) },
 ];
 
 const REORDER: &[(char, &[usize])] = &[
@@ -797,8 +837,10 @@ fn add(
 ) -> Res<Added> {
     let mut out = Added::default();
     let refused = checked.outcomes.iter().filter(|(_, o)| matches!(o, Outcome::WrongCount | Outcome::WrongType(_))).map(|o| *o.0);
-    let wanted: BTreeSet<char> = refused.chain(MORE.chars().filter(|c| !c.is_whitespace())).collect();
-    for c in wanted {
+    let all: BTreeSet<char> = refused.chain(MORE.chars().filter(|c| !c.is_whitespace())).collect();
+    let waits = |c: &char| MIXES.iter().any(|m| m.c == *c && all.contains(&m.donor));
+    let (last, first): (Vec<char>, Vec<char>) = all.iter().partition(|c| waits(c));
+    for c in first.into_iter().chain(last) {
         if checked.kept.contains_key(&c) {
             return Err(format!("more.txt: {c} is already there"));
         }

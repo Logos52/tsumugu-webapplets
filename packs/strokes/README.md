@@ -1,6 +1,6 @@
 # Stroke data
 
-This folder and `../strokes.json` hold stroke outlines and centre lines of 2259 characters in Taiwan stroke order. They come from AnimCJK and Make Me a Hanzi, which are derived from fonts by Arphic Technology Co., Ltd. They are under the Arphic Public License. The licence text is in `../../licenses/arphic/ARPHICPL.TXT`, and `../../licenses/arphic/NOTICE` says where the data comes from.
+This folder and `../strokes.json` hold stroke outlines and centre lines of 2320 characters in Taiwan stroke order. They come from AnimCJK and Make Me a Hanzi, which are derived from fonts by Arphic Technology Co., Ltd. They are under the Arphic Public License. The licence text is in `../../licenses/arphic/ARPHICPL.TXT`, and `../../licenses/arphic/NOTICE` says where the data comes from.
 
 `../strokes.json` holds the 261 characters of the practice set. Every other character has its own file, named after its code point. `index.json` is one string with every available character. The format is that of Hanzi Writer: 1024 units wide, y pointing up, baseline at 124.
 
@@ -63,12 +63,13 @@ Two swapped strokes of the same type cannot be found this way. The practice set 
 `xtask/src/more.txt` lists characters that the words of the exercises and the readings need. Their strokes are in the order that the Ministry of Education shows on its stroke order website. That order was read from the package `taiwan-strokes`. Its outlines are not used here.
 
 - From AnimCJK. The ministry counts one stroke less than CNS11643 in some of them, and its count is used: 初毒社祇祕祖祝神禍福禮衫被裙補裡複褲襪襯視
-- From Make Me a Hanzi: 冤副劑叭吐呼喇喉喘嘲固圈型塑塞夾契婪嫁寧射尾岸巷帆府恩悔悠惘慰扶拌拳拾捉捏掰援摧攪攻斑施既昏暗桃桐棉棋椒檸毀氛沈沉沫沿波泰淒淹渾漁漆潮炎燭爆爐牢牧狼狽猴玻甲番疤盆盛盞眠砍硬稻端笛筒簾粗粥糟紐素索絞綿緣繩罩薑蠻袍謊謗譜趟跌跨酷醃采鈕雄雕靶韓黎
-- With a part from another character, because Taiwan writes that part in another form: 侍咪嚨徹念憾扁扇探插攙柴梁梳檬款泥瀟熬燦璃瓷甄碌碟肌股胞腰腺膩臂艘芬芳芽茄茼菇葬蒜蒸蒿蓮薄薯藏蠟謎貪躲迪述逃透逐鈴阮阻陳雷颳
+- From Make Me a Hanzi: 僧冤剌副劑叭吐呃呵呼咧喇喉喘嗚嘲囉固圈型塑塞夾奉契婪嫁嫉宇宙寧射尚尾屯岸巷帆幻府忌怖恩悔悠悲惘愈慰扶拌拳拾捉捏掰援摧攪攻敦斑施既昏暗杖桃桐棉棋椒檸殭毀氛沈沉沫沿波泰洛淒淹渾漁漆潮炎燭爆爐牢牧狂狼狽猴獸玻珠甲番疤盆盔盛盞盟盾眠砍硬稻端笛筒箕簾粒粗粥糟紐素索絞絲綿緣繩罩聖薑蘇螺蠻袍詭謊謗譜賊趟跌跨酷醃醇采鈕鋸雄雕靶韓魯黎
+- With a part from another character, because Taiwan writes that part in another form: 侍吳咪喚喵嚨妒尼屍幕徹念悅慕憾扁扇探控插攙柴梁梳棠槌檬款泥瀟熬燦獵璃瓷甄癮碌碟禁紫肌股胞胡腰腺膩臂艘芬芳芽茄茼菇菲葬蒜蒸蒿蓮薄薇薯藏蠟謎貪躲迪述逃透逐邦邪鈴阮阻陳雷颳魔
 
 The strokes of these were put into the ministry's order. The numbers are the stroke numbers of the source:
 
 - 夾: 1 4 5 6 7 2 3
+- 怖: 1 3 2 4 5 6 7 8
 - 悔: 1 3 2 4 5 6 7 8 10 9
 - 惘: 1 3 2 4 5 6 7 8 9 10 11
 - 攪: 1 2 3 8 9 10 11 4 5 6 7 12 13 14 15 16 17 18 19 20 21 22 23
@@ -77,7 +78,9 @@ The strokes of these were put into the ministry's order. The numbers are the str
 - 盛: 1 2 3 4 6 5 7 8 9 10 11
 - 盞: 1 2 4 3 5 6 8 7 9 10 11 12 13
 - 薑: 1 2 4 3 5 6 7 8 9 10 11 12 13 14 15 16 17
+- 蘇: 1 2 4 3 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20
 - 謊: 1 2 3 4 5 6 7 8 9 11 10 12 13 14 15 16 17
+- 賊: 1 2 3 4 5 6 7 8 9 10 11 13 12
 - 韓: 1 2 3 4 5 6 7 8 10 9 11 12 13 14 15 16 17
 
 These got a part from another character of this folder, moved and scaled to fit:
@@ -154,3 +157,27 @@ These got a part from another character of this folder, moved and scaled to fit:
 - 碟: strokes 11 12 13 14 of Make Me a Hanzi became strokes 6 7 8 9 of 染
 - 燦: strokes 14 15 16 17 of Make Me a Hanzi became strokes 6 7 8 9 of 染
 - 梁: strokes 6 of Make Me a Hanzi became strokes 2 of 染
+- 喚: strokes 4 5 6 7 8 9 10 11 12 of Make Me a Hanzi became strokes 4 5 6 7 8 9 10 11 12 of 換
+- 喵: strokes 4 5 6 of Make Me a Hanzi became strokes 1 2 3 4 of 草
+- 妒: strokes 4 5 6 7 of Make Me a Hanzi became strokes 1 2 3 4 of 房
+- 尼: strokes 1 2 3 4 5 of Make Me a Hanzi became strokes 4 5 6 7 8 of 呢
+- 屍: strokes 4 5 6 7 8 9 of Make Me a Hanzi became strokes 1 2 3 4 5 6 of 死
+- 幕: strokes 1 2 3 of Make Me a Hanzi became strokes 1 2 3 4 of 草
+- 慕: strokes 1 2 3 of Make Me a Hanzi became strokes 1 2 3 4 of 草
+- 菲: strokes 1 2 3 of Make Me a Hanzi became strokes 1 2 3 4 of 草
+- 薇: strokes 1 2 3 of Make Me a Hanzi became strokes 1 2 3 4 of 草
+- 悅: strokes 4 5 6 7 8 9 10 of Make Me a Hanzi became strokes 8 9 10 11 12 13 14 of 說
+- 控: strokes 4 5 6 7 8 9 10 11 of Make Me a Hanzi became strokes 1 2 3 4 5 6 7 8 of 空
+- 槌: strokes 11 12 13 of Make Me a Hanzi became strokes 7 8 9 10 of 迷
+- 獵: strokes 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 of Make Me a Hanzi became strokes 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 of 蠟
+- 癮: strokes 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 of Make Me a Hanzi became strokes 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 of 隱
+- 禁: strokes 9 10 11 12 13 of Make Me a Hanzi became strokes 1 2 3 4 5 of 示
+- 紫: strokes 1 2 3 4 5 6 of Make Me a Hanzi became strokes 1 2 3 4 5 6 of 些
+- 邦: strokes 5 6 of Make Me a Hanzi became strokes 9 10 11 of 都
+- 邪: strokes 5 6 of Make Me a Hanzi became strokes 9 10 11 of 都
+- 魔: strokes 4 5 6 7 8 9 10 11 of Make Me a Hanzi became strokes 4 5 6 7 8 9 10 11 of 麻
+- 魔: strokes 12 13 14 15 16 17 18 19 20 of Make Me a Hanzi became strokes 1 2 3 4 5 6 7 8 9 10 of 鬼
+- 吳: strokes 1 2 3 4 5 6 7 of Make Me a Hanzi became strokes 8 9 10 11 12 13 14 of 誤
+- 胡: strokes 6 7 8 9 of Make Me a Hanzi became strokes 1 2 3 4 of 肚
+- 棠: strokes 9 10 11 12 of Make Me a Hanzi became strokes 6 7 8 9 of 染
+- 邦: strokes 1 of Make Me a Hanzi became strokes 1 of 房
