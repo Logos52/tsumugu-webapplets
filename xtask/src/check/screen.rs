@@ -98,7 +98,9 @@ C.look = () => {
       const link = n.localName == 'a' && s.display == 'inline' && [...n.parentNode.childNodes].some(k => k !== n && k.textContent.trim());
       const here = c.control;
       c.control = C.list.push(n) - 1;
-      out.controls.push({name: C.name(n), at: C.desc(n), kind: n.localName + '.' + (n.getAttribute('class') || n.type || ''), box: box(around), own: box(r), layer: c.layer, off: c.off, stop: n.tabIndex >= 0, seen: seen && !c.away, clear: c.fade < .1, link, hidden: !!n.closest('[aria-hidden=true]'), inside: here});
+      // A word inside a sentence is as wide as it is written, and at least 24 px (WCAG 2.5.8 frees targets in running text).
+      const word = n.matches('.w.tap') && n.closest('.line').querySelectorAll('.w').length > 1;
+      out.controls.push({word, name: C.name(n), at: C.desc(n), kind: n.localName + '.' + (n.getAttribute('class') || n.type || ''), box: box(around), own: box(r), layer: c.layer, off: c.off, stop: n.tabIndex >= 0, seen: seen && !c.away, clear: c.fade < .1, link, hidden: !!n.closest('[aria-hidden=true]'), inside: here});
       if (n.dataset.word && !c.off && seen) out.words.push(c.control);
     }
     if (field && seen) {
@@ -155,7 +157,7 @@ C.rings = () => {
   const names = ['outlineStyle', 'outlineWidth', 'outlineColor', 'boxShadow', 'borderTopColor', 'borderTopWidth', 'backgroundColor', 'color', 'textDecorationLine'];
   return C.list.map(e => {
     if (C.off(e) || !C.shown(e) || e.tabIndex < 0 && !e.dataset.word) return null;
-    const on = e.type == 'file' && e.closest('label') || e, read = () => { const s = getComputedStyle(on); return names.map(k => s[k]); };
+    const on = e.type == 'file' && e.closest('label') || e.localName == 'canvas' && e.closest('.pad') || e, read = () => { const s = getComputedStyle(on); return names.map(k => s[k]); };
     C.root().activeElement?.blur();
     const before = read();
     e.focus({preventScroll: true, focusVisible: true});
@@ -215,6 +217,7 @@ struct Control {
     seen: bool,
     clear: bool,
     link: bool,
+    word: bool,
     hidden: bool,
     inside: i64,
 }
@@ -322,7 +325,7 @@ fn disorder(l: &Look) -> Vec<String> {
 fn small(l: &Look) -> Vec<String> {
     l.controls
         .iter()
-        .filter(|c| c.seen && !c.link && (wide(&c.area) < 43.5 || high(&c.area) < 43.5))
+        .filter(|c| c.seen && !c.link && (wide(&c.area) < if c.word { 23.5 } else { 43.5 } || high(&c.area) < 43.5))
         .map(|c| format!("{} is {:.0} x {:.0} px, and at least 44 x 44 is needed", c.at, wide(&c.area), high(&c.area)))
         .collect()
 }

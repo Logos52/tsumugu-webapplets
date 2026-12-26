@@ -77,11 +77,23 @@ HTMLMediaElement.prototype.play = function () {
   started?.catch(() => sounds.delete(this));
   return started;
 };
-const start = AudioBufferSourceNode.prototype.start;
+const start = AudioBufferSourceNode.prototype.start, mixers = new Set;
 AudioBufferSourceNode.prototype.start = function (...a) {
   sounds.add(this);
+  mixers.add(this.context);
   this.addEventListener('ended', () => sounds.delete(this), {once: true});
+  // A sound that starts while another one plays leaves the state as it is, and still counts as an answer.
+  C.seen.push(C.state());
   return start.apply(this, a);
+};
+// The clock of the page stands still or runs, and the sounds with it.
+C.halt = async yes => {
+  C.rate(yes ? 0 : 1);
+  if (yes) C.held = [...mixers].filter(m => m.state == 'running' || m.state != 'closed' && sounds.size);
+  await Promise.race([C.pause(500), Promise.all((C.held || []).map(m => yes ? m.suspend() : m.resume()))]);
+  // A sound that ended just before still reports it.
+  if (yes && C.held.length) await C.pause(80).then(C.frame);
+  return 1;
 };
 C.quietly = async host => {
   const read = () => host.shadowRoot.querySelector('.ts').innerHTML;
@@ -383,7 +395,7 @@ impl<'a> Page<'a> {
     }
     pub fn freeze(&mut self, yes: bool) -> Result<(), String> {
         if self.clock {
-            self.ask(if yes { "C.rate(0)" } else { "C.rate(1)" })?;
+            self.ask(if yes { "C.halt(true)" } else { "C.halt(false)" })?;
         }
         Ok(())
     }

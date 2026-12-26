@@ -159,6 +159,7 @@ impl App {
         all.sort_by_key(|t| past.get(&t.c).copied().unwrap_or(0));
         all.truncate(ROUND);
         self.glyphs.gather(all.iter().map(|t| t.c.as_str()), cx, Msg::Strokes);
+        cx.letters(all.iter().map(|t| t.word.as_str()).collect::<String>());
         self.next = all;
     }
     fn begin(&mut self, mut items: Vec<Target>, cx: &mut Cx<Msg>) {

@@ -115,7 +115,6 @@ fn consecutive_trials_change_speaker() {
                 assert_eq!((said.url.as_str(), said.text.as_str()), (t.url.as_str(), t.w.as_str()));
                 let voice = voice_of(&h, &said.url);
                 assert_eq!(voice, t.voice);
-                assert!(h.shows(&format!("Voice: {voice}")), "{}", h.text());
                 assert_ne!(voice, before, "seed {seed}, round {round}: two questions in a row with the same voice");
                 voices.insert(voice.clone());
                 before = voice;

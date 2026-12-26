@@ -1513,6 +1513,20 @@ mod tests {
     }
 
     #[test]
+    fn a_page_can_bring_its_own_head() {
+        let mut h = TestHost::<Quiet>::with(json!({"bare": true}));
+        assert!(!h.has_id("ts-help") && !h.has_id("ts-settings"));
+        h.send(Root::Shell(ShellMsg::Help));
+        assert!(h.has_id("ts-panel"), "the page opens the help itself");
+        let kept = h.store().prefs();
+        h.send(Root::Shell(ShellMsg::Look(Some(Ruby::Zhuyin), None)));
+        assert_eq!((h.engine.shell.ruby(), h.engine.shell.theme()), (Ruby::Zhuyin, Theme::Auto));
+        h.send(Root::Shell(ShellMsg::Look(None, Some(Theme::Dark))));
+        assert_eq!((h.engine.shell.ruby(), h.engine.shell.theme()), (Ruby::Zhuyin, Theme::Dark));
+        assert_eq!((h.store().prefs().ruby, h.store().prefs().theme), (kept.ruby, kept.theme), "the page keeps its own settings");
+    }
+
+    #[test]
     fn a_wrong_setup_stays_stopped() {
         for bad in [json!({"locale": "xx"}), json!({"vocab": {"version": 1, "source": "student", "items": []}})] {
             let mut h = TestHost::<Quiet>::with(bad);

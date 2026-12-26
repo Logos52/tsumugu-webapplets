@@ -30,6 +30,9 @@ const CSS: &str = include_str!("../style.css");
 const LONGEST_WAIT: f64 = 12_000.0;
 const FONTS: &str = include_str!("../../../../fonts/fonts.json");
 
+const PINYIN: &str = "aāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ";
+const ZHUYIN: &str = "ㄅˇ，";
+
 const TAG: &str = "tsumugu-applet-";
 
 pub fn register<A: Applet>() {
@@ -188,6 +191,7 @@ struct Rt<A: Applet> {
     observer: RefCell<Option<Observer>>,
     frame_fn: RefCell<Option<OnFrame>>,
     frame_due: Cell<bool>,
+    frame_no: Cell<i32>,
 
     busy: Cell<bool>,
     dead: Cell<bool>,
@@ -298,6 +302,7 @@ impl<A: Applet> Rt<A> {
             observer: RefCell::new(None),
             frame_fn: RefCell::new(None),
             frame_due: Cell::new(false),
+            frame_no: Cell::new(0),
             busy: Cell::new(false),
             dead: Cell::new(false),
             composing: Cell::new(false),
@@ -445,6 +450,8 @@ impl<A: Applet> Rt<A> {
                 Out::Ready => {
                     emit(&self.host, "applet:ready", &json!({"applet": slug, "version": env!("CARGO_PKG_VERSION")}));
                     self.speaker.warm(0);
+                    self.font_ahead("--font-ui", PINYIN);
+                    self.font_ahead("--font-zh", ZHUYIN);
                     if js::get(&js::get(&js::win().navigator(), "userActivation"), "hasBeenActive") == true {
                         self.first_press();
                     }
@@ -618,11 +625,15 @@ impl<A: Applet> Rt<A> {
         if new.is_empty() {
             return;
         }
+        self.font_ahead("--font-zh", &new);
+    }
+
+    fn font_ahead(self: &Rc<Self>, font: &str, text: &str) {
         let style = js::win().get_computed_style(&self.mount).ok().flatten();
-        let family = style.and_then(|s| s.get_property_value("--font-zh").ok()).unwrap_or_default();
-        let job = js::call(&js::get(&js::doc(), "fonts"), "load", &[format!("500 24px {family}").into(), new.as_str().into()]);
+        let family = style.and_then(|s| s.get_property_value(font).ok()).unwrap_or_default();
+        let job = js::call(&js::get(&js::doc(), "fonts"), "load", &[format!("500 24px {family}").into(), text.into()]);
         let Some(job) = job.and_then(|p| p.dyn_into::<js_sys::Promise>().ok()) else { return };
-        let done = self.wait_for(&format!("letters:{new}"));
+        let done = self.wait_for(&format!("letters:{text}"));
         spawn_local(async move {
             let _ = JsFuture::from(job).await;
             done();
@@ -645,6 +656,7 @@ impl<A: Applet> Rt<A> {
         if let Some((o, _)) = self.observer.borrow_mut().take() {
             o.disconnect();
         }
+        let _ = js::win().cancel_animation_frame(self.frame_no.get());
         self.start_no.set(self.start_no.get() + 1);
     }
 
@@ -653,7 +665,7 @@ impl<A: Applet> Rt<A> {
             && !self.frame_due.replace(true)
             && let Some(f) = &*self.frame_fn.borrow()
         {
-            let _ = js::win().request_animation_frame(f.as_ref().unchecked_ref());
+            self.frame_no.set(js::win().request_animation_frame(f.as_ref().unchecked_ref()).unwrap_or_default());
         }
     }
 
@@ -815,6 +827,12 @@ impl<A: Applet> Rt<A> {
         on(m, "pointermove", |me, e| me.on_pointer(e.unchecked_ref(), On::Move));
         on(m, "pointerup", |me, e| me.on_pointer(e.unchecked_ref(), On::Up));
         on(m, "pointercancel", |me, e| me.on_pointer(e.unchecked_ref(), On::Cancel));
+        on(m, "touchmove", |me, e| {
+            let flick_would_swallow_the_next_tap = !me.held.borrow().is_empty() || me.drag.borrow().is_some();
+            if flick_would_swallow_the_next_tap {
+                e.prevent_default();
+            }
+        });
         on(m, "pointerover", |me, e| me.on_hover(e.unchecked_ref(), On::Enter));
         on(m, "pointerout", |me, e| me.on_hover(e.unchecked_ref(), On::Leave));
         on(m, "focusin", |me, e| {

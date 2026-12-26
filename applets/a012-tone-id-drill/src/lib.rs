@@ -287,8 +287,7 @@ impl App {
         };
         let above = div()
             .kid(h2(if two { "Which tone does the second syllable have?" } else { "Which tone do you hear?" }).class("ask"))
-            .kid(div().class("row mid").kid(self.speaker.button("Play the word", Some(Msg::Play))).kid(when(two, cells)))
-            .kid(p("").class("voice").kid(zh::mixed(&format!("Voice: {}", t.voice))));
+            .kid(div().class("row mid").kid(self.speaker.button("Play the word", Some(Msg::Play))).kid(when(two, cells)));
         let slow = btn("Play slowly").class("btn").id("slow").key("slow").hotkey("s").on_click(Msg::Slow);
         self.scene(above, dock("Play it as often as you like.", vec![slow]))
     }

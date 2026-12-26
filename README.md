@@ -105,7 +105,12 @@ Settings are JSON. All of them are optional.
 | `learnerId` | Keeps the progress of several learners apart. |
 | `ruby` | `"zhuyin"`, `"pinyin"` or `"none"` |
 | `theme` | `"light"`, `"dark"` or `"auto"` |
+| `bare` | `true` leaves out the title, the help button and the settings, for a page that has its own. |
 | `options` | Settings of one applet, such as the number of items. |
+
+While it runs, an applet takes a new reading or look without starting again: `applet.dispatchEvent(new CustomEvent("tsumugu:look", { detail: { ruby: "zhuyin", theme: "dark" } }))`. The event `tsumugu:help` opens its help.
+
+A page that offers several applets loads all of them as one program, `all/all.js`. It is about 690 KB, less than two single applets, and moving from one to the next needs no further program.
 
 A word list looks like this. `audio` is optional and holds recordings of the word.
 

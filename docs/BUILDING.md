@@ -72,7 +72,7 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 
 | Part | What it does |
 |---|---|
-| `Run` | a round of items: progress line, marks, streak, time, `applet:complete` |
+| `Run` | a round of items: progress line, marks, `applet:complete` |
 | `start(..)`, `end(..)` | first and last screen. `.needs_recordings(vx, there_are)` closes the first screen when nothing can be heard, `.only_missed(msg)` offers a round of only the missed items |
 | `screen::scene(strip, body, dock)` | layout of a round |
 | `dock(..)`, `check(..)`, `verdict(..)` | the bar at the bottom: a note, a check button, the result with its reason |
@@ -132,7 +132,7 @@ Attributes the runtime understands, for parts of your own:
 **Controls**
 1. Everything works with a mouse, with a finger and with the keyboard alone. A control is a `btn`, `button`, `field` or a part from the kit. A canvas needs an `.aria(..)` text, and everything that can be done on it must also be possible from the keyboard or with a control beside it.
 2. Enter presses the main button: give it `.hotkey("Enter")` and `.focus_here()`. Options use the number keys. The space bar plays the recording, when there is one.
-3. Controls are at least 44 px high and wide. The layout works at 320 px width without scrolling sideways, and at 1100 px.
+3. Controls are at least 44 px high and wide. Only a word inside a sentence may be narrower, at least 24 px, so that Chinese text keeps its natural spacing. The layout works at 320 px width without scrolling sideways, and at 1100 px.
 4. Colour never carries a result alone. Add a word or a mark.
 5. Anything that moves by itself stops when `still` is true, except stroke playback.
 
@@ -164,12 +164,16 @@ The learner should want to play another round. That comes from fast, physical an
 
 ## How it should look
 
-The look is a Taiwanese exercise book: white paper cells with green grid lines, characters in regular script, the red seal of a teacher for results. The blue-green accent is for things to press.
+The look is the standard design of Tsumugu, the same as on tsumugu.cc, so that an applet and the page around it look like one thing. White paper with thin gray lines, or charcoal. Geist for English, Noto Sans TC for Chinese. One black button on a screen. Blue is for links and for where the learner is, green for right and finished. There is no red: a wrong answer turns gray, and the right one green beside it. The colors and sizes at the top of `crates/ts-core/src/style.css` are the site's own (`tsumugu.css`), so change them there first.
 
-- Use the classes of `crates/ts-core/src/style.css` before adding your own. Add `const CSS` for what only this applet has. Use the variables (`--fg`, `--muted`, `--paper`, `--bg`, `--line`, `--grid`, `--accent`, `--ok`, `--bad`, `--warn`, `--seal`, `--hush`, `--role-…`), never fixed colours, so that light, dark and host themes work.
+- An answer shows itself at once. Nothing fades, slides or bounces before the learner sees it, and nothing waits for a sound. `cargo xtask check <applet> --speed` measures it.
+- Progress is "3 of 10" and a thin line. No points, streaks, percentages, stamps or clocks. The last screen says what to look at again.
+- Icons come from Lucide, through `icon("name")`. A Chinese character is never an icon.
+
+- Use the classes of `crates/ts-core/src/style.css` before adding your own. Add `const CSS` for what only this applet has. Use the variables (`--fg`, `--muted`, `--paper`, `--bg`, `--line`, `--grid`, `--accent`, `--ok`, `--bad`, `--warn`, `--hush`, `--role-…`), never fixed colors, so that light, dark and host themes work.
 - Sizes that depend on the width of the applet use `@container applet (max-width: 430px)`, not `@media`.
 - One thing on the screen is the largest: the word, the picture, the square to write in. Everything else is quieter.
-- No boxes in boxes, no shadows as decoration, no colour washes, no labels in capitals, no dots or arrows as decoration between words.
+- No boxes in boxes, no shadows as decoration, no color washes, no labels in capitals, no dots or arrows as decoration between words.
 
 ## What goes wrong easily
 
