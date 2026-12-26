@@ -16,6 +16,8 @@ wasm-bindgen.workspace = true
 a002-typed-answer-recall = { path = "../../applets/a002-typed-answer-recall", default-features = false }
 a008-listen-and-pick = { path = "../../applets/a008-listen-and-pick", default-features = false }
 a012-tone-id-drill = { path = "../../applets/a012-tone-id-drill", default-features = false }
+a013-tone-pair-drill = { path = "../../applets/a013-tone-pair-drill", default-features = false }
+a018-cloze-card = { path = "../../applets/a018-cloze-card", default-features = false }
 a060-sentence-unjumble = { path = "../../applets/a060-sentence-unjumble", default-features = false }
 a077-stroke-order-trace = { path = "../../applets/a077-stroke-order-trace", default-features = false }
 a097-write-from-memory = { path = "../../applets/a097-write-from-memory", default-features = false }

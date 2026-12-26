@@ -482,6 +482,19 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 /* The shape of a tone, from low to high. */
 .shape { max-width: 100%; height: auto; }
 .shape > path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* The five tones stay in one row at every width, so their lines can be compared. */
+.tones { max-width: 560px; }
+.tones > .opts.five { --cols: 5; gap: 8px; }
+.tones .opt { min-height: 88px; padding: 12px 2px 10px; }
+.tones .tone { display: grid; justify-items: center; gap: 6px; font-size: 14px; line-height: 1.25; }
+.tones .shape { color: var(--accent); }
+.tones .opt.right .shape { color: var(--ok); }
+.tones .opt:is(.wrong, .dim) .shape { color: var(--faint); }
+/* The name already holds the number of the tone. */
+.tones .opt > .n { display: none; }
+.tones .opt .tag { right: 5px; top: 5px; }
+.tones .opt .tag .icon { width: 15px; height: 15px; }
+@container applet (max-width: 350px) { .tones .tone { font-size: 12.5px; } }
 .tone-chart { width: min(100%, 420px); }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 13.5px; }
 .legend > span { display: flex; align-items: center; gap: 7px; color: var(--ok); }

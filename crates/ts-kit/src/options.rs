@@ -8,11 +8,12 @@ pub struct Options<M> {
     chosen: Option<usize>,
     right: Option<Vec<usize>>,
     off: bool,
+    keys: bool,
     id: &'static str,
 }
 
 pub fn options<M>(label: impl Into<Str>, pick: impl Fn(usize) -> M + 'static) -> Options<M> {
-    Options { label: label.into(), pick: Rc::new(pick), of: vec![], cols: 2, chosen: None, right: None, off: false, id: "opt" }
+    Options { label: label.into(), pick: Rc::new(pick), of: vec![], cols: 2, chosen: None, right: None, off: false, keys: true, id: "opt" }
 }
 
 impl<M: Clone> Options<M> {
@@ -50,6 +51,11 @@ impl<M: Clone> Options<M> {
         self
     }
 
+    pub fn keys(mut self, yes: bool) -> Self {
+        self.keys = yes;
+        self
+    }
+
     pub fn id(mut self, id: &'static str) -> Self {
         self.id = id;
         self
@@ -82,7 +88,7 @@ impl<M: Clone> Options<M> {
                 .id(format!("{}-{i}", self.id))
                 .aria(name)
                 .attr_if(single || self.chosen == Some(i), "aria-pressed", if self.chosen == Some(i) { "true" } else { "false" })
-                .attr_if(i < 9, "data-hotkey", (i + 1).to_string())
+                .attr_if(self.keys && i < 9, "data-hotkey", (i + 1).to_string())
                 .disabled(told || self.off)
                 .kid(when(i < 9, || span().class("n").hidden_from_readers().text((i + 1).to_string())))
                 .kid(face)

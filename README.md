@@ -216,12 +216,12 @@ The same list as data: [catalog/applets.json](catalog/applets.json).
 | 10 | Keyword mnemonic builder | Write a sound-alike word and a picture idea that help you remember a word. | not finished |
 | 11 | Snap an object | Take a photo of a thing and get its Chinese name, measure word and sound. | not finished |
 | 12 | Which tone? | Hear a syllable in changing voices and say which tone it has. | not finished |
-| 13 | Tone-pair drill | Hear a two-syllable word and pick its pair of tones. | not finished |
+| 13 | Which two tones? | Hear a word of two syllables and say which two tones it has. | not finished |
 | 14 | Pitch-contour mirror | Record a word and see the line of your voice over the line of the model. | not finished |
 | 15 | Minimal-pair listen | Two words differ in one sound or tone. Say which one you heard. | not finished |
 | 16 | Zhuyin and pinyin keyboard trainer | Type words in zhuyin or pinyin and watch your speed and accuracy. | not finished |
 | 17 | Shadow a word | Repeat a word right after you hear it, then compare your recording. | not finished |
-| 18 | Cloze card | Find the word that is missing from a sentence. | not finished |
+| 18 | Fill the gap | Find the word that is missing from a sentence. | not finished |
 | 19 | Tap-to-gloss reader | Read a story, tap words for their meaning and mark the ones you know. | not finished |
 | 20 | Collocation builder | Put verbs with the nouns they go with. Wrong pairs tell you why. | not finished |
 | 21 | One word, many sentences | Read one word in several sentences and pick what it means in each. | not finished |

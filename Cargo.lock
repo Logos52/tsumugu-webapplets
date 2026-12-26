@@ -43,6 +43,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "a013-tone-pair-drill"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a018-cloze-card"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a060-sentence-unjumble"
 version = "0.1.0"
 dependencies = [
@@ -1085,6 +1105,8 @@ dependencies = [
  "a002-typed-answer-recall",
  "a008-listen-and-pick",
  "a012-tone-id-drill",
+ "a013-tone-pair-drill",
+ "a018-cloze-card",
  "a060-sentence-unjumble",
  "a077-stroke-order-trace",
  "a097-write-from-memory",
