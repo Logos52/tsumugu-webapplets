@@ -69,7 +69,7 @@ fn mistakes(r: &AppletResult) -> u64 {
 
 fn play(h: &mut Host) {
     h.click("Different in Taiwan");
-    h.click("My words");
+    h.click("Everyday words");
     h.click("Start");
     h.wait(1300.0);
     h.key(" ");
@@ -459,7 +459,7 @@ fn each_of_the_13_characters_says_what_is_particular_in_taiwan() {
 
 #[test]
 fn a_round_has_5_characters_and_those_with_few_strokes_come_first() {
-    for deck in ["My words", "Different in Taiwan"] {
+    for deck in ["Everyday words", "Different in Taiwan"] {
         let mut h = Host::new();
         h.click(deck);
         h.click("Start");
@@ -555,12 +555,60 @@ fn a_character_outside_the_practice_set_is_fetched() {
     assert_eq!(h.results().len(), 2);
 }
 
+fn learning(words: Value) -> Host {
+    Host::with(json!({ "seed": 3, "options": { "learning": words } }))
+}
+
+#[test]
+fn my_words_are_the_ones_the_student_marked_and_only_then() {
+    let mine = json!([
+        { "id": "銀行", "hanzi": "銀行", "zhuyin": "ㄧㄣˊ ㄏㄤˊ", "gloss": "bank" },
+        { "id": "行", "hanzi": "行", "gloss": "OK" },
+    ]);
+    let mut h = learning(mine);
+    assert!(h.shows("My words") && h.shows("Everyday words") && h.shows("that you marked as learning"), "{}", h.text());
+    assert_eq!(h.app().deck, Deck::Mine);
+    let next: BTreeSet<String> = h.app().next.iter().map(|t| t.c.clone()).collect();
+    assert_eq!(next, ["銀", "行"].map(String::from).into());
+    h.click("Everyday words");
+    assert!(h.shows("The characters of common words."));
+    h.reload();
+    assert_eq!(h.app().deck, Deck::Words, "the choice is kept");
+
+    let none = learning(json!([]));
+    assert!(!none.shows("My words") && none.shows("Everyday words"), "{}", none.text());
+    assert_eq!(none.app().deck, Deck::Words);
+}
+
+#[test]
+fn a_deck_that_was_never_chosen_makes_room_for_my_words() {
+    let mut h = Host::new();
+    h.click("Start");
+    round(&mut h, |_| {});
+    assert!(h.app().save()["deck"].is_null());
+    h.click("Everyday words");
+    assert_eq!(h.app().save()["deck"], json!("words"));
+}
+
+#[test]
+fn a_character_is_read_as_in_its_word() {
+    let mut h = learning(json!([{ "id": "銀行", "hanzi": "銀行", "zhuyin": "ㄧㄣˊ ㄏㄤˊ", "gloss": "bank" }]));
+    h.click("Start");
+    while h.app().item().c != "行" {
+        h.click("Trace it");
+        trace_rest(&mut h);
+        h.key("Enter");
+    }
+    assert_eq!(reading(&h), "háng");
+    assert!(h.shows("in 銀行, bank"), "{}", h.text());
+}
+
 #[test]
 fn a_list_without_stroke_data_leaves_the_13_characters() {
     let mut h = Host::with(json!({ "vocab": { "version": 1, "source": "student", "items": [
         { "id": "1", "hanzi": "龘", "zhuyin": "ㄉㄚˊ", "gloss": "the look of a flying dragon" }
     ]}}));
-    assert!(!h.controls().iter().any(|c| c == "My words"), "{:?}", h.controls());
+    assert!(!h.controls().iter().any(|c| c == "My words" || c == "Your own words"), "{:?}", h.controls());
     assert!(h.shows("13 characters whose strokes are taught differently in mainland China."), "{}", h.text());
     h.click("Start");
     assert_eq!(h.app().items[0].c, "及");

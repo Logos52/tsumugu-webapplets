@@ -7,6 +7,7 @@ use ts_kit::prelude::*;
 
 const ROUND: usize = 5;
 const LEAD: f64 = 400.0;
+const NEUTRAL: u8 = 5;
 
 const CSS: &str = "
 .work { gap: 10px; }
@@ -38,6 +39,7 @@ const CSS: &str = "
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Deck {
+    Mine,
     #[default]
     Words,
     Taiwan,
@@ -73,7 +75,7 @@ pub struct Tally {
 #[derive(Default, Serialize, Deserialize)]
 #[serde(default)]
 struct Saved {
-    deck: Deck,
+    deck: Option<Deck>,
     speed: Speed,
     run: Run,
     items: Vec<Target>,
@@ -88,6 +90,7 @@ pub struct App {
     pub items: Vec<Target>,
     pub next: Vec<Target>,
     pub deck: Deck,
+    chosen: bool,
     pub speed: Speed,
     pub tally: Vec<Tally>,
     pub watching: bool,
@@ -97,6 +100,7 @@ pub struct App {
     pub region: Vec<RegionNote>,
     moe: String,
     chars: BTreeMap<String, LexEntry>,
+    mine: Vec<Word>,
     glyphs: Glyphs,
     own: bool,
     leniency: f32,
@@ -135,6 +139,11 @@ fn list(of: &[String]) -> String {
     }
 }
 
+fn same_reading(here: &Syl, own: &LexEntry) -> bool {
+    let own = parse_zhuyin(&own.zy).unwrap_or_default();
+    own.first().is_some_and(|o| o.base == here.base && (o.tone == here.tone || here.tone == NEUTRAL))
+}
+
 fn han_before(t: &Target) -> usize {
     t.word.chars().take(t.place).filter(|c| is_han(*c)).count()
 }
@@ -145,6 +154,7 @@ impl App {
     }
     fn pool(&self, env: &Env) -> Vec<Target> {
         match self.deck {
+            Deck::Mine => self.glyphs.of(&self.mine, env.online()),
             Deck::Words => self.glyphs.practice(env),
             Deck::Taiwan => self.region.iter().map(|r| Target { c: r.c.clone(), word: r.c.clone(), place: 0 }).collect(),
         }
@@ -153,8 +163,10 @@ impl App {
         let env = cx.env.clone();
         let past = pick::record(&cx.store, env.meta.slug);
         let mut all = self.pool(&env);
-        if self.deck == Deck::Words {
+        if self.deck != Deck::Taiwan {
             cx.rng.shuffle(&mut all);
+        }
+        if self.deck == Deck::Words {
             all.sort_by_key(|t| env.word(&t.word).map_or(9, |w| w.level));
         }
         all.sort_by_key(|t| past.get(&t.c).copied().unwrap_or(0));
@@ -246,12 +258,16 @@ impl Applet for App {
         if region.is_empty() || region.iter().any(|r| !chars.contains_key(&r.c)) {
             return Err(Fault::pack("writing", "a character that differs in Taiwan has no strokes or no reading"));
         }
+        let learning = env.option("learning", Vec::<VocabItem>::new());
+        let mine: Vec<Word> = learning.iter().filter_map(|it| env.fill(it)).collect();
+        let mine = if glyphs.of(&mine, env.online()).is_empty() { vec![] } else { mine };
         let s = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok()).unwrap_or_default();
         let mut app = App {
             run: Run::default(),
             items: vec![],
             next: vec![],
-            deck: s.deck,
+            deck: s.deck.unwrap_or(if mine.is_empty() { Deck::Words } else { Deck::Mine }),
+            chosen: s.deck.is_some(),
             speed: s.speed,
             tally: vec![],
             watching: false,
@@ -261,16 +277,20 @@ impl Applet for App {
             region,
             moe: pack.moe_url,
             chars,
+            mine,
             own: !glyphs.practice(&env).is_empty(),
             glyphs,
             leniency: env.option("leniency", 1.0),
             lead: 0.0,
             written: Written::default(),
         };
-        if !app.own {
+        if app.deck == Deck::Mine && app.mine.is_empty() {
+            app.deck = Deck::Words;
+        }
+        if app.deck == Deck::Words && !app.own {
             app.deck = Deck::Taiwan;
         }
-        let known = |t: &Target| app.glyphs.exists(&t.c) && (env.word(&t.word).is_some() || app.chars.contains_key(&t.word));
+        let known = |t: &Target| app.glyphs.exists(&t.c) && (app.word(&env, &t.word).is_some() || app.chars.contains_key(&t.word));
         if s.items.len() == s.run.ids.len() && s.tally.len() == s.run.marks.len() && s.items.iter().all(known) {
             (app.run, app.items, app.tally) = (s.run, s.items, s.tally);
             app.run.resume(cx.now);
@@ -291,6 +311,7 @@ impl Applet for App {
         match msg {
             Msg::Deck(d) => {
                 self.deck = d;
+                self.chosen = true;
                 self.prepare(cx);
             }
             Msg::Start => {
@@ -352,8 +373,8 @@ impl Applet for App {
         match self.run.stage {
             Stage::Idle => start("Watch how a character is written. Then trace it.", Msg::Start)
                 .sign("pencil")
-                .kid(self.decks())
-                .kid(self.about())
+                .kid(self.decks(vx.env.config.vocab.is_some()))
+                .kid(self.about(vx.env.config.vocab.is_some()))
                 .view(),
             Stage::Done => self.result(vx),
             stage => self.work(vx, stage == Stage::Told),
@@ -373,7 +394,7 @@ impl Applet for App {
 
     fn save(&self) -> Value {
         json!(Saved {
-            deck: self.deck,
+            deck: self.chosen.then_some(self.deck),
             speed: self.speed,
             run: self.run.clone(),
             items: self.items.clone(),
@@ -402,14 +423,22 @@ impl Applet for App {
 }
 
 impl App {
-    fn decks(&self) -> Node<Msg> {
-        let of = [("My words", Deck::Words), ("Different in Taiwan", Deck::Taiwan)];
-        when(self.own, || choice("Characters", of.into_iter().map(|(name, d)| (name.into(), self.deck == d, Msg::Deck(d))).collect()))
+    fn word<'a>(&'a self, env: &'a Env, w: &str) -> Option<&'a Word> {
+        self.mine.iter().find(|x| x.w == w).or_else(|| env.word(w))
     }
 
-    fn about(&self) -> Node<Msg> {
+    fn decks(&self, given: bool) -> Node<Msg> {
+        let mine = (!self.mine.is_empty()).then_some(("My words", Deck::Mine));
+        let words = self.own.then_some((if given { "Your own words" } else { "Everyday words" }, Deck::Words));
+        let of: Vec<_> = mine.into_iter().chain(words).chain([("Different in Taiwan", Deck::Taiwan)]).collect();
+        when(of.len() > 1, || choice("Characters", of.into_iter().map(|(name, d)| (name.into(), self.deck == d, Msg::Deck(d))).collect()))
+    }
+
+    fn about(&self, given: bool) -> Node<Msg> {
         let deck = match self.deck {
-            Deck::Words => "The characters of the words that you are learning.".to_string(),
+            Deck::Mine => "The characters of the words that you marked as learning.".to_string(),
+            Deck::Words if given => "The characters of your own list of words.".to_string(),
+            Deck::Words => "The characters of common words.".to_string(),
             Deck::Taiwan => format!("{} characters whose strokes are taught differently in mainland China.", self.region.len()),
         };
         let order = p("The order is the one taught in Taiwan, set by the ").class("note");
@@ -430,12 +459,14 @@ impl App {
     }
 
     fn prompt(&self, vx: &Vx, t: &Target) -> Node<Msg> {
-        let (word, own) = (vx.env.word(&t.word), self.chars.get(&t.c));
+        let (word, own) = (self.word(vx.env, &t.word), self.chars.get(&t.c));
         let alone = t.word == t.c;
+        let here = word.and_then(|w| w.syl.get(han_before(t)));
         let (syl, en) = match (word, own) {
             (Some(w), _) if alone => (w.syl.clone(), w.en.as_str()),
-            (_, Some(e)) => (parse_zhuyin(&e.zy).unwrap_or_default(), e.en.as_str()),
-            (Some(w), None) => (w.syl.get(han_before(t)).cloned().into_iter().collect(), ""),
+            (_, Some(e)) if here.is_none_or(|h| same_reading(h, e)) => (parse_zhuyin(&e.zy).unwrap_or_default(), e.en.as_str()),
+            (Some(_), _) => (here.cloned().into_iter().collect(), ""),
+            (None, Some(_)) => return empty(),
             (None, None) => return empty(),
         };
         let around = word.filter(|_| !alone).map(|w| el("small").kid(zh::mixed(&format!("in {}, {}", w.w, w.en))));
@@ -519,7 +550,11 @@ impl App {
 
     fn result(&self, vx: &Vx) -> Node<Msg> {
         let rows = self.items.iter().zip(&self.tally).filter(|(_, t)| t.mistakes > 0).map(|(t, n)| self.row(vx, t, n.mistakes));
-        end(&self.run, Msg::Start).review("Look at these again", rows.collect()).kid(self.decks()).only_missed(Msg::OnlyMissed).view()
+        end(&self.run, Msg::Start)
+            .review("Look at these again", rows.collect())
+            .kid(self.decks(vx.env.config.vocab.is_some()))
+            .only_missed(Msg::OnlyMissed)
+            .view()
     }
 
     fn row(&self, vx: &Vx, t: &Target, mistakes: u32) -> Node<Msg> {

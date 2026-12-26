@@ -3,7 +3,7 @@
  "config": {"seed":7},
  "steps": [
   {"act":"click","path":[1,0,2,1,1],"name":"Different in Taiwan","state":"idle","results":0,"completes":0},
-  {"act":"click","path":[1,0,2,1,0],"name":"My words","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1,0],"name":"Everyday words","state":"idle","results":0,"completes":0},
   {"act":"click","path":[1,0,4],"name":"Start","state":"animating","results":0,"completes":0},
   {"act":"wait","ms":1300.0,"state":"animating","results":0,"completes":0},
   {"act":"key","path":[1],"key":" ","state":"animating","results":0,"completes":0},

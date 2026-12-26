@@ -220,10 +220,13 @@ impl Glyphs {
     }
 
     pub fn practice(&self, env: &Env) -> Vec<Target> {
-        let can_fetch = env.config.vocab.is_some() && env.online();
+        self.of(&env.words, env.config.vocab.is_some() && env.online())
+    }
+
+    pub fn of(&self, words: &[Word], can_fetch: bool) -> Vec<Target> {
         let mut out: Vec<Target> = vec![];
         let mut seen: BTreeMap<char, usize> = BTreeMap::new();
-        for w in &env.words {
+        for w in words {
             for (place, c) in w.w.chars().enumerate() {
                 let t = || Target { c: c.to_string(), word: w.w.clone(), place };
                 match seen.get(&c) {

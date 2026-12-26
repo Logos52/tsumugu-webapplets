@@ -193,7 +193,7 @@ impl Env {
         let mut words = Vec::new();
         let mut left_out = Vec::new();
         for it in list.items {
-            match fill(&it, &known) {
+            match fill(&it, known.get(&it.hanzi)) {
                 Some(w) => {
                     if !known.contains_key(&w.w) {
                         entries.push(LexEntry {
@@ -235,6 +235,10 @@ impl Env {
         self.by_word.get(w).map(|i| &self.words[*i])
     }
 
+    pub fn fill(&self, it: &VocabItem) -> Option<Word> {
+        fill(it, self.lex.get(&it.hanzi))
+    }
+
     pub fn gloss(&self, t: &Tok) -> String {
         t.en.clone().or_else(|| self.lex.get(&t.w).map(|e| e.en.clone())).unwrap_or_default()
     }
@@ -263,8 +267,7 @@ impl Env {
     }
 }
 
-fn fill(it: &VocabItem, known: &BTreeMap<String, LexEntry>) -> Option<Word> {
-    let lex = known.get(&it.hanzi);
+fn fill(it: &VocabItem, lex: Option<&LexEntry>) -> Option<Word> {
     let syl = it
         .zhuyin
         .as_deref()

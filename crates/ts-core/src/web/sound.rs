@@ -13,11 +13,35 @@ const SFX_RATE: f32 = 24_000.0;
 const KEEP: usize = 96;
 const EFFECTS: [Sfx; 8] = [Sfx::Right, Sfx::Wrong, Sfx::Tap, Sfx::Pick, Sfx::Drop, Sfx::Tick, Sfx::Finish, Sfx::Level];
 
+thread_local! {
+    static SYSTEM: RefCell<Option<w::AudioContext>> = const { RefCell::new(None) };
+    static SHORT: RefCell<HashMap<String, w::AudioBuffer>> = RefCell::default();
+    static SPEAKERS: Cell<u32> = const { Cell::new(0) };
+}
+
+fn system() -> Option<w::AudioContext> {
+    let closed = |c: &w::AudioContext| c.state() == w::AudioContextState::Closed;
+    if let Some(c) = SYSTEM.with_borrow(|c| c.clone()).filter(|c| !closed(c)) {
+        return Some(c);
+    }
+    let mut made = None;
+    js::measured("tsumugu:open-sound", || {
+        let session = js::get(&js::win().navigator(), "audioSession");
+        if session.is_object() {
+            js::set(&session, "type", &"playback".into());
+        }
+        made = w::AudioContext::new().ok();
+    });
+    SYSTEM.set(made.clone());
+    made
+}
+
+pub fn is_open() -> bool {
+    SYSTEM.with_borrow(Option::is_some)
+}
+
 #[derive(Default)]
 pub struct Speaker {
-    ctx: RefCell<Option<w::AudioContext>>,
-    sfx: RefCell<HashMap<String, w::AudioBuffer>>,
-
     turn: Cell<u32>,
     source: RefCell<Option<(w::AudioBufferSourceNode, w::GainNode)>>,
     element: RefCell<Option<w::HtmlAudioElement>>,
@@ -33,23 +57,20 @@ type Tell = Rc<dyn Fn(Sound)>;
 
 impl Speaker {
     pub fn new() -> Rc<Speaker> {
+        SPEAKERS.set(SPEAKERS.get() + 1);
         Rc::new(Speaker::default())
     }
 
     fn ctx(&self) -> Option<w::AudioContext> {
-        let mut c = self.ctx.borrow_mut();
-        if c.is_none() {
-            let session = js::get(&js::win().navigator(), "audioSession");
-            if session.is_object() {
-                js::set(&session, "type", &"playback".into());
-            }
-            *c = w::AudioContext::new().ok();
-        }
-        let ctx = c.clone()?;
+        let ctx = system()?;
         if ctx.state() != w::AudioContextState::Running {
             let _ = ctx.resume();
         }
         Some(ctx)
+    }
+
+    pub fn make_ready(&self) {
+        let _ = system();
     }
 
     pub fn open(&self) {
@@ -67,11 +88,11 @@ impl Speaker {
 
     fn effect(&self, s: Sfx) -> Option<w::AudioBuffer> {
         let key = format!("{s:?}");
-        if let Some(b) = self.sfx.borrow().get(&key) {
-            return Some(b.clone());
+        if let Some(b) = SHORT.with_borrow(|all| all.get(&key).cloned()) {
+            return Some(b);
         }
         let b = buffer(&ts_audio::sfx::render(s, SFX_RATE), SFX_RATE)?;
-        self.sfx.borrow_mut().insert(key, b.clone());
+        SHORT.with_borrow_mut(|all| all.insert(key, b.clone()));
         Some(b)
     }
 
@@ -86,7 +107,7 @@ impl Speaker {
     }
 
     pub fn rest(&self) {
-        if let Some(c) = &*self.ctx.borrow() {
+        if let Some(c) = SYSTEM.with_borrow(|c| c.clone()) {
             let _ = c.suspend();
         }
     }
@@ -94,7 +115,7 @@ impl Speaker {
     pub fn hush(&self) {
         self.turn.set(self.turn.get() + 1);
         if let Some((s, g)) = self.source.borrow_mut().take() {
-            let now = self.ctx.borrow().as_ref().map_or(0.0, |c| c.current_time());
+            let now = SYSTEM.with_borrow(|c| c.as_ref().map_or(0.0, |c| c.current_time()));
             let _ = g.gain().set_target_at_time(0.0, now, 0.004);
             #[allow(deprecated)]
             let _ = s.stop_with_when(now + 0.03);
@@ -119,8 +140,9 @@ impl Speaker {
         self.files.borrow_mut().clear();
         self.ready.borrow_mut().clear();
         self.order.borrow_mut().clear();
-        if let Some(c) = self.ctx.borrow_mut().take() {
-            let _ = c.close();
+        SPEAKERS.set(SPEAKERS.get().saturating_sub(1));
+        if SPEAKERS.get() == 0 {
+            self.rest();
         }
     }
 

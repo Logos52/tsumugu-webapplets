@@ -13,14 +13,16 @@ requestAnimationFrame(step);
 new PerformanceObserver(l => { for (const e of l.getEntries()) long.push([e.startTime, e.duration]); }).observe({type: 'longtask', buffered: true});
 C.meter = skip => {
   const from = performance.getEntriesByType('navigation')[0].loadEventEnd + skip;
-  // A browser opens its sound system only after the first press. That one moment is told apart.
-  const opened = performance.getEntriesByName('tsumugu:open-sound').map(e => [e.startTime, e.startTime + e.duration]);
-  const play = (a, b) => a >= from && !opened.some(o => a < o[1] && b > o[0]);
+  // The sound system opens while the first screen loads. After the first press it would hold that press up.
+  const opened = performance.getEntriesByName('tsumugu:open-sound');
+  const pressed = Math.min(...(C.host().probe || []).map(p => p.at));
+  const play = a => a >= from;
   return {
-    sound: opened.map(o => o[1] - o[0]),
+    sound: opened.map(o => o.duration),
+    late_sound: opened.some(o => o.startTime >= pressed),
     heard: performance.getEntriesByName('tsumugu:sound').filter(e => e.startTime >= from).map(e => e.duration),
-    frames: frames.filter(f => play(f[0], f[1])).map(f => f[1] - f[0]),
-    long: long.filter(l => play(l[0], l[0] + l[1])).map(l => l[1]),
+    frames: frames.filter(f => play(f[0])).map(f => f[1] - f[0]),
+    long: long.filter(l => play(l[0])).map(l => l[1]),
     probe: (C.host().probe || []).map(p => [p.kind, p.shown - p.at]),
     has: Array.isArray(C.host().probe),
   };
@@ -31,6 +33,7 @@ C.meter = skip => {
 #[serde(default)]
 struct Meter {
     sound: Vec<f64>,
+    late_sound: bool,
     heard: Vec<f64>,
     frames: Vec<f64>,
     long: Vec<f64>,
@@ -91,7 +94,12 @@ pub fn speed(b: &mut Browser, site: &Site, play: &Play) -> Result<Report, String
     out.log = p.b.log();
     judge(&rounds, &mut out);
     if let Some(ms) = rounds.iter().flat_map(|m| &m.sound).copied().max_by(f64::total_cmp) {
-        out.note("speed", "sound", format!("opening the sound system of the browser after the first press took up to {ms:.0} ms, once"));
+        let text = format!("opening the sound system of the browser took up to {ms:.0} ms");
+        if rounds.iter().any(|m| m.late_sound) {
+            out.fail("speed", "sound", format!("{text}, and it opened during or after the first press"));
+        } else {
+            out.pass("speed", "sound", format!("{text}, before the first press"));
+        }
     }
     let busy = before.into_iter().chain(load_average()).fold(0.0, f64::max);
     if busy > 6.0 {

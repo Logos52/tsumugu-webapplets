@@ -31,7 +31,9 @@ const LONGEST_WAIT: f64 = 12_000.0;
 const FONTS: &str = include_str!("../../../../fonts/fonts.json");
 
 const PINYIN: &str = "aāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ";
-const ZHUYIN: &str = "ㄅˇ，";
+const ZHUYIN: &str = "ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄧㄨㄩˊˇˋ˙，。？！「」";
+
+const REHEARSAL: &str = r#"<div class="play"><div class="strip"><span class="count">1</span></div><div class="scene"><h2 class="ask">A</h2><span class="line big zh"><span class="cs"><span class="c pin"><span class="r">mǎ</span><span class="g">紙</span></span></span></span><span class="cells"><span class="cellbox pin"><span class="r">mǎ</span><span class="cell">紙</span></span></span><p class="en">A</p><small>A</small><input type="text" placeholder="ㄇㄚˇ"><button class="opt"><span class="tag">1</span>紙</button><div class="seg"><button>A</button></div></div><div class="dock"><div class="say"><p class="head">A</p><p>A</p></div><button class="btn">A</button><button class="go">A</button></div></div>"#;
 
 const TAG: &str = "tsumugu-applet-";
 
@@ -203,6 +205,7 @@ struct Rt<A: Applet> {
     focus: RefCell<Option<String>>,
     origin: RefCell<Option<w::Element>>,
     pressed: Cell<bool>,
+    rehearsed: Cell<bool>,
     told: Cell<bool>,
     ruby_told: Cell<Option<Ruby>>,
     after: RefCell<AfterPaint<A>>,
@@ -313,6 +316,7 @@ impl<A: Applet> Rt<A> {
             focus: RefCell::default(),
             origin: RefCell::default(),
             pressed: Cell::default(),
+            rehearsed: Cell::default(),
             told: Cell::default(),
             ruby_told: Cell::default(),
             after: RefCell::default(),
@@ -451,7 +455,7 @@ impl<A: Applet> Rt<A> {
             match o {
                 Out::Ready => {
                     emit(&self.host, "applet:ready", &json!({"applet": slug, "version": env!("CARGO_PKG_VERSION")}));
-                    self.speaker.warm(0);
+                    self.sound_ahead();
                     self.font_ahead("--font-ui", PINYIN);
                     self.font_ahead("--font-zh", ZHUYIN);
                     if js::get(&js::get(&js::win().navigator(), "userActivation"), "hasBeenActive") == true {
@@ -583,6 +587,7 @@ impl<A: Applet> Rt<A> {
             let was = reach.loading();
             reach.settle(&what);
             if was && !reach.loading() {
+                me.rehearse();
                 me.schedule();
             }
         };
@@ -595,6 +600,33 @@ impl<A: Applet> Rt<A> {
             });
         }
         done
+    }
+
+    fn rehearse(&self) {
+        if self.dead.get() || self.rehearsed.replace(true) {
+            return;
+        }
+        let Some(stage) = self.root.query_selector(".stage").ok().flatten() else { return };
+        let Ok(scene) = js::doc().create_element("div") else { return };
+        let _ = scene.set_attribute("style", "position: absolute; inset: 0; visibility: hidden");
+        scene.set_inner_html(REHEARSAL);
+        let _ = stage.append_child(&scene);
+        let _ = scene.get_bounding_client_rect();
+        scene.remove();
+    }
+
+    fn sound_ahead(self: &Rc<Self>) {
+        if sound::is_open() {
+            return self.speaker.warm(0);
+        }
+        let (me, done) = (self.clone(), self.wait_for("sound"));
+        js::after_the_next_frame(move || {
+            if !me.dead.get() {
+                me.speaker.make_ready();
+                me.speaker.warm(0);
+            }
+            done();
+        });
     }
 
     fn load_ahead(self: &Rc<Self>) {
@@ -1001,7 +1033,7 @@ impl<A: Applet> Rt<A> {
         let me = self.clone();
         js::after_the_next_frame(move || {
             if !me.dead.get() {
-                js::measured("tsumugu:open-sound", || me.speaker.open());
+                me.speaker.open();
             }
         });
     }
