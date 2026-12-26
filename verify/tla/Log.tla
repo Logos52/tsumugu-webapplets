@@ -42,6 +42,7 @@ Inv ==
     /\ Held = next - first
     /\ first <= next
     /\ next - first <= Part * Parts
+    /\ (next >= Part * (Parts - 1)) => Held >= Part * (Parts - 1)
     /\ first % Part = 0
     /\ (next <= Part * Parts) => first = 0
     /\ (next > Part * Parts) => first = ((next - 1) \div Part - (Parts - 1)) * Part

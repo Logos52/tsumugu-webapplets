@@ -111,7 +111,8 @@ impl Default for Prefs {
 
 const LOG: &str = "shared-log-";
 const LOG_PART: usize = 100;
-const LOG_PARTS: usize = 60;
+const LOG_KEPT: usize = 6000;
+const LOG_PARTS: usize = LOG_KEPT / LOG_PART + 1;
 
 struct Cached<T> {
     raw: Option<String>,
@@ -462,15 +463,20 @@ mod tests {
     }
 
     #[test]
-    fn old_parts_are_dropped() {
+    fn the_newest_answers_are_kept_when_old_parts_are_dropped() {
         let kv = Rc::new(Memory::default());
         let s = store(&kv, "a");
-        for n in 0..(LOG_PART * LOG_PARTS + 1) {
+        for n in 0..LOG_KEPT + 3 {
             s.append(&result(n));
         }
+        assert_eq!(store(&kv, "a").log().len(), LOG_KEPT + 3);
+        for n in LOG_KEPT + 3..LOG_KEPT + 2 * LOG_PART + 1 {
+            s.append(&result(n));
+            assert!(s.log().len() >= LOG_KEPT, "{n}");
+        }
         let l = store(&kv, "a").log();
-        assert_eq!(l.len(), LOG_PART * (LOG_PARTS - 1) + 1);
-        assert_eq!(l[0].item_id, "100");
+        assert_eq!(l.len(), LOG_KEPT + 1);
+        assert_eq!(l[0].item_id, (2 * LOG_PART).to_string());
     }
 
     #[test]
@@ -585,13 +591,13 @@ mod tests {
         }
         let ids: Vec<usize> = s.log().iter().map(|r| r.item_id.parse().unwrap()).collect();
         assert_eq!(ids, (0..250).collect::<Vec<_>>());
-        for i in 250..6100 {
+        for i in 250..6200 {
             s.append(&result(i));
         }
         let log = s.log();
-        assert_eq!(log.len(), 6000);
+        assert_eq!(log.len(), 6100);
         assert_eq!(log.first().unwrap().item_id, "100");
-        assert_eq!(log.last().unwrap().item_id, "6099");
-        assert!(kv.keys().iter().filter(|k| k.contains("shared-log-")).count() <= 60);
+        assert_eq!(log.last().unwrap().item_id, "6199");
+        assert!(kv.keys().iter().filter(|k| k.contains("shared-log-")).count() <= LOG_PARTS);
     }
 }

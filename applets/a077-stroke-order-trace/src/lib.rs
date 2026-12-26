@@ -469,7 +469,10 @@ impl App {
             (None, Some(_)) => return empty(),
             (None, None) => return empty(),
         };
-        let around = word.filter(|_| !alone).map(|w| el("small").kid(zh::mixed(&format!("in {}, {}", w.w, w.en))));
+        let around = word.filter(|_| !alone).map(|w| {
+            let said = if w.en.trim().is_empty() { format!("in {}", w.w) } else { format!("in {}, {}", w.w, w.en) };
+            el("small").kid(zh::mixed(&said))
+        });
         let en = span().class("en").kid(zh::mixed(en)).kid(around.unwrap_or_else(empty));
         div().class("prompt").kid(zh::cells(&t.c, &syl, vx.ruby.always()).class("small")).kid(en)
     }

@@ -604,6 +604,13 @@ fn a_character_is_read_as_in_its_word() {
 }
 
 #[test]
+fn a_word_with_no_meaning_leaves_no_comma_behind() {
+    let mut h = learning(json!([{ "id": "鼻子", "hanzi": "鼻子", "zhuyin": "ㄅㄧˊ ˙ㄗ", "gloss": "" }]));
+    h.click("Start");
+    assert!(h.shows("in 鼻子") && !h.shows("鼻子,"), "{}", h.text());
+}
+
+#[test]
 fn a_list_without_stroke_data_leaves_the_13_characters() {
     let mut h = Host::with(json!({ "vocab": { "version": 1, "source": "student", "items": [
         { "id": "1", "hanzi": "龘", "zhuyin": "ㄉㄚˊ", "gloss": "the look of a flying dragon" }
