@@ -48,6 +48,6 @@
   {"act":"key","path":[1,0,2,1],"key":"Enter","state":"done","results":15,"completes":1},
   {"act":"click","path":[1,0,2,0,0,0],"name":"Play 你們","state":"done","results":15,"completes":1},
   {"act":"wait","ms":600.0,"state":"done","results":15,"completes":1},
-  {"act":"click","path":[1,0,4,0],"name":"Practice again","state":"choosing","results":15,"completes":1}
+  {"act":"click","path":[1,0,5,0],"name":"Practice again","state":"choosing","results":15,"completes":1}
  ]
 }

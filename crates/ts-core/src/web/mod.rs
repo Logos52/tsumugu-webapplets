@@ -893,9 +893,8 @@ impl<A: Applet> Rt<A> {
         });
         on(&self.host, "tsumugu:help", |me, _| me.post(vec![Root::Shell(ShellMsg::Help)]));
         on(&doc, "keydown", |me, e| {
-            let at_page =
-                e.target().is_some_and(|t| t.dyn_ref::<w::Element>().is_some_and(|t| matches!(t.tag_name().as_str(), "BODY" | "HTML")));
-            if at_page && me.host.has_attribute("standalone") {
+            let Some(at) = e.target().and_then(|t| t.dyn_into::<w::Element>().ok()) else { return };
+            if me.host.has_attribute("standalone") && me.hears(&at, &js::get(&e, "key").as_string().unwrap_or_default()) {
                 let stage = me.root.get_element_by_id("ts-stage");
                 me.on_key(e.unchecked_ref(), stage);
             }
@@ -1034,6 +1033,18 @@ impl<A: Applet> Rt<A> {
         let checked = el.dyn_ref::<w::HtmlInputElement>().is_some_and(|i| i.checked());
         let ev = Event { value: dom::get_value(&el).unwrap_or_default(), checked, ..Event::default() };
         self.fire(&path, kind, &ev, e.time_stamp());
+    }
+
+    fn hears(&self, at: &w::Element, key: &str) -> bool {
+        let inside = |e: &w::Element, of: &str| e.closest(of).ok().flatten().is_some();
+        if inside(&self.host, "[inert]") || js::doc().query_selector("dialog[open]").ok().flatten().is_some() {
+            return false;
+        }
+        let own = at == self.host.unchecked_ref::<w::Element>();
+        let typing = inside(at, "input:not([type=radio], [type=checkbox]), textarea, select, [contenteditable]");
+        let busy = inside(at, "button, a, input, summary, [role=slider], [role=button], [tabindex='0']");
+        let types = key.chars().count() == 1 && key != " ";
+        !own && !typing && (types || !busy)
     }
 
     fn on_key(self: &Rc<Self>, e: &w::KeyboardEvent, at: Option<w::Element>) {

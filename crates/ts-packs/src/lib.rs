@@ -183,6 +183,9 @@ pub struct BookWord {
     pub w: String,
     pub py: String,
     pub en: String,
+
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub parts: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub audio: Vec<AudioRef>,
 }

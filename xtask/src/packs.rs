@@ -681,6 +681,9 @@ impl Checker<'_> {
                 if w.en.trim() != w.en || !(1..=LONGEST_MEANING).contains(&n) {
                     self.error(format!("the meaning has {n} letters or a space at its end"));
                 }
+                if !w.parts.is_empty() && w.parts.concat() != w.w {
+                    self.error(format!("its parts give {}", w.parts.concat()));
+                }
                 if w.audio.is_empty() {
                     self.error("there is no recording");
                 }
@@ -1859,6 +1862,10 @@ mod tests {
             "objects": {"version": 1, "model": "x", "objects": [{"classes": [1], "w": "書", "zy": "ㄕㄨ",
                 "py": "shū", "en": "x", "mw": "本", "phrase": "一本書", "phrase_zy": "ㄧ ㄅㄣˇ ㄕㄨ",
                 "phrase_py": "yī běn shū", "phrase_en": "x"}]},
+            "book1": {"version": 1, "book": 1, "near": [["去", "來"]], "lessons": [
+                {"lesson": 1, "title": "Going out", "goal": "Say where you go", "words": [
+                    {"w": "去", "py": "qù", "en": "to go", "audio": [{"speaker": "a", "url": "audio/a.mp3"}]},
+                    {"w": "來", "py": "lái", "en": "to come", "audio": [{"speaker": "a", "url": "audio/b.mp3"}]}]}]},
             "lessons": {"version": 1, "citation": "Book {book}, lesson {lesson}", "notice": "x",
                 "skills": [{"id": "k", "label": "x", "kind": "tones", "lesson": {"book": 1, "lesson": 15}}]}
         });
@@ -1934,6 +1941,12 @@ mod tests {
             ("sentences", "/sentences/0/t/1/w", json!("後天"), "[a1] 後天 in t is not in the lexicon"),
             ("sentences", "/sentences/0/t/1", json!({"w": "明天", "r": "time", "zy": "ㄇㄧㄥˊ ㄊㄧㄢ"}), "must carry both zy and py"),
             ("sentences", "/sentences/0/t/1", json!({"w": "明天", "r": "time", "zy": "ㄇㄧㄥˊ ㄊㄧㄢ", "py": "míng tián"}), "do not agree"),
+            ("book1", "/lessons/0/words/0/py", json!("qù le"), "the pinyin \"qù le\" of 去 cannot be read"),
+            ("book1", "/lessons/0/words/0/en", json!("to come"), "the meaning \"to come\" is used more than once"),
+            ("book1", "/lessons/0/words/0/en", json!("to go somewhere that is far away"), "the meaning has 32 letters"),
+            ("book1", "/lessons/0/words/0/audio", json!([]), "there is no recording"),
+            ("book1", "/lessons/0/words/0/parts", json!(["去", "了"]), "its parts give 去了"),
+            ("book1", "/near/0/0", json!("走"), "is in the list of near words and in no lesson"),
             ("sentences", "/sentences/0/t/1", json!("明天"), "明天 has no role"),
             ("sentences", "/sentences/0/t/1", json!({"w": "明天", "r": "punct"}), "明天 in t has the role punct but is a word"),
             ("sentences", "/passages/0/lines/0/t/1", json!("去。"), "去。 in a line has punctuation in it"),

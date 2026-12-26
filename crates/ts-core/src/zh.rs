@@ -29,6 +29,20 @@ pub fn chars<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
     }))
 }
 
+pub fn said<M>(w: &Word, ruby: Ruby) -> Node<M> {
+    let syl = as_said(&w.w, &w.syl);
+    if w.parts.is_empty() || ruby == Ruby::None {
+        return chars(&w.w, &syl, ruby).zh();
+    }
+    let mut rest = syl.as_slice();
+    span().class("parts").zh().kids(w.parts.iter().map(|part| {
+        let n = part.chars().filter(|c| is_han(*c)).count().min(rest.len());
+        let (own, after) = rest.split_at(n);
+        rest = after;
+        chars(part, own, ruby)
+    }))
+}
+
 pub fn as_said(w: &str, syl: &[Syl]) -> Vec<Syl> {
     let said = sandhi::apply(&[(w.to_string(), syl.to_vec())]);
     let changes = |s: &sandhi::Spoken| matches!(s.rule, Some(sandhi::Rule::Yi | sandhi::Rule::Bu));

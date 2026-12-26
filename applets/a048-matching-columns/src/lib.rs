@@ -59,6 +59,7 @@ pub enum Msg {
     Sound(Sound),
     Next,
     LeaveOut,
+    Stop,
 }
 
 impl App {
@@ -264,6 +265,12 @@ impl Applet for App {
                     self.at += 1;
                 }
             }
+            Msg::Stop => {
+                cx.hush();
+                self.clear();
+                self.run = Run::default();
+                self.prepare(cx);
+            }
             Msg::LeaveOut => {
                 let left = self.board().left.len() - self.joined.len();
                 for n in 0..left {
@@ -311,15 +318,19 @@ impl Applet for App {
 }
 
 impl App {
-    fn first(&self, vx: &Vx) -> Node<Msg> {
+    fn kinds(&self) -> Node<Msg> {
         let of = vec![
             ("Words and meanings".into(), self.with == With::Meanings, Msg::With(With::Meanings)),
             ("Sounds and words".into(), self.with == With::Sounds, Msg::With(With::Sounds)),
         ];
+        choice("Match", of)
+    }
+
+    fn first(&self, vx: &Vx) -> Node<Msg> {
         let page = start("Press a word on the left and its partner on the right.", Msg::Start)
             .sign("pairs")
             .kid(book::chooser(vx.env, &self.book, self.from, Msg::From))
-            .kid(choice("Match", of));
+            .kid(self.kinds());
         let page = match (self.next.boards.is_empty(), self.with) {
             (false, _) => page,
             (true, With::Sounds) => page.needs_recordings(vx, false),
@@ -336,12 +347,13 @@ impl App {
             span()
                 .class("row grow means")
                 .kid(one.small(&format!("Play {}", w.w), self.clip(vx.env, i).map(|_| Msg::Say(i))))
-                .kid(span().class("line small").kid(zh::chars(&w.w, &zh::as_said(&w.w, &w.syl), vx.ruby).zh()))
+                .kid(span().class("line small").kid(zh::said(w, vx.ruby)))
                 .kid(span().class("grow").text(w.en.clone()))
         });
         end(&self.run, Msg::Start)
             .review("Look at these again", rows.collect())
             .kid(book::chooser(vx.env, &self.book, self.from, Msg::From))
+            .kid(self.kinds())
             .label(if self.from == self.round.from { "Practice again" } else { "Start" })
             .view()
     }
@@ -355,13 +367,14 @@ impl App {
             With::Meanings => ("Match each word with its meaning.", "Words", "Meanings"),
             With::Sounds => ("Match each sound with its word.", "Sounds", "Words"),
         };
+        let partners = if told { &board.left } else { &board.right };
         let side = |name: &'static str, is_left: bool, of: &[usize]| {
             div().class("side").role("group").aria(name).kids(of.iter().enumerate().map(|(row, i)| self.tile(vx, is_left, row, *i)))
         };
         let body = div()
             .class("scene")
             .kid(h2(ask).class("ask"))
-            .kid(div().class("pairs").kid(side(left, true, &board.left)).kid(side(right, false, &board.right)))
+            .kid(div().class("pairs").kid(side(left, true, &board.left)).kid(side(right, false, partners)))
             .kid(self.speaker.problem());
         screen::scene(self.run.strip(), body, self.told(vx, told))
     }
@@ -370,9 +383,8 @@ impl App {
         let w = &self.round.words[i];
         let joined = self.joined.contains(&i);
         let missed = self.miss.is_some_and(|(word, other)| i == if left { word } else { other });
-        let read = |ruby: Ruby| zh::chars(&w.w, &zh::as_said(&w.w, &w.syl), ruby).zh();
         let (name, face) = match (left, self.with) {
-            (true, With::Meanings) => (w.w.clone(), read(vx.ruby)),
+            (true, With::Meanings) => (w.w.clone(), zh::said(w, vx.ruby)),
             (false, With::Meanings) => (w.en.clone(), span().text(w.en.clone())),
             (true, With::Sounds) => {
                 let name = if joined { format!("Sound {}, {}", row + 1, w.en) } else { format!("Sound {}", row + 1) };
@@ -380,7 +392,7 @@ impl App {
                 let sound = icon("sound").class("wave").class_if(on, "on");
                 (name, span().class("ears").kid(sound).kid(when(joined, || span().text(w.en.clone()))))
             }
-            (false, With::Sounds) => (w.w.clone(), read(if joined { vx.ruby } else { Ruby::None })),
+            (false, With::Sounds) => (w.w.clone(), zh::said(w, if joined { vx.ruby } else { Ruby::None })),
         };
         let (state, said, mark) = match (joined, missed) {
             (true, _) => ("right", ". Matched", "check"),
@@ -406,15 +418,17 @@ impl App {
         if told {
             return verdict(true, "All matched").next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next).view();
         }
+        let stop = btn("Change words").class("btn").id("stop").on_click(Msg::Stop);
         let Some((word, _)) = self.miss else {
-            return dock("You can start on either side.", vec![]);
+            return dock("You can start on either side.", vec![stop]);
         };
         let w = &self.round.words[word];
-        let row = span()
-            .class("row grow means")
-            .kid(span().class("line small").kid(zh::chars(&w.w, &zh::as_said(&w.w, &w.syl), vx.ruby).zh()))
-            .kid(span().class("grow").text(w.en.clone()));
-        verdict(false, "Not a pair").kid(row).view()
+        let (before, after) = match self.with {
+            With::Meanings => ("", " goes with"),
+            With::Sounds => ("You heard ", ", which goes with"),
+        };
+        let line = p("").text(before).kid(zh::said(w, vx.ruby)).text(format!("{after} “{}”.", w.en));
+        verdict(false, "Not a pair").kid(line).button(stop).view()
     }
 }
 

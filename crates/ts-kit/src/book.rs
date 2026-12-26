@@ -21,6 +21,7 @@ pub fn words(env: &Env, book: &BookPack, lesson: u8) -> Vec<Word> {
             level: 1,
             lesson: Some(LessonRef { book: book.book, lesson }),
             audio: w.audio.clone(),
+            parts: w.parts.clone(),
             ..Word::default()
         })
     };

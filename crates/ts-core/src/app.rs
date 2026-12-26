@@ -106,6 +106,8 @@ pub struct Word {
     pub level: u8,
     pub lesson: Option<LessonRef>,
     pub audio: Vec<AudioRef>,
+
+    pub parts: Vec<String>,
 }
 
 impl Word {
@@ -284,6 +286,7 @@ fn fill(it: &VocabItem, known: &BTreeMap<String, LexEntry>) -> Option<Word> {
         level: it.level(),
         lesson: it.lesson,
         audio: it.audio.clone(),
+        parts: vec![],
     })
 }
 

@@ -187,7 +187,9 @@ fn a_wrong_pair_tells_the_meaning_and_the_word_is_looked_at_again() {
     word(&mut h, of[0]);
     partner(&mut h, of[1]);
     assert_eq!((h.state(), h.results().len()), ("feedback", 0));
-    assert!(h.shows("Not a pair") && h.attr(&format!("word-{}", of[0]), "disabled").is_none());
+    assert!(
+        h.shows("Not a pair") && h.shows(&format!("goes with “{}”.", a.en)) && h.attr(&format!("word-{}", of[0]), "disabled").is_none()
+    );
     pair(&mut h, of[0]);
     assert!(!h.shows("Not a pair"));
     let r = h.last().clone();
@@ -215,6 +217,52 @@ fn another_lesson_can_be_chosen_after_a_round() {
     assert!(h.shows(&missed) && h.shows("Buy things and ask what they cost"));
     h.click("Start");
     assert!(h.app().round.words.iter().all(|w| w.lesson.is_some_and(|l| l.lesson == 4)));
+}
+
+#[test]
+fn a_finished_board_shows_every_word_beside_its_partner() {
+    let mut h = lesson(5, 5);
+    h.click("Start");
+    let of = left(&h);
+    let rows = |h: &Host| {
+        let (all, round) = (h.text(), &h.app().round);
+        let row = |i: &usize| all.find(&round.words[*i].en).unwrap();
+        let mut rows = of.clone();
+        rows.sort_by_key(row);
+        rows
+    };
+    assert_ne!(rows(&h), of);
+    of.iter().for_each(|i| pair(&mut h, *i));
+    assert_eq!(rows(&h), of);
+}
+
+#[test]
+fn the_words_can_be_changed_during_a_round_and_the_kind_after_one() {
+    let mut h = lesson(5, 5);
+    h.click("Start");
+    let first = left(&h)[0];
+    pair(&mut h, first);
+    h.click("Change words");
+    assert_eq!(h.state(), "idle");
+    h.set("Words from", "6");
+    h.click("Start");
+    assert!(h.app().round.words.iter().all(|w| w.lesson.is_some_and(|l| l.lesson == 6)));
+    finish(&mut h);
+    h.click("Sounds and words");
+    h.click("Practice again");
+    assert_ne!(h.last().skill(), Some(Skill::Listen));
+    let first = left(&h)[0];
+    pair(&mut h, first);
+    assert_eq!(h.last().skill(), Some(Skill::Listen));
+}
+
+#[test]
+fn a_phrase_is_read_in_its_parts() {
+    let h = lesson(1, 1);
+    let env = h.env();
+    let book = env.pack("book1").unwrap();
+    let w = book::words(&env, &book, 15).into_iter().find(|w| w.w == "不用了").unwrap();
+    assert_eq!(w.parts, ["不用", "了"]);
 }
 
 #[test]
