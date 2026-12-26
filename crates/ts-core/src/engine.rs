@@ -201,6 +201,10 @@ impl<A: Applet> Engine<A> {
         match m {
             Root::App(m) => self.with_app(now, |a, cx| a.update(m, cx)),
             Root::Shell(m) => {
+                if let ShellMsg::Look(ruby, theme) = m {
+                    self.config.ruby = ruby.or(self.config.ruby);
+                    self.config.theme = theme.or(self.config.theme);
+                }
                 let Some(store) = self.store.clone() else { return vec![] };
                 let env = self.env.clone();
                 let did = self.shell.update(m, &store, env.as_deref(), now);

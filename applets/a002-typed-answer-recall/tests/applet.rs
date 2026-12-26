@@ -206,7 +206,7 @@ fn a_wrong_tone_is_logged_as_a_tone_error_and_not_as_a_syllable_error() {
 }
 
 #[test]
-fn the_last_screen_counts_wrong_tones_and_wrong_syllables_apart() {
+fn the_result_counts_wrong_tones_and_wrong_syllables_apart() {
     let mut h = Host::new();
     h.click("Start");
     for n in 0..h.app().run.ids.len() {
@@ -228,12 +228,7 @@ fn the_last_screen_counts_wrong_tones_and_wrong_syllables_apart() {
         (&sum["toneErrors"], &sum["syllableErrors"], &sum["right"], &sum["mode"]),
         (&json!(2), &json!(3), &json!(2), &json!("sound"))
     );
-    let counts = |h: &Host| h.shows("2\nwrong tone\n3\nwrong syllable") || h.shows("wrong tone\n2\nwrong syllable\n3");
-    assert!(counts(&h), "{}", h.text());
-    h.click("The meaning");
-    assert!(counts(&h), "the counts belong to the round that is over");
-    h.reload();
-    assert!(counts(&h), "{}", h.text());
+    assert!(h.shows("6 to look at again"), "{}", h.text());
 }
 
 #[test]
@@ -409,19 +404,19 @@ fn each_syllable_appears_beside_its_character_while_it_is_typed() {
     assert!(beside(&h).is_empty());
     for (typed, shown) in [
         ("z", vec![]),
-        ("zhu", vec!["ㄓㄨ"]),
-        ("zhuo", vec!["ㄓㄨㄛ"]),
-        ("zhuo4", vec!["ㄓㄨㄛˋ"]),
-        ("zhuo4 z", vec!["ㄓㄨㄛˋ"]),
-        ("zhuo4 zi5", vec!["ㄓㄨㄛˋ", "˙ㄗ"]),
-        ("ㄓㄨ", vec!["ㄓㄨ"]),
+        ("zhu", vec!["zhu"]),
+        ("zhuo", vec!["zhuo"]),
+        ("zhuo4", vec!["zhuò"]),
+        ("zhuo4 z", vec!["zhuò"]),
+        ("zhuo4 zi5", vec!["zhuò", "zi"]),
+        ("ㄓㄨ", vec!["zhū"]),
     ] {
         h.type_into(SOUND, typed);
         assert_eq!(beside(&h), shown, "{typed}");
     }
     h.type_into(SOUND, "zhuo4 zi5");
     h.key("Enter");
-    assert_eq!(beside(&h), ["ㄓㄨㄛ", "˙ㄗ"], "after the check the right reading stands there");
+    assert_eq!(beside(&h), ["zhuō", "zi"], "after the check the right reading stands there");
 }
 
 #[test]
@@ -467,7 +462,7 @@ fn the_word_is_heard_after_the_answer_in_a_voice_that_changes() {
             assert_eq!(h.played.len(), n, "nothing plays before the answer");
             h.click("Show the answer");
             let p = h.played.last().unwrap().clone();
-            assert!(p.wait > 300.0 && p.clips[0].text == w.w);
+            assert!(p.wait > 100.0 && p.wait <= 250.0 && p.clips[0].text == w.w);
             voices.push(w.audio.iter().position(|a| a.url == p.clips[0].url).unwrap());
             h.key("Enter");
         }

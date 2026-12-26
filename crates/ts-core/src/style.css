@@ -565,7 +565,7 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 
 @container applet (min-width: 640px) {
   .stage { padding: 28px 28px 24px; }
-  .dock { margin: 0 -28px -24px; padding-inline: 28px; }
+  .dock { margin: 0 min(-28px, 50% - 50cqi) -24px; padding-inline: max(28px, 50cqi - 50%); }
   .bar { padding: 0 20px 0 28px; }
 }
 
@@ -588,6 +588,17 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
   .opt .line, .opt .cs { font-size: 23px; }
   .opt .n { display: none; }
 }
+
+/* On a page that has its own head and its own margins, the applet brings neither. */
+.app.bare { min-height: 0; }
+.bare > .stage { max-width: none; padding: 0; }
+.bare .play { width: 100%; }
+.bare .scene { max-width: 700px; width: 100%; margin-inline: auto; }
+.bare .dock { margin: 0; padding: 14px 16px; border: 1px solid transparent; border-radius: 14px; }
+.bare .dock:not(.ok, .bad, .info) { padding-inline: 0; border-radius: 0; border-top-color: var(--line); }
+.bare .start, .bare .end { margin-inline: 0; padding-block: 4px 20px; }
+.bare .start .sign { display: none; }
+.bare > .panel { top: 0; right: 0; max-height: none; }
 
 /* The whole square stays above the bar, also when a verdict makes the bar higher. */
 @media (max-height: 740px) { .pad { width: min(100%, 340px, 44vh); } }

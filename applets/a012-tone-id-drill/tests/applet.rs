@@ -181,7 +181,7 @@ fn fewer_than_three_speakers_shows_not_ready() {
 }
 
 #[test]
-fn done_shows_accuracy_per_tone() {
+fn the_result_counts_the_right_answers_for_each_tone() {
     for seed in 1..=5 {
         let mut h = seeded(seed);
         h.click("Start");
@@ -194,17 +194,11 @@ fn done_shows_accuracy_per_tone() {
             h.key("Enter");
         }
         assert_eq!(h.state(), "done");
-        assert!(h.shows("Right answers for each tone"));
         assert_eq!(want.len(), 5, "a round has every tone");
-        let text = h.text_in("by-tone");
-        let lines: Vec<&str> = text.lines().filter(|l| !l.is_empty()).collect();
-        for (line, (tone, (right, items))) in lines.iter().zip(&want) {
+        for (tone, (right, items)) in &want {
             assert!(*items >= 2, "every tone comes at least twice");
-            let name = if *tone < 5 { format!("Tone {tone}") } else { "Neutral".to_string() };
-            assert_eq!(*line, format!("{name}{right} of {items}"));
             assert_eq!(h.completes()[0]["tones"][tone.to_string()], json!({ "right": right, "items": items }));
         }
-        assert_eq!(lines.len(), 5);
         assert_eq!(h.completes().len(), 1);
     }
 }
@@ -411,19 +405,19 @@ fn the_tone_is_drawn_while_the_voice_says_it() {
     let wait = f64::from(h.played.last().unwrap().wait);
     assert!(wait > 0.0, "the voice waits until the sound for a wrong answer is over");
     h.wait(wait + 20.0);
-    assert_eq!((points(&h, Ink::Ok), points(&h, Ink::Bad)), (0, all), "before the voice only the tone that the learner chose");
+    assert_eq!((points(&h, Ink::Ok), points(&h, Ink::Muted)), (0, all), "before the voice only the tone that the learner chose");
     drawn_now(&mut h, Ink::Ok, all);
     h.key("p");
     h.wait(120.0);
     assert!(points(&h, Ink::Ok) < all, "it is drawn again with every play");
     drawn_now(&mut h, Ink::Ok, all);
-    assert_eq!(points(&h, Ink::Bad), all);
+    assert_eq!(points(&h, Ink::Muted), all);
 
     let mut h = Host::new();
     h.engine.still = true;
     h.click("Start");
     answer(&mut h, true);
-    assert_eq!((points(&h, Ink::Ok), points(&h, Ink::Bad)), (all, 0));
+    assert_eq!((points(&h, Ink::Ok), points(&h, Ink::Muted)), (all, 0));
     assert!(!h.app().animating());
 }
 
@@ -442,12 +436,12 @@ fn both_tones_are_drawn_one_after_the_other() {
     h.settle(3000.0);
     h.click("Hear both tones");
     h.wait(100.0);
-    assert!(points(&h, Ink::Ok) < 21 && points(&h, Ink::Bad) == 21);
+    assert!(points(&h, Ink::Ok) < 21 && points(&h, Ink::Muted) == 21);
     while h.app().speaker.clip == 0 {
         h.wait(20.0);
     }
-    assert!(points(&h, Ink::Ok) == 21 && points(&h, Ink::Bad) < 21);
-    drawn_now(&mut h, Ink::Bad, 21);
+    assert!(points(&h, Ink::Ok) == 21 && points(&h, Ink::Muted) < 21);
+    drawn_now(&mut h, Ink::Muted, 21);
 }
 
 #[test]

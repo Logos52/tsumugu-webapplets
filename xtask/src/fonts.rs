@@ -1,5 +1,5 @@
 //! - `NotoSansTC-Medium.ttf`: `fonttools varLib.instancer NotoSansTC.ttf wght=500` of <https://github.com/google/fonts/tree/main/ofl/notosanstc>
-//! - `NotoSansTC-Regular.ttf`: the same with `wght=400`, for the pinyin letters that Geist lacks
+//! - `NotoSansTC-Regular.ttf`: `wght=400` of <https://github.com/google/fonts/tree/main/ofl/notosanstc>, for the pinyin letters that Geist lacks
 //! - `Geist.ttf` from <https://github.com/google/fonts/tree/main/ofl/geist>
 
 use fontcull_klippa::{Plan, SubsetFlags, subset_font};
@@ -116,14 +116,7 @@ fn coverage(font: &[u8]) -> Result<IntSet<u32>, String> {
     Ok(s)
 }
 
-fn write(
-    out: &Path,
-    file: &str,
-    family: &str,
-    font: &[u8],
-    chars: &BTreeSet<char>,
-    note: &str,
-) -> Result<serde_json::Value, String> {
+fn write(out: &Path, file: &str, family: &str, font: &[u8], chars: &BTreeSet<char>, note: &str) -> Result<serde_json::Value, String> {
     let f = FontRef::new(font).map_err(|e| format!("{file}: {e}"))?;
     let mut codes: IntSet<u32> = IntSet::empty();
     codes.extend(chars.iter().map(|c| *c as u32));

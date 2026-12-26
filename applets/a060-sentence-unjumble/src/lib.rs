@@ -160,7 +160,7 @@ impl Applet for App {
     const META: Meta = Meta {
         no: 60,
         slug: "sentence-unjumble",
-        title: "Sentence unjumble",
+        title: "Put it in order",
         how: "Read the sentence in English. Press the Chinese words in order, or drag them into the row. To take a word back, press it again.",
         packs: &["sentences"],
         states: &["idle", "ordering", "checked", "done", "error"],
@@ -228,9 +228,9 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
-            Stage::Idle => start("You get a sentence in English and its words in Chinese. Put the words in order.", Msg::Start)
-                .sign("order")
-                .view(),
+            Stage::Idle => {
+                start("You get a sentence in English and its words in Chinese. Put the words in order.", Msg::Start).sign("order").view()
+            }
             Stage::Done => {
                 let row = |id: &str| {
                     let s = &self.pack[id];

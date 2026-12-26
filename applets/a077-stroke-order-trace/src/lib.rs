@@ -226,7 +226,7 @@ impl Applet for App {
     const META: Meta = Meta {
         no: 77,
         slug: "stroke-order-trace",
-        title: "Stroke order, animate and trace",
+        title: "Stroke order",
         how: "Watch how the character is written, then press Trace it. Draw each stroke along its arrow. After a wrong stroke you see the right one and try again.",
         packs: &["strokes", "strokes/index", "writing"],
         states: &["idle", "animating", "tracing", "stroke-wrong", "complete", "done", "error"],
@@ -510,11 +510,7 @@ impl App {
 
     fn result(&self, vx: &Vx) -> Node<Msg> {
         let rows = self.items.iter().zip(&self.tally).filter(|(_, t)| t.mistakes > 0).map(|(t, n)| self.row(vx, t, n.mistakes));
-        end(&self.run, Msg::Start)
-            .review("Look at these again", rows.collect())
-            .kid(self.decks())
-            .only_missed(Msg::OnlyMissed)
-            .view()
+        end(&self.run, Msg::Start).review("Look at these again", rows.collect()).kid(self.decks()).only_missed(Msg::OnlyMissed).view()
     }
 
     fn row(&self, vx: &Vx, t: &Target, mistakes: u32) -> Node<Msg> {

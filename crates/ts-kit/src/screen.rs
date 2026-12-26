@@ -120,11 +120,15 @@ impl<M> End<M> {
             .kid(when(self.clean, || div().class("sign ok").kid(icon("check"))))
             .kid(h2(self.score).class("score").id("ts-score").attr("tabindex", "-1"))
             .kids(self.more)
-            .kid(div().class("acts").kid(btn(self.label).class("go").id("again").attr("data-start", "").hotkey("Enter").focus_here().on_click(self.again))
-            .kid(match self.only_missed.filter(|_| self.missed > 0) {
-                Some(m) => btn(missed).class("btn").id("missed").attr("data-start", "").hotkey("m").on_click(m),
-                None => empty(),
-            }))
+            .kid(
+                div()
+                    .class("acts")
+                    .kid(btn(self.label).class("go").id("again").attr("data-start", "").hotkey("Enter").focus_here().on_click(self.again))
+                    .kid(match self.only_missed.filter(|_| self.missed > 0) {
+                        Some(m) => btn(missed).class("btn").id("missed").attr("data-start", "").hotkey("m").on_click(m),
+                        None => empty(),
+                    }),
+            )
     }
 }
 
@@ -210,9 +214,7 @@ impl<M> Verdict<M> {
             Told::Bad | Told::Info => empty(),
         };
         let go = match self.next {
-            Some((label, m)) => {
-                btn(label).class("go").id("next").key("go").hotkey("Enter").focus_here().on_click(m)
-            }
+            Some((label, m)) => btn(label).class("go").id("next").key("go").hotkey("Enter").focus_here().on_click(m),
             None => empty(),
         };
         div()

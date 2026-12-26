@@ -37,7 +37,7 @@ pub mod prelude {
 #[macro_export]
 macro_rules! applet {
     ($app:ty) => {
-        #[cfg(target_arch = "wasm32")]
+        #[cfg(all(target_arch = "wasm32", feature = "alone"))]
         #[wasm_bindgen::prelude::wasm_bindgen(start)]
         pub fn tsumugu_applet_start() {
             $crate::web::register::<$app>();

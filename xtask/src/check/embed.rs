@@ -125,6 +125,11 @@ impl Test<'_, '_> {
             self.out.fail("embed", "ready", format!("the applet is not ready after 8 seconds in a page of somebody else: {why}"));
             return Ok(());
         }
+        let loaded = "[0,1,2].every(i=>!frames[i].__c.root().querySelector('[aria-busy=true]'))";
+        if self.p.b.until(loaded, 15000).is_err() {
+            self.out.fail("embed", "loaded", "a round is still not loaded after 15 seconds in a page of somebody else".to_string());
+            return Ok(());
+        }
         self.p.ask("Promise.all([0,1,2].map(i=>frames[i]).map(f=>f.document.fonts.ready.then(()=>f.__c.frame()))).then(()=>1)")?;
         self.p.ask("([0,1,2].map(i=>frames[i]).forEach(f=>f.__c.root().getAnimations().forEach(a=>{try{a.finish()}catch{}})),1)")?;
         self.out.pass("embed", "upgrade", "the element is set up from the loader alone");

@@ -296,7 +296,7 @@ fn columns_join_from_either_side() {
 #[test]
 fn typed_with_the_zhuyin_keys() {
     let mut h = host("typed");
-    h.click("Show zhuyin keys");
+    h.click("Show Zhuyin keys");
     for k in ["ㄏ", "ㄜ"] {
         h.click(k);
     }

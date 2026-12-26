@@ -10,6 +10,10 @@ publish.workspace = true
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[features]
+default = ["alone"]
+alone = []
+
 [dependencies]
 ts-core.workspace = true
 serde.workspace = true

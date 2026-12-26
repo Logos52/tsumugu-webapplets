@@ -1079,6 +1079,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "ts-all"
+version = "0.1.0"
+dependencies = [
+ "a002-typed-answer-recall",
+ "a008-listen-and-pick",
+ "a012-tone-id-drill",
+ "a060-sentence-unjumble",
+ "a077-stroke-order-trace",
+ "a097-write-from-memory",
+ "ts-core",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "ts-audio"
 version = "0.1.0"
 dependencies = [

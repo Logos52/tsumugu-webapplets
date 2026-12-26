@@ -114,7 +114,7 @@ impl Applet for App {
     const META: Meta = Meta {
         no: 12,
         slug: "tone-id-drill",
-        title: "Tone ID drill",
+        title: "Which tone?",
         how: "Listen and press the tone you hear. The line on each button shows the pitch of the voice: up is high, down is low. In words of two syllables, listen to the second one.",
         packs: &[],
         states: &["idle", "playing", "choosing", "feedback", "done", "error"],
@@ -263,10 +263,7 @@ impl App {
         let is = self.trial().tone();
         let mut list = options("The five tones", Msg::Pick).cols(5).chosen(self.chosen.map(|c| usize::from(c) - 1));
         for t in 1..=5u8 {
-            let face = span()
-                .class("tone")
-                .kid(tone::shape(&[t], 48.0, 36.0))
-                .kid(span().text(label(t)));
+            let face = span().class("tone").kid(tone::shape(&[t], 48.0, 36.0)).kid(span().text(label(t)));
             list = list.add(format!("{}, {}", label(t), tone::does(t)), face);
         }
         if self.chosen.is_some() {
@@ -335,10 +332,7 @@ impl App {
                 .kid(screen::word_row(vx, &t.w, &t.en))
                 .kid(span().text(label(t.tone())))
         });
-        end(&self.run, Msg::Start)
-            .review("Listen to these again", rows.collect())
-            .kid(self.speaker.problem())
-            .view()
+        end(&self.run, Msg::Start).review("Listen to these again", rows.collect()).kid(self.speaker.problem()).view()
     }
 }
 

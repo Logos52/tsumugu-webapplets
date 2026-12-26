@@ -94,6 +94,8 @@ pub struct Config {
     pub ruby: Option<Ruby>,
     pub theme: Option<Theme>,
 
+    pub bare: bool,
+
     pub options: Map<String, Value>,
 
     pub seed: Option<u64>,
@@ -110,6 +112,7 @@ impl Default for Config {
             locale: "zh-TW".into(),
             ruby: None,
             theme: None,
+            bare: false,
             options: Map::new(),
             seed: None,
             probe: false,

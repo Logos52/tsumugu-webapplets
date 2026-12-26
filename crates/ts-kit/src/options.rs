@@ -86,7 +86,9 @@ impl<M: Clone> Options<M> {
                 .disabled(told || self.off)
                 .kid(when(i < 9, || span().class("n").hidden_from_readers().text((i + 1).to_string())))
                 .kid(face)
-                .kid(when(!tag.is_empty(), || span().class("tag").hidden_from_readers().kid(icon(if state == "wrong" { "cross" } else { "check" }))))
+                .kid(when(!tag.is_empty(), || {
+                    span().class("tag").hidden_from_readers().kid(icon(if state == "wrong" { "cross" } else { "check" }))
+                }))
                 .on_click(m)
         }))
     }

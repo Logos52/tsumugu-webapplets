@@ -16,6 +16,8 @@ pub struct Crate {
 
 pub const SMOKE: u32 = 0;
 
+pub const ALL: &str = "all";
+
 pub fn crates(root: &Path) -> Result<Vec<Crate>, String> {
     let dir = root.join("applets");
     let mut all = Vec::new();
@@ -88,7 +90,14 @@ pub fn build(root: &Path, args: &[String]) -> Result<(), String> {
         }
     });
     let errors = errors.into_inner().unwrap_or_else(|e| e.into_inner());
-    if errors.is_empty() { Ok(()) } else { Err(errors.join("\n")) }
+    if !errors.is_empty() {
+        return Err(errors.join("\n"));
+    }
+    if args.iter().all(|a| a.starts_with("--")) {
+        let (size, _) = program(&root.join("crates/ts-all"), ALL, &out, play)?;
+        println!("    {ALL:<36} {:>4} KB, every applet in one program", size / 1024);
+    }
+    Ok(())
 }
 
 pub fn run(c: &mut Command) -> Result<String, String> {
@@ -125,13 +134,19 @@ pub fn copy(from: &Path, to: &Path, keep: &dyn Fn(&Path) -> bool) -> Result<(), 
 }
 
 fn package(c: &Crate, catalog: &[Entry], out: &Path, play: bool) -> Result<usize, String> {
-    let dir = out.join(&c.slug);
-    let tmp = out.join(".tmp").join(&c.slug);
+    let (size, v) = program(&c.dir, &c.slug, out, play)?;
+    fs::write(out.join(&c.slug).join("index.html"), page(c, catalog, &v)?).map_err(|e| e.to_string())?;
+    Ok(size)
+}
+
+fn program(from: &Path, name: &str, out: &Path, play: bool) -> Result<(usize, String), String> {
+    let dir = out.join(name);
+    let tmp = out.join(".tmp").join(name);
     let _ = fs::remove_dir_all(&tmp);
     fs::create_dir_all(&tmp).map_err(|e| e.to_string())?;
     let mut pack = Command::new("wasm-pack");
-    pack.arg("--log-level").arg("warn").arg("build").arg(&c.dir);
-    pack.args(["--target", "web", "--no-typescript", "--no-pack", "--no-opt", "--mode", "no-install", "--out-name", &c.slug]);
+    pack.arg("--log-level").arg("warn").arg("build").arg(from);
+    pack.args(["--target", "web", "--no-typescript", "--no-pack", "--no-opt", "--mode", "no-install", "--out-name", name]);
     pack.arg("--out-dir").arg(&tmp);
     if play {
         pack.args(["--profile", "play"]);
@@ -142,7 +157,7 @@ fn package(c: &Crate, catalog: &[Entry], out: &Path, play: bool) -> Result<usize
     if tmp.join("snippets").exists() {
         return Err("a dependency brings its own JavaScript, which is not allowed".into());
     }
-    let wasm = tmp.join(format!("{}_bg.wasm", c.slug));
+    let wasm = tmp.join(format!("{}_bg.wasm", name));
     if !play {
         let small = tmp.join("small.wasm");
         run(Command::new("wasm-opt")
@@ -163,8 +178,8 @@ fn package(c: &Crate, catalog: &[Entry], out: &Path, play: bool) -> Result<usize
     }
     let bytes = fs::read(&wasm).map_err(|e| e.to_string())?;
     let v = format!("{:08x}", hash(&bytes) as u32);
-    let file = format!("{}_bg.wasm", c.slug);
-    let js = fs::read_to_string(tmp.join(format!("{}.js", c.slug))).map_err(|e| e.to_string())?;
+    let file = format!("{}_bg.wasm", name);
+    let js = fs::read_to_string(tmp.join(format!("{}.js", name))).map_err(|e| e.to_string())?;
     if !js.contains(&file) {
         return Err("the loader does not name the .wasm file".into());
     }
@@ -172,11 +187,10 @@ fn package(c: &Crate, catalog: &[Entry], out: &Path, play: bool) -> Result<usize
     let js = format!("{}\n__wbg_init();\n", js.replace(&file, &format!("{file}?v={v}")).trim_end());
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     fs::write(dir.join(&file), &bytes).map_err(|e| e.to_string())?;
-    fs::write(dir.join(format!("{}.js", c.slug)), &js).map_err(|e| e.to_string())?;
+    fs::write(dir.join(format!("{}.js", name)), &js).map_err(|e| e.to_string())?;
     let v = format!("{:08x}", hash(js.as_bytes()) as u32);
-    fs::write(dir.join("index.html"), page(c, catalog, &v)?).map_err(|e| e.to_string())?;
     let _ = fs::remove_dir_all(&tmp);
-    Ok(gzip(&bytes)? + gzip(js.as_bytes())?)
+    Ok((gzip(&bytes)? + gzip(js.as_bytes())?, v))
 }
 
 pub fn hash(b: &[u8]) -> u64 {

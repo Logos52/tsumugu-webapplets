@@ -143,7 +143,7 @@ impl Applet for App {
     const META: Meta = Meta {
         no: 2,
         slug: "typed-answer-recall",
-        title: "Typed-answer recall",
+        title: "Type it from memory",
         how: "Look at the word and type how it sounds or what it means, from memory. You can type the sound in pinyin with tone numbers, in pinyin with tone marks, or in Zhuyin. After you check, the right answer is shown, and what you typed stands under it with the wrong part crossed out.",
         packs: &[],
         states: &["idle", "prompt", "typing", "correct", "wrong", "done", "error"],
@@ -229,10 +229,9 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
-            Stage::Idle => start("You see a word. Type its sound or its meaning from memory.", Msg::Start)
-                .sign("keyboard")
-                .kid(self.what())
-                .view(),
+            Stage::Idle => {
+                start("You see a word. Type its sound or its meaning from memory.", Msg::Start).sign("keyboard").kid(self.what()).view()
+            }
             Stage::Done => {
                 let missed = self.run.missed().into_iter().filter_map(|id| find(vx.env, id));
                 end(&self.run, Msg::Start)
@@ -380,7 +379,8 @@ impl App {
             (if beside == Ruby::Pinyin { Script::Pinyin } else { Script::Zhuyin }, w.syl.clone())
         });
         let line = diff::syllables(&compare(if right { &got } else { &w.syl }, &got), script == Script::Zhuyin);
-        told.kid(line).kid(self.play_button(vx))
+        let above = got == w.syl && w.w.chars().filter(|c| is_han(*c)).count() == w.syl.len();
+        told.kid(if above { span().class("sr").kid(line) } else { line }).kid(self.play_button(vx))
     }
 
     fn verdict(&self, w: &Word) -> Node<Msg> {

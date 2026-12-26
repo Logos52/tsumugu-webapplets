@@ -59,8 +59,8 @@ fn reading(h: &Host) -> String {
     }
     let (view, mut out) = (h.view(), String::new());
     let list = all(&view);
-    let cell = list.iter().find(|(_, e)| e.class == "cellbox zy").expect("no cell with zhuyin").1;
-    letters(&cell.kids[1], &mut out);
+    let cell = list.iter().find(|(_, e)| e.class == "cellbox pin").expect("no cell with pinyin").1;
+    letters(&cell.kids[0], &mut out);
     out
 }
 fn mistakes(r: &AppletResult) -> u64 {
@@ -260,12 +260,12 @@ fn completion_emits_applet_complete_with_a_mistake_count() {
     assert_eq!(h.completes()[0]["mistakes"], 4);
     assert_eq!(h.completes()[0]["items"], 5);
     assert_eq!(h.results().iter().map(mistakes).sum::<u64>(), 4, "one result for each character, with its own mistakes");
-    assert!(h.shows("4 mistakes"), "{}", h.text());
+    assert!(h.shows("3 to look at again"), "{}", h.text());
 
     h.key("Enter");
     round(&mut h, |_| {});
     assert_eq!(h.completes()[1]["mistakes"], 0);
-    assert!(h.shows("No mistakes"), "{}", h.text());
+    assert!(h.shows("All of them right"), "{}", h.text());
 }
 
 #[test]
@@ -413,7 +413,7 @@ fn the_finished_character_shows_which_strokes_went_wrong() {
     h.wait(600.0);
     let n = quiz(&h).glyph.count();
     assert!(h.shows("3 mistakes, in strokes 2 and 3"), "{}", h.text());
-    assert_eq!((strokes_in(&h, Ink::Bad), strokes_in(&h, Ink::Fg)), (2, n - 2));
+    assert_eq!((strokes_in(&h, Ink::Accent), strokes_in(&h, Ink::Fg)), (2, n - 2));
     assert_eq!(drawn(&h).iter().filter(|d| matches!(d, Draw::Text { .. })).count(), n, "every stroke has its number");
 }
 
@@ -477,11 +477,11 @@ fn each_character_stands_with_its_reading_and_its_meaning() {
         let t = h.app().item().clone();
         let (own, word) = (chars.iter().find(|e| e.w == t.c).unwrap(), h.env().word(&t.word).unwrap().clone());
         let around = format!("in {}, {}", word.w, word.en);
-        let (en, zy) = if t.word == t.c { (word.en, word.zy) } else { (own.en.clone(), own.zy.clone()) };
+        let (en, py) = if t.word == t.c { (word.en, word.py) } else { (own.en.clone(), own.py.clone()) };
         for screen in ["animating", "tracing", "complete"] {
             assert_eq!(h.state(), screen);
             assert!(h.shows(&en), "{}: {}", t.c, h.text());
-            assert_eq!(reading(&h), zy, "{}", t.c);
+            assert_eq!(reading(&h), py, "{}", t.c);
             assert_eq!(h.shows(&around), t.word != t.c, "{}: {}", t.c, h.text());
             match screen {
                 "animating" => h.click("Trace it"),

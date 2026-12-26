@@ -1,0 +1,21 @@
+[package]
+name = "ts-all"
+description = "Every finished applet in one program, for a page that offers all of them"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+ts-core.workspace = true
+wasm-bindgen.workspace = true
+a002-typed-answer-recall = { path = "../../applets/a002-typed-answer-recall", default-features = false }
+a008-listen-and-pick = { path = "../../applets/a008-listen-and-pick", default-features = false }
+a012-tone-id-drill = { path = "../../applets/a012-tone-id-drill", default-features = false }
+a060-sentence-unjumble = { path = "../../applets/a060-sentence-unjumble", default-features = false }
+a077-stroke-order-trace = { path = "../../applets/a077-stroke-order-trace", default-features = false }
+a097-write-from-memory = { path = "../../applets/a097-write-from-memory", default-features = false }

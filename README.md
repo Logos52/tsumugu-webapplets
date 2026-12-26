@@ -177,7 +177,7 @@ An applet is a value with a few functions. `init` reads the data and the saved s
 The recordings in this repository were made with the Qwen3-TTS speech model on a computer, before they were published. They are not recordings of people. There are six voices, named 沈文, 金多恩, 白龍, 星野, 阿迪 and 阮草. The files are MP3 files in `packs/audio/`.
 
 - 沈文 says every word: the 326 words of the word list and the 45 words of `sounds.json` that are not in it. The other five voices say the 312 words of the list that have one or two syllables, and the 10 words with 一 or 不.
-- 97 of the 191 sentences, all 43 lines of the texts and 16 sentences about grammar have one recording each, in one of the six voices. Sentence unjumble plays the sentences. No applet plays the texts or the grammar sentences yet.
+- 97 of the 191 sentences, all 43 lines of the texts and 16 sentences about grammar have one recording each, in one of the six voices. "Put it in order" plays the sentences. No applet plays the texts or the grammar sentences yet.
 
 The applets make no speech while they run, and they do not use the speech of your device. A play button appears only when there is a recording. An exercise that cannot do without sound says on its first screen that recordings are missing. The short sounds for a right or a wrong answer are tones, not speech.
 
@@ -200,7 +200,7 @@ The same list as data: [catalog/applets.json](catalog/applets.json).
 | No. | Applet | What you do | State |
 |---|---|---|---|
 | 1 | Spaced recall card | Remember a word before you turn the card. A schedule picks the next day to see it. | not finished |
-| 2 | Typed-answer recall | Type the reading or the meaning of a word and see which part was different. | not finished |
+| 2 | Type it from memory | Type the reading or the meaning of a word and see which part was different. | not finished |
 | 3 | Successive relearning | Missed words come back in the same session until you know them, then again on later days. | not finished |
 | 4 | Pre-test, then reveal | Guess the meaning of new words before you are told. | not finished |
 | 5 | Confidence-rated recall | Answer, say how sure you are, and see over time how well the two agree. | not finished |
@@ -210,7 +210,7 @@ The same list as data: [catalog/applets.json](catalog/applets.json).
 | 9 | Picture-word card | Learn words for things you can see with a drawing and the sound. | not finished |
 | 10 | Keyword mnemonic builder | Write a sound-alike word and a picture idea that help you remember a word. | not finished |
 | 11 | Snap an object | Take a photo of a thing and get its Chinese name, measure word and sound. | not finished |
-| 12 | Tone ID drill | Hear a syllable in changing voices and say which tone it has. | not finished |
+| 12 | Which tone? | Hear a syllable in changing voices and say which tone it has. | not finished |
 | 13 | Tone-pair drill | Hear a two-syllable word and pick its pair of tones. | not finished |
 | 14 | Pitch-contour mirror | Record a word and see the line of your voice over the line of the model. | not finished |
 | 15 | Minimal-pair listen | Two words differ in one sound or tone. Say which one you heard. | not finished |
@@ -268,7 +268,7 @@ The same list as data: [catalog/applets.json](catalog/applets.json).
 | 57 | Spot the pattern | Look at example sentences and find the rule before you are told. | not finished |
 | 58 | Input-processing choice | Use the grammar of a sentence to tell who did what. | not finished |
 | 59 | Pattern card with slots | See a sentence pattern as coloured slots with examples. | not finished |
-| 60 | Sentence unjumble | Put the words of a sentence in order. | not finished |
+| 60 | Put it in order | Put the words of a sentence in order. | not finished |
 | 61 | Insert the particle | Put 了, 過, 著, 的, 地 or 得 where the sentence needs it. | not finished |
 | 62 | Complement builder | Build verbs with a result, a direction or a possibility. | not finished |
 | 63 | Transformation drill | Change a statement into a question, a negative, a 把 or a 被 sentence. | not finished |
@@ -290,7 +290,7 @@ The same list as data: [catalog/applets.json](catalog/applets.json).
 
 | No. | Applet | What you do | State |
 |---|---|---|---|
-| 77 | Stroke order, animate and trace | Watch a character being written, then trace it. | not finished |
+| 77 | Stroke order | Watch a character being written, then trace it. | not finished |
 | 78 | Stroke stepper | Go through a character one stroke at a time. | not finished |
 | 79 | Stroke-order rule cards | Learn the rules of stroke order and say which one decides. | not finished |
 | 80 | Next-stroke prediction | Show where the next stroke of a half-written character goes. | not finished |

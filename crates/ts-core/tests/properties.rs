@@ -65,21 +65,22 @@ fn text_has_enough_contrast_in_the_standard_design() {
         if hex.len() == 3 { hex.chars().flat_map(|c| [c, c]).collect() } else { hex }
     };
     for (theme, of) in [("light", light), ("dark", dark)] {
-        for (text, on) in [
-            ("fg", "bg"),
-            ("muted", "bg"),
-            ("muted", "hush"),
-            ("muted", "press"),
-            ("faint", "paper"),
-            ("accent", "bg"),
-            ("accent", "accent-tile"),
-            ("ok", "bg"),
-            ("ok", "ok-tile"),
-            ("main-ink", "main"),
-            ("main-ink", "main-press"),
+        let (small, large_or_icon) = (4.5, 3.0);
+        for (text, on, least) in [
+            ("fg", "bg", small),
+            ("muted", "bg", small),
+            ("muted", "hush", small),
+            ("muted", "press", small),
+            ("faint", "paper", small),
+            ("accent", "bg", small),
+            ("accent", "accent-tile", large_or_icon),
+            ("ok", "bg", small),
+            ("ok", "ok-tile", large_or_icon),
+            ("main-ink", "main", small),
+            ("main-ink", "main-press", small),
         ] {
             let found = contrast(&color(of, text), &color(of, on));
-            assert!(found >= 4.5, "{theme}: {text} on {on} has {found:.2}");
+            assert!(found >= least, "{theme}: {text} on {on} has {found:.2}");
         }
     }
     assert!(css.contains(".noprint { display: none !important; }"));

@@ -11,6 +11,7 @@ mod sound;
 use crate::app::*;
 use crate::engine::{Engine, Out, PackWanted, Phase, Root, chain};
 use crate::node::{Event, Node, On, PointerKind, Rect, Sample};
+use crate::shell::ShellMsg;
 use crate::types::*;
 use dom::{Dom, Patch};
 use js::Listener;
@@ -29,18 +30,23 @@ const CSS: &str = include_str!("../style.css");
 const LONGEST_WAIT: f64 = 12_000.0;
 const FONTS: &str = include_str!("../../../../fonts/fonts.json");
 
+const TAG: &str = "tsumugu-applet-";
+
 pub fn register<A: Applet>() {
-    std::panic::set_hook(Box::new(|info| {
-        js::log_error(&info.to_string());
-        for h in element::hosts() {
-            stopped(&h, A::META.slug);
-        }
-    }));
-    load_fonts();
-    element::define(&format!("tsumugu-applet-{}", A::META.slug), |host, early| Rt::<A>::begin(host, early));
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        std::panic::set_hook(Box::new(|info| {
+            js::log_error(&info.to_string());
+            element::hosts().iter().for_each(stopped);
+        }));
+        load_fonts();
+    });
+    element::define(&format!("{TAG}{}", A::META.slug), |host, early| Rt::<A>::begin(host, early));
 }
 
-fn stopped(host: &w::HtmlElement, slug: &str) {
+fn stopped(host: &w::HtmlElement) {
+    let name = host.tag_name().to_lowercase();
+    let slug = name.strip_prefix(TAG).unwrap_or_default();
     let text = "This applet stopped because of an error in its program. Reload the page to go on. Your progress is kept.";
     if let Some(r) = host.shadow_root()
         && let Ok(Some(stage)) = r.query_selector("#ts-stage")
@@ -83,6 +89,36 @@ fn folder(name: &str) -> String {
 }
 
 include!(concat!(env!("OUT_DIR"), "/packs.rs"));
+
+thread_local! {
+    static OWN_PACKS: RefCell<HashMap<String, Rc<str>>> = RefCell::default();
+}
+
+type Text = std::pin::Pin<Box<dyn Future<Output = Result<Rc<str>, String>>>>;
+
+fn own_pack(name: String) -> Text {
+    Box::pin(async move {
+        if let Some(have) = OWN_PACKS.with_borrow(|m| m.get(&name).cloned()) {
+            return Ok(have);
+        }
+        let text: Rc<str> = fetch(pack_address(&format!("{name}.json"))).await?.into();
+        OWN_PACKS.with_borrow_mut(|m| m.insert(name, text.clone()));
+        Ok(text)
+    })
+}
+
+fn their_pack(url: String) -> Text {
+    Box::pin(async move { fetch(url).await.map(Into::into) })
+}
+
+pub fn packs_ahead(names: &[&str]) {
+    for name in names {
+        let job = own_pack(name.to_string());
+        spawn_local(async move {
+            let _ = job.await;
+        });
+    }
+}
 
 fn pack_address(path: &str) -> String {
     let of = path.split_inclusive('/').next().unwrap_or_default().trim_end_matches(".json");
@@ -207,6 +243,10 @@ impl<A: Applet> element::Instance for Rc<Rt<A>> {
     fn host(&self) -> w::HtmlElement {
         self.host.clone()
     }
+}
+
+fn named<T: serde::de::DeserializeOwned>(of: &JsValue, name: &str) -> Option<T> {
+    serde_json::from_value(js::get(of, name).as_string()?.into()).ok()
 }
 
 fn to_json(v: &JsValue) -> String {
@@ -339,9 +379,9 @@ impl<A: Applet> Rt<A> {
             let jobs: Vec<_> = wanted
                 .iter()
                 .map(|p| match &p.given {
-                    Some(PackRef::Inline(v)) => Ok(v.to_string()),
-                    Some(PackRef::Url(u)) => Err(fetch(u.clone())),
-                    None => Err(fetch(pack_address(&format!("{}.json", p.name)))),
+                    Some(PackRef::Inline(v)) => Ok(v.to_string().into()),
+                    Some(PackRef::Url(u)) => Err(their_pack(u.clone())),
+                    None => Err(own_pack(p.name.clone())),
                 })
                 .collect();
             let mut packs: BTreeMap<String, Rc<str>> = BTreeMap::new();
@@ -353,7 +393,7 @@ impl<A: Applet> Rt<A> {
                 };
                 match text {
                     Ok(t) => {
-                        packs.insert(p.name.clone(), t.into());
+                        packs.insert(p.name.clone(), t);
                     }
                     Err(e) => bad = bad.or(Some(Fault::pack(&p.name, e))),
                 }
@@ -820,6 +860,11 @@ impl<A: Applet> Rt<A> {
         on(&win, "pointerup", |me, e| me.drag_end(e.unchecked_ref(), true));
         on(&win, "pointercancel", |me, e| me.drag_end(e.unchecked_ref(), false));
         on(&win, "message", |me, e| me.on_message(&e));
+        on(&self.host, "tsumugu:look", |me, e| {
+            let detail = js::get(&e, "detail");
+            me.post(vec![Root::Shell(ShellMsg::Look(named(&detail, "ruby"), named(&detail, "theme")))]);
+        });
+        on(&self.host, "tsumugu:help", |me, _| me.post(vec![Root::Shell(ShellMsg::Help)]));
         on(&doc, "keydown", |me, e| {
             let at_page =
                 e.target().is_some_and(|t| t.dyn_ref::<w::Element>().is_some_and(|t| matches!(t.tag_name().as_str(), "BODY" | "HTML")));
