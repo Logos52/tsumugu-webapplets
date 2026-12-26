@@ -192,7 +192,7 @@ Progress is kept in the local storage of your browser and is sent nowhere. There
 
 ## Licences
 
-The code and the texts are under the [Apache License 2.0](LICENSE). The stroke data comes from AnimCJK and is under the Arphic Public License. The fonts are under the SIL Open Font License. The folder [licenses/](licenses) lists every source.
+The code and the texts are under the [Apache License 2.0](LICENSE). The stroke data comes from AnimCJK and Make Me a Hanzi and is under the Arphic Public License. The fonts are under the SIL Open Font License. The folder [licenses/](licenses) lists every source.
 
 ## All applets
 

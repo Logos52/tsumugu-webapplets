@@ -2,7 +2,7 @@
 
 The recordings are described in the section "Sound" of `README.md`.
 
-All files were downloaded on 2026-12-17. `cargo xtask strokes` downloads them into
+All files were downloaded on 2026-12-17, the last one of the table on 2026-12-26. `cargo xtask strokes` downloads them into
 `target/sources`, which is not part of the repository, and stops when a checksum differs.
 
 | File | URL | SHA-256 |
@@ -15,6 +15,7 @@ All files were downloaded on 2026-12-17. `cargo xtask strokes` downloads them in
 | Unihan database, Unicode 18.0.0 | https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip | `4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e` |
 | Unicode licence | https://www.unicode.org/license.txt | `e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96` |
 | Make Me a Hanzi `graphics.txt` | https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/graphics.txt | `a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee` |
+| taiwan-strokes 1.0.0 | https://registry.npmjs.org/taiwan-strokes/-/taiwan-strokes-1.0.0.tgz | `2affab32a4f585c40e0b4496e173e2585d0786720ce479b110d7212c4a2da9d7` |
 
 ## What is used for what
 
@@ -23,6 +24,10 @@ All files were downloaded on 2026-12-17. `cargo xtask strokes` downloads them in
   counts, radicals and zhuyin.
 - **Unihan** (Unicode License V3, see `unicode/LICENSE`): `kRSUnicode`, to cross-check radicals and remaining
   strokes, and `kGradeLevel`, to choose common characters.
-- **Make Me a Hanzi**: read only, to compare with the mainland stroke order. Nothing from it is copied here.
+- **Make Me a Hanzi** (Arphic Public License, see `arphic/NOTICE`): the stroke outlines and centre lines of the
+  characters that AnimCJK does not have, and the mainland stroke order, to compare with.
 - **Ministry of Education**, https://stroke-order.learningweb.moe.edu.tw/: the published rules and the
   pages of 47 single characters were read to settle doubtful orders. Nothing from the site is copied here.
+- **taiwan-strokes**: the stroke order website of the Ministry of Education as a package, under
+  CC BY-NC-ND 3.0 Taiwan. It is read only, to find the number and the order of the strokes. Its outlines
+  and centre lines are not copied here and must not be.

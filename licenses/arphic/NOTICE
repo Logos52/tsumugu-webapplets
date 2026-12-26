@@ -12,6 +12,11 @@ Origin
   AnimCJK is derived from the fonts AR PL KaitiM GB and AR PL KaitiM Big5,
   Copyright (C) 1999 Arphic Technology Co., Ltd., and from Make Me a Hanzi.
 
+  Make Me a Hanzi, https://github.com/skishore/makemeahanzi
+  file graphics.txt, commit bddc96d41bef78427ed0e034e9f7e31d71fd1b92
+  It is derived from the same two fonts and is under the same licence.
+  The characters that come from it are listed in packs/strokes/README.md.
+
 Licence
   Arphic Public License. The unaltered text is in ARPHICPL.TXT in this folder.
   COPYING.txt in this folder is the licence notice of AnimCJK, also unaltered.
@@ -20,7 +25,7 @@ Licence
   separate files and is not compiled into any program.
   There is no warranty for this data.
 
-Changes, all made on 2026-12-17
+Changes, 1 to 5 made on 2026-12-17, 6 and 7 on 2026-12-26
   1. The single source file was split. The practice set is in packs/strokes.json.
      Every other character has a file of its own in packs/strokes.
   2. Characters whose number or types of strokes do not match Taiwan's CNS11643
@@ -31,6 +36,10 @@ Changes, all made on 2026-12-17
   4. The character 巳 was made from 已 by raising the head of the last stroke.
   5. In packs/writing.json, the outlines of the second and third strokes of 永
      were cut into parts, to show the eight strokes one at a time.
-  The characters concerned in 2 and 3 are listed in packs/strokes/README.md.
+  6. Characters from Make Me a Hanzi, and some that 2 had left out, were added,
+     in the stroke order of Taiwan's Ministry of Education.
+  7. Where Taiwan writes a part of such a character in another form, the part was
+     replaced by the same part of another character, moved and scaled to fit.
+  The characters concerned in 2, 3, 6 and 7 are listed in packs/strokes/README.md.
   The command that makes the changes is "cargo xtask strokes"; its source is
   xtask/src/strokes.rs.

@@ -36,6 +36,134 @@ const SOURCES: &[(&str, &str, &str)] = &[
         "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip",
         "4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e",
     ),
+    (
+        "taiwan-strokes-1.0.0.tgz",
+        "https://registry.npmjs.org/taiwan-strokes/-/taiwan-strokes-1.0.0.tgz",
+        "2affab32a4f585c40e0b4496e173e2585d0786720ce479b110d7212c4a2da9d7",
+    ),
+];
+
+const ADDED: &str = "2026-12-26";
+
+const MORE: &str = include_str!("more.txt");
+
+struct Mix {
+    c: char,
+    own: bool,
+    donor: char,
+    take: &'static [usize],
+    drop: &'static [usize],
+    at: Option<[f64; 4]>,
+}
+
+const MIXES: &[Mix] = &[
+    Mix { c: '扁', own: false, donor: '房', take: &[1, 2, 3, 4], drop: &[1, 2, 3, 4], at: None },
+    Mix { c: '扇', own: false, donor: '房', take: &[1, 2, 3, 4], drop: &[1, 2, 3, 4], at: None },
+    Mix { c: '探', own: false, donor: '深', take: &[4, 5, 6, 7, 8, 9, 10, 11], drop: &[4, 5, 6, 7, 8, 9, 10, 11], at: None },
+    Mix { c: '插', own: false, donor: '干', take: &[1], drop: &[4], at: Some([470.0, 655.0, 800.0, 685.0]) },
+    Mix { c: '攙', own: false, donor: '些', take: &[5, 6], drop: &[11, 12], at: None },
+    Mix { c: '柴', own: false, donor: '些', take: &[1, 2, 3, 4, 5, 6], drop: &[1, 2, 3, 4, 5, 6], at: None },
+    Mix { c: '款', own: false, donor: '示', take: &[3], drop: &[6], at: Some([350.0, 20.0, 380.0, 305.0]) },
+    Mix { c: '泥', own: false, donor: '呢', take: &[4, 5, 6, 7, 8], drop: &[4, 5, 6, 7, 8], at: None },
+    Mix { c: '碌', own: false, donor: '綠', take: &[7, 8, 9, 10, 11, 12, 13, 14], drop: &[6, 7, 8, 9, 10, 11, 12, 13], at: None },
+    Mix { c: '貪', own: false, donor: '含', take: &[1, 2, 3, 4], drop: &[1, 2, 3, 4], at: None },
+    Mix { c: '念', own: true, donor: '含', take: &[1, 2, 3, 4], drop: &[1, 2, 3, 4], at: None },
+    Mix { c: '鈴', own: true, donor: '冷', take: &[3, 4, 5, 6, 7], drop: &[9, 10, 11, 12, 13], at: None },
+    Mix { c: '雷', own: false, donor: '雪', take: &[1, 2, 3, 4, 5, 6, 7, 8], drop: &[1, 2, 3, 4, 5, 6, 7, 8], at: None },
+    Mix { c: '颳', own: false, donor: '颱', take: &[1, 2, 3, 4, 5, 6, 7, 8, 9], drop: &[1, 2, 3, 4, 5, 6, 7, 8, 9], at: None },
+    Mix {
+        c: '憾',
+        own: false,
+        donor: '感',
+        take: &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+        drop: &[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+        at: None,
+    },
+    Mix { c: '徹', own: true, donor: '育', take: &[1, 2, 3, 4, 5, 6, 7], drop: &[4, 5, 6, 7, 8, 9, 10, 11], at: None },
+    Mix { c: '熬', own: false, donor: '敖', take: &[1, 2, 3, 4, 5, 6, 7], drop: &[1, 2, 3, 4, 5, 6], at: None },
+    Mix {
+        c: '瀟',
+        own: false,
+        donor: '肅',
+        take: &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        drop: &[8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+        at: None,
+    },
+    Mix { c: '梳', own: false, donor: '流', take: &[4, 5, 6, 7, 8, 9], drop: &[5, 6, 7, 8, 9, 10, 11], at: None },
+    Mix { c: '檬', own: false, donor: '夢', take: &[1, 2, 3, 4], drop: &[5, 6, 7], at: None },
+    Mix {
+        c: '璃',
+        own: false,
+        donor: '離',
+        take: &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        drop: &[5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+        at: None,
+    },
+    Mix { c: '瓷', own: false, donor: '瓦', take: &[1, 2, 3, 4, 5], drop: &[7, 8, 9, 10], at: None },
+    Mix { c: '瓷', own: false, donor: '次', take: &[1, 2], drop: &[1, 2], at: None },
+    Mix { c: '甄', own: false, donor: '瓶', take: &[7, 8, 9, 10, 11], drop: &[10, 11, 12, 13], at: None },
+    Mix {
+        c: '艘',
+        own: false,
+        donor: '瘦',
+        take: &[6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+        drop: &[7, 8, 9, 10, 11, 12, 13, 14, 15],
+        at: None,
+    },
+    Mix { c: '芬', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '芳', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '芽', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '茄', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '茼', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '菇', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '葬', own: false, donor: '死', take: &[1, 2, 3, 4, 5, 6], drop: &[4, 5, 6, 7, 8, 9], at: None },
+    Mix { c: '葬', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '蒜', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '蒸', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '蒿', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '薯', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '藏', own: false, donor: '草', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '薄', own: false, donor: '落', take: &[1, 2, 3, 4], drop: &[1, 2, 3], at: None },
+    Mix { c: '逃', own: false, donor: '迷', take: &[7, 8, 9, 10], drop: &[7, 8, 9], at: None },
+    Mix { c: '透', own: false, donor: '迷', take: &[7, 8, 9, 10], drop: &[8, 9, 10], at: None },
+    Mix { c: '逐', own: false, donor: '迷', take: &[7, 8, 9, 10], drop: &[8, 9, 10], at: None },
+    Mix { c: '述', own: false, donor: '迷', take: &[7, 8, 9, 10], drop: &[6, 7, 8], at: None },
+    Mix { c: '述', own: false, donor: '術', take: &[4, 5, 6, 7, 8], drop: &[1, 2, 3, 4, 5], at: None },
+    Mix { c: '迪', own: false, donor: '迷', take: &[7, 8, 9, 10], drop: &[6, 7, 8], at: None },
+    Mix { c: '蓮', own: false, donor: '迷', take: &[7, 8, 9, 10], drop: &[12, 13, 14], at: None },
+    Mix { c: '謎', own: false, donor: '迷', take: &[7, 8, 9, 10], drop: &[14, 15, 16], at: None },
+    Mix { c: '陳', own: false, donor: '院', take: &[1, 2, 3], drop: &[1, 2], at: None },
+    Mix { c: '阻', own: false, donor: '院', take: &[1, 2, 3], drop: &[1, 2], at: None },
+    Mix { c: '阮', own: false, donor: '院', take: &[1, 2, 3], drop: &[1, 2], at: None },
+    Mix { c: '蠟', own: false, donor: '樂', take: &[4], drop: &[16], at: Some([503.0, 238.0, 558.0, 246.0]) },
+    Mix { c: '蠟', own: false, donor: '樂', take: &[4], drop: &[17], at: Some([503.0, 158.0, 558.0, 166.0]) },
+    Mix { c: '蠟', own: false, donor: '樂', take: &[4], drop: &[19], at: Some([640.0, 278.0, 695.0, 286.0]) },
+    Mix { c: '蠟', own: false, donor: '樂', take: &[4], drop: &[20], at: Some([640.0, 196.0, 695.0, 204.0]) },
+    Mix { c: '蒜', own: false, donor: '示', take: &[3], drop: &[6], at: Some([300.0, -5.0, 310.0, 335.0]) },
+    Mix { c: '蒜', own: false, donor: '示', take: &[3], drop: &[11], at: Some([626.0, -30.0, 640.0, 350.0]) },
+    Mix { c: '肌', own: false, donor: '肚', take: &[1, 2, 3, 4], drop: &[1, 2, 3, 4], at: None },
+    Mix { c: '股', own: false, donor: '肚', take: &[1, 2, 3, 4], drop: &[1, 2, 3, 4], at: None },
+    Mix { c: '胞', own: false, donor: '肚', take: &[1, 2, 3, 4], drop: &[1, 2, 3, 4], at: None },
+    Mix { c: '腰', own: false, donor: '肚', take: &[1, 2, 3, 4], drop: &[1, 2, 3, 4], at: None },
+    Mix { c: '腺', own: false, donor: '肚', take: &[1, 2, 3, 4], drop: &[1, 2, 3, 4], at: None },
+    Mix { c: '膩', own: false, donor: '肚', take: &[1, 2, 3, 4], drop: &[1, 2, 3, 4], at: None },
+    Mix { c: '臂', own: false, donor: '背', take: &[6, 7, 8, 9], drop: &[14, 15, 16, 17], at: None },
+    Mix {
+        c: '嚨',
+        own: false,
+        donor: '龍',
+        take: &[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+        drop: &[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+        at: None,
+    },
+    Mix { c: '侍', own: false, donor: '待', take: &[4, 5, 6, 7, 8, 9], drop: &[3, 4, 5, 6, 7, 8], at: None },
+    Mix { c: '咪', own: false, donor: '迷', take: &[1, 2, 3, 4, 5, 6], drop: &[4, 5, 6, 7, 8, 9], at: None },
+    Mix { c: '躲', own: false, donor: '朵', take: &[1, 2, 3, 4, 5, 6], drop: &[8, 9, 10, 11, 12, 13], at: None },
+    Mix { c: '梁', own: false, donor: '染', take: &[6, 7, 8, 9], drop: &[8, 9, 10, 11], at: None },
+    Mix { c: '柴', own: false, donor: '染', take: &[6, 7, 8, 9], drop: &[7, 8, 9, 10], at: None },
+    Mix { c: '碟', own: false, donor: '染', take: &[6, 7, 8, 9], drop: &[11, 12, 13, 14], at: Some([390.0, -8.0, 900.0, 411.0]) },
+    Mix { c: '燦', own: false, donor: '染', take: &[6, 7, 8, 9], drop: &[14, 15, 16, 17], at: Some([415.0, -57.0, 925.0, 447.0]) },
+    Mix { c: '梁', own: false, donor: '染', take: &[2], drop: &[6], at: Some([375.0, 575.0, 455.0, 645.0]) },
 ];
 
 const REORDER: &[(char, &[usize])] = &[
@@ -574,6 +702,158 @@ fn check(anim: &BTreeMap<char, Glyph>, mainland: &BTreeMap<char, Glyph>, cns: &C
     Ok(out)
 }
 
+fn load_ministry(paths: &Paths) -> Res<BTreeMap<char, Vec<Vec<Pt>>>> {
+    let folder = paths.source("taiwan-strokes");
+    if !folder.exists() {
+        fs::create_dir_all(&folder).map_err(|e| format!("{}: {e}", folder.display()))?;
+        run(Command::new("tar").arg("-xzf").arg(paths.source("taiwan-strokes-1.0.0.tgz")).arg("-C").arg(&folder))?;
+    }
+    let list: Value = serde_json::from_str(&read(&folder.join("package/index.json"))?).map_err(|e| e.to_string())?;
+    let mut out = BTreeMap::new();
+    for name in list.as_object().ok_or("the list of the ministry's characters is not a table")?.keys() {
+        let v: Value =
+            serde_json::from_str(&read(&folder.join(format!("package/data/{name}.json")))?).map_err(|e| format!("{name}: {e}"))?;
+        let (Some(c), Some(g)) = (name.chars().next(), Glyph::from_json(&v)) else {
+            return Err(format!("{name}: unexpected shape"));
+        };
+        let lines = normal(&g.medians);
+        let twice = |i: usize| lines[..i].iter().any(|l| gap(l, &lines[i]) < 0.03);
+        out.insert(c, g.medians.iter().enumerate().filter(|(i, _)| !twice(*i)).map(|(_, m)| m.clone()).collect());
+    }
+    Ok(out)
+}
+
+fn ministry_order(g: &Glyph, theirs: &[Vec<Pt>]) -> Option<(Glyph, Vec<usize>, f64)> {
+    let (ours, theirs) = (normal(&g.medians), normal(theirs));
+    let mut at = pair_up(&ours, &theirs)?;
+    let off = |i: usize, j: usize| gap(&ours[i], &theirs[j]);
+    let mut better = true;
+    while better {
+        better = false;
+        for i in 0..at.len() {
+            for k in i + 1..at.len() {
+                if off(i, at[k]) + off(k, at[i]) + 1e-9 < off(i, at[i]) + off(k, at[k]) {
+                    at.swap(i, k);
+                    better = true;
+                }
+            }
+        }
+    }
+    let far = at.iter().enumerate().map(|(i, j)| gap(&ours[i], &theirs[*j])).fold(0.0, f64::max);
+    let mut order = vec![0; at.len()];
+    for (i, j) in at.iter().enumerate() {
+        order[*j] = i + 1;
+    }
+    Some((g.reordered(&order)?, order, far))
+}
+
+fn frame(medians: &[Vec<Pt>]) -> [f64; 4] {
+    let all = || medians.iter().flatten();
+    let low = |k: usize| all().map(|p| p[k]).fold(f64::INFINITY, f64::min);
+    let high = |k: usize| all().map(|p| p[k]).fold(f64::NEG_INFINITY, f64::max);
+    [low(0), low(1), high(0), high(1)]
+}
+
+fn mixed(base: &Glyph, parts: &[(&Glyph, &Mix)]) -> Option<Glyph> {
+    let pick = |g: &Glyph, at: &[usize]| -> Option<Glyph> {
+        Some(Glyph {
+            strokes: at.iter().map(|i| g.strokes.get(i - 1).cloned()).collect::<Option<_>>()?,
+            medians: at.iter().map(|i| g.medians.get(i - 1).cloned()).collect::<Option<_>>()?,
+        })
+    };
+    let left: Vec<usize> = (1..=base.strokes.len()).filter(|i| parts.iter().all(|p| !p.1.drop.contains(i))).collect();
+    let mut out = pick(base, &left)?;
+    for (donor, mix) in parts {
+        let new = pick(donor, mix.take)?;
+        let from = frame(&new.medians);
+        let to = mix.at.unwrap_or(frame(&pick(base, mix.drop)?.medians));
+        let size = |f: [f64; 4], k: usize| (f[k + 2] - f[k]).max(1.0);
+        let middle = |f: [f64; 4], k: usize| f64::midpoint(f[k], f[k + 2]);
+        let same = f64::max(size(to, 0), size(to, 1)) / f64::max(size(from, 0), size(from, 1));
+        let by = |k: usize| if mix.at.is_some() && mix.take.len() == 1 { same } else { size(to, k) / size(from, k) };
+        let put = |p: Pt| [0, 1].map(|k| middle(to, k) + (p[k] - middle(from, k)) * by(k));
+        out.strokes.extend(new.strokes.iter().map(|s| map_path(s, put)));
+        out.medians.extend(new.medians.iter().map(|m| m.iter().map(|p| put(*p)).collect::<Vec<_>>()));
+    }
+    Some(out)
+}
+
+#[derive(Default)]
+struct Added {
+    order: BTreeSet<char>,
+    mainland: BTreeSet<char>,
+    mixed: BTreeSet<char>,
+    moved: BTreeMap<char, Vec<usize>>,
+    counted: BTreeSet<char>,
+    open: BTreeMap<char, String>,
+}
+
+fn add(
+    checked: &mut Checked,
+    anim: &BTreeMap<char, Glyph>,
+    mainland: &BTreeMap<char, Glyph>,
+    ministry: &BTreeMap<char, Vec<Vec<Pt>>>,
+    cns: &CnsData,
+) -> Res<Added> {
+    let mut out = Added::default();
+    let refused = checked.outcomes.iter().filter(|(_, o)| matches!(o, Outcome::WrongCount | Outcome::WrongType(_))).map(|o| *o.0);
+    let wanted: BTreeSet<char> = refused.chain(MORE.chars().filter(|c| !c.is_whitespace())).collect();
+    for c in wanted {
+        if checked.kept.contains_key(&c) {
+            return Err(format!("more.txt: {c} is already there"));
+        }
+        let Some(theirs) = ministry.get(&c) else {
+            out.open.insert(c, "the ministry does not show it".into());
+            continue;
+        };
+        let mut found: Vec<(Glyph, bool)> = Vec::new();
+        let mixes: Vec<&'static Mix> = MIXES.iter().filter(|m| m.c == c).collect();
+        if let Some(first) = mixes.first() {
+            let base = if first.own { anim.get(&c) } else { mainland.get(&c) };
+            let base = base.ok_or_else(|| format!("{c}: nothing to put the new part into"))?;
+            let part = |m: &&'static Mix| Ok((checked.kept.get(&m.donor).ok_or_else(|| format!("{c}: {} has no strokes", m.donor))?, *m));
+            let parts = mixes.iter().map(part).collect::<Res<Vec<_>>>()?;
+            found.push((mixed(base, &parts).ok_or_else(|| format!("{c}: a stroke of the new part is missing"))?, false));
+        } else {
+            found.extend(anim.get(&c).map(|g| (g.clone(), false)));
+            found.extend(mainland.get(&c).map(|g| (g.clone(), true)));
+        }
+        let best = found.iter().filter_map(|(g, theirs_too)| Some((ministry_order(g, theirs)?, *theirs_too))).next();
+        let Some(((g, order, far), from_mainland)) = best else {
+            let counts: Vec<usize> = found.iter().map(|f| f.0.strokes.len()).collect();
+            out.open.insert(c, format!("{counts:?} strokes instead of {}", theirs.len()));
+            continue;
+        };
+        if far > 0.26 {
+            out.open.insert(c, format!("a stroke is {far:.2} away from the ministry's"));
+            continue;
+        }
+        if !order.is_sorted() && !MIXES.iter().any(|m| m.c == c) {
+            out.moved.insert(c, order);
+        }
+        let seq = cns.chars.get(&c).map(|x| x.seq.as_slice()).unwrap_or_default();
+        match g.misfits(seq) {
+            None => {
+                out.counted.insert(c);
+            }
+            Some(bad) if !bad.is_empty() => {
+                out.open.insert(c, format!("types {bad:?} of {}", codes(seq)));
+                continue;
+            }
+            Some(_) => {}
+        }
+        let kind = match (MIXES.iter().any(|m| m.c == c), from_mainland) {
+            (true, _) => &mut out.mixed,
+            (false, true) => &mut out.mainland,
+            (false, false) => &mut out.order,
+        };
+        kind.insert(c);
+        checked.kept.insert(c, g);
+        checked.outcomes.insert(c, Outcome::Kept);
+    }
+    Ok(out)
+}
+
 fn swap_test(checked: &Checked, cns: &CnsData) -> (usize, usize) {
     let (mut seen, mut tried) = (0, 0);
     for (c, g) in &checked.kept {
@@ -743,6 +1023,7 @@ const BY_SHAPE: &[(char, char)] = &[
     ('政', '攵'),
     ('整', '攵'),
     ('朗', '月'),
+    ('柴', '木'),
     ('梳', '木'),
     ('王', '王'),
     ('統', '糸'),
@@ -849,7 +1130,7 @@ fn lexicon_chars(paths: &Paths) -> Res<BTreeSet<char>> {
     Ok(out)
 }
 
-fn readme(checked: &Checked, set: &BTreeSet<char>) -> String {
+fn readme(checked: &Checked, added: &Added, set: &BTreeSet<char>) -> String {
     let of = |f: fn(&Outcome) -> bool| -> String { checked.outcomes.iter().filter(|o| f(o.1)).map(|o| *o.0).collect() };
     let mut reordered = String::new();
     for (c, order) in REORDER {
@@ -860,11 +1141,23 @@ fn readme(checked: &Checked, set: &BTreeSet<char>) -> String {
     for (why, cs) in &checked.exceptions {
         exceptions.push_str(&format!("- {why}: {} characters\n", cs.len()));
     }
+    let all = |set: &BTreeSet<char>| set.iter().collect::<String>();
+    let mut moved = String::new();
+    for (c, order) in &added.moved {
+        let order: Vec<String> = order.iter().map(usize::to_string).collect();
+        moved.push_str(&format!("- {c}: {}\n", order.join(" ")));
+    }
+    let mut mixes = String::new();
+    for m in MIXES {
+        let list = |l: &[usize]| l.iter().map(usize::to_string).collect::<Vec<_>>().join(" ");
+        let from = if m.own { "AnimCJK" } else { "Make Me a Hanzi" };
+        mixes.push_str(&format!("- {}: strokes {} of {from} became strokes {} of {}\n", m.c, list(m.drop), list(m.take), m.donor));
+    }
     format!(
         "# Stroke data\n\n\
          This folder and `../strokes.json` hold stroke outlines and centre lines of {total} characters in Taiwan \
-         stroke order. They come from AnimCJK, which is derived from fonts by Arphic Technology Co., Ltd. They are \
-         under the Arphic Public License. The licence text is in `../../licenses/arphic/ARPHICPL.TXT`, and \
+         stroke order. They come from AnimCJK and Make Me a Hanzi, which are derived from fonts by Arphic Technology \
+         Co., Ltd. They are under the Arphic Public License. The licence text is in `../../licenses/arphic/ARPHICPL.TXT`, and \
          `../../licenses/arphic/NOTICE` says where the data comes from.\n\n\
          `../strokes.json` holds the {own} characters of the practice set. Every other character has its own file, \
          named after its code point. `index.json` is one string with every available character. The format is that of \
@@ -893,7 +1186,21 @@ fn readme(checked: &Checked, set: &BTreeSet<char>) -> String {
          - A stroke does not have the type that CNS11643 gives: {types}\n\
          - The order could not be decided: {open}\n\
          - CNS11643 has no stroke sequence: {none}\n\
-         - Taiwan writes the character in another form: {other}\n",
+         - Taiwan writes the character in another form: {other}\n\n\
+         ## Characters added on {ADDED}\n\n\
+         `xtask/src/more.txt` lists characters that the words of the exercises and the readings need. Their \
+         strokes are in the order that the Ministry of Education shows on its stroke order website. That order was \
+         read from the package `taiwan-strokes`. Its outlines are not used here.\n\n\
+         - From AnimCJK. The ministry counts one stroke less than CNS11643 in some of them, and its count is \
+         used: {order}\n\
+         - From Make Me a Hanzi: {mainland}\n\
+         - With a part from another character, because Taiwan writes that part in another form: {mixed}\n\n\
+         The strokes of these were put into the ministry's order. The numbers are the stroke numbers of the source:\n\n\
+         {moved}\n\
+         These got a part from another character of this folder, moved and scaled to fit:\n\n{mixes}",
+        order = all(&added.order),
+        mainland = all(&added.mainland),
+        mixed = all(&added.mixed),
         total = checked.kept.len(),
         own = set.len(),
         ministry = MINISTRY.iter().collect::<String>(),
@@ -913,7 +1220,9 @@ pub fn strokes(root: &Path) -> Res<()> {
     let mainland = load_glyphs(&paths.source("mmah-graphics.txt"))?;
     let si = make_si(anim.get(&'已').ok_or("已 is missing from AnimCJK")?)?;
     anim.insert('巳', si);
-    let checked = check(&anim, &mainland, &cns)?;
+    let mut checked = check(&anim, &mainland, &cns)?;
+    let ministry = load_ministry(&paths)?;
+    let added = add(&mut checked, &anim, &mainland, &ministry, &cns)?;
 
     let parse = |name: &str| -> Res<Value> { serde_json::from_str(&read(&paths.pack(name))?).map_err(|e| format!("{name}: {e}")) };
     let mut writing = parse("writing.json")?;
@@ -953,12 +1262,26 @@ pub fn strokes(root: &Path) -> Res<()> {
     write(&paths.pack("strokes.json"), &format!("{{\n{}\n}}\n", practice.join(",\n")))?;
     let index: String = checked.kept.keys().collect();
     write(&folder.join("index.json"), &format!("{}\n", Value::from(index)))?;
-    write(&folder.join("README.md"), &readme(&checked, &set))?;
+    write(&folder.join("README.md"), &readme(&checked, &added, &set))?;
 
     let (seen, tried) = swap_test(&checked, &cns);
     println!("{} characters kept, {} of them in the practice set", checked.kept.len(), set.len());
     for (c, o) in checked.outcomes.iter().filter(|(_, o)| **o != Outcome::Kept) {
         println!("  left out {c}: {o:?}");
+    }
+    println!(
+        "{} added in the ministry's order: {} from AnimCJK, {} from Make Me a Hanzi, {} with a part from another character",
+        added.order.len() + added.mainland.len() + added.mixed.len(),
+        added.order.len(),
+        added.mainland.len(),
+        added.mixed.len()
+    );
+    println!("  the ministry counts other strokes than CNS11643: {}", added.counted.iter().collect::<String>());
+    for (c, order) in &added.moved {
+        println!("  moved {c}: {order:?}");
+    }
+    for (c, why) in &added.open {
+        println!("  not added {c}: {why}");
     }
     println!("{seen} of {tried} swaps of neighbouring strokes of different types would be noticed");
     println!("{} characters have a radical; not settled: {unsettled}", radicals["chars"].as_object().map_or(0, |m| m.len()));
@@ -1059,8 +1382,11 @@ mod tests {
     fn characters_with_a_wrong_count_are_not_offered() {
         let index = pack("strokes/index.json");
         let index = index.as_str().unwrap();
-        for c in "初徹社祇祕祖祝神禍福禮緻衫被裙補裡複褲襪襯視".chars() {
+        for c in "眞着緻芻藉".chars() {
             assert!(!index.contains(c), "{c}");
+        }
+        for c in MORE.chars().filter(|c| !c.is_whitespace()) {
+            assert!(index.contains(c), "{c} is missing");
         }
         for c in NOT_TAIWAN {
             assert!(!index.contains(*c), "{c} is not the Taiwan form");
@@ -1071,6 +1397,49 @@ mod tests {
             let own = folder.join(format!("{:x}.json", u32::from(c))).exists();
             assert_ne!(own, set.get(c.to_string()).is_some(), "{c} is in exactly one place");
         }
+    }
+
+    #[test]
+    fn added_characters_have_the_strokes_of_taiwan() {
+        let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../packs/strokes");
+        for (c, count) in
+            [('念', 8), ('波', 8), ('裡', 12), ('神', 9), ('蓮', 15), ('瓷', 11), ('述', 9), ('陳', 11), ('慰', 15), ('蠟', 21)]
+        {
+            let text = read(&folder.join(format!("{:x}.json", u32::from(c)))).unwrap();
+            let g = Glyph::from_json(&serde_json::from_str(&text).unwrap()).unwrap();
+            assert_eq!((g.strokes.len(), g.medians.len()), (count, count), "{c}");
+        }
+        for m in MIXES {
+            assert!(MORE.contains(m.c) || m.own, "{} is not wanted", m.c);
+            assert!(m.take.is_sorted() && m.drop.is_sorted(), "{}", m.c);
+        }
+    }
+
+    #[test]
+    fn a_new_part_takes_the_place_of_the_old_one() {
+        let square = |x: f64, y: f64, s: f64| Glyph {
+            strokes: vec![format!("M{x},{y}L{},{}Z", x + s, y + s)],
+            medians: vec![vec![[x, y], [x + s, y + s]]],
+        };
+        let mut base = square(0.0, 0.0, 10.0);
+        let other = square(100.0, 200.0, 50.0);
+        base.strokes.extend(other.strokes);
+        base.medians.extend(other.medians);
+        let mix = Mix { c: 'a', own: false, donor: 'b', take: &[1], drop: &[2], at: None };
+        let g = mixed(&base, &[(&square(0.0, 0.0, 10.0), &mix)]).unwrap();
+        assert_eq!(g.medians, vec![vec![[0.0, 0.0], [10.0, 10.0]], vec![[100.0, 200.0], [150.0, 250.0]]]);
+        assert_eq!(g.strokes[1], "M100,200L150,250Z");
+    }
+
+    #[test]
+    fn strokes_are_put_into_the_order_of_the_ministry() {
+        let lines = vec![vec![[0.0, 0.0], [100.0, 0.0]], vec![[50.0, 0.0], [50.0, 100.0]], vec![[0.0, 100.0], [100.0, 100.0]]];
+        let g = Glyph { strokes: vec!["a".into(), "b".into(), "c".into()], medians: lines.clone() };
+        let theirs = vec![lines[2].clone(), lines[0].clone(), lines[1].clone()];
+        let (put, order, far) = ministry_order(&g, &theirs).unwrap();
+        assert_eq!((put.strokes.concat(), order), ("cab".to_string(), vec![3, 1, 2]));
+        assert!(far < 0.01);
+        assert!(ministry_order(&g, &theirs[1..]).is_none());
     }
 
     #[test]
