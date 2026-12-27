@@ -4,11 +4,12 @@ use ts_kit::audio::pitch::{self, Contour, Heard as Line};
 use ts_kit::lang::sandhi;
 use ts_kit::packs::BookPack;
 use ts_kit::prelude::*;
-use ts_kit::voice::{Pause, trim};
+use ts_kit::voice::{Pause, from_to, trim};
 
 pub const ROUND: usize = 6;
 const LONGEST_WORD: usize = 4;
 const FIRST_LESSON: u8 = 1;
+const CLEAR: &str = include_str!("clear.txt");
 const LONGEST: f64 = 5000.0;
 const SILENCE: f64 = 700.0;
 
@@ -72,7 +73,7 @@ pub struct App {
 pub enum Msg {
     From(u8),
     Start,
-    Line(String, Option<Recording>),
+    Line(String, f32, Option<Recording>),
     Hear(usize, Who, bool),
     Sound(Sound),
     Record,
@@ -81,8 +82,21 @@ pub enum Msg {
     Next,
 }
 
-fn clip(env: &Env, w: &Word) -> Option<Clip> {
-    env.say(Voice::for_tones(0), w)
+fn middle_of(voice: &str, w: &str) -> Option<f32> {
+    let mut line = CLEAR.lines().map(|l| l.split(' ')).find_map(|mut l| (l.next() == Some(voice)).then_some(l))?;
+    let middle = line.next()?.parse().ok()?;
+    line.any(|x| x == w).then_some(middle)
+}
+
+fn recording(env: &Env, w: &Word) -> Option<(Clip, f32)> {
+    (0..w.audio.len()).filter_map(|n| env.say(Voice::for_tones(n), w)).find_map(|c| {
+        let voice = w.audio.iter().find(|a| a.url == c.url)?;
+        Some((c, middle_of(&voice.speaker, &w.w)?))
+    })
+}
+
+pub fn clip(env: &Env, w: &Word) -> Option<Clip> {
+    recording(env, w).map(|(c, _)| c)
 }
 
 fn spoken(w: &Word) -> Vec<u8> {
@@ -110,12 +124,12 @@ impl App {
     fn load(&mut self, cx: &mut Cx<Msg>, this_round: bool) {
         let env = cx.env.clone();
         let words = if this_round { &self.words } else { &self.next };
-        let clips: Vec<Clip> = words.iter().filter_map(|w| clip(&env, w)).collect();
-        for c in clips.iter().filter(|c| !self.lines.contains_key(&c.url)) {
-            let url = c.url.clone();
-            cx.sound_of(c.clone(), move |r| Some(Msg::Line(url.clone(), r)));
+        let clips: Vec<(Clip, f32)> = words.iter().filter_map(|w| recording(&env, w)).collect();
+        for (c, middle) in clips.iter().filter(|(c, _)| !self.lines.contains_key(&c.url)) {
+            let (url, middle) = (c.url.clone(), *middle);
+            cx.sound_of(c.clone(), move |r| Some(Msg::Line(url.clone(), middle, r)));
         }
-        cx.preload(clips);
+        cx.preload(clips.into_iter().map(|(c, _)| c));
     }
 
     pub fn line(&self, env: &Env, w: &Word) -> Contour {
@@ -198,7 +212,11 @@ impl App {
             self.phase = Phase::Quiet;
             return;
         };
-        let line = chart::beside(chart::smooth(line), &self.line(&cx.env, &self.words[at]));
+        let whole = match from_to(&sound) {
+            Some((_, end)) => chart::to_the_end(chart::smooth(line), end),
+            None => chart::smooth(line),
+        };
+        let line = chart::beside(whole, &self.line(&cx.env, &self.words[at]));
         self.takes[at] = Some(Take { sound: louder(sound), line });
         self.phase = Phase::Both;
         cx.focus("next");
@@ -275,8 +293,11 @@ impl Applet for App {
                 self.run = Run::start(self.words.iter().map(|w| w.id.clone()).collect(), cx.now);
                 self.ask(cx);
             }
-            Msg::Line(url, r) => {
-                let line = r.and_then(|r| if let Line::Voice(c) = pitch::hear(&r.samples, r.rate) { Some(chart::smooth(c)) } else { None });
+            Msg::Line(url, middle, r) => {
+                let line = r.and_then(|r| match pitch::hear(&r.samples, r.rate) {
+                    Line::Voice(c) => Some(chart::at_its_height(chart::smooth(c), middle)),
+                    _ => None,
+                });
                 self.lines.insert(url, line);
             }
             Msg::Hear(at, who, then_you) => self.hear(at, who, then_you, cx),

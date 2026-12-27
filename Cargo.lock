@@ -53,6 +53,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "a014-pitch-contour-mirror"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a018-cloze-card"
 version = "0.1.0"
 dependencies = [

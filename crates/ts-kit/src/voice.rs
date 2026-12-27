@@ -60,6 +60,10 @@ fn voiced(levels: &[f32]) -> Option<(usize, usize)> {
     Some((steady.iter().position(loud)?, steady.iter().rposition(loud)?))
 }
 
+pub fn from_to(r: &Recording) -> Option<(f32, f32)> {
+    voiced(&levels(r, WINDOW)).map(|(a, b)| (a as f32 * WINDOW, (b + 1) as f32 * WINDOW))
+}
+
 pub fn trim(r: &Recording) -> Recording {
     let Some((a, b)) = voiced(&levels(r, WINDOW)) else { return r.clone() };
     let window = (r.rate * WINDOW).max(1.0) as usize;
@@ -126,6 +130,8 @@ mod tests {
     fn a_click_before_the_word_and_noise_after_it_are_cut_off() {
         let word = trim(&sound(&[(0.02, 0.6), (1.2, 0.0), (0.5, 0.5), (1.2, 0.0), (0.05, 0.3)]));
         assert!((word.seconds() - 0.72).abs() < 0.05, "{}", word.seconds());
+        let (from, to) = from_to(&word).unwrap();
+        assert!((from - 0.08).abs() < 0.03 && (to - 0.58).abs() < 0.05, "{from} to {to}");
         assert!(!is_silent(&word));
     }
 

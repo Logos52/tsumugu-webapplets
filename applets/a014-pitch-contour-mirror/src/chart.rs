@@ -2,8 +2,9 @@ use ts_kit::audio::contour;
 use ts_kit::audio::pitch::Contour;
 use ts_kit::prelude::*;
 
-const HALF: f32 = 9.0;
+const HALF: f32 = 7.0;
 const GRID: usize = 50;
+const UNVOICED_END: f32 = 0.12;
 
 pub fn from_tones(tones: &[u8]) -> Contour {
     let parts = contour::word(tones);
@@ -37,13 +38,32 @@ pub fn smooth(mut c: Contour) -> Contour {
     c
 }
 
+pub fn at_its_height(mut c: Contour, middle: f32) -> Contour {
+    let by = 12.0 * (c.median_hz / 100.0).log2() - middle;
+    c.pts.iter_mut().for_each(|p| p[1] += by);
+    c
+}
+
+pub fn to_the_end(mut c: Contour, end: f32) -> Contour {
+    let seconds = end - c.start;
+    if seconds < c.seconds + UNVOICED_END {
+        return c;
+    }
+    let by = c.seconds / seconds;
+    c.pts.iter_mut().for_each(|p| p[0] *= by);
+    c.gaps.iter_mut().for_each(|g| *g = [g[0] * by, g[1] * by]);
+    c.gaps.push([by, 1.0]);
+    c.seconds = seconds;
+    c
+}
+
 fn height(c: &Contour, x: f32) -> Option<f32> {
     let near = |a: &&Pt, b: &&Pt| (a[0] - x).abs().total_cmp(&(b[0] - x).abs());
     c.pts.iter().min_by(near).map(|p| p[1])
 }
 
 fn sounds_at(c: &Contour, x: f32) -> bool {
-    !c.gaps.iter().any(|g| x > g[0] && x < g[1])
+    !c.gaps.iter().any(|g| x > g[0] && (x < g[1] || g[1] == 1.0))
 }
 
 pub fn beside(mut yours: Contour, word: &Contour) -> Contour {

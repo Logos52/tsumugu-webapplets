@@ -238,6 +238,27 @@ fn a_high_and_a_low_voice_with_the_same_tones_lie_on_each_other() {
 }
 
 #[test]
+fn a_first_tone_lies_high_and_a_third_tone_low() {
+    for hz in [110.0f32, 220.0] {
+        let middle = 12.0 * (hz / 100.0).log2();
+        let mean = |tone: u8| {
+            let c = chart::at_its_height(heard(&[tone], hz), middle);
+            c.pts.iter().map(|p| p[1]).sum::<f32>() / c.pts.len() as f32
+        };
+        assert!(mean(1) > 2.0 && mean(3) < -1.0, "{hz}: {} and {}", mean(1), mean(3));
+    }
+}
+
+#[test]
+fn a_last_syllable_without_a_pitch_leaves_the_end_open() {
+    let c = Contour { pts: vec![[0.0, 1.0], [0.5, 1.0], [1.0, 1.0]], start: 0.1, seconds: 0.3, ..Contour::default() };
+    assert_eq!(chart::to_the_end(c.clone(), 0.5), c);
+    let c = chart::to_the_end(c, 0.7);
+    assert!((c.pts[2][0] - 0.5).abs() < 1e-3 && (c.seconds - 0.6).abs() < 1e-3, "{c:?}");
+    assert_eq!(chart::parts(&c).len(), 1);
+}
+
+#[test]
 fn a_line_is_open_where_there_is_no_voice() {
     let c = Contour {
         pts: (0..11).filter(|i| !(4..7).contains(i)).map(|i| [i as f32 / 10.0, 0.0]).collect(),
@@ -246,4 +267,17 @@ fn a_line_is_open_where_there_is_no_voice() {
     };
     assert_eq!(chart::parts(&c).iter().map(Vec::len).collect::<Vec<_>>(), [4, 4]);
     assert_eq!(chart::parts(&chart::from_tones(&[1, 4])).len(), 2);
+}
+
+#[test]
+fn every_lesson_has_two_rounds_of_words_whose_recording_has_the_right_tones() {
+    let h = Host::new();
+    let book: ts_kit::packs::BookPack = h.env().pack("book1").unwrap();
+    for l in &book.lessons {
+        let words = book::words(&h.env(), &book, l.lesson);
+        let clear: Vec<&Word> = words.iter().filter(|w| clip(&h.env(), w).is_some()).collect();
+        assert!(clear.len() >= 2 * ROUND, "lesson {}: {}", l.lesson, clear.len());
+        let all: Vec<&str> = words.iter().filter(|w| clip(&h.env(), w).is_none()).map(|w| w.w.as_str()).collect();
+        assert!(l.lesson != 1 || all.contains(&"人"), "the voice of 人 does not rise: {all:?}");
+    }
 }
