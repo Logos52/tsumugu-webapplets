@@ -1241,6 +1241,29 @@ mod tests {
     }
 
     #[test]
+    fn every_recording_of_a_pack_has_sound_in_it() {
+        fn urls(v: &serde_json::Value, out: &mut Vec<String>) {
+            match v {
+                serde_json::Value::Object(o) => {
+                    out.extend(o.get("url").and_then(|u| u.as_str()).filter(|u| u.starts_with("audio/")).map(String::from));
+                    o.values().for_each(|v| urls(v, out));
+                }
+                serde_json::Value::Array(a) => a.iter().for_each(|v| urls(v, out)),
+                _ => {}
+            }
+        }
+        let packs = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../packs");
+        let mut all = Vec::new();
+        for f in std::fs::read_dir(&packs).unwrap().map(|e| e.unwrap().path()).filter(|p| p.extension().is_some_and(|x| x == "json")) {
+            urls(&serde_json::from_str(&std::fs::read_to_string(f).unwrap()).unwrap(), &mut all);
+        }
+        assert!(all.len() > 1000);
+        let size = |u: &String| std::fs::metadata(packs.join(u)).map_or(0, |m| m.len());
+        let empty: Vec<&String> = all.iter().filter(|u| size(u) < 1000).collect();
+        assert!(empty.is_empty(), "no sound in {empty:?}");
+    }
+
+    #[test]
     fn sentence_accepts_listed_orders_only() {
         let s: Sentence =
             serde_json::from_str(r#"{"id":"x","t":["我","明天","去","。"],"en":"","level":1,"orders":[[1,0,2]],"blank":[1]}"#).unwrap();
