@@ -28,7 +28,6 @@ pub use {js_sys, wasm_bindgen, web_sys};
 
 const CSS: &str = include_str!("../style.css");
 const LONGEST_WAIT: f64 = 12_000.0;
-const LONG_FRAME: f64 = 4.0;
 const FONTS: &str = include_str!("../../../../fonts/fonts.json");
 
 const PINYIN: &str = "aāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ";
@@ -730,7 +729,6 @@ impl<A: Applet> Rt<A> {
             return self.schedule();
         }
         self.shown_at.set(t);
-        let began = js::now();
         let now = js::stamp(t).max(self.heard_at.get());
         if self.engine.borrow().animating() {
             let out = self.engine.borrow_mut().tick(now);
@@ -760,9 +758,9 @@ impl<A: Applet> Rt<A> {
                 dom.surfaces(&mut |s| s.stale = true);
             }
             let pal = self.pal.borrow();
-            let slow = !self.put_off.take() && js::now() - began > LONG_FRAME;
+            let a_frame_later = !self.put_off.take();
             dom.surfaces(&mut |s| {
-                if slow && s.is_new() {
+                if a_frame_later && s.is_new() {
                     self.put_off.set(true);
                 } else {
                     s.paint(&pal);
