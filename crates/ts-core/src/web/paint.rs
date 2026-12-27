@@ -142,6 +142,9 @@ impl Surface {
         self.px = (0, 0);
         self.stale = true;
     }
+    pub fn is_new(&self) -> bool {
+        self.px == (0, 0)
+    }
     pub fn paint(&mut self, pal: &Palette) {
         if !self.stale {
             return;

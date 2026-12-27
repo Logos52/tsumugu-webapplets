@@ -28,6 +28,7 @@ pub use {js_sys, wasm_bindgen, web_sys};
 
 const CSS: &str = include_str!("../style.css");
 const LONGEST_WAIT: f64 = 12_000.0;
+const LONG_FRAME: f64 = 4.0;
 const FONTS: &str = include_str!("../../../../fonts/fonts.json");
 
 const PINYIN: &str = "aāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ";
@@ -194,6 +195,9 @@ struct Rt<A: Applet> {
     frame_fn: RefCell<Option<OnFrame>>,
     frame_due: Cell<bool>,
     frame_no: Cell<i32>,
+    shown_at: Cell<f64>,
+    put_off: Cell<bool>,
+    heard_at: Cell<f64>,
 
     busy: Cell<bool>,
     dead: Cell<bool>,
@@ -307,6 +311,9 @@ impl<A: Applet> Rt<A> {
             frame_fn: RefCell::new(None),
             frame_due: Cell::new(false),
             frame_no: Cell::new(0),
+            shown_at: Cell::new(f64::NEG_INFINITY),
+            put_off: Cell::new(false),
+            heard_at: Cell::new(0.0),
             busy: Cell::new(false),
             dead: Cell::new(false),
             composing: Cell::new(false),
@@ -423,7 +430,9 @@ impl<A: Applet> Rt<A> {
             return;
         }
         for m in msgs {
-            let out = self.engine.borrow_mut().send(m, js::now());
+            let now = js::now();
+            self.heard_at.set(now);
+            let out = self.engine.borrow_mut().send(m, now);
             self.take(out);
         }
         self.schedule();
@@ -703,12 +712,17 @@ impl<A: Applet> Rt<A> {
         }
     }
 
-    fn frame(self: &Rc<Self>, _t: f64) {
+    fn frame(self: &Rc<Self>, t: f64) {
         self.frame_due.set(false);
         if self.dead.get() {
             return;
         }
-        let now = js::now();
+        if crate::time::too_soon(self.shown_at.get(), t) {
+            return self.schedule();
+        }
+        self.shown_at.set(t);
+        let began = js::now();
+        let now = js::stamp(t).max(self.heard_at.get());
         if self.engine.borrow().animating() {
             let out = self.engine.borrow_mut().tick(now);
             self.take(out);
@@ -737,7 +751,17 @@ impl<A: Applet> Rt<A> {
                 dom.surfaces(&mut |s| s.stale = true);
             }
             let pal = self.pal.borrow();
-            dom.surfaces(&mut |s| s.paint(&pal));
+            let slow = !self.put_off.take() && js::now() - began > LONG_FRAME;
+            dom.surfaces(&mut |s| {
+                if slow && s.is_new() {
+                    self.put_off.set(true);
+                } else {
+                    s.paint(&pal);
+                }
+            });
+            if self.put_off.get() {
+                self.schedule();
+            }
             if mirror(&self.host, "data-state", engine.state()) {
                 self.layer.set_text_content(None);
             }

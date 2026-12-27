@@ -57,9 +57,32 @@ fn days(y: i64, m: i64, d: i64) -> i64 {
     era * 146_097 + yoe * 365 + yoe / 4 - yoe / 100 + doy - 719_468
 }
 
+const SHORTEST_FRAME_MS: f64 = 7.2;
+
+pub fn too_soon(last_frame: f64, this_frame: f64) -> bool {
+    (0.0..SHORTEST_FRAME_MS).contains(&(this_frame - last_frame))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_screen_moves_evenly_at_60_to_120_frames_a_second() {
+        for (screen, want) in [(60, 60.0), (75, 75.0), (90, 90.0), (120, 120.0), (144, 72.0), (165, 82.5), (240, 120.0), (360, 120.0)] {
+            let (mut last, mut gaps) = (f64::NEG_INFINITY, vec![]);
+            for n in 0..screen * 2 {
+                let now = f64::from(n) * 1000.0 / f64::from(screen);
+                if !too_soon(last, now) {
+                    gaps.push(now - last);
+                    last = now;
+                }
+            }
+            let gaps = &gaps[1..];
+            assert!(gaps.iter().all(|g| (g - gaps[0]).abs() < 0.001), "{screen}: uneven");
+            assert!((1000.0 / gaps[0] - want).abs() < 0.01, "{screen}");
+        }
+    }
 
     #[test]
     fn days_in_words() {
