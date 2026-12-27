@@ -17,6 +17,7 @@ a002-typed-answer-recall = { path = "../../applets/a002-typed-answer-recall", de
 a008-listen-and-pick = { path = "../../applets/a008-listen-and-pick", default-features = false }
 a012-tone-id-drill = { path = "../../applets/a012-tone-id-drill", default-features = false }
 a013-tone-pair-drill = { path = "../../applets/a013-tone-pair-drill", default-features = false }
+a014-pitch-contour-mirror = { path = "../../applets/a014-pitch-contour-mirror", default-features = false }
 a018-cloze-card = { path = "../../applets/a018-cloze-card", default-features = false }
 a048-matching-columns = { path = "../../applets/a048-matching-columns", default-features = false }
 a060-sentence-unjumble = { path = "../../applets/a060-sentence-unjumble", default-features = false }

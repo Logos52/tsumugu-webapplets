@@ -7,6 +7,7 @@ pub fn tsumugu_applets_start() {
     register::<a008_listen_and_pick::App>();
     register::<a012_tone_id_drill::App>();
     register::<a013_tone_pair_drill::App>();
+    register::<a014_pitch_contour_mirror::App>();
     register::<a018_cloze_card::App>();
     register::<a048_matching_columns::App>();
     register::<a060_sentence_unjumble::App>();

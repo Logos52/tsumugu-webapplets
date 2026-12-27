@@ -1126,6 +1126,7 @@ dependencies = [
  "a008-listen-and-pick",
  "a012-tone-id-drill",
  "a013-tone-pair-drill",
+ "a014-pitch-contour-mirror",
  "a018-cloze-card",
  "a048-matching-columns",
  "a060-sentence-unjumble",

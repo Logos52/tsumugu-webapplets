@@ -80,7 +80,8 @@ pub fn view<M>(tones: &[u8], word: &Contour, yours: Option<&Contour>, dot: Optio
     const STEP: f32 = 30.0;
     const TOP: f32 = 20.0;
     let low = TOP + 4.0 * STEP;
-    let at = |[x, v]: Pt| [LEFT + 18.0 + x * (W - LEFT - 36.0), TOP + 2.0 * STEP - (v / HALF).clamp(-1.08, 1.08) * 2.0 * STEP];
+    let half = word.pts.iter().map(|p| p[1].abs()).fold(HALF, f32::max);
+    let at = |[x, v]: Pt| [LEFT + 18.0 + x * (W - LEFT - 36.0), TOP + 2.0 * STEP - (v / half).clamp(-1.08, 1.08) * 2.0 * STEP];
     let mut ops: Vec<Draw> =
         (0..5).map(|l| Draw::line(vec![[LEFT, low - l as f32 * STEP], [W - 2.0, low - l as f32 * STEP]], Ink::Line, 1.0)).collect();
     ops.push(Draw::text([LEFT - 8.0, TOP], "high", 13.0, Ink::Muted).align(Align::Right));
