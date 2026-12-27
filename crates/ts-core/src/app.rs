@@ -486,6 +486,10 @@ pub enum Effect<M> {
         what: Recording,
         on: OnFn<Sound, M>,
     },
+    SoundOf {
+        clip: Clip,
+        on: OnFn<Option<Recording>, M>,
+    },
     Hush,
     Preload(Vec<Clip>),
     Letters(String),
@@ -556,6 +560,7 @@ impl<M: 'static> Effect<M> {
             Effect::Cancel(i) => Effect::Cancel(i),
             Effect::Play { what, on: g } => Effect::Play { what, on: on(g, f) },
             Effect::PlayBack { what, on: g } => Effect::PlayBack { what, on: on(g, f) },
+            Effect::SoundOf { clip, on: g } => Effect::SoundOf { clip, on: on(g, f) },
             Effect::Hush => Effect::Hush,
             Effect::Preload(c) => Effect::Preload(c),
             Effect::Letters(s) => Effect::Letters(s),
@@ -741,6 +746,10 @@ impl<M: 'static> Cx<M> {
 
     pub fn play_back(&mut self, what: Recording, on: impl Fn(Sound) -> Option<M> + 'static) {
         self.out.push(Effect::PlayBack { what, on: Rc::new(on) });
+    }
+
+    pub fn sound_of(&mut self, clip: Clip, on: impl Fn(Option<Recording>) -> Option<M> + 'static) {
+        self.out.push(Effect::SoundOf { clip, on: Rc::new(on) });
     }
 
     pub fn hush(&mut self) {

@@ -523,6 +523,15 @@ impl<A: Applet> Rt<A> {
                 self.load_ahead();
             }
             Effect::PlayBack { what, on } => self.speaker.play_back(what, self.sender(on)),
+            Effect::SoundOf { clip, on } => {
+                let done = self.wait_for(&format!("sound:{}", clip.url));
+                let tell = self.sender(on);
+                let url = w::Url::new_with_base(&clip.url, &folder("packs/")).map_or(clip.url, |u| u.href());
+                self.speaker.sound_of(url, move |r| {
+                    tell(r);
+                    done();
+                });
+            }
             Effect::Hush => self.speaker.hush(),
             Effect::Preload(clips) => {
                 self.letters(&clips.iter().map(|c| c.text.as_str()).collect::<String>());

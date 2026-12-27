@@ -17,7 +17,7 @@ const TITLES: [(&str, &str); 114] = [
     ("snap-an-object", "Snap an object"),
     ("tone-id-drill", "Which tone?"),
     ("tone-pair-drill", "Which two tones?"),
-    ("pitch-contour-mirror", "Pitch-contour mirror"),
+    ("pitch-contour-mirror", "Say it and compare"),
     ("minimal-pair-listen", "Minimal-pair listen"),
     ("keyboard-trainer", "Zhuyin and pinyin keyboard trainer"),
     ("shadow-a-word", "Shadow a word"),

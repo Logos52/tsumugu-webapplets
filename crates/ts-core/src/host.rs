@@ -85,6 +85,8 @@ pub struct TestHost<A: Applet> {
     ahead: BTreeSet<String>,
     sounds_load: bool,
     pub played_back: usize,
+    pub stopped_recording: usize,
+    pub sound: Option<Recording>,
     pub sfx: Vec<Sfx>,
     pub fx: Vec<Fx>,
     pub downloads: Vec<(String, Rc<Vec<u8>>)>,
@@ -156,6 +158,8 @@ impl<A: Applet> TestHost<A> {
             ahead: BTreeSet::new(),
             sounds_load: true,
             played_back: 0,
+            stopped_recording: 0,
+            sound: None,
             sfx: vec![],
             fx: vec![],
             downloads: vec![],
@@ -295,6 +299,7 @@ impl<A: Applet> TestHost<A> {
                 self.at(f64::from(what.seconds()) * 1000.0, Due::Sound(Sound::Ended, on));
                 self.played_back += 1;
             }
+            Effect::SoundOf { on, .. } => self.hear(&on, self.sound.clone()),
             Effect::Hush => self.hush(),
             Effect::Preload(clips) => {
                 self.ahead.extend(clips.into_iter().map(|c| c.url));
@@ -306,7 +311,7 @@ impl<A: Applet> TestHost<A> {
                 self.mic = Some(on.clone());
                 self.hear(&on, Mic::Recording);
             }
-            Effect::StopRecord => {}
+            Effect::StopRecord => self.stopped_recording += 1,
             Effect::Listen { on } => {
                 self.ear = Some(on.clone());
                 self.hear(&on, Heard::Listening);

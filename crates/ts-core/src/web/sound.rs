@@ -19,6 +19,13 @@ thread_local! {
     static SPEAKERS: Cell<u32> = const { Cell::new(0) };
 }
 
+pub fn session(kind: &str) {
+    let session = js::get(&js::win().navigator(), "audioSession");
+    if session.is_object() {
+        js::set(&session, "type", &kind.into());
+    }
+}
+
 fn system() -> Option<w::AudioContext> {
     let closed = |c: &w::AudioContext| c.state() == w::AudioContextState::Closed;
     if let Some(c) = SYSTEM.with_borrow(|c| c.clone()).filter(|c| !closed(c)) {
@@ -26,10 +33,7 @@ fn system() -> Option<w::AudioContext> {
     }
     let mut made = None;
     js::measured("tsumugu:open-sound", || {
-        let session = js::get(&js::win().navigator(), "audioSession");
-        if session.is_object() {
-            js::set(&session, "type", &"playback".into());
-        }
+        session("playback");
         made = w::AudioContext::new().ok();
     });
     SYSTEM.set(made.clone());
@@ -133,6 +137,15 @@ impl Speaker {
         spawn_local(async move {
             let ok = me.sound(&url).await.is_some();
             done(ok);
+        });
+    }
+
+    pub fn sound_of(self: &Rc<Self>, url: String, tell: impl FnOnce(Option<Recording>) + 'static) {
+        let me = self.clone();
+        spawn_local(async move {
+            let b = if can_fetch(&url) { me.sound(&url).await } else { None };
+            let samples = b.as_ref().and_then(|b| Some((b.sample_rate(), b.get_channel_data(0).ok()?)));
+            tell(samples.map(|(rate, samples)| Recording { rate, samples: Rc::new(samples) }));
         });
     }
 

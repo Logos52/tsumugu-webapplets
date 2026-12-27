@@ -45,6 +45,9 @@ pub struct Contour {
 
     pub gaps: Vec<[f32; 2]>,
 
+    #[serde(default)]
+    pub start: f32,
+
     pub seconds: f32,
 
     pub median_hz: f32,
@@ -392,6 +395,7 @@ pub fn hear(samples: &[f32], rate: f32) -> Heard {
     Heard::Voice(Contour {
         pts: voiced.iter().filter_map(|i| frames[*i].hz.map(|h| [x(*i), semis(h) - median])).collect(),
         gaps: runs.windows(2).map(|w| [x(w[0].1 - 1), x(w[1].0)]).collect(),
+        start: frames[first].t,
         seconds: span * o.hop_s,
         median_hz: (median / 12.0).exp2(),
         range: quantile(&pitch, 0.95) - quantile(&pitch, 0.05),

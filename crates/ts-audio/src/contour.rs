@@ -353,7 +353,7 @@ mod tests {
         y.sort_by(f32::total_cmp);
         let m = y[y.len() / 2];
         pts.iter_mut().for_each(|p| p[1] -= m);
-        Contour { pts, gaps: vec![], seconds: 0.5, median_hz: 200.0, range: 0.0 }
+        Contour { pts, gaps: vec![], start: 0.0, seconds: 0.5, median_hz: 200.0, range: 0.0 }
     }
 
     #[test]

@@ -1,0 +1,24 @@
+{
+ "applet": "pitch-contour-mirror",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,4],"name":"Start","state":"ready","results":0,"completes":0},
+  {"act":"wait","ms":300.0,"state":"ready","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,2,0,0],"name":"Play the word","state":"ready","results":0,"completes":0},
+  {"act":"wait","ms":300.0,"state":"ready","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"ready","results":0,"completes":0},
+  {"act":"wait","ms":600.0,"state":"ready","results":0,"completes":0},
+  {"act":"key","path":[1,0,2,1],"key":"n","state":"ready","results":0,"completes":0},
+  {"act":"wait","ms":600.0,"state":"ready","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"ready","results":0,"completes":0},
+  {"act":"wait","ms":600.0,"state":"ready","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"ready","results":0,"completes":0},
+  {"act":"wait","ms":300.0,"state":"ready","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"ready","results":0,"completes":0},
+  {"act":"wait","ms":300.0,"state":"ready","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Finish","state":"done","results":0,"completes":1},
+  {"act":"click","path":[1,0,3,0],"name":"Practice again","state":"ready","results":0,"completes":1},
+  {"act":"wait","ms":600.0,"state":"ready","results":0,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"ready","results":0,"completes":1}
+ ]
+}

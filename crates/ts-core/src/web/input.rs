@@ -1,4 +1,4 @@
-use super::js;
+use super::{js, sound};
 use crate::app::{Heard, Image, Mic, Photo, Recording};
 use js_sys::{Array, Function, Promise};
 use std::cell::{Cell, RefCell};
@@ -42,7 +42,9 @@ impl Recorder {
             return Ok(s);
         }
 
-        let s = media(js::parse(r#"{"audio":{"echoCancellation":false,"noiseSuppression":false,"autoGainControl":false}}"#)).await?;
+        sound::session("play-and-record");
+        let s = media(js::parse(r#"{"audio":{"echoCancellation":false,"noiseSuppression":false,"autoGainControl":false}}"#)).await;
+        let s = s.inspect_err(|_| sound::session("playback"))?;
         *self.stream.borrow_mut() = Some(s.clone());
         Ok(s)
     }
@@ -145,6 +147,7 @@ impl Recorder {
         self.stop();
         if let Some(s) = self.stream.borrow_mut().take() {
             stop_tracks(&s);
+            sound::session("playback");
         }
     }
 }
