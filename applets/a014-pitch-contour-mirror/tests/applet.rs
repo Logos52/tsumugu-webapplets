@@ -281,3 +281,40 @@ fn every_lesson_has_two_rounds_of_words_whose_recording_has_the_right_tones() {
         assert!(l.lesson != 1 || all.contains(&"人"), "the voice of 人 does not rise: {all:?}");
     }
 }
+
+fn hanzi(h: &Host) -> Vec<String> {
+    h.app().words.iter().map(|w| w.w.clone()).collect()
+}
+
+#[test]
+fn a_page_can_give_its_own_words() {
+    let given = ["你好", "水", "雨傘", "蘋果", "牛奶", "水果", "咖啡", "電視", "老師"];
+    let mut h = Host::with(json!({ "options": { "words": given } }));
+    assert!(!h.has_id("words-from"), "no list to choose another lesson");
+    assert!(given.iter().all(|w| {
+        h.app().source.words(&h.env(), &h.env().pack("book1").unwrap(), 1).iter().any(|x| x.w == *w && clip(&h.env(), x).is_some())
+    }));
+    h.click("Start");
+    let first = hanzi(&h);
+    assert!(first.len() == ROUND && first.iter().all(|w| given.contains(&w.as_str())), "{first:?}");
+    for _ in 0..ROUND {
+        h.click_id("next");
+    }
+    assert!(h.state() == "done" && !h.has_id("words-from"));
+    h.click("Practice again");
+    assert!(given.iter().filter(|w| !first.contains(&w.to_string())).all(|w| hanzi(&h).contains(&w.to_string())));
+}
+
+#[test]
+fn a_lesson_that_stays_leaves_the_other_page_alone() {
+    let mut h = Host::with(json!({ "options": { "lesson": 11, "stay": true } }));
+    assert!(!h.has_id("words-from"));
+    h.click("Start");
+    assert!(h.app().words.iter().all(|w| w.lesson.is_some_and(|l| l.lesson == 11)));
+    let kept = h.app().save();
+    assert_eq!((h.state(), &kept["page"], &kept["from"]), ("ready", &json!("lesson 11"), &json!(1)));
+    let mut kept = kept;
+    kept["from"] = json!(4);
+    let h = Host::with_saved(&kept.to_string());
+    assert_eq!((h.state(), h.app().source.lesson, h.app().source.chosen), ("idle", 4, 4));
+}
