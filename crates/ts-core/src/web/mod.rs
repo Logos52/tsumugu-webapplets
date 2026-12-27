@@ -771,6 +771,9 @@ impl<A: Applet> Rt<A> {
             }
             if mirror(&self.host, "data-state", engine.state()) {
                 self.layer.set_text_content(None);
+                if engine.state() == "done" {
+                    self.recorder.close();
+                }
             }
             mirror(&self.host, "data-theme", theme_name(engine.shell.theme()));
             p.changed

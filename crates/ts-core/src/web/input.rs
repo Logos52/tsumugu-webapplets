@@ -15,6 +15,12 @@ pub struct Recorder {
     ctx: RefCell<Option<w::AudioContext>>,
     active: RefCell<Option<w::MediaRecorder>>,
     turn: Cell<u32>,
+    closed: Cell<u32>,
+}
+
+enum NoStream {
+    Refused(Mic),
+    ClosedMeanwhile,
 }
 
 async fn media(constraints: JsValue) -> Result<w::MediaStream, Mic> {
@@ -36,23 +42,33 @@ async fn media(constraints: JsValue) -> Result<w::MediaStream, Mic> {
 }
 
 impl Recorder {
-    async fn open(&self) -> Result<w::MediaStream, Mic> {
+    async fn open(&self) -> Result<w::MediaStream, NoStream> {
         let live = |s: &w::MediaStream| js::get(s, "active").as_bool().unwrap_or(false);
         if let Some(s) = self.stream.borrow().clone().filter(live) {
             return Ok(s);
         }
 
+        let closed = self.closed.get();
         sound::session("play-and-record");
         let s = media(js::parse(r#"{"audio":{"echoCancellation":false,"noiseSuppression":false,"autoGainControl":false}}"#)).await;
-        let s = s.inspect_err(|_| sound::session("playback"))?;
-        *self.stream.borrow_mut() = Some(s.clone());
+        let s = s.map_err(|e| {
+            sound::session("playback");
+            NoStream::Refused(e)
+        })?;
+        if self.closed.get() != closed {
+            stop_tracks(&s);
+            sound::session("playback");
+            return Err(NoStream::ClosedMeanwhile);
+        }
+        let same_tracks = Clone::clone(&s);
+        *self.stream.borrow_mut() = Some(same_tracks);
         Ok(s)
     }
 
     pub fn prepare(self: &Rc<Self>, tell: TellMic) {
         let me = self.clone();
         spawn_local(async move {
-            if let Err(e) = me.open().await {
+            if let Err(NoStream::Refused(e)) = me.open().await {
                 tell(e);
             }
         });
@@ -82,7 +98,11 @@ impl Recorder {
 
     async fn run(&self, max_ms: f64, turn: u32, tell: &TellMic) -> Result<Recording, Mic> {
         let no = |m: &str| Mic::Unsupported(m.into());
-        let stream = self.open().await?;
+        let stream = match self.open().await {
+            Ok(s) => s,
+            Err(NoStream::Refused(e)) => return Err(e),
+            Err(NoStream::ClosedMeanwhile) => return Ok(Recording { rate: 48_000.0, samples: Rc::default() }),
+        };
         let ctx = self.ctx.borrow().clone().ok_or_else(|| no("This browser cannot work with sound."))?;
         let _ = ctx.resume();
         let rec = w::MediaRecorder::new_with_media_stream(&stream).map_err(|_| no("This browser cannot record sound."))?;
@@ -145,6 +165,7 @@ impl Recorder {
     }
     pub fn close(&self) {
         self.stop();
+        self.closed.set(self.closed.get() + 1);
         if let Some(s) = self.stream.borrow_mut().take() {
             stop_tracks(&s);
             sound::session("playback");
