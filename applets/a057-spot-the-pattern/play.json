@@ -1,0 +1,22 @@
+{
+ "applet": "spot-the-pattern",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2],"name":"Start","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"A measure word stands between a number and a noun, and also after 這, 那, 幾 and 每, but 天 and 年 take none, as in 三天 and 每年.","state":"checked","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":1,"completes":0},
+  {"act":"key","path":[1],"key":"2","state":"checked","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":2,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"The verb moves to the front of the sentence, as in English questions.","state":"checked","results":3,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":3,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,2],"name":"越來越 goes before an adjective or a verb of feeling such as 喜歡, and 了 often ends the sentence.","state":"checked","results":4,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":4,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,2],"name":"得 goes right after the verb, and the comment follows it.","state":"checked","results":5,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":5,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"The verb names the movement, the next word gives its direction, and 來 or 去 shows whether it goes toward the speaker or away.","state":"checked","results":6,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":6,"completes":1},
+  {"act":"click","path":[1,0,3,1],"name":"Practice only this one","state":"answering","results":6,"completes":1},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"Add 嗎 to the end of a statement; the word order does not change.","state":"checked","results":7,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":7,"completes":2}
+ ]
+}

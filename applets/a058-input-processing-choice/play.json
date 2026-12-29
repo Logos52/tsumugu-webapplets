@@ -1,0 +1,28 @@
+{
+ "applet": "input-processing-choice",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2],"name":"Start","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"The younger sister","state":"checked","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":1,"completes":0},
+  {"act":"key","path":[1],"key":"1","state":"checked","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":2,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"The sentence does not say","state":"checked","results":3,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":3,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,2],"name":"The speaker went to the restaurant at some earlier time","state":"checked","results":4,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":4,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,2],"name":"The younger sister","state":"checked","results":5,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":5,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"It was late","state":"checked","results":6,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":6,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"He has never driven","state":"checked","results":7,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":7,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"At the bank or on the way there","state":"checked","results":8,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":8,"completes":1},
+  {"act":"click","path":[1,0,3,1],"name":"Practice only these 2","state":"answering","results":8,"completes":1},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"A student","state":"checked","results":9,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":9,"completes":1},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"He used to drive, and now he does not","state":"checked","results":10,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":10,"completes":2}
+ ]
+}

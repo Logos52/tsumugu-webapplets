@@ -7,6 +7,7 @@ pub mod diff;
 pub mod feel;
 pub mod gaps;
 pub mod marking;
+pub mod oneof;
 pub mod options;
 pub mod order;
 pub mod pad;
@@ -40,6 +41,7 @@ pub mod prelude {
     pub use crate::build::{Build, Builder, Built, Goal};
     pub use crate::columns::{Columns, ColumnsMsg};
     pub use crate::gaps::{Gaps, GapsMsg};
+    pub use crate::oneof::{Offer, One, OneOf, Picked, gapped};
     pub use crate::options::options;
     pub use crate::pad::{Glyph, Glyphs, Pad, PadMsg, Player, PlayerMsg, Quiz, Target, Under};
     pub use crate::places::places;

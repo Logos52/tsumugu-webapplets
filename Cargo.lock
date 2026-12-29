@@ -33,6 +33,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "a009-picture-word-card"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a012-tone-id-drill"
 version = "0.1.0"
 dependencies = [
@@ -93,6 +103,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "a020-collocation-builder"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a021-one-word-many-sentences"
 version = "0.1.0"
 dependencies = [
@@ -104,6 +124,16 @@ dependencies = [
 
 [[package]]
 name = "a023-measure-word-picker"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a024-classifier-sort"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -233,6 +263,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "a051-explorable-explainer"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a057-spot-the-pattern"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a058-input-processing-choice"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a060-sentence-unjumble"
 version = "0.1.0"
 dependencies = [
@@ -293,6 +353,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "a066-minimal-pair-grammar"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a067-interleaved-pattern-quiz"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a068-grammaticality-judgment"
 version = "0.1.0"
 dependencies = [
@@ -324,6 +404,16 @@ dependencies = [
 
 [[package]]
 name = "a073-word-order-rail"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a075-tone-sandhi-visualizer"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -504,6 +594,26 @@ dependencies = [
 
 [[package]]
 name = "a106-look-alike-discriminator"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a108-radical-lookup"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a109-component-carry-over"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -1534,14 +1644,17 @@ version = "0.1.0"
 dependencies = [
  "a002-typed-answer-recall",
  "a008-listen-and-pick",
+ "a009-picture-word-card",
  "a012-tone-id-drill",
  "a013-tone-pair-drill",
  "a014-pitch-contour-mirror",
  "a015-minimal-pair-listen",
  "a016-keyboard-trainer",
  "a018-cloze-card",
+ "a020-collocation-builder",
  "a021-one-word-many-sentences",
  "a023-measure-word-picker",
+ "a024-classifier-sort",
  "a028-sentence-dictation",
  "a029-dictogloss",
  "a031-listen-and-sequence",
@@ -1554,16 +1667,22 @@ dependencies = [
  "a046-question-answer-drill",
  "a047-fill-in-the-blank",
  "a048-matching-columns",
+ "a051-explorable-explainer",
+ "a057-spot-the-pattern",
+ "a058-input-processing-choice",
  "a060-sentence-unjumble",
  "a061-insert-the-particle",
  "a062-complement-builder",
  "a063-transformation-drill",
  "a064-combine-sentences",
  "a065-aspect-timeline",
+ "a066-minimal-pair-grammar",
+ "a067-interleaved-pattern-quiz",
  "a068-grammaticality-judgment",
  "a069-find-and-fix",
  "a071-worked-example",
  "a073-word-order-rail",
+ "a075-tone-sandhi-visualizer",
  "a077-stroke-order-trace",
  "a079-stroke-order-rules",
  "a080-next-stroke-prediction",
@@ -1582,6 +1701,8 @@ dependencies = [
  "a104-semantic-family-sort",
  "a105-build-a-character",
  "a106-look-alike-discriminator",
+ "a108-radical-lookup",
+ "a109-component-carry-over",
  "a110-layout-sorter",
  "ts-core",
  "wasm-bindgen",

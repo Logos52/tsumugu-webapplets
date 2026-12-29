@@ -1,0 +1,19 @@
+.task { gap: 14px; }
+.top { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 84px; }
+.top .cs { font-size: 44px; }
+.top .speaker { width: 60px; height: 60px; }
+.top .pic, .top .pic svg { display: block; width: 132px; height: 132px; }
+.pictures > .opts, .words > .opts { max-width: 440px; margin-top: 0; }
+.pictures .opt { min-height: 132px; padding: 10px; }
+.pictures .opt .pic, .pictures .opt .pic svg { display: block; width: 96px; height: 96px; }
+.pictures .col { justify-items: center; gap: 2px; }
+.zh-under { height: 24px; }
+.zh-under .cs { font-size: 18px; line-height: 24px; }
+.words .opt { min-height: 76px; }
+@media (max-height: 760px) {
+  .bare .top .pic, .bare .top .pic svg { width: 104px; height: 104px; }
+  .bare .top .cs { font-size: 36px; }
+  .bare .pictures .opt { min-height: 104px; padding: 6px; }
+  .bare .pictures .opt .pic, .bare .pictures .opt .pic svg { width: 80px; height: 80px; }
+  .bare .words .opt { min-height: 64px; }
+}

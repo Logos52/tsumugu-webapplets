@@ -1,0 +1,6 @@
+.scene-en { max-width: 44ch; margin-bottom: 14px; font-size: 18px; line-height: 1.45; text-wrap: balance; }
+.task > .opts { max-width: 480px; }
+.task > .opts > .opt { min-height: 72px; }
+@container applet (max-width: 430px) {
+  .scene-en { font-size: 17px; }
+}

@@ -103,6 +103,12 @@ impl Sorting {
             let tiles = inside
                 .into_iter()
                 .map(|id| span().class("tile still").key(format!("t-{id}")).attr("data-tile", id.clone()).kid(face(id, true)));
+            let tag = match (told, self.group() == g, self.chosen == Some(g)) {
+                (true, true, _) => Some("check"),
+                (true, _, true) => Some("cross"),
+                _ => None,
+            };
+            let tag = tag.map_or_else(empty, |i| span().class("tag").hidden_from_readers().kid(icon(i)));
             let node = button()
                 .class("group")
                 .class_if(told && self.group() == g, "right")
@@ -113,7 +119,8 @@ impl Sorting {
                 .attr_if(g < 9, "data-hotkey", (g + 1).to_string())
                 .disabled(told)
                 .kid(span().class("name").kid(group.head))
-                .kid(span().class("in").kids(tiles));
+                .kid(span().class("in").kids(tiles))
+                .kid(tag);
             if told {
                 node
             } else {

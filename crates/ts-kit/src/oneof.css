@@ -1,0 +1,14 @@
+.task { gap: 16px; }
+.whole { display: grid; justify-items: center; gap: 4px; padding-block: 8px; }
+.whole .line { font-size: 28px; }
+.whole .means { min-height: 1.45em; }
+.whole .line { text-wrap: balance; }
+.whole .line .w { justify-content: center; min-width: 32px; min-height: 44px; padding-inline: 2px; }
+.gapped .line { font-size: inherit; }
+.missing { display: inline-block; width: calc(var(--n) * 1.15em + 10px); height: 1.3em; margin-inline: 4px; border-radius: 6px; background: var(--accent-tile); box-shadow: inset 0 -2px 0 var(--accent); vertical-align: bottom; }
+.task > .opts { max-width: 560px; margin-top: 0; }
+.task > .opts.one > .opt { min-height: 56px; padding: 10px 40px; justify-content: flex-start; font-size: 16.5px; line-height: 1.4; text-align: start; }
+@container applet (max-width: 430px) {
+  .whole .line { font-size: 24px; }
+  .task > .opts.one > .opt { min-height: 50px; padding-inline: 34px; font-size: 16px; }
+}

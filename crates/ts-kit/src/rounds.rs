@@ -1,3 +1,4 @@
+use crate::pad::{Fetched, Glyphs};
 use crate::pick;
 use crate::run::{Mark, Run, Stage};
 use crate::screen::{self, dock, end, start, verdict};
@@ -70,6 +71,12 @@ pub trait Task: Clone + 'static {
 
     fn clips(&self, _item: &Self::Item, _env: &Env) -> Option<Vec<Clip>> {
         Some(vec![])
+    }
+    fn glyphs(&self) -> Option<&Rc<Glyphs>> {
+        None
+    }
+    fn drawn(&self, _item: &Self::Item) -> Vec<String> {
+        vec![]
     }
     fn opened(&self, _item: &mut Self::Item, _cx: &mut Cx<Of<Self>>) {}
     fn act(&self, item: &mut Self::Item, act: Self::Act, cx: &mut Cx<Of<Self>>) -> bool;
@@ -147,6 +154,7 @@ pub enum RoundMsg<A> {
     Do(A),
     Check,
     LeaveOut,
+    Strokes(Fetched),
     Next,
 }
 
@@ -185,6 +193,7 @@ impl<T: Task> Rounds<T> {
             self.load(cx, &self.next);
             self.load(cx, &self.again);
         }
+        self.gather(cx, self.next.iter().chain(&self.again));
     }
 
     fn made(task: &T, cx: &mut Cx<Of<T>>) -> T::Item {
@@ -201,6 +210,13 @@ impl<T: Task> Rounds<T> {
     fn load(&self, cx: &mut Cx<Of<T>>, of: &[(String, T::Item)]) {
         let env = cx.env.clone();
         cx.preload(of.iter().filter_map(|(id, item)| self.task(id).clips(item, &env)).flatten());
+    }
+
+    fn gather<'a>(&'a self, cx: &mut Cx<Of<T>>, of: impl Iterator<Item = &'a (String, T::Item)>) {
+        let all: BTreeSet<String> = of.flat_map(|(id, item)| self.task(id).drawn(item)).collect();
+        if let Some(g) = self.all[0].glyphs() {
+            g.gather(all.iter().map(String::as_str), cx, RoundMsg::Strokes);
+        }
     }
 
     fn open(&mut self, cx: &mut Cx<Of<T>>) {
@@ -286,9 +302,12 @@ impl<T: Task> Applet for Rounds<T> {
         }
         if matches!(app.run.stage, Stage::Idle | Stage::Done) {
             app.prepare(cx);
-        } else if T::HEARD {
+        } else {
             let left: Vec<_> = app.run.ids.iter().cloned().zip(app.items.iter().cloned()).skip(app.run.at()).collect();
-            app.load(cx, &left);
+            if T::HEARD {
+                app.load(cx, &left);
+            }
+            app.gather(cx, left.iter());
         }
         Ok(app)
     }
@@ -317,6 +336,11 @@ impl<T: Task> Applet for Rounds<T> {
                 self.run.record(Mark::Skip, cx.now);
                 self.go_on(cx);
             }
+            RoundMsg::Strokes(f) => {
+                if let Some(g) = self.all[0].glyphs() {
+                    let _ = g.take(f);
+                }
+            }
             RoundMsg::Next => self.go_on(cx),
         }
     }
@@ -330,7 +354,7 @@ impl<T: Task> Applet for Rounds<T> {
             Stage::Done => {
                 let row = |id: &str| {
                     let t = self.task(id);
-                    div().kid(zh::line(&t.line()).view(vx).class("small")).kid(p(t.meaning()).class("muted"))
+                    div().kid(zh::line(&t.line()).view(vx).class("small")).kid(p("").class("muted").kid(zh::mixed(&t.meaning())))
                 };
                 end(&self.run, RoundMsg::Start)
                     .review("Look at these again", self.run.missed().into_iter().map(row).collect())

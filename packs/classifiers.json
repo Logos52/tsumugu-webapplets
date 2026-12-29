@@ -52,7 +52,7 @@
     },
     {
       "w": "支",
-      "shape": "hand-held tools",
+      "shape": "phones and hand tools",
       "en": "for phones, watches, and tools held in the hand",
       "taiwan": "In Taiwan speech 支 is used for many things you hold in one hand, such as phones, umbrellas and spoons."
     },
@@ -647,7 +647,8 @@
       "w": "手錶",
       "en": "wristwatch",
       "accept": [
-        "支"
+        "支",
+        "隻"
       ]
     },
     {

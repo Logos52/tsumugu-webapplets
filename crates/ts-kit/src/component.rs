@@ -67,6 +67,11 @@ impl Make {
         (at == strokes && open.is_empty() && m.components.len() > 1).then_some(m)
     }
 
+    pub fn of(text: &str) -> Option<Make> {
+        let count = |p: &str| p.trim_matches('-').trim_start_matches(|c: char| !c.is_ascii_digit()).parse::<usize>().ok();
+        Make::read(text, text.split(' ').filter_map(count).sum())
+    }
+
     pub fn many(&self) -> bool {
         self.components.len() > 1
     }

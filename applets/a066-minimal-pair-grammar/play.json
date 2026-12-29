@@ -1,0 +1,28 @@
+{
+ "applet": "minimal-pair-grammar",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2],"name":"Start","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"A is about a habit or a choice. B says that something did not happen.","state":"checked","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":1,"completes":0},
+  {"act":"key","path":[1],"key":"1","state":"checked","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":2,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"In A they differ in height. In B they are the same height.","state":"checked","results":3,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":3,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,2],"name":"In A the speaker sees six as early. In B the speaker sees six as late.","state":"checked","results":4,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":4,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,2],"name":"A is a repeat that has not happened yet. B is a repeat that has already happened.","state":"checked","results":5,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":5,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"A says that the speaker studied for two years. B says that the two years run up to now, and the study usually goes on.","state":"checked","results":6,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":6,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"A says that he does not want to come. B says that he does.","state":"checked","results":7,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":7,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"A says that staying away is allowed. B says that coming is not allowed.","state":"checked","results":8,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":8,"completes":1},
+  {"act":"click","path":[1,0,3,1],"name":"Practice only these 2","state":"answering","results":8,"completes":1},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"In A the speaker is taller. In B the brother is taller.","state":"checked","results":9,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":9,"completes":1},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"A says that he comes tomorrow as well. B says that his next visit is tomorrow and not earlier.","state":"checked","results":10,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":10,"completes":2}
+ ]
+}

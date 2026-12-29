@@ -1,0 +1,16 @@
+.task { gap: 14px; }
+.whole { display: grid; place-items: center; min-height: 76px; }
+.whole .line { font-size: 29px; }
+.whole .line { text-wrap: balance; }
+.whole .line .w { justify-content: center; min-width: 32px; min-height: 44px; padding-inline: 2px; }
+.about { display: grid; justify-items: center; gap: 6px; min-height: 104px; align-content: start; }
+.note-now { max-width: 52ch; color: var(--muted); font-size: 16px; line-height: 1.45; text-wrap: balance; }
+.goal { display: grid; justify-items: center; gap: 4px; padding: 14px 20px; border-radius: 12px; background: var(--accent-row); outline: none; }
+.switches { display: grid; gap: 14px; width: min(100%, 520px); text-align: start; }
+.switches .set { justify-items: stretch; }
+.switches .seg { width: 100%; }
+.switches .seg > button { flex: 1 1 0; padding-inline: 8px; line-height: 1.25; }
+@container applet (max-width: 430px) {
+  .whole .line { font-size: 25px; }
+  .about { min-height: 128px; }
+}

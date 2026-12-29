@@ -1,0 +1,11 @@
+.two { display: grid; gap: 12px; padding-block: 4px 8px; text-align: start; }
+.two > .one { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: end; gap: 12px; }
+.two .name { padding-bottom: 3px; color: var(--muted); font-weight: 600; font-size: 17px; }
+.two .both { display: grid; gap: 2px; }
+.two > .one:has(.muted) { align-items: start; }
+.two > .one:has(.muted) > .name { padding-top: 24px; }
+.two .line { font-size: 26px; }
+.two .line .w { justify-content: center; min-width: 30px; min-height: 44px; padding-inline: 2px; }
+@container applet (max-width: 430px) {
+  .two .line { font-size: 23px; }
+}

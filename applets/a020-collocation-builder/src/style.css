@@ -1,0 +1,10 @@
+.pair-up { display: grid; justify-items: center; gap: 12px; padding-block: 6px; }
+.counted > .cells { --cell: clamp(48px, (100cqi - 48px) / (var(--n) * .96), 84px); flex-wrap: nowrap; justify-content: center; }
+.counted.told .cellbox:first-child .cell { background: var(--ok-tile); border-radius: 8px; }
+.split { display: grid; justify-items: center; }
+.task > .opts { max-width: 460px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.task > .opts > .opt { min-height: 76px; }
+@media (max-height: 700px) {
+  .bare .counted > .cells { --cell: clamp(48px, (100cqi - 48px) / (var(--n) * .96), 64px); }
+  .bare .task > .opts > .opt { min-height: 64px; }
+}

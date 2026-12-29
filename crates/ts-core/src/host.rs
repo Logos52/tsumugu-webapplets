@@ -762,7 +762,11 @@ impl<A: Applet> TestHost<A> {
     fn canvas_size(&self, id: &str) -> Option<[f32; 2]> {
         let t = self.view();
         let n = find(&t, &|e| e.get("id") == Some(id))?;
-        find(n, &|e| e.canvas.is_some()).and_then(Node::el).and_then(|e| e.canvas.as_ref()).map(|c| [c.w, c.h])
+        let drawn = find(n, &|e| e.canvas.is_some()).and_then(Node::el).and_then(|e| e.canvas.as_ref()).map(|c| [c.w, c.h]);
+        drawn.or_else(|| {
+            let of: Vec<f32> = n.el()?.get("viewBox")?.split(' ').filter_map(|x| x.parse().ok()).collect();
+            Some([*of.get(2)?, *of.get(3)?])
+        })
     }
     fn device(&mut self, what: &str) {
         self.steps.push(Step { act: "device", text: Some(what.into()), ..Step::default() });

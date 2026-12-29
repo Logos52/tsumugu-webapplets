@@ -79,12 +79,26 @@ impl Glyph {
         Glyph::new(&of.name, data).map(|g| (g, fit))
     }
 
+    pub fn in_place(&self, component: usize) -> Option<(Rc<Glyph>, Vec<Draw>)> {
+        let of = self.make.components.get(component)?;
+        let data = StrokeData {
+            strokes: of.strokes.iter().filter_map(|i| self.data.strokes.get(*i).cloned()).collect(),
+            medians: of.strokes.iter().filter_map(|i| self.data.medians.get(*i).cloned()).collect(),
+        };
+        let rest = (0..self.count()).filter(|i| !of.strokes.contains(i)).map(|i| self.stroke(i, full(), Ink::Fg)).collect();
+        Glyph::new(&of.name, data).map(|g| (g, rest))
+    }
+
     pub fn component(&self, component: usize, at: Xf, ink: Ink) -> impl Iterator<Item = Draw> + '_ {
         self.make.components[component].strokes.iter().map(move |i| self.stroke(*i, at, ink))
     }
 
     pub fn drawn<M>(&self, ink: impl Fn(usize) -> Ink) -> Node<M> {
-        let ops = (0..self.count()).map(|i| self.stroke(i, full(), ink(i))).collect();
+        self.drawn_part(|i| Some(ink(i)))
+    }
+
+    pub fn drawn_part<M>(&self, ink: impl Fn(usize) -> Option<Ink>) -> Node<M> {
+        let ops = (0..self.count()).filter_map(|i| Some(self.stroke(i, full(), ink(i)?))).collect();
         canvas(SIDE, SIDE, ops).class("drawn").hidden_from_readers()
     }
 
@@ -892,6 +906,7 @@ pub struct Quiz {
 
     pub now: Step,
     earlier: Vec<Step>,
+    around: Vec<Draw>,
     help_after: u32,
     own: bool,
     motions: Vec<(f64, Motion)>,
@@ -907,6 +922,7 @@ impl Quiz {
             steps: vec![],
             now: Step::default(),
             earlier: vec![],
+            around: vec![],
             help_after: 3,
             own: false,
             motions: vec![],
@@ -926,6 +942,11 @@ impl Quiz {
 
     pub fn after(mut self, earlier: Vec<Step>) -> Quiz {
         self.earlier = earlier;
+        self
+    }
+
+    pub fn around(mut self, rest: Vec<Draw>) -> Quiz {
+        self.around = rest;
         self
     }
 
@@ -1074,6 +1095,7 @@ impl Quiz {
         let g = &self.glyph;
         let next = self.next();
         let mut under = grid(u.grid, 0.0, 0.0, SIDE);
+        under.extend(self.around.iter().cloned());
         if u.model > 0.0 {
             let turn = g.make.turns.iter().find(|t| t.strokes.contains(&next)).map_or(g.count(), |t| t.strokes.end);
             under.extend(g.strokes(turn..g.count(), at, Ink::Line).into_iter().map(|d| d.alpha(u.rest)));

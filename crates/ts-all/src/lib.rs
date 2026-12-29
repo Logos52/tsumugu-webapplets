@@ -27,6 +27,7 @@ pub fn tsumugu_applets_start() {
     register::<a069_find_and_fix::App>();
     register::<a071_worked_example::App>();
     register::<a073_word_order_rail::App>();
+    register::<a075_tone_sandhi_visualizer::App>();
     register::<a077_stroke_order_trace::App>();
     register::<a079_stroke_order_rules::App>();
     register::<a080_next_stroke_prediction::App>();
@@ -39,6 +40,8 @@ pub fn tsumugu_applets_start() {
     register::<a104_semantic_family_sort::App>();
     register::<a105_build_a_character::App>();
     register::<a106_look_alike_discriminator::App>();
+    register::<a108_radical_lookup::App>();
+    register::<a109_component_carry_over::App>();
     register::<a110_layout_sorter::App>();
     register::<a015_minimal_pair_listen::App>();
     register::<a016_keyboard_trainer::App>();
@@ -54,6 +57,14 @@ pub fn tsumugu_applets_start() {
     register::<a092_brush_canvas::App>();
     register::<a094_eight_strokes_of_yong::App>();
     register::<a096_brush_replay::App>();
+    register::<a009_picture_word_card::App>();
+    register::<a020_collocation_builder::App>();
+    register::<a024_classifier_sort::App>();
+    register::<a051_explorable_explainer::App>();
+    register::<a057_spot_the_pattern::App>();
+    register::<a058_input_processing_choice::App>();
+    register::<a066_minimal_pair_grammar::App>();
+    register::<a067_interleaved_pattern_quiz::App>();
     packs_ahead(&[
         "lexicon",
         "vocab",
@@ -67,5 +78,10 @@ pub fn tsumugu_applets_start() {
         "grammar",
         "drills",
         "components",
+        "sounds",
+        "radicals",
+        "patterns",
+        "collocations",
+        "pictures",
     ]);
 }

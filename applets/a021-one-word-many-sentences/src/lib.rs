@@ -1,13 +1,16 @@
-use ts_kit::packs::{SentencePack, text};
+use ts_kit::packs::{DrillPack, SenseSet, SentencePack, text};
 use ts_kit::prelude::*;
 
 const WORDS: usize = 2;
+const EACH: usize = 5;
+const SMALL: [(&str, &str); 3] = [("sort-le", "了"), ("sort-zai", "在"), ("sort-de", "的")];
 
 #[derive(Clone, Debug)]
 pub struct Use {
     pub id: String,
     pub set: usize,
     pub w: String,
+    pub does: bool,
     pub senses: Vec<String>,
     pub t: Vec<Tok>,
     pub en: String,
@@ -28,7 +31,7 @@ impl Task for Use {
         slug: "one-word-many-sentences",
         title: "One word, many meanings",
         how: "Read the sentence and pick what the marked word means in it. The same word comes back in other sentences with other meanings.",
-        packs: &["sentences"],
+        packs: &["sentences", "drills"],
         states: &["idle", "answering", "checked", "done", "error"],
         keys: &[Keys::Numbers],
         note: "",
@@ -40,12 +43,13 @@ impl Task for Use {
 
     fn load(env: &Env) -> Result<Vec<Self>, Fault> {
         let sets = env.pack::<SentencePack>("sentences")?.senses;
-        let of = |(set, s): (usize, ts_kit::packs::SenseSet)| {
+        let of = |(set, s): (usize, SenseSet)| {
             let (w, senses) = (s.w, s.senses);
             s.uses.into_iter().enumerate().map(move |(n, u)| Use {
                 id: format!("{w}-{n}"),
                 set,
                 w: w.clone(),
+                does: false,
                 senses: senses.clone(),
                 t: u.t,
                 en: u.en,
@@ -53,7 +57,33 @@ impl Task for Use {
                 why: u.why,
             })
         };
-        Ok(sets.into_iter().enumerate().flat_map(of).filter(|u| u.sense < u.senses.len() && u.t.iter().any(|t| t.w == u.w)).collect())
+        let first = sets.len();
+        let mut all: Vec<Use> = sets.into_iter().enumerate().flat_map(of).collect();
+        let sorts = env.pack::<DrillPack>("drills")?.sorts;
+        let mut set = first;
+        for (id, w) in SMALL {
+            let Some(s) = sorts.iter().find(|s| s.id == id) else { continue };
+            let once = |c: &&ts_kit::packs::SortCard| c.t.iter().filter(|t| t.w == w).count() == 1;
+            let cards: Vec<_> = s.cards.iter().filter(once).collect();
+            for (n, half) in cards.chunks_exact(EACH).enumerate() {
+                all.extend(half.iter().enumerate().filter_map(|(k, c)| {
+                    Some(Use {
+                        id: format!("{w}-{}", n * EACH + k),
+                        set,
+                        w: w.into(),
+                        does: true,
+                        senses: s.groups.iter().map(|g| g.label.clone()).collect(),
+                        t: c.t.clone(),
+                        en: c.en.clone(),
+                        sense: s.groups.iter().position(|g| g.id == c.group)?,
+                        why: c.why.clone(),
+                    })
+                }));
+                set += 1;
+            }
+        }
+        all.retain(|u| u.sense < u.senses.len() && u.t.iter().any(|t| t.w == u.w));
+        Ok(all)
     }
     fn id(&self) -> &str {
         &self.id
@@ -93,16 +123,16 @@ impl Task for Use {
         let here = |k: usize| if self.t[k].w == self.w { "mark" } else { "" };
         let line = zh::line(&self.t).mark(&here);
         let line = if told.is_some() { line.view(vx) } else { line.plain().view(vx) };
-        let mut list = options("Meanings", RoundMsg::Do).cols(if self.senses.len() == 3 { 1 } else { 2 }).chosen(item.chosen);
+        let mut list = options("Meanings", RoundMsg::Do).cols(if self.senses.len() == 4 { 2 } else { 1 }).chosen(item.chosen);
         for s in &self.senses {
-            list = list.words(s.clone());
+            list = list.add(s.clone(), zh::mixed(s));
         }
         if told.is_some() {
             list = list.reveal(&[self.sense]);
         }
         div()
             .class("task")
-            .kid(h2("").class("ask").kid(zh::mixed(&format!("What does {} mean here?", self.w))))
+            .kid(h2("").class("ask").kid(zh::mixed(&format!("What does {} {} here?", self.w, if self.does { "do" } else { "mean" }))))
             .kid(div().class("whole").kid(line).kid(p(if told.is_some() { self.en.clone() } else { String::new() }).class("means")))
             .kid(list.view())
     }

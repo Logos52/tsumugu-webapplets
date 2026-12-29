@@ -35,7 +35,7 @@ fn shared() {
 #[test]
 fn a_round_takes_all_sentences_of_two_words() {
     let mut h = Host::new();
-    assert_eq!(h.app().all.len(), 40);
+    assert_eq!(h.app().all.len(), 65);
     h.click("Start");
     let sets: Vec<usize> = h.app().run.ids.iter().map(|id| h.app().task(id).set).collect();
     assert!(sets.len() == 10 && sets[..5].iter().all(|s| *s == sets[0]) && sets[5..].iter().all(|s| *s == sets[5]) && sets[0] != sets[5]);

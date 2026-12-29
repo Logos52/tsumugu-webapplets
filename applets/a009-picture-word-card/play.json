@@ -1,0 +1,32 @@
+{
+ "applet": "picture-word-card",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2],"name":"Start","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,0,3,2],"name":"A brown teapot beside a small cup of hot tea.","state":"checked","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":1,"completes":0},
+  {"act":"key","path":[1],"key":"4","state":"checked","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":2,"completes":0},
+  {"act":"click","path":[1,0,1,0,3,1],"name":"A purple school backpack.","state":"checked","results":3,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":3,"completes":0},
+  {"act":"click","path":[1,0,1,0,3,0],"name":"A blue ballpoint pen drawing a line.","state":"checked","results":4,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":4,"completes":0},
+  {"act":"click","path":[1,0,1,0,3,1],"name":"A smartphone showing rows of app squares.","state":"checked","results":5,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":5,"completes":0},
+  {"act":"click","path":[1,0,1,0,3,1],"name":"書包","state":"checked","results":6,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":6,"completes":0},
+  {"act":"click","path":[1,0,1,0,3,1],"name":"Two keys on a blue ring.","state":"checked","results":7,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":7,"completes":0},
+  {"act":"click","path":[1,0,1,0,3,2],"name":"書","state":"checked","results":8,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":8,"completes":0},
+  {"act":"click","path":[1,0,1,0,3,2],"name":"Two yellow bananas joined at the stem.","state":"checked","results":9,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":9,"completes":0},
+  {"act":"click","path":[1,0,1,0,3,0],"name":"Two keys on a blue ring.","state":"checked","results":10,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":10,"completes":1},
+  {"act":"click","path":[1,0,3,1],"name":"Practice only these 2","state":"answering","results":10,"completes":1},
+  {"act":"click","path":[1,0,1,0,3,2],"name":"褲子","state":"checked","results":11,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":11,"completes":1},
+  {"act":"click","path":[1,0,1,0,3,3],"name":"A round wall clock that shows three o'clock.","state":"checked","results":12,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":12,"completes":2}
+ ]
+}

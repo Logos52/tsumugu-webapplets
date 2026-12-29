@@ -1,0 +1,30 @@
+{
+ "applet": "tone-sandhi-visualizer",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2],"name":"Start","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,0,4,2],"name":"Tone 4, tone 2","state":"checked","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":1,"completes":0},
+  {"act":"key","path":[1],"key":"1","state":"checked","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":2,"completes":0},
+  {"act":"click","path":[1,0,1,0,4,0],"name":"Tone 2, tone 1","state":"checked","results":3,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":3,"completes":0},
+  {"act":"click","path":[1,0,1,0,4,1],"name":"Tone 2, tone 4","state":"checked","results":4,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":4,"completes":0},
+  {"act":"click","path":[1,0,1,0,4,1],"name":"Tone 2, tone 4","state":"checked","results":5,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":5,"completes":0},
+  {"act":"click","path":[1,0,1,0,4,2],"name":"Tone 4, tone 4","state":"checked","results":6,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":6,"completes":0},
+  {"act":"click","path":[1,0,1,0,4,0],"name":"Tone 1, tone 1","state":"checked","results":7,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":7,"completes":0},
+  {"act":"click","path":[1,0,1,0,4,0],"name":"Tone 2, tone 3","state":"checked","results":8,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":8,"completes":0},
+  {"act":"click","path":[1,0,1,0,4,1],"name":"Tone 3, tone 1","state":"checked","results":9,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":9,"completes":1},
+  {"act":"click","path":[1,0,3,1],"name":"Practice only these 2","state":"answering","results":9,"completes":1},
+  {"act":"click","path":[1,0,1,0,4,1],"name":"Tone 3, tone 1","state":"checked","results":10,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":10,"completes":1},
+  {"act":"click","path":[1,0,1,0,4,2],"name":"Tone 4, tone 1","state":"checked","results":11,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":11,"completes":2}
+ ]
+}

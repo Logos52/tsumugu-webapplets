@@ -1,0 +1,28 @@
+{
+ "applet": "radical-lookup",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2],"name":"Start","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,2],"name":"灬 in 熱","state":"checked","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":1,"completes":0},
+  {"act":"key","path":[1],"key":"1","state":"checked","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":2,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"也 in 她","state":"checked","results":3,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":3,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"門 in 開","state":"checked","results":4,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":4,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"曰 in 書","state":"checked","results":5,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":5,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"心 in 忘","state":"checked","results":6,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":6,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,1],"name":"奇 in 椅","state":"checked","results":7,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":7,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"𧾷 in 路","state":"checked","results":8,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":8,"completes":1},
+  {"act":"click","path":[1,0,3,1],"name":"Practice only these 2","state":"answering","results":8,"completes":1},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"女 in 她","state":"checked","results":9,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":9,"completes":1},
+  {"act":"click","path":[1,0,1,0,2,0],"name":"木 in 椅","state":"checked","results":10,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":10,"completes":2}
+ ]
+}

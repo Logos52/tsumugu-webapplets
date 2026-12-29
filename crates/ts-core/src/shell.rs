@@ -351,7 +351,11 @@ impl Shell {
                         button().class("tool").aria("Close").kid(icon("close")).on_click(ShellMsg::Close),
                     ]),
                 ]),
-                p(if gloss.is_empty() { "This word is not in the dictionary of this applet.".to_string() } else { gloss }).class("gloss"),
+                p("").class("gloss").kid(crate::zh::mixed(if gloss.is_empty() {
+                    "This word is not in the dictionary of this applet."
+                } else {
+                    &gloss
+                })),
                 p(syl.iter().map(|s| if show == Ruby::Pinyin { s.zhuyin() } else { s.pinyin() }).collect::<Vec<_>>().join(" "))
                     .class("other"),
                 when(!mw.is_empty(), || p("Measure word: ").kid(span().zh().text(mw.join("、")))),
