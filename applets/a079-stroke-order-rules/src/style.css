@@ -14,5 +14,5 @@
 .bare .big { width: min(56%, 230px, max(130px, 100svh - var(--ts-top, 84px) - 415px)); }
 .ways { width: min(100%, 440px); margin-inline: auto; }
 .ways .opt { min-height: 50px; padding-block: 8px; }
-@container applet (max-width: 430px) { .shows { gap: 8px; } .show { padding: 5px; } .more { font-size: 14px; } .bare .big, .big { width: min(46%, max(130px, 100svh - var(--ts-top, 84px) - 490px)); } }
+@container applet (max-width: 430px) { .shows { gap: 8px; } .show { padding: 5px; } .more { font-size: 14px; } .bare .big, .big { width: min(46%, max(116px, 100svh - var(--ts-top, 84px) - 504px)); } }
 .scene ~ .dock > .say { flex-basis: 130px; text-wrap: balance; }

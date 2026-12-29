@@ -358,6 +358,15 @@ impl Env {
         Some(Clip { text: what.text(), url: a.url.clone() })
     }
 
+    pub fn by(&self, speaker: &str, what: &impl Spoken) -> Option<Clip> {
+        let a = what.audio().iter().find(|a| a.speaker == speaker && (self.reach.online() || self.reach.has(&a.url)))?;
+        Some(Clip { text: what.text(), url: a.url.clone() })
+    }
+
+    pub fn everyday(&self) -> &[Word] {
+        &self.everyday
+    }
+
     pub fn toks(&self, text: &str) -> Vec<Tok> {
         self.lex.segment(text).into_iter().map(|s| Tok::new(s.w)).collect()
     }
@@ -450,7 +459,7 @@ spoken! {
     CueItem, me => ts_packs::text(&me.t);
 }
 
-const TONES_NOT_CHECKED_BY_EAR: [&str; 2] = ["阿迪", "金多恩"];
+pub const TONES_NOT_CHECKED_BY_EAR: [&str; 2] = ["阿迪", "金多恩"];
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Voice {
@@ -653,7 +662,10 @@ pub enum Effect<M> {
     Sfx(Sfx),
     Fx(Fx),
     Buzz(u32),
-    Print,
+    Print {
+        pages: Rc<Vec<String>>,
+        mm: (f32, f32),
+    },
     Download {
         name: String,
         mime: &'static str,
@@ -701,7 +713,7 @@ impl<M: 'static> Effect<M> {
             Effect::Sfx(s) => Effect::Sfx(s),
             Effect::Fx(x) => Effect::Fx(x),
             Effect::Buzz(n) => Effect::Buzz(n),
-            Effect::Print => Effect::Print,
+            Effect::Print { pages, mm } => Effect::Print { pages, mm },
             Effect::Download { name, mime, bytes } => Effect::Download { name, mime, bytes },
             Effect::Tell => Effect::Tell,
             Effect::WordsFrom(n) => Effect::WordsFrom(n),
@@ -938,8 +950,8 @@ impl<M: 'static> Cx<M> {
         self.out.push(Effect::Buzz(ms));
     }
 
-    pub fn print(&mut self) {
-        self.out.push(Effect::Print);
+    pub fn print(&mut self, pages: Vec<String>, mm: (f32, f32)) {
+        self.out.push(Effect::Print { pages: Rc::new(pages), mm });
     }
     pub fn download(&mut self, name: impl Into<String>, mime: &'static str, bytes: Vec<u8>) {
         self.out.push(Effect::Download { name: name.into(), mime, bytes: Rc::new(bytes) });

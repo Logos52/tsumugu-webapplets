@@ -13,22 +13,10 @@ pub const MARGIN: f32 = 12.0;
 const FOOTER: f32 = 7.0;
 const TITLE_SIZE: f32 = 6.0;
 const TITLE_LINE: f32 = 8.0;
-const LABEL_SIZE: f32 = 4.0;
-const LABEL_LINE: f32 = 5.5;
-
 const GAP: f32 = 4.0;
-
 const MAX_LINES: usize = 4;
-const CELL: (f32, f32) = (8.0, 100.0);
-const MAX_ROWS: u32 = 100;
-
 const INSET: f32 = 0.06;
-
-const FONT: &str = "'Noto Sans TC Variable','PingFang TC',sans-serif";
-const INK: &str = "#222222";
-const FAINT: &str = "#d4d4d4";
-const STEP_OLD: &str = "#bcbcbc";
-const STEP_NEW: &str = "#6a6a6a";
+const FONT: &str = "'Noto Sans TC Variable','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif";
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Paper {
@@ -45,185 +33,188 @@ impl Paper {
             Paper::Letter => (215.9, 279.4),
         }
     }
+
+    pub fn room(self) -> (f32, f32) {
+        let (w, h) = self.size();
+        (w - 2.0 * MARGIN, h - 2.0 * MARGIN - FOOTER)
+    }
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Model {
-    Solid,
-
-    #[default]
-    Faint,
-
-    None,
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Shade {
+    Ink,
+    Soft,
+    Trace,
+    Pale,
+    Said,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Reading {
-    #[default]
-    Zhuyin,
-    Pinyin,
-    None,
-}
+impl Shade {
+    pub const FADING: [Shade; 3] = [Shade::Soft, Shade::Trace, Shade::Pale];
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct SheetOpts {
-    pub paper: Paper,
-    pub grid: GridKind,
-
-    pub cell_mm: f32,
-
-    pub rows: u32,
-    pub model: Model,
-
-    pub steps: bool,
-
-    pub tone_colours: bool,
-
-    pub title: String,
-    pub reading: Reading,
-}
-
-impl Default for SheetOpts {
-    fn default() -> Self {
-        SheetOpts {
-            paper: Paper::A4,
-            grid: GridKind::Tian,
-            cell_mm: 18.0,
-            rows: 2,
-            model: Model::Faint,
-            steps: true,
-            tone_colours: false,
-            title: String::new(),
-            reading: Reading::Zhuyin,
+    pub fn color(self) -> &'static str {
+        match self {
+            Shade::Ink => "#1d1e21",
+            Shade::Soft => "#a9a9ad",
+            Shade::Trace => "#cbcbcf",
+            Shade::Pale => "#e3e3e6",
+            Shade::Said => "#5d5f66",
         }
     }
 }
 
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-pub struct SheetItem {
-    pub c: String,
-    pub data: StrokeData,
-    pub zy: String,
-    pub py: String,
-    pub en: String,
-
-    pub tone: u8,
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Align {
+    Left,
+    Middle,
+    Right,
 }
 
-pub fn tone_colour(tone: u8) -> &'static str {
-    match tone {
-        1 => "#c62828",
-        2 => "#b35900",
-        3 => "#2e7d32",
-        4 => "#1e56b0",
-        _ => "#5f5f5f",
+#[derive(Clone, Debug, PartialEq)]
+pub enum Mark<'a> {
+    Grid { kind: GridKind, at: [f32; 2], cell: f32 },
+    Strokes { of: &'a StrokeData, which: Option<Vec<usize>>, at: [f32; 2], cell: f32, shade: Shade },
+    Text { at: [f32; 2], size: f32, align: Align, shade: Shade, body: String },
+    Rule { from: [f32; 2], to: [f32; 2] },
+}
+
+impl<'a> Mark<'a> {
+    pub fn text(x: f32, y: f32, size: f32, body: impl Into<String>) -> Mark<'a> {
+        Mark::Text { at: [x, y], size, align: Align::Left, shade: Shade::Ink, body: body.into() }
+    }
+    pub fn typed(c: &str, x: f32, y: f32, cell: f32, shade: Shade) -> Mark<'a> {
+        let size = cell * 0.8;
+        Mark::Text { at: [x + cell / 2.0, y + cell * 0.5 + size * 0.36], size, align: Align::Middle, shade, body: c.into() }
+    }
+    pub fn whole(of: &'a StrokeData, x: f32, y: f32, cell: f32, shade: Shade) -> Mark<'a> {
+        Mark::Strokes { of, which: None, at: [x, y], cell, shade }
+    }
+    pub fn some(of: &'a StrokeData, which: impl IntoIterator<Item = usize>, x: f32, y: f32, cell: f32, shade: Shade) -> Mark<'a> {
+        Mark::Strokes { of, which: Some(which.into_iter().collect()), at: [x, y], cell, shade }
     }
 }
 
-#[derive(Clone, Debug)]
-enum Band {
-    Label(Vec<String>),
-
-    Steps(usize, usize),
-
-    Cells(bool),
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Row<'a> {
+    pub h: f32,
+    pub with_next: bool,
+    pub marks: Vec<Mark<'a>>,
 }
 
-struct Placed {
-    item: usize,
-    y: f32,
-    band: Band,
-}
-
-struct Layout {
-    title: Vec<String>,
-    cell: f32,
-    per_row: usize,
-    step: f32,
-    steps_per_row: usize,
-    pages: Vec<Vec<Placed>>,
-}
-
-fn band_height(band: &Band, cell: f32, step: f32) -> f32 {
-    match band {
-        Band::Label(text) => text.len() as f32 * LABEL_LINE,
-        Band::Steps(..) => step + 1.0,
-        Band::Cells(_) => cell,
+impl<'a> Row<'a> {
+    pub fn new(h: f32) -> Row<'a> {
+        Row { h, ..Row::default() }
+    }
+    pub fn with_next(mut self) -> Row<'a> {
+        self.with_next = true;
+        self
+    }
+    pub fn add(&mut self, m: Mark<'a>) {
+        self.marks.push(m);
     }
 }
 
-fn how_many(width: f32, cell: f32) -> usize {
+pub fn how_many(width: f32, cell: f32) -> usize {
     ((width / cell + 1e-3) as usize).max(1)
 }
 
-fn layout(items: &[SheetItem], opts: &SheetOpts) -> Layout {
-    let (paper_w, paper_h) = opts.paper.size();
-    let width = paper_w - 2.0 * MARGIN;
-    let cell = if opts.cell_mm.is_finite() { opts.cell_mm.clamp(CELL.0, CELL.1) } else { SheetOpts::default().cell_mm };
-    let step = (cell * 0.6).clamp(8.0, 14.0);
-    let steps_per_row = how_many(width, step);
-    let title = wrap(&opts.title, width, TITLE_SIZE);
-    let top = if title.is_empty() { MARGIN } else { MARGIN + title.len() as f32 * TITLE_LINE + GAP };
-    let bottom = paper_h - MARGIN - FOOTER;
+pub fn title(text: &str, width: f32) -> Vec<Row<'static>> {
+    let lines = wrap(text, width, TITLE_SIZE);
+    let last = lines.len();
+    let row = |(i, line): (usize, String)| Row {
+        h: TITLE_LINE + if i + 1 == last { GAP } else { 0.0 },
+        with_next: true,
+        marks: vec![Mark::text(0.0, TITLE_SIZE, TITLE_SIZE, line)],
+    };
+    lines.into_iter().enumerate().map(row).collect()
+}
 
-    let mut pages: Vec<Vec<Placed>> = Vec::new();
-    let mut y = bottom;
-    for (item, it) in items.iter().enumerate() {
-        let mut bands = Vec::new();
-        let label = wrap(&label_text(it, opts.reading), width, LABEL_SIZE);
-        if !label.is_empty() {
-            bands.push(Band::Label(label));
+fn broken(rows: &[Row], tall: f32) -> Vec<Vec<(usize, f32)>> {
+    let fits = |y: f32, h: f32| y + h <= tall + 1e-2;
+    let (mut pages, mut y): (Vec<Vec<(usize, f32)>>, f32) = (vec![], f32::MAX);
+    let mut i = 0;
+    while i < rows.len() {
+        let end = (i..rows.len()).find(|k| !rows[*k].with_next).unwrap_or(rows.len() - 1);
+        let whole: f32 = rows[i..=end].iter().map(|r| r.h).sum();
+        if pages.is_empty() || !fits(y, whole) && y > 0.0 {
+            pages.push(vec![]);
+            y = 0.0;
         }
-        if opts.steps {
-            let n = it.data.strokes.len();
-            for from in (0..n).step_by(steps_per_row) {
-                bands.push(Band::Steps(from, (from + steps_per_row).min(n)));
+        for (k, row) in rows.iter().enumerate().take(end + 1).skip(i) {
+            if !fits(y, row.h) && y > 0.0 {
+                pages.push(vec![]);
+                y = 0.0;
             }
-        }
-        for row in 0..opts.rows.clamp(1, MAX_ROWS) {
-            bands.push(Band::Cells(row == 0));
-        }
-
-        let tall = |b: &Band| band_height(b, cell, step);
-        let whole: f32 = bands.iter().map(tall).sum();
-        let fits = |y: f32, h: f32| y + h <= bottom + 1e-2;
-
-        let mut fresh = !fits(y, whole) && (fits(top, whole) || pages.is_empty());
-        for i in 0..bands.len() {
-            let mut need = tall(&bands[i]);
-            if let (Band::Label(_), Some(next)) = (&bands[i], bands.get(i + 1)) {
-                need += tall(next);
-            }
-            if fresh || !fits(y, need) {
-                pages.push(Vec::new());
-                y = top;
-                fresh = false;
-            }
-            let h = tall(&bands[i]);
             if let Some(page) = pages.last_mut() {
-                page.push(Placed { item, y, band: bands[i].clone() });
+                page.push((k, y));
             }
-            y += h;
+            y += row.h;
         }
-        y += GAP;
+        i = end + 1;
     }
-    Layout { title, cell, per_row: how_many(width, cell), step, steps_per_row, pages }
+    pages
 }
 
-fn label_text(item: &SheetItem, reading: Reading) -> String {
-    let sound = reading_text(item, reading);
-    match (sound.is_empty(), item.en.trim().is_empty()) {
-        (false, false) => format!("{sound}  {}", item.en.trim()),
-        (false, true) => sound.to_string(),
-        (true, _) => item.en.trim().to_string(),
-    }
+pub fn pages(paper: Paper, rows: &[Row]) -> Vec<String> {
+    let plan = broken(rows, paper.room().1);
+    let count = plan.len();
+    plan.iter().enumerate().map(|(i, of)| page(paper, rows, of, i, count)).collect()
 }
 
-fn reading_text(item: &SheetItem, reading: Reading) -> &str {
-    match reading {
-        Reading::Zhuyin => item.zy.trim(),
-        Reading::Pinyin => item.py.trim(),
-        Reading::None => "",
+fn page(paper: Paper, rows: &[Row], of: &[(usize, f32)], index: usize, count: usize) -> String {
+    let (w, h) = paper.size();
+    let (mut defs, mut body) = (String::new(), String::new());
+    let mut seen = BTreeSet::new();
+    for (row, top) in of {
+        for m in &rows[*row].marks {
+            mark(&mut defs, &mut body, &mut seen, m, MARGIN, MARGIN + top);
+        }
+    }
+    if count > 1 {
+        let number = format!("{} / {count}", index + 1);
+        text(&mut body, [w / 2.0, h - MARGIN - 1.0], 3.2, Align::Middle, Shade::Said, &number);
+    }
+    format!(
+        r##"<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}"><rect width="{w}" height="{h}" fill="#ffffff"/><defs>{defs}</defs>{body}</svg>"##
+    )
+}
+
+fn mark(defs: &mut String, body: &mut String, seen: &mut BTreeSet<String>, m: &Mark, dx: f32, dy: f32) {
+    match m {
+        Mark::Grid { kind, at, cell } => {
+            let id = format!("grid{kind:?}{}", (cell * 100.0).round());
+            if seen.insert(id.clone()) {
+                define_grid(defs, &id, *kind, *cell);
+            }
+            let _ = write!(body, r##"<use href="#{id}" x="{}" y="{}"/>"##, number(at[0] + dx), number(at[1] + dy));
+        }
+        Mark::Strokes { of, which, at, cell, shade } => {
+            if of.strokes.is_empty() || which.as_ref().is_some_and(Vec::is_empty) {
+                return;
+            }
+            let id = model_id(of);
+            if seen.insert(id.clone()) {
+                define_strokes(defs, &id, of);
+            }
+            let (place, fill) = (fit(at[0] + dx, at[1] + dy, *cell), shade.color());
+            match which {
+                None => {
+                    let _ = write!(body, r##"<use href="#{id}" transform="{place}" fill="{fill}"/>"##);
+                }
+                Some(some) => {
+                    let _ = write!(body, r##"<g transform="{place}" fill="{fill}">"##);
+                    for s in some.iter().filter(|s| **s < of.strokes.len()) {
+                        let _ = write!(body, r##"<use href="#{id}-{s}"/>"##);
+                    }
+                    body.push_str("</g>");
+                }
+            }
+        }
+        Mark::Text { at, size, align, shade, body: said } => text(body, [at[0] + dx, at[1] + dy], *size, *align, *shade, said),
+        Mark::Rule { from, to } => {
+            let [a, b, c, d] = [from[0] + dx, from[1] + dy, to[0] + dx, to[1] + dy].map(number);
+            let _ = write!(body, r##"<path fill="none" stroke="#c4c4c8" stroke-width="0.25" d="M{a} {b}L{c} {d}"/>"##);
+        }
     }
 }
 
@@ -237,9 +228,13 @@ fn char_width(c: char) -> f32 {
     }
 }
 
-fn wrap(text: &str, width: f32, size: f32) -> Vec<String> {
-    let room = width / size;
-    let measure = |s: &str| s.chars().map(char_width).sum::<f32>();
+pub fn width(text: &str, size: f32) -> f32 {
+    text.chars().map(char_width).sum::<f32>() * size
+}
+
+pub fn wrap(text: &str, room: f32, size: f32) -> Vec<String> {
+    let measure = |s: &str| width(s, 1.0);
+    let room = room / size;
     let mut out: Vec<String> = Vec::new();
     let mut line = String::new();
     let mut used = 0.0;
@@ -310,110 +305,29 @@ fn model_id(data: &StrokeData) -> String {
     format!("ink{hash:x}")
 }
 
-pub fn pages(items: &[SheetItem], opts: &SheetOpts) -> Vec<String> {
-    let plan = layout(items, opts);
-    let count = plan.pages.len();
-    (0..count).map(|i| page(items, opts, &plan, i, count)).collect()
+fn define_strokes(out: &mut String, id: &str, data: &StrokeData) {
+    let mut whole = format!(r#"<g id="{id}">"#);
+    for (i, d) in data.strokes.iter().enumerate() {
+        let _ = write!(out, r#"<path id="{id}-{i}" d="{}"/>"#, escape(d));
+        let _ = write!(whole, r##"<use href="#{id}-{i}"/>"##);
+    }
+    out.push_str(&whole);
+    out.push_str("</g>");
 }
 
-fn page(items: &[SheetItem], opts: &SheetOpts, plan: &Layout, index: usize, count: usize) -> String {
-    let (w, h) = opts.paper.size();
-    let mut out = String::new();
+fn text(out: &mut String, at: [f32; 2], size: f32, align: Align, shade: Shade, body: &str) {
+    let anchor = match align {
+        Align::Left => "start",
+        Align::Middle => "middle",
+        Align::Right => "end",
+    };
     let _ = write!(
         out,
-        r##"<svg xmlns="http://www.w3.org/2000/svg" width="{w}mm" height="{h}mm" viewBox="0 0 {w} {h}"><rect width="{w}" height="{h}" fill="#ffffff"/><defs>"##
-    );
-    let cell_grid = define_grid(&mut out, opts.grid, plan.cell);
-
-    let same = opts.grid == GridKind::Blank && plan.step == plan.cell;
-    let step_grid = opts.steps.then(|| if same { cell_grid.clone() } else { define_grid(&mut out, GridKind::Blank, plan.step) });
-    let mut seen = BTreeSet::new();
-    for placed in &plan.pages[index] {
-        let data = &items[placed.item].data;
-        let id = model_id(data);
-        if data.strokes.is_empty() || !seen.insert(id.clone()) {
-            continue;
-        }
-        let mut whole = format!(r#"<g id="{id}">"#);
-        for (i, d) in data.strokes.iter().enumerate() {
-            let _ = write!(out, r#"<path id="{id}-{i}" d="{}"/>"#, escape(d));
-            let _ = write!(whole, r##"<use href="#{id}-{i}"/>"##);
-        }
-        out.push_str(&whole);
-        out.push_str("</g>");
-    }
-    out.push_str("</defs>");
-
-    for (i, line) in plan.title.iter().enumerate() {
-        let y = MARGIN + i as f32 * TITLE_LINE + TITLE_SIZE;
-        text(&mut out, MARGIN, y, TITLE_SIZE, INK, "start", &escape(line));
-    }
-    for placed in &plan.pages[index] {
-        let item = &items[placed.item];
-        let solid = if opts.tone_colours { tone_colour(item.tone) } else { INK };
-        match &placed.band {
-            Band::Label(label) => write_label(&mut out, label, placed.y, item, opts, solid),
-            Band::Steps(from, to) => {
-                let id = model_id(&item.data);
-                for k in *from..*to {
-                    let x = MARGIN + (k % plan.steps_per_row) as f32 * plan.step;
-                    if let Some(grid) = &step_grid {
-                        use_grid(&mut out, grid, x, placed.y);
-                    }
-                    let _ = write!(out, r#"<g transform="{}" fill="{STEP_OLD}">"#, fit(x, placed.y, plan.step));
-                    for s in 0..k {
-                        let _ = write!(out, r##"<use href="#{id}-{s}"/>"##);
-                    }
-                    let _ = write!(out, r##"<use href="#{id}-{k}" fill="{STEP_NEW}"/></g>"##);
-                }
-            }
-            Band::Cells(first) => {
-                for k in 0..plan.per_row {
-                    let x = MARGIN + k as f32 * plan.cell;
-                    use_grid(&mut out, &cell_grid, x, placed.y);
-                    let fill = match opts.model {
-                        Model::None => None,
-                        _ if *first && k == 0 => Some(solid),
-                        Model::Faint => Some(FAINT),
-                        Model::Solid => None,
-                    };
-                    if let Some(fill) = fill.filter(|_| !item.data.strokes.is_empty()) {
-                        let _ = write!(
-                            out,
-                            r##"<use href="#{}" transform="{}" fill="{fill}"/>"##,
-                            model_id(&item.data),
-                            fit(x, placed.y, plan.cell)
-                        );
-                    }
-                }
-            }
-        }
-    }
-    let number = format!("{} / {count}", index + 1);
-    text(&mut out, w / 2.0, h - MARGIN - 1.0, 3.2, "#5f5f5f", "middle", &number);
-    out.push_str("</svg>");
-    out
-}
-
-fn write_label(out: &mut String, label: &[String], top: f32, item: &SheetItem, opts: &SheetOpts, colour: &str) {
-    let sound = reading_text(item, opts.reading);
-    for (i, line) in label.iter().enumerate() {
-        let y = top + i as f32 * LABEL_LINE + LABEL_SIZE;
-
-        let body = match line.strip_prefix(sound) {
-            Some(rest) if i == 0 && !sound.is_empty() => format!(r#"<tspan fill="{colour}">{}</tspan>{}"#, escape(sound), escape(rest)),
-            _ => escape(line),
-        };
-        text(out, MARGIN, y, LABEL_SIZE, INK, "start", &body);
-    }
-}
-
-fn text(out: &mut String, x: f32, y: f32, size: f32, fill: &str, anchor: &str, body: &str) {
-    let _ = write!(
-        out,
-        r#"<text x="{}" y="{}" font-family="{FONT}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" xml:space="preserve">{body}</text>"#,
-        number(x),
-        number(y)
+        r#"<text x="{}" y="{}" lang="zh-Hant-TW" font-family="{FONT}" font-size="{size}" fill="{}" text-anchor="{anchor}" xml:space="preserve">{}</text>"#,
+        number(at[0]),
+        number(at[1]),
+        shade.color(),
+        escape(body)
     );
 }
 
@@ -423,12 +337,11 @@ fn fit(x: f32, y: f32, cell: f32) -> String {
     format!("translate({} {}) scale({s:.6} -{s:.6}) translate(0 -{TOP})", number(x), number(y))
 }
 
-fn define_grid(out: &mut String, kind: GridKind, cell: f32) -> String {
-    let id = format!("grid{kind:?}{}", (cell * 100.0).round());
+fn define_grid(out: &mut String, id: &str, kind: GridKind, cell: f32) {
     let _ = write!(out, r#"<g id="{id}" fill="none" stroke-linecap="square">"#);
     for (weight, style) in [
-        (Weight::Guide, r##"stroke="#c9b8b8" stroke-width="0.15" stroke-dasharray="1 0.8""##),
-        (Weight::Main, r##"stroke="#8a8a8a" stroke-width="0.25""##),
+        (Weight::Guide, r##"stroke="#c4c4c8" stroke-width="0.15" stroke-dasharray="1 0.8""##),
+        (Weight::Main, r##"stroke="#8d8d92" stroke-width="0.25""##),
     ] {
         let mut d = String::new();
         for l in lines(kind, cell).iter().filter(|l| l.weight == weight) {
@@ -440,125 +353,55 @@ fn define_grid(out: &mut String, kind: GridKind, cell: f32) -> String {
         }
     }
     out.push_str("</g>");
-    id
-}
-
-fn use_grid(out: &mut String, id: &str, x: f32, y: f32) {
-    let _ = write!(out, r##"<use href="#{id}" x="{}" y="{}"/>"##, number(x), number(y));
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn item(strokes: usize) -> SheetItem {
-        SheetItem {
-            c: "一".into(),
-            data: StrokeData {
-                strokes: vec!["M100 350H900V420H100Z".into(); strokes],
-                medians: vec![vec![[100.0, 385.0], [900.0, 385.0]]; strokes],
-            },
-            zy: "ㄧ".into(),
-            py: "yī".into(),
-            en: "one".into(),
-            tone: 1,
-        }
-    }
-
-    fn check(items: &[SheetItem], opts: &SheetOpts) -> Layout {
-        let plan = layout(items, opts);
-        let (w, h) = opts.paper.size();
-        assert!(plan.per_row as f32 * plan.cell <= w - 2.0 * MARGIN + 0.01);
-        assert!(plan.steps_per_row as f32 * plan.step <= w - 2.0 * MARGIN + 0.01);
-        for page in &plan.pages {
-            assert!(!page.is_empty());
-            let mut y = MARGIN;
-            for p in page {
-                assert!(p.y >= y - 0.01, "overlap");
-                y = p.y + band_height(&p.band, plan.cell, plan.step);
-            }
-            assert!(y <= h - MARGIN - FOOTER + 0.02, "{y} is past the bottom");
-            assert!(!matches!(page[page.len() - 1].band, Band::Label(_)));
-        }
-        plan
+    fn one() -> StrokeData {
+        StrokeData { strokes: vec!["M100 350H900V420H100Z".into(); 2], medians: vec![vec![[100.0, 385.0], [900.0, 385.0]]; 2] }
     }
 
     #[test]
-    fn every_combination_stays_on_the_page() {
-        for paper in [Paper::A4, Paper::Letter] {
-            for cell_mm in [-3.0, 8.0, 15.0, 18.6, 25.0, 62.0, 400.0, f32::NAN] {
-                for rows in [0, 1, 3, 40] {
-                    for strokes in [0, 1, 10, 33] {
-                        let opts = SheetOpts { paper, cell_mm, rows, title: "練習 Practice".into(), ..SheetOpts::default() };
-                        let items = vec![item(strokes); 7];
-                        let plan = check(&items, &opts);
-                        let cells = plan.pages.iter().flatten();
-                        let cells = cells.filter(|p| matches!(p.band, Band::Cells(_)));
-                        assert_eq!(cells.count(), 7 * rows.max(1) as usize);
-                        assert_eq!(pages(&items, &opts).len(), plan.pages.len());
-                    }
-                }
-            }
-        }
+    fn rows_that_belong_together_stay_on_one_page() {
+        let row = |h, with_next| Row { h, with_next, marks: vec![] };
+        let tall = 100.0;
+        let rows = [row(60.0, false), row(10.0, true), row(40.0, false), row(20.0, false)];
+        assert_eq!(broken(&rows, tall), [vec![(0, 0.0)], vec![(1, 0.0), (2, 10.0), (3, 50.0)]]);
+        let long: Vec<Row> = (0..7).map(|i| row(30.0, i < 6)).collect();
+        let plan = broken(&long, tall);
+        assert_eq!(plan.iter().map(Vec::len).collect::<Vec<_>>(), [3, 3, 1]);
+        assert!(broken(&[], tall).is_empty());
+        assert_eq!(broken(&[row(500.0, false), row(1.0, false)], tall).len(), 2);
     }
 
     #[test]
-    fn page_count_by_hand() {
-        let opts = SheetOpts { cell_mm: 20.0, steps: false, ..SheetOpts::default() };
-        for (n, want) in [(0, 0), (1, 1), (5, 1), (6, 2), (10, 2), (11, 3)] {
-            assert_eq!(pages(&vec![item(1); n], &opts).len(), want, "{n} characters");
+    fn a_page_holds_its_marks_once_defined() {
+        let data = one();
+        let mut r = Row::new(20.0);
+        for i in 0..3 {
+            r.add(Mark::Grid { kind: GridKind::Tian, at: [i as f32 * 20.0, 0.0], cell: 20.0 });
+            r.add(Mark::whole(&data, i as f32 * 20.0, 0.0, 20.0, Shade::Trace));
         }
-
-        let tall = SheetOpts { rows: 30, ..opts };
-        assert_eq!(layout(&[item(1)], &tall).pages[0].len(), 14);
-        assert_eq!(pages(&[item(1)], &tall).len(), 3);
-    }
-
-    #[test]
-    fn text_is_wrapped_and_escaped() {
-        let mut it = item(1);
-        it.en = "to write <b>&\"one\"</b> ".repeat(12);
-        let opts = SheetOpts { title: "寫".repeat(200), ..SheetOpts::default() };
-        let plan = check(std::slice::from_ref(&it), &opts);
-        assert_eq!(plan.title.len(), MAX_LINES);
-        assert!(plan.title[3].ends_with('…'));
-        let svg = &pages(&[it], &opts)[0];
+        r.add(Mark::some(&data, [1], 60.0, 0.0, 20.0, Shade::Ink));
+        r.add(Mark::text(0.0, 5.0, 4.0, "to write <b>&\"one\"</b>"));
+        let svg = &pages(Paper::A4, &[r])[0];
+        let n = |s: &str| svg.matches(s).count();
+        assert_eq!((n("<path id=\"ink"), n("id=\"grid"), n(Shade::Trace.color()), n(Shade::Ink.color())), (2, 1, 3, 2));
         assert!(!svg.contains("<b>") && svg.contains("&lt;b&gt;&amp;&quot;one"));
+        assert!(!svg.contains(" / 1"));
+    }
+
+    #[test]
+    fn text_is_wrapped() {
         assert_eq!(wrap("one two", 1000.0, 4.0), vec!["one two"]);
         assert_eq!(wrap("one two", 10.0, 4.0), vec!["one", "two"]);
         assert_eq!(wrap("永永永", 8.0, 4.0), vec!["永永", "永"]);
         assert_eq!(wrap("aaaaaa", 8.0, 4.0), vec!["aaa", "aaa"]);
         assert!(wrap("  ", 10.0, 4.0).is_empty());
-    }
-
-    #[test]
-    fn model_choices() {
-        let base = SheetOpts { cell_mm: 18.0, rows: 2, steps: false, ..SheetOpts::default() };
-        let count = |model, colours| {
-            let opts = SheetOpts { model, tone_colours: colours, ..base.clone() };
-            let svg = pages(&[item(1)], &opts).remove(0);
-            let n = |fill: &str| svg.matches(&format!(r#"(0 -900)" fill="{fill}"/>"#)).count();
-            let uses = svg.matches("translate(0 -900)").count();
-            (uses, n(INK), n(FAINT), n(tone_colour(1)))
-        };
-
-        assert_eq!(count(Model::Faint, false), (20, 1, 19, 0));
-        assert_eq!(count(Model::Solid, false), (1, 1, 0, 0));
-        assert_eq!(count(Model::Solid, true), (1, 0, 0, 1));
-        assert_eq!(count(Model::None, false), (0, 0, 0, 0));
-    }
-
-    #[test]
-    fn labels_follow_the_reading_choice() {
-        let svg = |reading| {
-            let opts = SheetOpts { reading, ..SheetOpts::default() };
-            pages(&[item(1)], &opts).remove(0)
-        };
-        assert!(svg(Reading::Zhuyin).contains("ㄧ</tspan>  one"));
-        assert!(svg(Reading::Pinyin).contains("yī</tspan>  one"));
-        let none = svg(Reading::None);
-        assert!(!none.contains("ㄧ<") && !none.contains("yī") && none.contains(">one<"));
-
-        assert!(!none.contains('一'));
+        let long = title(&"寫".repeat(200), 186.0);
+        assert_eq!(long.len(), MAX_LINES);
+        assert!(long.iter().all(|r| r.with_next));
     }
 }

@@ -1,6 +1,4 @@
-pub mod marking;
-
-use marking::{Count, Got, Kind, Readings};
+use ts_kit::marking::{self, Count, Got, Kind, Readings};
 use ts_kit::packs::{Sentence, SentencePack};
 use ts_kit::prelude::*;
 use ts_kit::typed::Look;

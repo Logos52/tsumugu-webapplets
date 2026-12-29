@@ -99,7 +99,8 @@ C.look = () => {
       const here = c.control;
       c.control = C.list.push(n) - 1;
       // A word inside a sentence is as wide as it is written, and at least 24 px (WCAG 2.5.8 frees targets in running text).
-      const word = n.matches('.w.tap') && n.closest('.line').querySelectorAll('.w').length > 1;
+      // A key of a drawn keyboard is as wide as its row allows, as on every phone.
+      const word = n.matches('.keys-zy > div > .key') || n.matches('.w.tap, .w.word') && n.closest('.line').querySelectorAll('.w').length > 1;
       out.controls.push({word, name: C.name(n), at: C.desc(n), kind: n.localName + '.' + (n.getAttribute('class') || n.type || ''), box: box(around), own: box(r), layer: c.layer, off: c.off, stop: n.tabIndex >= 0, seen: seen && !c.away, clear: c.fade < .1, link, hidden: !!n.closest('[aria-hidden=true]'), inside: here});
       if (n.dataset.word && !c.off && seen) out.words.push(c.control);
     }

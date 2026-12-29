@@ -1,0 +1,40 @@
+.scene { gap: 10px; }
+.word { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; }
+.word > .cells { --cell: clamp(44px, (100cqi - 40px - var(--side, 0px)) / (var(--n) * 1.24), var(--big, 76px)); justify-content: center; }
+.word.heard { --side: 64px; }
+.word > .en { flex-basis: 100%; font-size: 16.5px; line-height: 1.4; }
+.typing { outline: 0; }
+.ks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; min-height: 40px; font-size: 26px; line-height: 40px; }
+.ks .syl { display: inline-flex; gap: 2px; }
+.ks .k { min-width: 22px; padding-inline: 3px; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; text-align: center; color: var(--muted); }
+.ks .k.done { color: var(--ok); }
+.ks .k.now { border-bottom-color: var(--accent); background: var(--accent-row); color: var(--accent-ink); }
+.note { min-height: 1.45em; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.cands { display: flex; justify-content: center; gap: 6px; width: 100%; max-width: 560px; min-height: 50px; margin-inline: auto; }
+.cand { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 60px; min-height: 48px; padding: 0 12px; border: 1px solid var(--edge); border-radius: 10px; background: var(--paper); color: inherit; font: 500 21px/1 var(--font-zh); white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+.cand .no { font: 500 13px/1 var(--font-ui); color: var(--muted); }
+@media (hover: hover) { .cand:hover { background: var(--hush); } }
+.cand:active { background: var(--press); }
+.cand.hint { border-color: var(--accent); background: var(--accent-row); }
+.keys-zy .key { min-height: 46px; }
+.key.bar .sym { grid-auto-flow: column; justify-content: center; gap: 10px; }
+.key.hint { box-shadow: 0 0 0 1px var(--accent); }
+.sym { display: grid; place-items: center; gap: 2px; }
+.sym.latin { font: 500 18px/1 var(--font-ui); }
+.keys-zy.abc { max-width: 520px; }
+.keys-zy.abc > div:nth-child(2) { padding-inline: 5%; }
+.keys-zy.abc > div:nth-child(3) { padding-inline: 15%; }
+.speed { font-size: 18px; }
+.again { display: grid; justify-items: center; gap: 8px; }
+.again h3 { font-size: 15px; font-weight: 550; color: var(--muted); }
+.caps { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.caps .key { min-width: 46px; min-height: 50px; cursor: default; }
+@container applet (max-width: 430px) {
+  .scene { gap: 6px; }
+  .word > .cells { --big: 58px; }
+  .ks { min-height: 34px; font-size: 22px; line-height: 34px; }
+  .note { font-size: 14px; }
+  .cand { min-width: 0; padding: 0 9px; font-size: 19px; }
+  .cands { gap: 4px; }
+  .keys-zy .key { min-height: 45px; font-size: 16px; }
+}

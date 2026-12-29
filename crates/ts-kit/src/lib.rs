@@ -1,13 +1,16 @@
 pub mod book;
+pub mod brushwork;
 pub mod build;
 pub mod columns;
 pub mod component;
 pub mod diff;
 pub mod feel;
 pub mod gaps;
+pub mod marking;
 pub mod options;
 pub mod order;
 pub mod pad;
+pub mod paper;
 pub mod paste;
 pub mod pick;
 pub mod places;
@@ -18,6 +21,7 @@ pub mod run;
 pub mod screen;
 pub mod sorting;
 pub mod sound;
+pub mod tale;
 pub mod texts;
 pub mod tiles;
 pub mod tone;
@@ -25,6 +29,7 @@ pub mod typed;
 pub mod voice;
 pub mod written;
 
+pub use ts_core::app::TONES_NOT_CHECKED_BY_EAR as NOT_FOR_TONES;
 #[cfg(not(target_arch = "wasm32"))]
 pub use ts_core::host;
 pub use ts_core::{applet, serde_json, time, titles::title};
@@ -44,8 +49,9 @@ pub mod prelude {
     pub use crate::screen::{Told, check, choice, dock, end, scene, start, verdict};
     pub use crate::sorting::{Group, Sorting};
     pub use crate::sound::{Ears, Recorder, Speaker};
+    pub use crate::tale::{Tale, TaleMsg};
     pub use crate::tiles::{Face, Tiles, TilesMsg};
     pub use crate::typed::{Typed, TypedMsg};
-    pub use crate::{book, diff, feel, order, pick, record, review, screen, tone, written};
+    pub use crate::{book, diff, feel, order, pick, record, review, screen, tale, tone, written};
     pub use ts_core::prelude::*;
 }

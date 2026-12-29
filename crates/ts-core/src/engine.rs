@@ -347,13 +347,19 @@ impl<A: Applet> Engine<A> {
                 let typing = target.is_some_and(|e| e.is_text_field());
                 let enter = ev.key == "Enter" || ev.key == " ";
                 let pressable = target.is_some_and(|e| e.takes_enter());
-                let allowed = if typing { ev.key == "Enter" && target.is_some_and(|e| e.tag == "input") } else { !(enter && pressable) };
+                let on_a_key = ev.key == " " && target.is_some_and(|e| e.get("data-code").is_some());
+                let allowed = match typing {
+                    true => ev.key == "Enter" && target.is_some_and(|e| e.tag == "input"),
+                    false => on_a_key || !(enter && pressable),
+                };
                 if ev.command || ev.repeat || !allowed {
                     return vec![];
                 }
 
                 let top = find(tree, &|e| e.get("data-layer").is_some()).unwrap_or(tree);
-                match find(top, &|e| e.get("data-hotkey").is_some_and(|k| k.eq_ignore_ascii_case(&ev.key)) && !e.is_disabled()) {
+                let by_key = |e: &El<R<A>>| e.get("data-hotkey").is_some_and(|k| k.eq_ignore_ascii_case(&ev.key)) && !e.is_disabled();
+                let by_code = |e: &El<R<A>>| e.get("data-code").is_some_and(|c| c.split(' ').any(|c| c == ev.code)) && !e.is_disabled();
+                match find(top, &by_key).or_else(|| find(top, &by_code)) {
                     Some(Node::El(e)) => click(&[e], picked, ev),
                     _ => vec![],
                 }
@@ -422,8 +428,9 @@ fn click<M: Clone>(chain: &[&El<Root<M>>], picked: Option<&str>, ev: &Event) -> 
                 on = on.or(Some(d));
             }
             if e.get("data-zone").is_some() {
-                let all: Vec<&str> = drags(e).into_iter().filter(|x| *x != p).collect();
-                let index = on.and_then(|d| all.iter().position(|x| *x == d)).unwrap_or(all.len());
+                let all = drags(e);
+                let others = all.iter().filter(|x| **x != p).count();
+                let index = on.and_then(|d| all.iter().position(|x| *x == d)).unwrap_or(others);
                 let ev = Event { payload: p.to_string(), index, ..ev.clone() };
                 let mut out = vec![Root::Shell(ShellMsg::Unpick)];
                 out.extend(e.handler(On::Drop).and_then(|h| h.run(&ev)));

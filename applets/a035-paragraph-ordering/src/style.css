@@ -1,0 +1,16 @@
+.task { gap: 16px; }
+.task > .col { max-width: 640px; gap: 8px; }
+.tile.wide { padding-block: 4px 8px; }
+.tile.wide .line { font-size: 21px; }
+.tile.wide .en { font-size: 15px; line-height: 1.4; }
+.text { display: grid; gap: 12px; width: 100%; max-width: 620px; text-align: start; }
+.text .row { display: block; padding-inline-start: 14px; border-inline-start: 3px solid var(--edge); }
+.text .row.kept { border-color: color-mix(in srgb, var(--ok) 55%, transparent); }
+.text .row .line { font-size: 23px; justify-content: flex-start; }
+.text .row .muted, .was { font-size: 15px; line-height: 1.4; }
+.was { font-weight: 550; }
+@container applet (max-width: 430px) {
+  .task { gap: 12px; }
+  .tile.wide { padding-inline: 10px; }
+  .tile.wide .line, .text .row .line { font-size: 20px; }
+}

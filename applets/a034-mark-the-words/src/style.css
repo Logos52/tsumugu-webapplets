@@ -1,0 +1,18 @@
+.task { gap: 16px; }
+.text { display: grid; gap: 10px; width: 100%; max-width: 640px; text-align: start; }
+.text .row { display: block; }
+.text .line { justify-content: flex-start; font-size: 24px; row-gap: 2px; }
+.text .muted { font-size: 15px; line-height: 1.4; }
+.text .w { padding: 1px 3px 3px; border-radius: 7px; }
+.word.w { margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+@media (hover: hover) { .word.w:hover { background: var(--on); } }
+.text .w.on { background: var(--accent-tile); box-shadow: inset 0 -2.5px 0 var(--accent); }
+.text .w.hit { background: var(--ok-tile); box-shadow: inset 0 -2.5px 0 var(--ok); }
+.text .w.missed { background: none; box-shadow: none; border-bottom: 2.5px dashed var(--accent); padding-bottom: 0.5px; }
+.text .w.extra { background: var(--press); box-shadow: inset 0 -2.5px 0 var(--field); }
+@container applet (max-width: 430px) {
+  .dock:not(.ok, .bad, .info) { position: static; }
+  .task { gap: 12px; }
+  .text .line { font-size: 21px; }
+  .text .w { padding-inline: 2px; }
+}

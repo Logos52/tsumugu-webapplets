@@ -1,0 +1,12 @@
+.task { gap: 16px; }
+.whole { display: grid; justify-items: center; gap: 4px; padding-block: 8px; }
+.whole .line { font-size: 28px; }
+.whole .means { min-height: 1.45em; }
+.whole .w.mark { padding-inline: 4px; }
+.task > .opts { max-width: 560px; margin-top: 0; }
+.task > .opts > .opt { min-height: 56px; font-size: 16.5px; }
+@container applet (max-width: 430px) {
+  .whole .line { font-size: 24px; }
+  .task > .opts { grid-template-columns: 1fr; gap: 8px; }
+  .task > .opts > .opt { min-height: 50px; justify-content: flex-start; padding-left: 34px; text-align: start; }
+}

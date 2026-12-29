@@ -4,6 +4,8 @@ use crate::screen::{self, dock, end, start, verdict};
 use serde::de::DeserializeOwned;
 use ts_core::prelude::*;
 
+const OTHER_VOICES: usize = 12;
+
 #[derive(Clone, Debug, Default)]
 pub struct Answer {
     pub right: bool,
@@ -52,6 +54,7 @@ pub trait Task: Clone + 'static {
     const SKILL: Skill = Skill::Grammar;
     const ROUND: usize = 8;
     const STATES: [&'static str; 2] = ["answering", "checked"];
+    const HEARD: bool = false;
 
     fn load(env: &Env) -> Result<Vec<Self>, Fault>;
     fn id(&self) -> &str;
@@ -65,7 +68,13 @@ pub trait Task: Clone + 'static {
     fn fresh(&self, rng: &mut Rng) -> Self::Item;
     fn fits(&self, item: &Self::Item) -> bool;
 
+    fn clips(&self, _item: &Self::Item, _env: &Env) -> Option<Vec<Clip>> {
+        Some(vec![])
+    }
+    fn opened(&self, _item: &mut Self::Item, _cx: &mut Cx<Of<Self>>) {}
     fn act(&self, item: &mut Self::Item, act: Self::Act, cx: &mut Cx<Of<Self>>) -> bool;
+    fn told(&self, _item: &mut Self::Item, _cx: &mut Cx<Of<Self>>) {}
+    fn after(&self, _item: &mut Self::Item, _act: Self::Act, _cx: &mut Cx<Of<Self>>) {}
     fn ready(&self, item: &Self::Item) -> bool;
     fn judge(&self, item: &mut Self::Item) -> Answer;
 
@@ -137,6 +146,7 @@ pub enum RoundMsg<A> {
     OnlyMissed,
     Do(A),
     Check,
+    LeaveOut,
     Next,
 }
 
@@ -151,6 +161,7 @@ pub struct Rounds<T: Task> {
     pub run: Run,
     pub items: Vec<T::Item>,
     next: Vec<(String, T::Item)>,
+    again: Vec<(String, T::Item)>,
 }
 
 impl<T: Task> Rounds<T> {
@@ -164,14 +175,51 @@ impl<T: Task> Rounds<T> {
     fn prepare(&mut self, cx: &mut Cx<Of<T>>) {
         let past = pick::record_of_items(&cx.store, T::META.slug);
         let picked = T::choose(&self.all, &past, &mut cx.rng);
-        self.next = picked.iter().map(|i| (self.all[*i].id().to_string(), self.all[*i].fresh(&mut cx.rng))).collect();
+        self.next = picked.iter().map(|i| (self.all[*i].id().to_string(), Self::made(&self.all[*i], cx))).collect();
         cx.letters(picked.iter().map(|i| self.all[*i].letters()).collect::<String>());
+        let missed: Vec<String> = self.run.missed().into_iter().map(String::from).collect();
+        self.again = missed.into_iter().map(|id| (id.clone(), Self::made(self.task(&id), cx))).collect();
+        if T::HEARD {
+            let env = cx.env.clone();
+            self.next.retain(|(id, item)| self.all.iter().any(|t| t.id() == id && t.clips(item, &env).is_some()));
+            self.load(cx, &self.next);
+            self.load(cx, &self.again);
+        }
+    }
+
+    fn made(task: &T, cx: &mut Cx<Of<T>>) -> T::Item {
+        let mut item = task.fresh(&mut cx.rng);
+        for _ in 0..OTHER_VOICES {
+            if !T::HEARD || task.clips(&item, &cx.env).is_some() {
+                break;
+            }
+            item = task.fresh(&mut cx.rng);
+        }
+        item
+    }
+
+    fn load(&self, cx: &mut Cx<Of<T>>, of: &[(String, T::Item)]) {
+        let env = cx.env.clone();
+        cx.preload(of.iter().filter_map(|(id, item)| self.task(id).clips(item, &env)).flatten());
+    }
+
+    fn open(&mut self, cx: &mut Cx<Of<T>>) {
+        let (at, task) = (self.run.at(), self.now().1.clone());
+        task.opened(&mut self.items[at], cx);
+    }
+
+    fn go_on(&mut self, cx: &mut Cx<Of<T>>) {
+        if T::HEARD {
+            cx.hush();
+        }
+        if self.run.next(cx, json!({})) { self.prepare(cx) } else { self.open(cx) }
     }
 
     fn begin(&mut self, of: Vec<(String, T::Item)>, cx: &mut Cx<Of<T>>) {
         let (ids, items) = of.into_iter().unzip();
         self.run = Run::start(ids, cx.now);
         self.items = items;
+        self.open(cx);
     }
 
     fn check(&mut self, cx: &mut Cx<Of<T>>) {
@@ -185,10 +233,14 @@ impl<T: Task> Rounds<T> {
         let r = Scored::new(self.run.id()).right(a.right).error(a.error).skill(T::SKILL).ms(ms);
         let r = if a.word.is_empty() { r } else { r.word(&a.word) };
         cx.result(r.with("chosen", a.chosen).with("expected", a.expected));
+        task.told(&mut self.items[at], cx);
     }
 
     fn exercise(&self, vx: &Vx, told: bool) -> Node<Of<T>> {
         let (item, t) = self.now();
+        if T::HEARD && !told && t.clips(item, vx.env).is_none() {
+            return screen::out_of_reach(vx, self.run.strip(), RoundMsg::LeaveOut);
+        }
         let right = told.then(|| self.run.told() == Some(Mark::Right));
         let foot = match right {
             None => {
@@ -223,7 +275,7 @@ impl<T: Task> Applet for Rounds<T> {
         if all.is_empty() {
             return Err(Fault::pack(T::META.packs[0], "it holds nothing that this exercise can use"));
         }
-        let mut app = Rounds { all, run: Run::default(), items: vec![], next: vec![] };
+        let mut app = Rounds { all, run: Run::default(), items: vec![], next: vec![], again: vec![] };
         if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved<T::Item>>(v).ok())
             && s.items.len() == s.run.ids.len()
             && s.run.ids.iter().zip(&s.items).all(|(id, i)| app.all.iter().any(|t| t.id() == id && t.fits(i)))
@@ -234,6 +286,9 @@ impl<T: Task> Applet for Rounds<T> {
         }
         if matches!(app.run.stage, Stage::Idle | Stage::Done) {
             app.prepare(cx);
+        } else if T::HEARD {
+            let left: Vec<_> = app.run.ids.iter().cloned().zip(app.items.iter().cloned()).skip(app.run.at()).collect();
+            app.load(cx, &left);
         }
         Ok(app)
     }
@@ -245,34 +300,33 @@ impl<T: Task> Applet for Rounds<T> {
                 self.begin(next, cx);
             }
             RoundMsg::OnlyMissed => {
-                let ids: Vec<String> = self.run.missed().into_iter().map(String::from).collect();
-                let again = ids.into_iter().map(|id| {
-                    let item = self.task(&id).fresh(&mut cx.rng);
-                    (id, item)
-                });
-                let again = again.collect();
+                let again = std::mem::take(&mut self.again);
                 self.begin(again, cx);
             }
-            RoundMsg::Do(act) => {
-                if self.run.stage == Stage::Ask {
-                    let (at, task) = (self.run.at(), self.now().1.clone());
-                    if task.act(&mut self.items[at], act, cx) {
-                        self.check(cx);
-                    }
+            RoundMsg::Do(act) if matches!(self.run.stage, Stage::Ask | Stage::Told) => {
+                let (at, task) = (self.run.at(), self.now().1.clone());
+                if self.run.stage == Stage::Told {
+                    task.after(&mut self.items[at], act, cx);
+                } else if task.act(&mut self.items[at], act, cx) {
+                    self.check(cx);
                 }
             }
+            RoundMsg::Do(_) => {}
             RoundMsg::Check => self.check(cx),
-            RoundMsg::Next => {
-                if self.run.next(cx, json!({})) {
-                    self.prepare(cx);
-                }
+            RoundMsg::LeaveOut => {
+                self.run.record(Mark::Skip, cx.now);
+                self.go_on(cx);
             }
+            RoundMsg::Next => self.go_on(cx),
         }
     }
 
     fn view(&self, vx: &Vx) -> Node<Of<T>> {
         match self.run.stage {
-            Stage::Idle => start(T::LEAD, RoundMsg::Start).sign(T::SIGN).view(),
+            Stage::Idle => {
+                let there_are = !T::HEARD || !self.next.is_empty();
+                start(T::LEAD, RoundMsg::Start).sign(T::SIGN).needs_recordings(vx, there_are).view()
+            }
             Stage::Done => {
                 let row = |id: &str| {
                     let t = self.task(id);

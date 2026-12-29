@@ -74,6 +74,8 @@ pub enum Draw {
     Text { at: Pt, text: Str, size: f32, ink: Ink, font: Font, align: Align, alpha: f32 },
 
     Image { img: crate::app::Image, at: [f32; 4], alpha: f32 },
+
+    Wash { dots: Rc<Vec<u8>>, n: u32, at: [f32; 4], ink: Ink, alpha: f32 },
 }
 
 impl Draw {
@@ -103,7 +105,8 @@ impl Draw {
             | Draw::Shape { alpha, .. }
             | Draw::Dot { alpha, .. }
             | Draw::Text { alpha, .. }
-            | Draw::Image { alpha, .. } => *alpha = a,
+            | Draw::Image { alpha, .. }
+            | Draw::Wash { alpha, .. } => *alpha = a,
             Draw::Reveal { .. } => {}
         }
         self

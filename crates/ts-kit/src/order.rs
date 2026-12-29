@@ -56,6 +56,26 @@ pub fn why(s: &Sentence, laid: &[usize]) -> Option<Reason> {
     Some(Reason { first, then, rule, text })
 }
 
+pub fn kept(laid: &[usize], right: &[usize]) -> Vec<bool> {
+    let place: Vec<usize> = laid.iter().map(|x| right.iter().position(|r| r == x).unwrap_or(usize::MAX)).collect();
+    let mut best: Vec<(usize, Option<usize>)> = vec![];
+    for (i, p) in place.iter().enumerate() {
+        let before = (0..i).filter(|j| place[*j] < *p).max_by_key(|j| (best[*j].0, std::cmp::Reverse(*j)));
+        best.push((before.map_or(1, |j| best[j].0 + 1), before));
+    }
+    let mut out = vec![false; laid.len()];
+    let mut at = (0..laid.len()).max_by_key(|i| (best[*i].0, std::cmp::Reverse(*i)));
+    while let Some(i) = at {
+        out[i] = true;
+        at = best[i].1;
+    }
+    out
+}
+
+pub fn nth(n: usize) -> &'static str {
+    ["first", "second", "third", "fourth", "fifth", "sixth"].get(n).copied().unwrap_or("later")
+}
+
 pub fn nearest(s: &Sentence, laid: &[usize]) -> Vec<usize> {
     let words = s.words();
     let text = |i: usize| words.get(i).map_or("", |t| t.w.as_str());
@@ -151,5 +171,14 @@ mod tests {
             assert!(!is_right(&s, laid), "{laid:?}");
         }
         assert_eq!(nearest(&s, &[0, 5, 1, 2, 3, 4]), [0, 1, 2, 3, 4]);
+    }
+
+    #[test]
+    fn one_sentence_that_was_moved_counts_as_one_mistake() {
+        assert_eq!(kept(&[0, 1, 2, 3], &[0, 1, 2, 3]), [true; 4]);
+        assert_eq!(kept(&[1, 2, 3, 0], &[0, 1, 2, 3]), [true, true, true, false]);
+        assert_eq!(kept(&[3, 0, 1, 2], &[0, 1, 2, 3]), [false, true, true, true]);
+        assert_eq!(kept(&[3, 2, 1, 0], &[0, 1, 2, 3]).iter().filter(|k| **k).count(), 1);
+        assert_eq!(kept(&[1, 2, 3, 0], &[1, 2, 3, 0]), [true; 4]);
     }
 }

@@ -1,0 +1,25 @@
+{
+ "applet": "dictogloss",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2],"name":"Start","state":"answering","results":0,"completes":0},
+  {"act":"type","path":[1,0,1,0,2,1],"name":"Your notes, in any language","text":"late, no breakfast","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,0,1,1,0,1],"name":"Play from line 2","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Write the story","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Listen again","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Write the story","state":"answering","results":0,"completes":0},
+  {"act":"type","path":[1,0,1,0,2,1],"name":"Tell the story in your own words","text":"我每天早上七點出門。","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,2],"name":"Check","state":"checked","results":1,"completes":0},
+  {"act":"click","path":[1,0,1,0,2,2,0],"name":"Play line 2","state":"checked","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Write the story","state":"answering","results":1,"completes":0},
+  {"act":"type","path":[1,0,1,0,2,1],"name":"Tell the story in your own words","text":"昨天晚上我跟姐姐去了夜市。我們吃了一碗麵，也喝了兩杯果汁。姐姐買了一件外套。我們走了很久，後來腳都痛了。","state":"answering","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,2],"name":"Check","state":"checked","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":2,"completes":1},
+  {"act":"click","path":[1,0,3,1],"name":"Practice only this one","state":"answering","results":2,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"Write the story","state":"answering","results":2,"completes":1},
+  {"act":"type","path":[1,0,1,0,2,1],"name":"Tell the story in your own words","text":"我每天早上七點出門。我先走路去捷運站，再坐四站。下車以後，還要走五分鐘。差不多八點，我就到學校了。","state":"answering","results":2,"completes":1},
+  {"act":"click","path":[1,0,2,2],"name":"Check","state":"checked","results":3,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":3,"completes":2}
+ ]
+}

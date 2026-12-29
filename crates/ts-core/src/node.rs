@@ -334,6 +334,10 @@ impl<M> Node<M> {
         self.on(On::Key, move |e| if e.command { None } else { f(e) })
     }
 
+    pub fn code(self, codes: impl Into<Str>) -> Self {
+        self.attr("data-code", codes)
+    }
+
     pub fn hotkey(self, key: impl Into<Str>) -> Self {
         self.attr("data-hotkey", key)
     }

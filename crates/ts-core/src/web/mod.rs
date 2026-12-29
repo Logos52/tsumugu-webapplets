@@ -6,6 +6,7 @@ pub mod input;
 pub mod js;
 mod kv;
 mod paint;
+mod print;
 mod sound;
 
 use crate::app::*;
@@ -588,14 +589,7 @@ impl<A: Applet> Rt<A> {
             Effect::Buzz(ms) => {
                 js::call(&js::win().navigator(), "vibrate", &[ms.into()]);
             }
-            Effect::Print => {
-                let me = self.clone();
-
-                js::later(60.0, move || {
-                    let _ = &me;
-                    let _ = js::win().print();
-                });
-            }
+            Effect::Print { pages, mm } => print::print(&pages, mm),
             Effect::Download { name, mime, bytes } => download(&name, mime, &bytes),
             Effect::Tell => {
                 let init = w::CustomEventInit::new();
@@ -917,7 +911,8 @@ impl<A: Applet> Rt<A> {
         on(m, "change", |me, e| me.on_field(&e, On::Change));
         on(m, "keydown", |me, e| me.on_key(e.unchecked_ref(), None));
         on(m, "keyup", |_, e| {
-            let on_tile = e.target().and_then(|t| t.dyn_into::<w::Element>().ok()).is_some_and(|t| t.has_attribute("data-drag"));
+            let own_space = |t: w::Element| t.has_attribute("data-drag") || t.has_attribute("data-code");
+            let on_tile = e.target().and_then(|t| t.dyn_into::<w::Element>().ok()).is_some_and(own_space);
             if on_tile && js::get(&e, "key").as_string().as_deref() == Some(" ") {
                 e.prevent_default();
             }

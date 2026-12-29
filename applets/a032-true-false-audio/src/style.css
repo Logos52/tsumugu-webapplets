@@ -1,0 +1,28 @@
+.task { gap: 16px; }
+.facts { display: grid; width: 100%; max-width: 640px; text-align: start; border-top: 1px solid var(--line); }
+.fact { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 10px 0; border-bottom: 1px solid var(--line); scroll-margin: 120px 0 130px; }
+.fact > p, .fact .top > p { flex: 1; font-size: 17px; line-height: 1.4; text-wrap: pretty; }
+.yn { display: flex; flex: none; gap: 8px; }
+.yn .say { min-width: 74px; }
+.yn .say[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-row); color: var(--accent-ink); }
+.fact.told { display: grid; justify-content: stretch; gap: 6px; padding: 12px 0; }
+.fact .top { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
+.fact .top > p { font-weight: 550; }
+.fact .was { display: inline-flex; flex: none; align-items: center; gap: 6px; font-size: 15px; font-weight: 550; }
+.fact .was .icon { width: 18px; height: 18px; }
+.fact .was.yes { color: var(--ok); }
+.fact .was.no { color: var(--muted); }
+.proof { display: flex; align-items: flex-start; gap: 12px; }
+.proof .speaker { flex: none; margin-top: 8px; }
+.proof .muted { font-size: 15px; line-height: 1.4; }
+@container applet (max-width: 560px) {
+  .fact .top { flex-wrap: wrap; }
+  .fact .top > p { flex-basis: 100%; }
+}
+@container applet (max-width: 430px) {
+  .task { gap: 12px; }
+  .fact { gap: 8px 12px; padding: 8px 0; }
+  .fact > p { font-size: 16px; }
+  .yn { gap: 6px; }
+  .yn .say { min-width: 60px; padding-inline: 8px; }
+}

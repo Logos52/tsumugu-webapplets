@@ -25,15 +25,17 @@ pub struct Style {
     pub taper_start: f32,
 
     pub taper_end: f32,
+
+    pub lift: f32,
+
+    pub pace: f32,
 }
 
 impl Default for Style {
     fn default() -> Self {
-        Style { size: 16.0, thinning: 0.5, smoothing: 0.5, taper_start: 0.0, taper_end: 0.0 }
+        Style { size: 16.0, thinning: 0.5, smoothing: 0.5, taper_start: 0.0, taper_end: 0.0, lift: 0.0, pace: 0.04 }
     }
 }
-
-const MIDDLE_SPEED: f32 = 0.04;
 
 const STEADY: f32 = 0.02;
 
@@ -45,6 +47,18 @@ struct Sample {
 }
 
 pub fn ribbon(dabs: &[Dab], style: &Style) -> Vec<Pt> {
+    along(&trail(dabs, style))
+}
+
+pub fn along(trail: &[(Pt, f32)]) -> Vec<Pt> {
+    match trail {
+        [] => vec![],
+        [(p, r)] => disc(*p, *r),
+        _ => outline(trail),
+    }
+}
+
+pub fn trail(dabs: &[Dab], style: &Style) -> Vec<(Pt, f32)> {
     let size = style.size;
     if !size.is_finite() || size <= 0.0 {
         return Vec::new();
@@ -57,7 +71,7 @@ pub fn ribbon(dabs: &[Dab], style: &Style) -> Vec<Pt> {
 
     let way: f32 = dabs.windows(2).map(|w| distance(w[0].p, w[1].p)).sum();
     let spacing = (size * 0.15).max(way / 5000.0);
-    let samples = samples(&dabs, size, smoothing);
+    let samples = samples(&dabs, size, smoothing, style.pace.max(1e-4));
     let samples = subdivide(&round_corners(&samples, spacing, |_| smoothing), spacing);
     let thinning = style.thinning.clamp(0.0, 1.0);
     let half = |weight: f32| {
@@ -66,12 +80,14 @@ pub fn ribbon(dabs: &[Dab], style: &Style) -> Vec<Pt> {
     };
     if samples.len() < 2 {
         let weight = samples.first().map_or(0.5, |s| s.weight);
-        return disc(first.p, half(weight));
+        return vec![(first.p, half(weight))];
     }
 
     let total: f32 = samples.windows(2).map(|w| distance(w[0].p, w[1].p)).sum();
 
-    let (mut head, mut tail) = (style.taper_start.max(0.0), style.taper_end.max(0.0));
+    let leaving = samples[samples.len() - 1].weight;
+    let lift = style.lift.max(0.0) * (1.0 - leaving * 1.6).max(0.0);
+    let (mut head, mut tail) = (style.taper_start.max(0.0), style.taper_end.max(0.0) + lift);
     if head + tail > total {
         let k = total / (head + tail);
         head *= k;
@@ -93,10 +109,10 @@ pub fn ribbon(dabs: &[Dab], style: &Style) -> Vec<Pt> {
         };
         radii.push(half(s.weight) * grow(walked, head).min(grow(total - walked, tail)));
     }
-    outline(&samples, &radii)
+    samples.iter().map(|s| s.p).zip(radii).collect()
 }
 
-fn samples(dabs: &[Dab], size: f32, smoothing: f32) -> Vec<Sample> {
+fn samples(dabs: &[Dab], size: f32, smoothing: f32, pace: f32) -> Vec<Sample> {
     let pressures = || dabs.iter().map(|d| d.pressure);
     let (low, high) = pressures().fold((f32::INFINITY, f32::NEG_INFINITY), |(l, h), p| (l.min(p), h.max(p)));
     let by_pressure = dabs.iter().all(|d| d.pen && d.pressure.is_finite()) && high - low > STEADY;
@@ -118,12 +134,12 @@ fn samples(dabs: &[Dab], size: f32, smoothing: f32) -> Vec<Sample> {
         let target = if by_pressure {
             d.pressure.clamp(0.0, 1.0)
         } else if dt > 0.0 && dt.is_finite() {
-            1.0 / (1.0 + moved / size / dt / MIDDLE_SPEED)
+            1.0 / (1.0 + moved / size / dt / pace)
         } else {
             0.5
         };
 
-        weight += (target - weight) * if by_pressure { 0.8 } else { 0.35 };
+        weight += (target - weight) * if by_pressure { 0.8 } else { 1.0 - (-moved / size / 0.6).exp() };
 
         let next = if is_end { d.p } else { lerp(at, d.p, follow) };
         if distance(next, at) >= step * 0.25 {
@@ -195,48 +211,59 @@ fn arc(out: &mut Vec<Pt>, c: Pt, from: Pt, angle: f32) {
     }
 }
 
-fn outline(samples: &[Sample], radii: &[f32]) -> Vec<Pt> {
-    let end = samples.len() - 1;
-    let dirs: Vec<Pt> = samples.windows(2).map(|w| unit(sub(w[1].p, w[0].p))).collect();
-    let normal = |d: Pt| [-d[1], d[0]];
-    let mut left: Vec<Pt> = Vec::with_capacity(samples.len() * 2);
-    let mut right: Vec<Pt> = Vec::with_capacity(samples.len() * 2);
-    for (i, (s, r)) in samples.iter().zip(radii).enumerate() {
-        let before = dirs[i.saturating_sub(1)];
-        let after = dirs[i.min(end - 1)];
-        let (n0, n1) = (scale(normal(before), *r), scale(normal(after), *r));
-        let angle = cross(before, after).atan2(dot(before, after));
-        let room =
-            distance(samples[i.saturating_sub(1)].p, s.p).min(samples.get(i + 1).map_or(f32::INFINITY, |next| distance(s.p, next.p)));
-        if i == 0 || i == end || *r * angle.abs() < room * 0.8 {
-            let n = scale(unit(add(n0, n1)), *r);
-            left.push(add(s.p, n));
-            right.push(sub(s.p, n));
-            continue;
+fn outline(samples: &[(Pt, f32)]) -> Vec<Pt> {
+    let mut line: Vec<(Pt, f32)> = Vec::with_capacity(samples.len());
+    for s in samples {
+        while line.last().is_some_and(|l| distance(l.0, s.0) <= s.1 - l.1) {
+            line.pop();
         }
-
-        left.push(add(s.p, n0));
-        right.push(sub(s.p, n0));
-        if angle > 0.0 {
-            arc(&mut right, s.p, scale(n0, -1.0), angle);
-            left.push(s.p);
-        } else {
-            arc(&mut left, s.p, n0, angle);
-            right.push(s.p);
+        if line.last().is_none_or(|l| distance(l.0, s.0) > l.1 - s.1) {
+            line.push(*s);
         }
-        left.push(add(s.p, n1));
-        right.push(sub(s.p, n1));
     }
-    let half_turn = -std::f32::consts::PI;
-    let cap = |out: &mut Vec<Pt>, i: usize, dir: Pt, side: f32| {
-        if radii[i] > 0.0 {
-            arc(out, samples[i].p, scale(normal(dir), radii[i] * side), half_turn);
+    let [first, .., last] = line[..] else {
+        return line.first().map_or(vec![], |l| disc(l.0, l.1));
+    };
+    let sides: Vec<[Pt; 2]> = line
+        .windows(2)
+        .map(|w| {
+            let along = sub(w[1].0, w[0].0);
+            let (dir, far) = (unit(along), magnitude(along));
+            let lean = (w[0].1 - w[1].1) / far;
+            let out = (1.0 - lean * lean).max(0.0).sqrt();
+            let normal = [-dir[1], dir[0]];
+            [add(scale(dir, lean), scale(normal, out)), sub(scale(dir, lean), scale(normal, out))]
+        })
+        .collect();
+    let mut left: Vec<Pt> = Vec::with_capacity(line.len() * 2);
+    let mut right: Vec<Pt> = Vec::with_capacity(line.len() * 2);
+    for (i, (p, r)) in line.iter().enumerate() {
+        let before = sides[i.saturating_sub(1)];
+        let after = sides[i.min(sides.len() - 1)];
+        for (out, side, bulge) in [(&mut left, 0, -1.0), (&mut right, 1, 1.0)] {
+            let (a, b) = (scale(before[side], *r), scale(after[side], *r));
+            let angle = cross(a, b).atan2(dot(a, b));
+            if angle.abs() < 0.02 {
+                out.push(add(*p, b));
+                continue;
+            }
+            out.push(add(*p, a));
+            if angle * bulge > 0.0 {
+                arc(out, *p, a, angle);
+            } else {
+                out.push(*p);
+            }
+            out.push(add(*p, b));
         }
+    }
+    let round = |out: &mut Vec<Pt>, (p, r): (Pt, f32), from: Pt, to: Pt| {
+        let angle = cross(from, to).atan2(dot(from, to));
+        arc(out, p, scale(from, r), if angle > 0.0 { angle - std::f32::consts::TAU } else { angle });
     };
     let mut out = left;
-    cap(&mut out, end, dirs[end - 1], 1.0);
+    round(&mut out, last, sides[sides.len() - 1][0], sides[sides.len() - 1][1]);
     out.extend(right.iter().rev());
-    cap(&mut out, 0, dirs[0], -1.0);
+    round(&mut out, first, sides[0][1], sides[0][0]);
     out
 }
 

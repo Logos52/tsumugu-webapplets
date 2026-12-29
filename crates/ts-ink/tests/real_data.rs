@@ -5,7 +5,7 @@ use ts_ink::grid::GridKind;
 use ts_ink::matcher::{CharGrader, Opts, Outcome, StrokeVerdict, grade_character, grade_stroke};
 use ts_ink::path::{View, parse, to_screen};
 use ts_ink::raster::{Mask, overlap};
-use ts_ink::sheet::{SheetItem, SheetOpts, pages};
+use ts_ink::sheet::{Mark, Paper, Row, Shade, pages};
 use ts_ink::{place, predict};
 use ts_packs::{StrokeData, StrokePack};
 
@@ -369,13 +369,15 @@ fn placement_and_prediction_on_real_strokes() {
 #[test]
 fn sheets_are_complete_documents() {
     let pack = pack();
-    let items: Vec<SheetItem> = CHARS
-        .iter()
-        .map(|c| SheetItem {
-            c: c.to_string(), data: pack[*c].clone(), zy: "ㄇㄚˇ".into(), py: "mǎ".into(), en: "sample".into(), tone: 3
-        })
-        .collect();
-    let sheets = pages(&items, &SheetOpts::default());
+    let mut rows = vec![];
+    for c in CHARS {
+        let mut row = Row::new(80.0);
+        row.add(Mark::text(0.0, 5.0, 4.0, "mǎ  sample"));
+        row.add(Mark::whole(&pack[c], 0.0, 10.0, 18.0, Shade::Ink));
+        row.add(Mark::some(&pack[c], [0], 18.0, 10.0, 18.0, Shade::Trace));
+        rows.push(row);
+    }
+    let sheets = pages(Paper::A4, &rows);
     assert!(sheets.len() > 1);
     for (i, svg) in sheets.iter().enumerate() {
         assert!(svg.starts_with("<svg ") && svg.ends_with("</svg>"));

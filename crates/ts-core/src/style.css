@@ -166,7 +166,7 @@ svg { display: block; }
 
 /* ---------------------------------------------------------------- the frame */
 
-.app { position: relative; display: flex; flex-direction: column; min-height: 460px; }
+.app { position: relative; display: flex; flex-direction: column; min-height: 460px; overflow-x: clip; }
 :host([standalone]) .app { min-height: 100dvh; }
 .bar {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 60px;
@@ -668,6 +668,11 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
   .start, .end { padding-block: 0 12px; gap: 14px; }
 }
 @media (max-height: 500px) { .dock { position: static; } }
+/* Before the answer is complete there is nothing to press in the bar, so on a phone it follows the exercise and hides no tile.
+   With tiles to choose from it stays there until the check. */
+@media (max-height: 740px) {
+  .dock:not(.ok, .bad, .info, :has(.go:enabled)), .stage:has(.bank) .dock:not(.ok, .bad, .info) { position: static; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }

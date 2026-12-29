@@ -1,0 +1,16 @@
+.tale { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 560px; text-align: start; }
+.tale > .speaker { flex: none; }
+.tale > .about { display: grid; flex: 1; gap: 0; min-width: 0; }
+.parts { display: flex; gap: 6px; }
+.part { position: relative; flex: 1; min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; }
+.part::after { content: ""; position: absolute; inset: 19px 0 auto; height: 6px; border-radius: 3px; background: var(--edge); transition: background 0.08s linear; }
+.part.past::after, .part.now::after { background: var(--accent); }
+@media (hover: hover) { .part:hover::after { background: color-mix(in srgb, var(--accent) 45%, var(--edge)); } }
+.under { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.under .muted { font-size: 15px; font-variant-numeric: tabular-nums; }
+.under > .btn { margin-inline-end: -10px; }
+@container applet (max-width: 430px) {
+  .tale { gap: 12px; }
+  .tale > .speaker { --size: 58px; width: 58px; height: 58px; }
+  .parts { gap: 4px; }
+}

@@ -63,7 +63,37 @@ dependencies = [
 ]
 
 [[package]]
+name = "a015-minimal-pair-listen"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a016-keyboard-trainer"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a018-cloze-card"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a021-one-word-many-sentences"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -84,6 +114,56 @@ dependencies = [
 
 [[package]]
 name = "a028-sentence-dictation"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a029-dictogloss"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a031-listen-and-sequence"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a032-true-false-audio"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a034-mark-the-words"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a035-paragraph-ordering"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -294,6 +374,66 @@ dependencies = [
 
 [[package]]
 name = "a085-fading-trace"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a088-worksheet-export"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a089-copybook-builder"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a090-stroke-order-rows"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a092-brush-canvas"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a094-eight-strokes-of-yong"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a096-brush-replay"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -1397,9 +1537,17 @@ dependencies = [
  "a012-tone-id-drill",
  "a013-tone-pair-drill",
  "a014-pitch-contour-mirror",
+ "a015-minimal-pair-listen",
+ "a016-keyboard-trainer",
  "a018-cloze-card",
+ "a021-one-word-many-sentences",
  "a023-measure-word-picker",
  "a028-sentence-dictation",
+ "a029-dictogloss",
+ "a031-listen-and-sequence",
+ "a032-true-false-audio",
+ "a034-mark-the-words",
+ "a035-paragraph-ordering",
  "a041-word-bank-sentence",
  "a044-substitution-drill",
  "a045-expansion-drill",

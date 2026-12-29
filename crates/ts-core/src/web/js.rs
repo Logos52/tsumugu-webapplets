@@ -99,6 +99,10 @@ pub fn sleep(ms: f64) -> Promise {
     })
 }
 
+pub fn next_frame(f: impl FnOnce() + 'static) {
+    let _ = win().request_animation_frame(Closure::once_into_js(f).unchecked_ref());
+}
+
 pub fn after_the_next_frame(f: impl FnOnce() + 'static) {
     let c = Closure::once_into_js(move || {
         later(0.0, f);

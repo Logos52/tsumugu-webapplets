@@ -503,7 +503,7 @@ impl Page<'_> {
             if self.ask("C.frame().then(()=>C.root().querySelector('[data-drag][aria-pressed=true]')?.dataset.drag===C.load)")? != true {
                 return wrong("the Space key did not pick the tile up");
             }
-            self.ask(&format!("(C.el=[...C.z.querySelectorAll('[data-drag]')].filter(e=>e.dataset.drag!=C.load)[{index}]||C.z,1)"))?;
+            self.ask(&format!("(C.all=[...C.z.querySelectorAll('[data-drag]')],C.el=C.all[{index}]&&!(C.all[{index}]===C.el&&!C.all[{index}+1])?C.all[{index}]:C.z,1)"))?;
             self.tab_to()?;
             self.b.key("Enter", "", false)?;
             return Ok(());

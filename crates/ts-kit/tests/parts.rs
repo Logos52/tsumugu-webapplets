@@ -153,13 +153,13 @@ fn space_plays_while_the_slider_of_the_strokes_has_the_focus() {
 }
 
 #[test]
-fn a_carried_tile_goes_before_the_tile_that_is_pressed() {
-    for (tile, before, row) in [("2", "3", [0, 2, 3, 1]), ("2", "1", [0, 3, 2, 1]), ("1", "0", [2, 1, 0, 3])] {
+fn a_carried_tile_takes_the_place_of_the_tile_that_is_pressed() {
+    for (tile, place, row) in [("2", "3", [0, 3, 2, 1]), ("2", "1", [0, 3, 1, 2]), ("1", "0", [2, 1, 0, 3])] {
         let mut h = host("list");
         assert_eq!(h.app().tiles.row, [2, 0, 3, 1]);
         h.click_id(&format!("tile-{tile}"));
-        h.click_id(&format!("tile-{before}"));
-        assert_eq!(h.app().tiles.row, row, "{tile} before {before}");
+        h.click_id(&format!("tile-{place}"));
+        assert_eq!(h.app().tiles.row, row, "{tile} to {place}");
     }
 }
 

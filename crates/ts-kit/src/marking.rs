@@ -1,7 +1,7 @@
-use ts_kit::lang::script::is_han;
-use ts_kit::lang::syllable::{Script, parse_any, parse_pinyin_like};
-use ts_kit::packs::PUNCT;
-use ts_kit::prelude::*;
+use ts_core::lang::script::is_han;
+use ts_core::lang::syllable::{Script, parse_any, parse_pinyin_like};
+use ts_core::packs::PUNCT;
+use ts_core::prelude::*;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Want {

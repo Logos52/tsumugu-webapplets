@@ -8,6 +8,7 @@ pub mod place;
 pub mod predict;
 pub mod raster;
 pub mod sheet;
+pub mod soak;
 
 pub type Pt = [f32; 2];
 

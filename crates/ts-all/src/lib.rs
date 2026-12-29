@@ -40,6 +40,14 @@ pub fn tsumugu_applets_start() {
     register::<a105_build_a_character::App>();
     register::<a106_look_alike_discriminator::App>();
     register::<a110_layout_sorter::App>();
+    register::<a015_minimal_pair_listen::App>();
+    register::<a016_keyboard_trainer::App>();
+    register::<a021_one_word_many_sentences::App>();
+    register::<a029_dictogloss::App>();
+    register::<a031_listen_and_sequence::App>();
+    register::<a032_true_false_audio::App>();
+    register::<a034_mark_the_words::App>();
+    register::<a035_paragraph_ordering::App>();
     packs_ahead(&[
         "lexicon",
         "vocab",

@@ -1,0 +1,20 @@
+.task { gap: 16px; }
+.task > .col { max-width: 560px; gap: 8px; }
+.tile.wide { min-height: 52px; font: 550 17px/1.35 var(--font-ui); }
+.events { display: grid; gap: 0; width: 100%; max-width: 640px; text-align: start; }
+.event { padding: 11px 0; border-top: 1px solid var(--line); }
+.event:first-child { border-top: 0; }
+.event .top { display: flex; align-items: baseline; gap: 10px; }
+.event .at { min-width: 1.1em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.event .name { flex: 1; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.event .was { flex: none; font-size: 15px; color: var(--muted); }
+.event.kept .was { align-self: center; height: 20px; color: var(--ok); }
+.event .was .icon { width: 20px; height: 20px; }
+.proof { display: flex; align-items: flex-start; gap: 12px; margin-top: 4px; }
+.proof .speaker { flex: none; margin-top: 8px; }
+.proof .muted { font-size: 15px; line-height: 1.4; }
+@container applet (max-width: 430px) {
+  .task { gap: 12px; }
+  .tile.wide { min-height: 50px; font-size: 16px; }
+  .event .name { font-size: 16px; }
+}

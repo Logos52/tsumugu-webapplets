@@ -1,15 +1,18 @@
 use ts_core::prelude::*;
 use ts_lang::keyboard::{Composer, ROWS};
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Typed {
     pub text: String,
 
     pub keys: bool,
 
+    #[serde(skip)]
     finals: bool,
+    #[serde(skip)]
     composer: Composer,
 
+    #[serde(skip)]
     before: String,
 }
 

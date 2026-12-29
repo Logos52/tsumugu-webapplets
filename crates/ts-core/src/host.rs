@@ -90,7 +90,7 @@ pub struct TestHost<A: Applet> {
     pub sfx: Vec<Sfx>,
     pub fx: Vec<Fx>,
     pub downloads: Vec<(String, Rc<Vec<u8>>)>,
-    pub printed: usize,
+    pub printed: Vec<Rc<Vec<String>>>,
 
     pub network: Vec<String>,
     broken_packs: BTreeMap<String, Option<String>>,
@@ -168,7 +168,7 @@ impl<A: Applet> TestHost<A> {
             sfx: vec![],
             fx: vec![],
             downloads: vec![],
-            printed: 0,
+            printed: vec![],
             network: vec![],
             broken_packs,
             steps: vec![],
@@ -358,7 +358,7 @@ impl<A: Applet> TestHost<A> {
                 self.fx.push(f);
             }
             Effect::Buzz(_) | Effect::Tell | Effect::WordsFrom(_) | Effect::Announce(_) => {}
-            Effect::Print => self.printed += 1,
+            Effect::Print { pages, .. } => self.printed.push(pages),
             Effect::Download { name, bytes, .. } => self.downloads.push((name, bytes)),
         }
     }
@@ -650,7 +650,7 @@ impl<A: Applet> TestHost<A> {
         let tree = self.view();
         let target = chain(&tree, &p);
         let pressable = target.last().is_some_and(|e| e.takes_enter());
-        let tile = target.last().is_some_and(|e| e.get("data-drag").is_some());
+        let tile = target.last().is_some_and(|e| e.get("data-drag").is_some() || e.get("data-code").is_some());
         let ev = Event { key: key.into(), code: code.into(), ..Event::default() };
         self.steps.push(Step { act: "key", path: Some(p.clone()), key: key.into(), code: code.into(), ..Step::default() });
         self.fire(&p, On::Key, ev);

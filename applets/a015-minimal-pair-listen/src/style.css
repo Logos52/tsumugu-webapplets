@@ -1,0 +1,13 @@
+.task { gap: 18px; }
+.task > .opts, .hear { width: 100%; max-width: 480px; margin-top: 0; }
+.opt { min-height: 118px; }
+.opt .col { justify-items: center; gap: 4px; }
+.opt .cs { font-size: 34px; }
+.opt .en { font-size: 15.5px; line-height: 1.35; color: var(--muted); }
+.hear { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; gap: 10px; min-height: 44px; margin-top: -8px; }
+.hear .btn .icon { width: 18px; height: 18px; }
+@container applet (max-width: 430px) {
+  .task { gap: 14px; }
+  .opt { min-height: 108px; }
+  .opt .cs { font-size: 30px; }
+}

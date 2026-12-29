@@ -182,6 +182,7 @@ thread_local! {
 
     static PATHS: RefCell<PathCache> = RefCell::default();
     static IMAGES: RefCell<ImageCache> = RefCell::default();
+    static WASH: RefCell<Option<w::HtmlCanvasElement>> = const { RefCell::new(None) };
 }
 
 fn path(d: &Rc<str>) -> Option<w::Path2d> {
@@ -217,6 +218,29 @@ fn image(img: &crate::app::Image) -> Option<w::HtmlCanvasElement> {
         m.insert(key, (img.rgba.clone(), c.clone()));
         Some(c)
     })
+}
+
+fn wash(dots: &[u8], n: u32, color: &str) -> Option<w::HtmlCanvasElement> {
+    let c = WASH.with_borrow_mut(|c| {
+        if c.is_none() {
+            *c = js::doc().create_element("canvas").ok()?.dyn_into().ok();
+        }
+        c.clone()
+    })?;
+    if c.width() != n {
+        c.set_width(n);
+        c.set_height(n);
+    }
+    let ctx: w::CanvasRenderingContext2d = c.get_context("2d").ok()??.dyn_into().ok()?;
+    let mut rgba = vec![0; dots.len() * 4];
+    dots.iter().zip(rgba.chunks_exact_mut(4)).for_each(|(a, p)| p[3] = *a);
+    let data = w::ImageData::new_with_u8_clamped_array_and_sh(Clamped(&rgba[..]), n, n).ok()?;
+    ctx.set_global_composite_operation("source-over").ok()?;
+    ctx.put_image_data(&data, 0.0, 0.0).ok()?;
+    ctx.set_global_composite_operation("source-in").ok()?;
+    ctx.set_fill_style_str(color);
+    ctx.fill_rect(0.0, 0.0, f64::from(n), f64::from(n));
+    Some(c)
 }
 
 fn line(ctx: &w::CanvasRenderingContext2d, pts: &[Pt]) {
@@ -303,6 +327,13 @@ fn step(ctx: &w::CanvasRenderingContext2d, pal: &Palette, op: &Draw) {
             });
             ctx.set_text_baseline("middle");
             let _ = ctx.fill_text(text, f64::from(at[0]), f64::from(at[1]));
+        }
+        Draw::Wash { dots, n, at: [x, y, w, h], ink, alpha } => {
+            ctx.set_global_alpha(f64::from(*alpha));
+            if let Some(c) = wash(dots, *n, &pal.ink(*ink)) {
+                let _ =
+                    ctx.draw_image_with_html_canvas_element_and_dw_and_dh(&c, f64::from(*x), f64::from(*y), f64::from(*w), f64::from(*h));
+            }
         }
         Draw::Image { img, at: [x, y, w, h], alpha } => {
             ctx.set_global_alpha(f64::from(*alpha));

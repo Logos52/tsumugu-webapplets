@@ -5,7 +5,7 @@ use ts_ink::grid::GridKind;
 use ts_ink::matcher::{Opts, StrokeVerdict, grade_character, grade_stroke};
 use ts_ink::path::{flatten, parse};
 use ts_ink::raster::{Mask, overlap};
-use ts_ink::sheet::{Reading, SheetItem, SheetOpts, pages, tone_colour};
+use ts_ink::sheet::{Mark, Paper, Row, Shade, pages};
 use ts_ink::{place, predict};
 use ts_packs::{StrokeData, StrokePack};
 
@@ -186,19 +186,19 @@ fn scribbling_over_everything_scores_low() {
 #[test]
 fn ids_on_a_page_are_unique() {
     let pack = pack();
-    let item =
-        SheetItem { c: "人".into(), data: pack["人"].clone(), zy: "ㄖㄣˊ".into(), py: "rén".into(), en: "person".into(), tone: 2 };
-    for grid in GridKind::ALL {
-        for cell_mm in [8.0, 18.0] {
-            let opts = SheetOpts { grid, cell_mm, tone_colours: true, reading: Reading::Pinyin, ..SheetOpts::default() };
-            let page = pages(&[item.clone(), item.clone()], &opts).remove(0);
+    for kind in GridKind::ALL {
+        for cell in [8.0, 18.0] {
+            let mut row = Row::new(cell);
+            for k in 0..4 {
+                row.add(Mark::Grid { kind, at: [k as f32 * cell, 0.0], cell });
+                row.add(Mark::whole(&pack["人"], k as f32 * cell, 0.0, cell, Shade::Trace));
+            }
+            let page = pages(Paper::Letter, &[row.clone(), row]).remove(0);
             let mut ids: Vec<&str> = page.split(" id=\"").skip(1).filter_map(|s| s.split('"').next()).collect();
             let all = ids.len();
             ids.sort_unstable();
             ids.dedup();
-            assert_eq!(ids.len(), all, "{grid:?} {cell_mm}");
-            let label = format!("<tspan fill=\"{}\">rén</tspan>", tone_colour(2));
-            assert_eq!(page.matches(&label).count(), 2);
+            assert_eq!(ids.len(), all, "{kind:?} {cell}");
         }
     }
 }

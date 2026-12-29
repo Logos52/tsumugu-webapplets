@@ -5,7 +5,7 @@ use serde_json::value::RawValue;
 use std::cell::{OnceCell, RefCell};
 use std::ops::Range;
 use ts_core::prelude::*;
-use ts_ink::brush::{Dab, Style, ribbon};
+use ts_ink::brush::{Dab, Style, along, ribbon, trail};
 use ts_ink::geom;
 use ts_ink::grid::{GridKind, Weight};
 use ts_ink::matcher::{CharGrader, Opts, StrokeVerdict};
@@ -353,6 +353,7 @@ impl Target {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Drawn {
     pub pts: Vec<Pt>,
+    pub trail: Rc<[(Pt, f32)]>,
     outline: Rc<[Pt]>,
     pub ink: Ink,
 }
@@ -407,6 +408,7 @@ pub struct Pad {
 
     pub taps: bool,
     pub style: Style,
+    pub unseen: bool,
     now: Option<Now>,
 
     pen: Option<Pt>,
@@ -417,8 +419,8 @@ pub struct Pad {
 
 impl Default for Pad {
     fn default() -> Self {
-        let style = Style { size: 52.0, thinning: 0.45, smoothing: 0.5, taper_start: 0.0, taper_end: 34.0 };
-        Pad { strokes: vec![], taps: false, style, now: None, pen: None, pen_shown: false, pen_used: false }
+        let style = Style { size: 52.0, thinning: 0.45, smoothing: 0.5, taper_end: 34.0, ..Style::default() };
+        Pad { strokes: vec![], taps: false, style, unseen: false, now: None, pen: None, pen_shown: false, pen_used: false }
     }
 }
 
@@ -427,6 +429,10 @@ const MIDDLE: Pt = [SIDE / 2.0, SIDE / 2.0];
 impl Pad {
     pub fn is_drawing(&self) -> bool {
         self.now.is_some()
+    }
+
+    pub fn trail(&self) -> Vec<(Pt, f32)> {
+        self.now.as_ref().map_or(vec![], |n| trail(&n.dabs, &Style { taper_end: 0.0, lift: 0.0, ..self.style }))
     }
 
     pub fn ink(&self) -> Vec<Vec<Pt>> {
@@ -463,7 +469,9 @@ impl Pad {
 
     fn finished(&self, n: &Now) -> Drawn {
         let at = full();
-        Drawn { pts: n.dabs.iter().map(|d| at.invert(d.p)).collect(), outline: ribbon(&n.dabs, &self.style).into(), ink: Ink::Fg }
+        let trail = trail(&n.dabs, &self.style);
+        let pts = n.dabs.iter().map(|d| at.invert(d.p)).collect();
+        Drawn { pts, outline: along(&trail).into(), trail: trail.into(), ink: Ink::Fg }
     }
     fn end(&mut self) -> Option<Vec<Pt>> {
         let n = self.now.take()?;
@@ -545,8 +553,8 @@ impl Pad {
     ) -> Node<M> {
         let mut ops = under;
         ops.extend(self.strokes.iter().map(|s| Draw::shape(s.outline.clone(), s.ink)));
-        if let Some(n) = &self.now {
-            ops.push(Draw::shape(ribbon(&n.dabs, &Style { taper_end: 0.0, ..self.style }), Ink::Fg));
+        if let Some(n) = self.now.as_ref().filter(|_| !self.unseen) {
+            ops.push(Draw::shape(ribbon(&n.dabs, &Style { taper_end: 0.0, lift: 0.0, ..self.style }), Ink::Fg));
         }
         ops.extend(over);
         if let Some(p) = self.pen.filter(|_| open && self.pen_shown) {
@@ -885,17 +893,34 @@ pub struct Quiz {
     pub now: Step,
     earlier: Vec<Step>,
     help_after: u32,
+    own: bool,
     motions: Vec<(f64, Motion)>,
 }
 
 impl Quiz {
     pub fn new(glyph: Rc<Glyph>, leniency: f32) -> Quiz {
         let grader = CharGrader::new(glyph.data.clone(), Opts { leniency, ..Opts::default() });
-        Quiz { glyph, pad: Pad::default(), grader, steps: vec![], now: Step::default(), earlier: vec![], help_after: 3, motions: vec![] }
+        Quiz {
+            glyph,
+            pad: Pad::default(),
+            grader,
+            steps: vec![],
+            now: Step::default(),
+            earlier: vec![],
+            help_after: 3,
+            own: false,
+            motions: vec![],
+        }
     }
 
     pub fn help_after(mut self, tries: u32) -> Quiz {
         self.help_after = tries;
+        self
+    }
+
+    pub fn own_ink(mut self, pad: Pad, ink: &[Vec<[i16; 2]>]) -> Quiz {
+        (self.own, self.pad) = (true, pad);
+        self.pad.load(ink);
         self
     }
 
@@ -995,13 +1020,15 @@ impl Quiz {
             return None;
         }
         let pts = self.pad.update(m, cx)?;
-        let drawn = self.pad.strokes.pop();
+        let mut drawn = self.pad.strokes.pop();
         let stroke = self.next();
         match self.grader.stroke(&pts) {
             StrokeVerdict::Correct => {
                 self.steps.push(std::mem::take(&mut self.now));
                 self.motions.retain(|(_, m)| !matches!(m, Motion::Show { .. }));
-                if !cx.still {
+                if self.own {
+                    self.pad.strokes.extend(drawn.take());
+                } else if !cx.still {
                     let at = full();
                     let from = geom::resample(&pts, 24).into_iter().map(|p| at.apply(p)).collect();
                     self.motions.push((cx.now, Motion::Settle { stroke, from }));
@@ -1057,7 +1084,7 @@ impl Quiz {
         }
         let settling =
             |i: usize| self.motions.iter().find_map(|(t, m)| matches!(m, Motion::Settle { stroke, .. } if *stroke == i).then_some((*t, m)));
-        for i in 0..next.min(g.count()) {
+        for i in (0..next.min(g.count())).filter(|i| !self.own || self.steps[*i].shown) {
             match settling(i) {
                 Some((t, Motion::Settle { from, .. })) => {
                     let k = ((vx.now - t) / 150.0).clamp(0.0, 1.0) as f32;

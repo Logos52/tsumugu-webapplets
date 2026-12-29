@@ -1,0 +1,22 @@
+.desk { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; width: 100%; }
+.maker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 330px); gap: 32px; align-items: start; width: 100%; text-align: start; }
+.papers { display: grid; gap: 16px; justify-items: center; padding: 20px; border-radius: 14px; background: var(--hush); }
+.sheet { width: 100%; max-width: 520px; border-radius: 3px; box-shadow: var(--shadow); }
+.sheet .pic, .sheet svg { display: block; width: 100%; height: auto; }
+.nothing { display: grid; place-items: center; width: 100%; max-width: 520px; aspect-ratio: 210 / 297; padding: 24px; border: 1.5px dashed var(--edge); border-radius: 8px; color: var(--muted); text-align: center; }
+.sets, .picked { display: grid; gap: 20px; }
+.sets .seg { width: 100%; }
+.sets .seg > button { flex: 1 1 auto; padding-inline: 8px; }
+.sets .set { justify-items: stretch; }
+.sets .set > .head { display: flex; align-items: center; gap: 4px; }
+.sets .set > .head > h3 { flex: 1; }
+.chars { display: flex; flex-wrap: wrap; gap: 6px; max-height: 246px; overflow: auto; overscroll-behavior: contain; margin: -3px; padding: 3px; }
+.chars > button { width: 44px; height: 44px; padding: 0; border: 1px solid var(--edge); border-radius: 10px; background: none; color: var(--fg); font-size: 23px; line-height: 1; cursor: pointer; }
+@media (hover: hover) { .chars > button:hover { background: var(--hush); } }
+.chars > button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-tile); box-shadow: inset 0 0 0 1px var(--accent); }
+@container applet (max-width: 700px) {
+  .maker { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .papers { padding: 14px; }
+  .sheet, .nothing { max-width: 230px; }
+  .sheet ~ .sheet { display: none; }
+}

@@ -57,6 +57,12 @@ pub fn dist(root: &Path) -> PathBuf {
 
 pub fn build(root: &Path, args: &[String]) -> Result<(), String> {
     let play = args.iter().any(|a| a == "--play");
+    if args.iter().any(|a| a == "--one-program") {
+        let out = dist(root);
+        fs::create_dir_all(&out).map_err(|e| format!("{}: {e}", out.display()))?;
+        shared(root, &out)?;
+        return all_in_one(root, &out, play);
+    }
     let list = chosen(root, args)?;
     if list.is_empty() {
         return Err("there are no applets in applets/".into());
@@ -94,9 +100,14 @@ pub fn build(root: &Path, args: &[String]) -> Result<(), String> {
         return Err(errors.join("\n"));
     }
     if args.iter().all(|a| a.starts_with("--")) {
-        let (size, _) = program(&root.join("crates/ts-all"), ALL, &out, play)?;
-        println!("    {ALL:<36} {:>4} KB, every applet in one program", size / 1024);
+        all_in_one(root, &out, play)?;
     }
+    Ok(())
+}
+
+fn all_in_one(root: &Path, out: &Path, play: bool) -> Result<(), String> {
+    let (size, _) = program(&root.join("crates/ts-all"), ALL, out, play)?;
+    println!("    {ALL:<36} {:>4} KB, every applet in one program", size / 1024);
     Ok(())
 }
 

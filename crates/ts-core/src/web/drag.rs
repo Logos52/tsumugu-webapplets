@@ -20,11 +20,17 @@ pub struct Drag {
     over: Spot,
     left: Option<(Spot, (f64, f64))>,
     hole: Option<w::HtmlElement>,
+
+    at: (f64, f64),
+    edge: Option<f64>,
 }
 
 type Spot = Option<(w::Element, usize)>;
 
 const START: f64 = 7.0;
+
+const EDGE: f64 = 64.0;
+const EDGE_SPEED: f64 = 0.6;
 
 impl Drag {
     fn lift(&mut self, layer: &w::Element) -> Option<()> {
@@ -46,6 +52,11 @@ impl Drag {
         let _ = self.el.set_attribute("data-held", if own.is_some() { "out" } else { "" });
         self.go_over(own);
         Some(())
+    }
+
+    fn toward_edge(&self, p: (f64, f64)) -> Option<f64> {
+        let h = js::win().inner_height().ok().and_then(|h| h.as_f64()).filter(|h| *h > 4.0 * EDGE)?;
+        if p.1 < EDGE.min(self.from.1 - START) { Some(-1.0) } else { (p.1 > (h - EDGE).max(self.from.1 + START)).then_some(1.0) }
     }
 
     fn trembles(&self, to: &Spot, p: (f64, f64)) -> bool {
@@ -134,24 +145,35 @@ impl<A: Applet> Rt<A> {
             over: None,
             left: None,
             hole: None,
+            at: p,
+            edge: None,
         });
         true
     }
 
     pub(super) fn drag_move(self: &Rc<Self>, e: &w::PointerEvent) {
+        if self.drag.borrow().as_ref().is_none_or(|d| d.pointer != e.pointer_id()) {
+            return;
+        }
+        if self.drag_to((f64::from(e.client_x()), f64::from(e.client_y()))) {
+            e.prevent_default();
+        }
+    }
+
+    fn drag_to(self: &Rc<Self>, p: (f64, f64)) -> bool {
         let mut slot = self.drag.borrow_mut();
-        let Some(d) = slot.as_mut().filter(|d| d.pointer == e.pointer_id()) else { return };
-        let p = (f64::from(e.client_x()), f64::from(e.client_y()));
+        let Some(d) = slot.as_mut() else { return false };
+        d.at = p;
         let places = || (!self.engine.borrow().still).then(|| dom::places_in(&self.mount));
         let lifted = d.ghost.is_none();
         let mut before = None;
         if lifted {
             if (p.0 - d.from.0).hypot(p.1 - d.from.1) < START {
-                return;
+                return false;
             }
             before = places();
             if d.lift(&self.layer).is_none() {
-                return;
+                return false;
             }
         }
         if let Some(g) = &d.ghost {
@@ -159,8 +181,8 @@ impl<A: Applet> Rt<A> {
             let (x, y) = (p.0 - d.grip.0 - o.left(), p.1 - d.grip.1 - o.top());
             let _ = g.style().set_property("transform", &format!("translate3d({x:.1}px,{y:.1}px,0) scale(1.04) rotate(-1.2deg)"));
         }
-        let zone = self.root.element_from_point(p.0 as f32, p.1 as f32).and_then(|t| t.closest("[data-zone]").ok().flatten());
-        let over = zone.map(|z| {
+        let under = self.root.element_from_point(p.0 as f32, p.1 as f32).and_then(|t| t.closest("[data-zone]").ok().flatten());
+        let over = under.or_else(|| self.only_list()).map(|z| {
             let n = index_at(&z, &d.payload, p);
             (z, n)
         });
@@ -172,21 +194,38 @@ impl<A: Applet> Rt<A> {
                 dom::glide(&self.mount, &before);
             }
         }
-
-        let win = js::win();
-        let h = win.inner_height().ok().and_then(|h| h.as_f64()).unwrap_or(0.0);
-        if h > 0.0 && (p.1 < 44.0 || p.1 > h - 44.0) {
-            win.scroll_by_with_x_and_y(0.0, if p.1 < 44.0 { -10.0 } else { 10.0 });
+        if d.edge.is_none() && d.toward_edge(p).is_some() {
+            d.edge = Some(js::now());
+            let me = self.clone();
+            js::next_frame(move || me.scroll_at_the_edge());
         }
         let payload = lifted.then(|| d.payload.clone());
         drop(slot);
-        e.prevent_default();
         if let Some(payload) = payload {
             if let Some(stage) = self.root.get_element_by_id("ts-stage") {
                 js::call(&stage, "focus", &[js::object(&[("preventScroll", true.into())])]);
             }
             self.post(vec![Root::Shell(ShellMsg::Pick(payload))]);
         }
+        true
+    }
+
+    fn only_list(&self) -> Option<w::Element> {
+        let zones = self.mount.query_selector_all("[data-zone]").ok()?;
+        zones.get(0)?.dyn_into::<w::Element>().ok().filter(|z| zones.length() == 1 && z.has_attribute("data-ordered"))
+    }
+
+    fn scroll_at_the_edge(self: &Rc<Self>) {
+        let (at, since, side) = {
+            let mut slot = self.drag.borrow_mut();
+            let Some(d) = slot.as_mut() else { return };
+            let since = d.edge.take().unwrap_or_default();
+            let Some(side) = d.toward_edge(d.at) else { return };
+            (d.at, since, side)
+        };
+        let far = (js::now() - since).clamp(4.0, 40.0) * EDGE_SPEED;
+        js::win().scroll_by_with_x_and_y(0.0, side * far);
+        self.drag_to(at);
     }
 
     pub(super) fn drag_end(self: &Rc<Self>, e: &w::PointerEvent, dropped: bool) {
