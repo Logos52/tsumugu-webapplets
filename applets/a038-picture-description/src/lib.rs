@@ -91,7 +91,10 @@ impl Task for Scene {
         !item.typed.is_empty()
     }
     fn judge(&self, item: &mut Item) -> Answer {
-        item.found = self.finder.found(&self.wants, &item.typed.text);
+        let found = self.finder.found(&self.wants, &item.typed.text);
+        let said: BTreeSet<&str> = found.iter().map(|(l, k)| self.p.model[*l].t[*k].w.as_str()).collect();
+        let all = self.p.model.iter().enumerate().flat_map(|(l, line)| line.t.iter().enumerate().map(move |(k, t)| ((l, k), t)));
+        item.found = all.filter(|(_, t)| said.contains(t.w.as_str())).map(|(at, _)| at).collect();
         Answer::new(self.enough(item), &item.typed.text, self.p.targets.join(" ")).focus("next", "model")
     }
 
@@ -136,7 +139,7 @@ impl Task for Scene {
         format!("You used {} of the {} useful words", item.used.len(), self.useful.len())
     }
     fn why(&self, _item: &Item, _right: bool) -> String {
-        "Other sentences can be right too. Which of the model sentences did you not think of?".into()
+        "Words that you also used are green. Other sentences can be right too.".into()
     }
     fn line(&self) -> Vec<Tok> {
         self.p.model[0].t.clone()

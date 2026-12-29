@@ -9,3 +9,4 @@
 .half .w.hit { background: none; color: var(--ok); }
 @container applet (min-width: 640px) { .beside { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @container applet (max-width: 430px) { .meaning { font-size: 19px; } .half { padding: 10px 14px; } .half .typed { font-size: 21px; } }
+@container applet (max-width: 430px) { .dock:has(#not) { justify-content: flex-end; } .dock:has(#not) > .say { flex-basis: 100%; } }

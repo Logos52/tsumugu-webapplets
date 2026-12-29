@@ -55,3 +55,16 @@ fn a_useful_word_lights_up_when_it_is_used() {
     h.click_id("check");
     assert!(h.all_text().contains(&first));
 }
+
+#[test]
+fn a_word_you_used_is_green_wherever_it_stands() {
+    let mut h = Host::new();
+    h.click("Start");
+    h.type_into("Describe the picture", "有");
+    h.click_id("check");
+    let (item, scene) = h.app().now();
+    let all: Vec<_> = scene.p.model.iter().enumerate().flat_map(|(l, line)| (0..line.t.len()).map(move |k| (l, k))).collect();
+    let same: Vec<_> = all.into_iter().filter(|(l, k)| scene.p.model[*l].t[*k].w == "有").collect();
+    assert!(same.len() > 1);
+    assert_eq!(item.found.iter().copied().collect::<Vec<_>>(), same);
+}

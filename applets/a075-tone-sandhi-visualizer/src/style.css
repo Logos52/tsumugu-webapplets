@@ -7,4 +7,4 @@
 .opt .col { justify-items: center; gap: 4px; }
 .opt .shape path { stroke: currentColor; }
 .names { font-size: 15px; }
-@container applet (max-width: 430px) { .names { font-size: 14px; } .opt .shape { width: 76px; height: auto; } }
+@container applet (max-width: 430px) { .opt { padding-top: 24px; } .names { font-size: 14px; } .opt .shape { width: 76px; height: auto; } }

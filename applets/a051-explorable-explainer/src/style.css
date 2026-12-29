@@ -14,3 +14,4 @@
   .whole .line { font-size: 25px; }
   .about { min-height: 128px; }
 }
+@media (max-height: 740px) { .dock { position: static; } }

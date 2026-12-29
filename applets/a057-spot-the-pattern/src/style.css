@@ -1,3 +1,4 @@
+.play:has(.three) > .dock { position: static; }
 .three { display: grid; gap: 10px; justify-items: center; padding-block: 4px 6px; }
 .three .ex { display: grid; gap: 1px; justify-items: center; }
 .three .line { font-size: 23px; }

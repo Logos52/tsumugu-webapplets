@@ -85,7 +85,7 @@ impl Glyph {
             strokes: of.strokes.iter().filter_map(|i| self.data.strokes.get(*i).cloned()).collect(),
             medians: of.strokes.iter().filter_map(|i| self.data.medians.get(*i).cloned()).collect(),
         };
-        let rest = (0..self.count()).filter(|i| !of.strokes.contains(i)).map(|i| self.stroke(i, full(), Ink::Fg)).collect();
+        let rest = (0..self.count()).filter(|i| !of.strokes.contains(i)).map(|i| self.stroke(i, full(), Ink::Muted)).collect();
         Glyph::new(&of.name, data).map(|g| (g, rest))
     }
 
