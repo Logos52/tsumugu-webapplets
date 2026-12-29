@@ -8,7 +8,7 @@
 .fix { display: inline-flex; align-items: flex-end; gap: 5px; padding: 1px 3px 3px; }
 .fix > s { margin-bottom: 2px; line-height: 1.35; color: var(--faint); font-size: .8em; text-decoration-thickness: 1.5px; }
 .fix > .new { display: inline-flex; padding: 0 4px; border-radius: 6px; }
-.fix.good > .new { background: var(--ok-tile); color: var(--ok); }
+.fix.good > .new { background: var(--ok-tile); }
 .fix.told > .new { background: var(--press); }
 .panel-in { display: grid; align-content: start; justify-items: center; gap: 10px; width: 100%; min-height: 128px; padding: 14px 16px; border-radius: 12px; background: var(--hush); }
 .panel-in > p { max-width: 58ch; font-size: 16px; line-height: 1.5; text-align: start; justify-self: start; }

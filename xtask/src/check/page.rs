@@ -209,10 +209,13 @@ C.mates = () => {
   const bank = C.el.dataset.drag != null && !C.el.closest('[data-ordered]') ? C.el.parentElement : null;
   const at = e => { const r = bank.getBoundingClientRect(), own = e.offsetParent === bank; return own ? [r.x + scrollX + e.offsetLeft, r.y + scrollY + e.offsetTop] : [0, 0]; };
   const all = [...bank?.children || []].filter(e => e !== C.el && e.dataset.drag != null).map(e => [e, at(e)]);
+  const [left, top] = [scrollX, scrollY];
   C.stayed = async () => {
     await C.frame();
     await C.frame();
-    return all.every(([e, [x, y]]) => { const [nx, ny] = e.parentElement === bank && bank.isConnected ? at(e) : [x, y]; return Math.hypot(nx - x, ny - y) < 3; });
+    // The page may scroll to show the next gap. A bank then moves with the page, or sticks to the screen, or changes from one to the other: anything between is no jump.
+    const [dx, dy] = [scrollX - left, scrollY - top], ok = (moved, by) => moved > Math.min(0, by) - 3 && moved < Math.max(0, by) + 3;
+    return all.every(([e, [x, y]]) => { const [nx, ny] = e.parentElement === bank && bank.isConnected ? at(e) : [x, y]; return ok(nx - x, dx) && ok(ny - y, dy); });
   };
   return 1;
 };

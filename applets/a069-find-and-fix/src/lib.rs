@@ -92,6 +92,8 @@ impl Text {
             return span().class("w").kid(face(t));
         }
         let gloss = vx.env.gloss(t);
+        let fixed = |k: usize| self.0.errors.iter().zip(&item.fixed).any(|(e, f)| e.at == k && f.is_some());
+        let first = !(0..k).any(|k| !self.0.t[k].is_punct() && !fixed(k));
         let on = item.open.is_some() && e == item.open;
         button()
             .class("w tap word")
@@ -100,7 +102,7 @@ impl Text {
             .id(format!("word-{k}"))
             .aria(if gloss.is_empty() { t.w.clone() } else { format!("{}, {gloss}", t.w) })
             .pressed(on)
-            .attr("tabindex", if k == 0 { "0" } else { "-1" })
+            .attr("tabindex", if first { "0" } else { "-1" })
             .on_click(RoundMsg::Do(Act::Word(k)))
             .kid(face(t))
     }

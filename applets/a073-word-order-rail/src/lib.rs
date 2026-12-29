@@ -32,7 +32,8 @@ fn parts(t: &[Tok]) -> Option<Vec<(usize, Vec<Tok>)>> {
     };
     let mut out: Vec<(usize, Vec<Tok>)> = vec![];
     for (k, w) in words.iter().enumerate() {
-        let lane = lane(k)?;
+        let goes = k > 0 && ["去", "來", "到"].contains(&words[k - 1].w.as_str());
+        let lane = lane(k).map(|l| if goes && l == LANES.len() - 1 { l - 1 } else { l })?;
         match out.last_mut() {
             Some(last) if last.0 == lane => last.1.push((*w).clone()),
             Some(last) if last.0 > lane => return None,
@@ -134,11 +135,17 @@ impl Task for Rail {
             let node = zh::line(toks).plain().view(vx);
             Face { name: text(toks).into(), node, role: None, mark: None }
         };
-        let rail = div().class("rails").id("rail").role("group").aria("The lanes").kids(LANES.iter().enumerate().map(|(g, (name, _))| {
-            let moved = told.is_some() && right[g].is_some() && item.laid.get(g) != Some(&right[g]);
-            let slot = item.gaps.gap(g, name, told.is_none(), |i| face(i).mark(moved.then_some(true)), RoundMsg::Do);
-            div().class("lane").class_if(told.is_some() && right[g].is_none(), "unused").kid(span().class("name").text(*name)).kid(slot)
-        }));
+        let rail = div()
+            .class("rails")
+            .class_if(told.is_none() && self.parts.iter().any(|p| text(&p.1).chars().count() > 3), "long")
+            .id("rail")
+            .role("group")
+            .aria("The lanes")
+            .kids(LANES.iter().enumerate().map(|(g, (name, _))| {
+                let moved = told.is_some() && right[g].is_some() && item.laid.get(g) != Some(&right[g]);
+                let slot = item.gaps.gap(g, name, told.is_none(), |i| face(i).mark(told.map(|_| !moved)), RoundMsg::Do);
+                div().class("lane").class_if(told.is_some() && right[g].is_none(), "unused").kid(span().class("name").text(*name)).kid(slot)
+            }));
         div()
             .class("task")
             .kid(h2(if told == Some(false) { "The right order" } else { "Put each part in its lane" }).class("ask"))
@@ -150,7 +157,13 @@ impl Task for Rail {
             })
     }
     fn note(&self, item: &Item) -> String {
-        if self.ready(item) { String::new() } else { "Some lanes stay empty.".into() }
+        match LANES.len() - self.parts.len() {
+            _ if self.ready(item) => "",
+            0 => "",
+            1 => "One lane stays empty.",
+            _ => "Two lanes stay empty.",
+        }
+        .into()
     }
     fn why(&self, item: &Item, right: bool) -> String {
         let want = self.right();

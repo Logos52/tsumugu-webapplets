@@ -952,6 +952,14 @@ impl<M: 'static> Cx<M> {
         self.out.push(Effect::Tell);
     }
 
+    pub fn reveal(&mut self, id: impl Into<String>) {
+        let id = id.into();
+        #[cfg(target_arch = "wasm32")]
+        self.web(move |p| p.reveal(&id));
+        #[cfg(not(target_arch = "wasm32"))]
+        drop(id);
+    }
+
     #[cfg(target_arch = "wasm32")]
     pub fn web(&mut self, f: impl FnOnce(&crate::web::Port<M>) + 'static) {
         self.out.push(Effect::Web(Box::new(f)));

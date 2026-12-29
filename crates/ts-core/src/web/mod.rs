@@ -163,6 +163,18 @@ impl<M: 'static> Port<M> {
     pub fn element(&self, id: &str) -> Option<w::Element> {
         self.root.get_element_by_id(id)
     }
+    pub fn reveal(&self, id: &str) {
+        let Some(e) = self.element(id) else { return };
+        let r = e.get_bounding_client_rect();
+        let seen = |y: f64| {
+            js::call(&self.root, "elementFromPoint", &[(r.left() + r.width() / 2.0).into(), y.into()])
+                .and_then(|h| h.dyn_into::<w::Element>().ok())
+                .is_some_and(|h| e.contains(Some(&h)))
+        };
+        if !seen(r.top() + 4.0) || !seen(r.bottom() - 4.0) {
+            js::call(&e, "scrollIntoView", &[js::object(&[("block", "nearest".into())])]);
+        }
+    }
     pub(crate) fn map_from<P: 'static>(&self, f: Rc<dyn Fn(P) -> M>) -> Port<P> {
         let send = self.send.clone();
         Port { send: Rc::new(move |p| send(f(p))), root: self.root.clone() }
@@ -207,6 +219,7 @@ struct Rt<A: Applet> {
     timers: RefCell<HashMap<u32, i32>>,
     focus: RefCell<Option<String>>,
     origin: RefCell<Option<w::Element>>,
+    stop: RefCell<Option<w::Element>>,
     pressed: Cell<bool>,
     rehearsed: Cell<bool>,
     told: Cell<bool>,
@@ -321,6 +334,7 @@ impl<A: Applet> Rt<A> {
             timers: RefCell::default(),
             focus: RefCell::default(),
             origin: RefCell::default(),
+            stop: RefCell::default(),
             pressed: Cell::default(),
             rehearsed: Cell::default(),
             told: Cell::default(),
@@ -779,6 +793,7 @@ impl<A: Applet> Rt<A> {
             p.changed
         };
         self.eye.attach(&self.root);
+        self.keep_stop();
         self.place_focus(active);
         self.show_verdict();
         let ruby = self.engine.borrow().shell.ruby();
@@ -812,6 +827,20 @@ impl<A: Applet> Rt<A> {
         }
         if self.engine.borrow().animating() {
             self.schedule();
+        }
+    }
+
+    fn keep_stop(&self) {
+        let gone = self.stop.borrow().as_ref().is_some_and(|e| !e.is_connected() || e.has_attribute("disabled"));
+        if !gone {
+            return;
+        }
+        self.stop.take();
+        let Ok(groups) = self.root.query_selector_all("[data-roving]:not(:has([tabindex='0']:not(:disabled)))") else { return };
+        for g in (0..groups.length()).filter_map(|i| groups.get(i)?.dyn_into::<w::Element>().ok()) {
+            if let Ok(Some(e)) = g.query_selector("[tabindex='-1']:not(:disabled)") {
+                let _ = e.set_attribute("tabindex", "0");
+            }
         }
     }
 
@@ -911,8 +940,10 @@ impl<A: Applet> Rt<A> {
         on(m, "pointerover", |me, e| me.on_hover(e.unchecked_ref(), On::Enter));
         on(m, "pointerout", |me, e| me.on_hover(e.unchecked_ref(), On::Leave));
         on(m, "focusin", |me, e| {
-            if let Some(t) = e.target().and_then(|t| t.dyn_into::<w::Element>().ok()) {
-                one_stop(&t);
+            if let Some(t) = e.target().and_then(|t| t.dyn_into::<w::Element>().ok())
+                && one_stop(&t)
+            {
+                *me.stop.borrow_mut() = Some(t);
             }
             me.on_plain(&e, On::Focus);
         });
@@ -1280,13 +1311,14 @@ fn group(at: &w::Element) -> Option<w::NodeList> {
     all.query_selector_all(kind).ok().filter(|_| at.matches(kind).unwrap_or(false))
 }
 
-fn one_stop(at: &w::Element) {
-    let Some(list) = group(at) else { return };
+fn one_stop(at: &w::Element) -> bool {
+    let Some(list) = group(at) else { return false };
     for i in 0..list.length() {
         if let Some(e) = list.get(i).and_then(|n| n.dyn_into::<w::Element>().ok()) {
             let _ = e.set_attribute("tabindex", if e == *at { "0" } else { "-1" });
         }
     }
+    true
 }
 
 fn media(q: &str) -> bool {

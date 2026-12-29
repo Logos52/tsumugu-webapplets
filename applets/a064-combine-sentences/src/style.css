@@ -5,4 +5,5 @@
 .half .sentence > .line { font-size: 26px; }
 .task > .opts { max-width: 300px; margin-top: 0; }
 .task > .opts > .opt { min-height: 64px; }
-.opt.used:not(.on) { opacity: .5; }
+.opt.used { border-style: dashed; border-color: var(--field); background: none; }
+.opt.used:not([aria-pressed="true"]) .h { color: var(--muted); }

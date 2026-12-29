@@ -151,17 +151,26 @@ impl Task for Practice {
             let (yours, right) = (self.choice(from + k, item.order[k][item.picked[k]]), self.choice(from + k, 0));
             el("p").class("slip").kid(zh::mixed(&format!("Not {yours}. It is {right}.")))
         });
+        let mut long = false;
         let mut list = options("The next part", RoundMsg::Do).cols(3);
         for i in &item.order[item.picked.len()] {
             let w = self.choice(at, *i);
-            list = list.word(&w, &zh::syl(vx.env, &w), vx.ruby_for(&w));
+            let toks: Vec<Tok> = vx.env.lex.segment(&w).into_iter().map(|s| Tok::new(&s.w)).collect();
+            long |= w.chars().count() > 4;
+            list = list.add(w, zh::line(&toks).plain().view(vx));
         }
         let ask = if self.alone() { "What comes next?".to_string() } else { steps[at].ask.clone() };
-        task.kid(slip.unwrap_or_else(empty)).kid(h2("").class("ask").kid(zh::mixed(&ask))).kid(list.view().key(at.to_string()))
+        task.kid(slip.unwrap_or_else(empty))
+            .kid(h2("").class("ask").kid(zh::mixed(&ask)))
+            .kid(list.view().class_if(long, "long").key(at.to_string()))
     }
     fn why(&self, item: &Item, right: bool) -> String {
         let miss = (0..item.picked.len()).find(|k| !self.picked_right(item, *k)).filter(|_| !right);
-        miss.map(|k| self.steps()[self.given() + k].ask.clone()).unwrap_or_default()
+        let tell = |k: usize| {
+            let (at, yours) = (self.given() + k, item.order[k][item.picked[k]]);
+            format!("You put {}, and it is {}. {}", self.choice(at, yours), self.choice(at, 0), self.steps()[at].ask)
+        };
+        miss.map(tell).unwrap_or_default()
     }
     fn line(&self) -> Vec<Tok> {
         self.of.items[self.nth].t.clone()

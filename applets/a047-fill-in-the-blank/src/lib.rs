@@ -89,6 +89,8 @@ impl Task for Story {
         item.gaps.update(act, cx);
         if item.gaps.is_full() {
             cx.focus("check");
+        } else {
+            cx.reveal(format!("gap-{}", item.gaps.active));
         }
         false
     }

@@ -26,4 +26,6 @@
   .bit { padding-inline: 7px; }
   .mine .bit .line { font-size: 22px; }
   .task > .opts > .opt { padding-inline: 4px; }
+  .task > .opts.long { grid-template-columns: 1fr; gap: 6px; max-width: 260px; }
+  .task > .opts.long > .opt { min-height: 56px; }
 }

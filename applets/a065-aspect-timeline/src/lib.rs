@@ -129,6 +129,7 @@ impl Task for Event {
         };
         div()
             .class("task")
+            .kid(when(told.is_none(), || h2("Pick the time, then the word that shows it").class("ask")))
             .kid(p(self.0.scene.clone()).class("happens"))
             .kid(self.time(item, told.is_some()))
             .kid(div().class("model").kid(line).kid(when(told.is_some(), || p(self.0.en.clone()).class("means"))))
@@ -136,7 +137,7 @@ impl Task for Event {
     }
     fn note(&self, item: &Said) -> String {
         match (item.when, item.marker) {
-            (None, None) => "When does it happen, and which word shows it?",
+            (None, None) => "",
             (Some(_), None) => "Now the word that shows it.",
             (None, Some(_)) => "Now the time on the line.",
             _ => "",
