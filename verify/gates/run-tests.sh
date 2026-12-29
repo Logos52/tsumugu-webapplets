@@ -8,7 +8,7 @@ log=$(mktemp)
 trap 'rm -f "$log"' EXIT
 
 set +e
-cargo test --workspace --quiet -- --exact no_such_test_for_zero_work_demo 2>&1 | tee "$log"
+cargo test --workspace --quiet 2>&1 | tee "$log"
 status=${PIPESTATUS[0]}
 set -e
 
