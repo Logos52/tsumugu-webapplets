@@ -1,6 +1,8 @@
 use ts_core::prelude::*;
 use ts_packs::Sentence;
 
+pub const CSS: &str = include_str!("sentence.css");
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Reason {
     pub first: usize,
@@ -11,6 +13,11 @@ pub struct Reason {
 
 fn accepted(s: &Sentence) -> impl Iterator<Item = Vec<usize>> + '_ {
     std::iter::once((0..s.words().len()).collect()).chain(s.orders.iter().cloned())
+}
+
+pub fn in_order(s: &Sentence, order: &[usize]) -> Vec<Tok> {
+    let words = s.words();
+    order.iter().filter_map(|i| words.get(*i).copied()).chain(s.t.last()).cloned().collect()
 }
 
 pub fn is_right(s: &Sentence, laid: &[usize]) -> bool {

@@ -1,4 +1,4 @@
-use ts_kit::pad::{Did, Fetched, Written};
+use ts_kit::pad::{Did, Fetched, Written, told};
 use ts_kit::prelude::*;
 
 const ROUND: usize = 6;
@@ -302,16 +302,7 @@ impl App {
 
     fn verdict(&self, vx: &Vx, w: &Word) -> Node<Msg> {
         let Some(q) = &self.quiz else { return empty() };
-        let (n, clean) = (q.glyph.count(), q.clean());
-        let again = match n - clean {
-            1 => "1 stroke".to_string(),
-            some => format!("{some} strokes"),
-        };
-        let (kind, head) = match q.mark() {
-            Mark::Right => (Told::Ok, "Every stroke right".to_string()),
-            Mark::Half => (Told::Ok, format!("Right, with a second try at {again}")),
-            _ => (Told::Bad, format!("{again} to practice again")),
-        };
+        let (kind, head) = told(q.glyph.count(), q.clean(), q.mark());
         verdict(kind, head)
             .kid(screen::word_row(vx, &w.w, &w.en))
             .next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next)

@@ -74,6 +74,14 @@ pub fn cells<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
 }
 
 pub fn cells_gap<M>(w: &str, syl: &[Syl], ruby: Ruby, gap: usize) -> Node<M> {
+    cells_with(w, syl, ruby, gap, true)
+}
+
+pub fn cells_blank<M>(w: &str, syl: &[Syl], ruby: Ruby, gap: usize) -> Node<M> {
+    cells_with(w, syl, ruby, gap, false)
+}
+
+fn cells_with<M>(w: &str, syl: &[Syl], ruby: Ruby, gap: usize, read: bool) -> Node<M> {
     let han = w.chars().filter(|c| is_han(*c)).count();
     let aligned = han == syl.len();
     let mut next = syl.iter();
@@ -85,6 +93,10 @@ pub fn cells_gap<M>(w: &str, syl: &[Syl], ruby: Ruby, gap: usize) -> Node<M> {
             span().class("cell").kid(span().class("h").text(c.to_string()))
         };
         match (ruby, s) {
+            (Ruby::Zhuyin, Some(_)) if i == gap && !read => span().class("cellbox zy").kid(cell).kid(span().class("col")),
+            (Ruby::Pinyin, Some(_)) if i == gap && !read => {
+                span().class("cellbox pin").kid(span().class("r").hidden_from_readers().text("\u{a0}")).kid(cell)
+            }
             (Ruby::Zhuyin, Some(s)) => span().class("cellbox zy").kid(cell).kid(span().class("col").kid(zhuyin(s))),
             (Ruby::Pinyin, Some(s)) => span().class("cellbox pin").kid(span().class("r").hidden_from_readers().text(s.pinyin())).kid(cell),
             _ => span().class("cellbox").kid(cell),

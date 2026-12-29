@@ -19,7 +19,11 @@ a012-tone-id-drill = { path = "../../applets/a012-tone-id-drill", default-featur
 a013-tone-pair-drill = { path = "../../applets/a013-tone-pair-drill", default-features = false }
 a014-pitch-contour-mirror = { path = "../../applets/a014-pitch-contour-mirror", default-features = false }
 a018-cloze-card = { path = "../../applets/a018-cloze-card", default-features = false }
+a023-measure-word-picker = { path = "../../applets/a023-measure-word-picker", default-features = false }
+a041-word-bank-sentence = { path = "../../applets/a041-word-bank-sentence", default-features = false }
 a048-matching-columns = { path = "../../applets/a048-matching-columns", default-features = false }
 a060-sentence-unjumble = { path = "../../applets/a060-sentence-unjumble", default-features = false }
+a061-insert-the-particle = { path = "../../applets/a061-insert-the-particle", default-features = false }
 a077-stroke-order-trace = { path = "../../applets/a077-stroke-order-trace", default-features = false }
 a097-write-from-memory = { path = "../../applets/a097-write-from-memory", default-features = false }
+a098-listen-and-write = { path = "../../applets/a098-listen-and-write", default-features = false }

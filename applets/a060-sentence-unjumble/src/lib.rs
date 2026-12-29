@@ -52,11 +52,6 @@ fn has_time_or_place(s: &Sentence) -> bool {
     matches!((first(&[Role::Time, Role::Place]), first(&[Role::Verb])), (Some(at), Some(verb)) if at < verb)
 }
 
-fn in_order(s: &Sentence, order: &[usize]) -> Vec<Tok> {
-    let words = s.words();
-    order.iter().filter_map(|i| words.get(*i).copied()).chain(s.t.last()).cloned().collect()
-}
-
 #[derive(Default, Serialize, Deserialize)]
 #[serde(default)]
 struct Saved {
@@ -96,6 +91,7 @@ impl App {
     }
     fn load(&self, cx: &mut Cx<Msg>, of: &[Item]) {
         let env = cx.env.clone();
+        cx.letters(of.iter().map(|i| text(&self.pack[&i.id].t)).collect::<String>());
         cx.preload(of.iter().filter_map(|i| env.say(Voice::default(), &self.pack[&i.id])));
     }
 
@@ -135,8 +131,8 @@ impl App {
             .ms(ms)
             .skill(Skill::Grammar)
             .with("sentence", item.id.as_str())
-            .with("chosen", text(&in_order(s, &item.laid)))
-            .with("expected", text(&in_order(s, &item.row())));
+            .with("chosen", text(&order::in_order(s, &item.laid)))
+            .with("expected", text(&order::in_order(s, &item.row())));
         if let Some(rule) = order::why(s, &item.laid).and_then(|why| why.rule) {
             r = r.with("rule", rule.label());
         }
@@ -148,9 +144,9 @@ impl App {
 
     fn also_right(&self, env: &Env) -> Option<Vec<Tok>> {
         let (item, s) = self.now();
-        let shown = text(&in_order(s, &item.row()));
+        let shown = text(&order::in_order(s, &item.row()));
         let recorded = (!self.wrong() || self.clip(env).is_some()).then(|| s.t.clone());
-        let others = s.orders.iter().filter(|_| !self.wrong()).map(|o| in_order(s, o));
+        let others = s.orders.iter().filter(|_| !self.wrong()).map(|o| order::in_order(s, o));
         recorded.into_iter().chain(others).find(|t| text(t) != shown)
     }
 }
@@ -167,7 +163,7 @@ impl Applet for App {
         keys: &[Keys::Tiles],
         note: "",
     };
-    const CSS: &'static str = CSS;
+    const CSS: &'static str = order::CSS;
 
     fn init(cx: &mut Cx<Msg>, saved: Option<Value>) -> Result<Self, Fault> {
         let pack: SentencePack = cx.env.pack("sentences")?;
@@ -304,7 +300,7 @@ impl App {
         };
         div()
             .class("lines")
-            .kid(when(self.wrong(), || line("Your order:", &in_order(s, &item.laid)).id("yours")))
+            .kid(when(self.wrong(), || line("Your order:", &order::in_order(s, &item.laid)).id("yours")))
             .kid(self.also_right(vx.env).map_or_else(empty, |t| line("Also right:", &t)))
     }
 
@@ -323,36 +319,5 @@ impl App {
             .view()
     }
 }
-
-const CSS: &str = "
-.scene.top { padding-top: 16px; }
-.meaning { max-width: 40ch; font-size: 18px; font-weight: 550; line-height: 1.4; text-wrap: balance; }
-.board { --word: 24px; --high: 48px; --side: 13px; --gap: 18px 8px; --room: 14px 40px 18px 14px; gap: 14px; }
-.board:has(> .told) { grid-auto-rows: auto; }
-.board .tile { min-width: var(--high); min-height: var(--high); padding-inline: var(--side); font-size: var(--word); }
-.board > .rail { position: relative; min-height: calc(var(--high) + 34px); }
-.board > .bank { padding-inline: 26px; }
-.board .closing {
-  position: absolute; right: 9px; bottom: 18px; display: grid; place-items: center; width: 27px; height: var(--high); font-size: 24px;
-}
-.board .told > .closing { position: static; align-self: flex-end; margin: 0 -40px 0 -6px; }
-.board .label { position: absolute; left: 50%; bottom: -9px; padding: 0 5px; border-radius: 4px; background: var(--paper); font-weight: 550; transform: translateX(-50%); }
-.part { display: contents; }
-.lines { display: grid; gap: 6px; padding-inline: 14px; text-align: start; }
-.said { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
-.dock > .say { flex-basis: 130px; }
-.dock.ok > .say { flex-basis: 60px; }
-.dock .zh { white-space: nowrap; }
-@container applet (min-width: 640px) {
-  .scene.top { padding-top: 32px; }
-  .board { --word: 28px; --high: 56px; --side: 15px; }
-}
-@container applet (max-width: 430px) {
-  .board { --word: 22px; --high: 46px; --side: 9px; }
-}
-@container applet (max-width: 340px) {
-  .board { --word: 21px; --high: 44px; --side: 7px; }
-}
-";
 
 ts_kit::applet!(App);

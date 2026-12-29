@@ -1,4 +1,5 @@
 use crate::run::Mark;
+use crate::screen::Told;
 use serde_json::value::RawValue;
 use std::cell::{OnceCell, RefCell};
 use std::ops::Range;
@@ -198,7 +199,7 @@ impl Glyphs {
         cx: &mut Cx<M>,
         wrap: impl Fn(Fetched) -> M + Clone + 'static,
     ) {
-        for c in all.filter(|c| !self.has(c)) {
+        for c in all.filter(|c| !self.has(c)).collect::<BTreeSet<_>>() {
             self.fetch(c, cx, wrap.clone());
         }
     }
@@ -679,6 +680,38 @@ pub struct Written {
     pub now: Step,
 }
 
+impl Written {
+    fn all(&self) -> impl Iterator<Item = &Step> {
+        self.steps.iter().chain([&self.now])
+    }
+
+    pub fn clean(&self) -> usize {
+        self.steps.iter().filter(|s| s.wrong.is_empty() && !s.shown).count()
+    }
+
+    pub fn mark(&self) -> Mark {
+        if self.all().any(|s| s.shown) {
+            Mark::Wrong
+        } else if self.all().any(|s| !s.wrong.is_empty()) {
+            Mark::Half
+        } else {
+            Mark::Right
+        }
+    }
+}
+
+pub fn told(strokes: usize, clean: usize, mark: Mark) -> (Told, String) {
+    let again = match strokes.saturating_sub(clean) {
+        1 => "1 stroke".to_string(),
+        some => format!("{some} strokes"),
+    };
+    match mark {
+        Mark::Right => (Told::Ok, "Every stroke right".into()),
+        Mark::Half => (Told::Ok, format!("Right, with a second try at {again}")),
+        _ => (Told::Bad, format!("{again} to practice again")),
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum Did {
     Right { stroke: usize },
@@ -765,6 +798,11 @@ impl Quiz {
         }
         self.now = w.now;
         self
+    }
+
+    pub fn keep_pen(&mut self, before: &Quiz) {
+        let Pad { pen, pen_shown, pen_used, .. } = before.pad;
+        self.pad = Pad { pen: pen.map(|_| MIDDLE), pen_shown, pen_used, ..std::mem::take(&mut self.pad) };
     }
     pub fn written(&self) -> Written {
         Written { steps: self.steps.clone(), now: self.now.clone() }

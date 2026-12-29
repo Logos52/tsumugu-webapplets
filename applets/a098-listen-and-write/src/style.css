@@ -1,0 +1,3 @@
+.heard { min-height: 66px; }
+.heard > .speaker { flex: none; }
+.heard > .cells { gap: 8px; }

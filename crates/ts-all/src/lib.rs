@@ -9,9 +9,13 @@ pub fn tsumugu_applets_start() {
     register::<a013_tone_pair_drill::App>();
     register::<a014_pitch_contour_mirror::App>();
     register::<a018_cloze_card::App>();
+    register::<a023_measure_word_picker::App>();
+    register::<a041_word_bank_sentence::App>();
     register::<a048_matching_columns::App>();
     register::<a060_sentence_unjumble::App>();
+    register::<a061_insert_the_particle::App>();
     register::<a077_stroke_order_trace::App>();
     register::<a097_write_from_memory::App>();
-    packs_ahead(&["lexicon", "vocab", "sentences", "strokes", "strokes/index", "writing", "book1"]);
+    register::<a098_listen_and_write::App>();
+    packs_ahead(&["lexicon", "vocab", "sentences", "strokes", "strokes/index", "writing", "book1", "classifiers", "grammar"]);
 }

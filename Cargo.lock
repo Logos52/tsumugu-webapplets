@@ -73,6 +73,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "a023-measure-word-picker"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a041-word-bank-sentence"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a048-matching-columns"
 version = "0.1.0"
 dependencies = [
@@ -93,6 +113,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "a061-insert-the-particle"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a077-stroke-order-trace"
 version = "0.1.0"
 dependencies = [
@@ -104,6 +134,16 @@ dependencies = [
 
 [[package]]
 name = "a097-write-from-memory"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a098-listen-and-write"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -1128,10 +1168,14 @@ dependencies = [
  "a013-tone-pair-drill",
  "a014-pitch-contour-mirror",
  "a018-cloze-card",
+ "a023-measure-word-picker",
+ "a041-word-bank-sentence",
  "a048-matching-columns",
  "a060-sentence-unjumble",
+ "a061-insert-the-particle",
  "a077-stroke-order-trace",
  "a097-write-from-memory",
+ "a098-listen-and-write",
  "ts-core",
  "wasm-bindgen",
 ]

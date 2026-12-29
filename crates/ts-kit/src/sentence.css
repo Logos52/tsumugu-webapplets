@@ -1,0 +1,28 @@
+.scene.top { padding-top: 16px; }
+.meaning { max-width: 40ch; font-size: 18px; font-weight: 550; line-height: 1.4; text-wrap: balance; }
+.board { --word: 24px; --high: 48px; --side: 13px; --gap: 18px 8px; --room: 14px 40px 18px 14px; gap: 14px; }
+.board:has(> .told) { grid-auto-rows: auto; }
+.board .tile { min-width: var(--high); min-height: var(--high); padding-inline: var(--side); font-size: var(--word); }
+.board > .rail { position: relative; min-height: calc(var(--high) + 34px); }
+.board > .bank { padding-inline: 26px; }
+.board .closing {
+  position: absolute; right: 9px; bottom: 18px; display: grid; place-items: center; width: 27px; height: var(--high); font-size: 24px;
+}
+.board .told > .closing { position: static; align-self: flex-end; margin: 0 -40px 0 -6px; }
+.board .label { position: absolute; left: 50%; bottom: -9px; padding: 0 5px; border-radius: 4px; background: var(--paper); font-weight: 550; transform: translateX(-50%); }
+.part { display: contents; }
+.lines { display: grid; gap: 6px; padding-inline: 14px; text-align: start; }
+.said { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.dock > .say { flex-basis: 130px; }
+.dock.ok > .say { flex-basis: 60px; }
+.dock .zh { white-space: nowrap; }
+@container applet (min-width: 640px) {
+  .scene.top { padding-top: 32px; }
+  .board { --word: 28px; --high: 56px; --side: 15px; }
+}
+@container applet (max-width: 430px) {
+  .board { --word: 22px; --high: 46px; --side: 9px; }
+}
+@container applet (max-width: 340px) {
+  .board { --word: 21px; --high: 44px; --side: 7px; }
+}
