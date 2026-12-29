@@ -81,8 +81,12 @@ impl Make {
         Spot { component, stroke: own.iter().position(|s| *s == stroke).unwrap_or(0), of: own.len() }
     }
 
+    pub fn boxed(&self, component: usize) -> bool {
+        BOXES.contains(self.components[component].name.as_str())
+    }
+
     pub fn has_box(&self) -> bool {
-        self.turns.iter().any(|t| t.goes_on && BOXES.contains(self.components[t.of].name.as_str()))
+        self.turns.iter().any(|t| t.goes_on && self.boxed(t.of))
     }
 
     pub fn say(&self, stroke: usize) -> String {
@@ -92,10 +96,10 @@ impl Make {
             return format!("S{}", &count[1..]);
         }
         let n = at.component + 1;
-        let boxed = BOXES.contains(self.components[t.of].name.as_str());
-        let around = self.turns[..self.turn(stroke)].iter().any(|o| {
-            o.goes_on && BOXES.contains(self.components[o.of].name.as_str()) && self.components[o.of].strokes.last() > Some(&stroke)
-        });
+        let boxed = self.boxed(t.of);
+        let around = self.turns[..self.turn(stroke)]
+            .iter()
+            .any(|o| o.goes_on && self.boxed(o.of) && self.components[o.of].strokes.last() > Some(&stroke));
         let what = match (t.goes_on, t.went_on) {
             (true, false) if boxed => "Start the box".to_string(),
             (false, true) if boxed => "Close the box".to_string(),
@@ -135,7 +139,7 @@ impl Make {
             StrokeVerdict::WrongShape => format!("That is not {here}. Check its place, length and shape."),
             StrokeVerdict::WrongOrder { matches } => {
                 let (now, drawn) = (&self.turns[self.turn(stroke)], &self.turns[self.turn(*matches)]);
-                let boxed = |t: &Turn| BOXES.contains(self.components[t.of].name.as_str());
+                let boxed = |t: &Turn| self.boxed(t.of);
                 if now == drawn {
                     let n = self.spot(*matches).stroke + 1;
                     format!("That is stroke {n} of this component. Write stroke {} first.", self.spot(stroke).stroke + 1)

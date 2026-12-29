@@ -493,6 +493,11 @@ impl Page<'_> {
             return wrong("the tile or the place for it is not on the screen");
         }
         if way.hand == Hand::Keys {
+            if self.ask("C.el.tabIndex<0&&C.z.matches('button')?(C.el=C.z,true):false")? == true {
+                self.tab_to()?;
+                self.b.key("Enter", "", false)?;
+                return Ok(());
+            }
             self.tab_to()?;
             self.b.key(" ", "", false)?;
             if self.ask("C.frame().then(()=>C.root().querySelector('[data-drag][aria-pressed=true]')?.dataset.drag===C.load)")? != true {
@@ -579,6 +584,11 @@ impl Page<'_> {
         corners.dedup();
         self.ask("(C.el=C.el.tabIndex>=0?C.el:C.el.querySelector('[tabindex=\"0\"]')||C.el,1)")?;
         self.tab_to()?;
+        if let [p] = s.points[..]
+            && self.ask("C.el.dataset.pen==null")? == true
+        {
+            return self.choose_with_keys(p);
+        }
         let pen = |me: &mut Self| -> Result<[f64; 2], Wrong> {
             let t = me.text("C.frame().then(()=>C.el.dataset.pen)")?;
             let mut n = t.split(',').map(|v| v.trim().parse::<f64>());
@@ -617,6 +627,19 @@ impl Page<'_> {
             self.b.key(if i == last { "Enter" } else { " " }, "", false)?;
         }
         Ok(())
+    }
+
+    fn choose_with_keys(&mut self, p: [f64; 2]) -> Result<(), Wrong> {
+        for _ in 0..40 {
+            self.b.key("ArrowRight", "", false)?;
+            let t = self.text("C.frame().then(()=>C.el.dataset.spot||'')")?;
+            let at: Vec<f64> = t.split(',').filter_map(|v| v.parse().ok()).collect();
+            if matches!(at[..], [x, y] if (x - p[0]).abs() < 1.0 && (y - p[1]).abs() < 1.0) {
+                self.b.key("Enter", "", false)?;
+                return Ok(());
+            }
+        }
+        wrong(format!("the arrow keys never came to the choice at {},{} (data-spot)", p[0], p[1]))
     }
 }
 

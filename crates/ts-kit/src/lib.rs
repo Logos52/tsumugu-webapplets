@@ -1,4 +1,3 @@
-pub mod bins;
 pub mod book;
 pub mod columns;
 pub mod component;
@@ -14,12 +13,14 @@ pub mod record;
 pub mod review;
 pub mod run;
 pub mod screen;
+pub mod sorting;
 pub mod sound;
 pub mod texts;
 pub mod tiles;
 pub mod tone;
 pub mod typed;
 pub mod voice;
+pub mod written;
 
 #[cfg(not(target_arch = "wasm32"))]
 pub use ts_core::host;
@@ -27,7 +28,7 @@ pub use ts_core::{applet, serde_json, time, titles::title};
 pub use {ts_audio as audio, ts_ink as ink, ts_lang as lang, ts_packs as packs, ts_sched as sched};
 
 pub mod prelude {
-    pub use crate::bins::{Bins, BinsMsg};
+
     pub use crate::columns::{Columns, ColumnsMsg};
     pub use crate::gaps::{Gaps, GapsMsg};
     pub use crate::options::options;
@@ -35,9 +36,10 @@ pub mod prelude {
     pub use crate::review::{Rating, Recall};
     pub use crate::run::{Mark, Run, Stage};
     pub use crate::screen::{Told, check, choice, dock, end, scene, start, verdict};
+    pub use crate::sorting::{Group, Sorting};
     pub use crate::sound::{Ears, Recorder, Speaker};
     pub use crate::tiles::{Face, Tiles, TilesMsg};
     pub use crate::typed::{Typed, TypedMsg};
-    pub use crate::{book, diff, feel, order, pick, record, review, screen, tone};
+    pub use crate::{book, diff, feel, order, pick, record, review, screen, tone, written};
     pub use ts_core::prelude::*;
 }

@@ -79,7 +79,7 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | `choice(..)` | a setting with two to four values |
 | `options(..)` | pick one of several; number keys work |
 | `Tiles` | put tiles in order, from a bank or as a list. The other tiles make room for a dragged one. After a wrong order set `tiles.row` to the right order: the tiles slide there. Keep the learner's order in a field of its own and name it in the result. `row_view(..)` and `bank_view(..)` give the two parts alone, for example to put a full stop at the end of the row. Then put both into a `div().class("board")`: it gives the row the height that it needs in the end, so the bank stays where it is while the learner presses one word after another. `--room` and `--gap` on the board set the margins of both |
-| `Bins` | sort tiles into groups |
+| `Sorting` | sort cards into groups, one card at a time. A right card goes straight into its group and the next one comes; a wrong one stays, so the reason can be shown |
 | `Gaps` | fill gaps from a shared bank |
 | `Columns` | join two columns with lines |
 | `Typed` | a text field with a zhuyin keyboard |
@@ -104,6 +104,7 @@ Attributes the runtime understands, for parts of your own:
 | `.key(..)` on children and `data-flip` on their parent | children slide to their new place when the order changes |
 | `data-fly` on a common parent | a tile that moves to another list or place inside it flies there. A tile that can no longer be dragged needs `data-tile` with the same payload |
 | `.drag(payload)`, `.zone(id, f)`, `data-ordered` on a zone | dragging with mouse, finger and keyboard; in a `data-ordered` zone the tiles open a place where the dragged one will land |
+| `data-spot="x,y"` on a canvas | where the choice lies that the arrow keys have marked, for a canvas on which a tap picks something. The browser check presses the arrow keys until this is the place of the tap, then Enter |
 | `.hotkey(key)` | this key presses the control from anywhere in the applet |
 | `.focus_here()` | takes the focus when the focused control disappears |
 | `data-roving` | one stop for the Tab key; the arrow keys move between the controls inside |

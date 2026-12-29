@@ -14,7 +14,7 @@ pub struct Palette {
     zh: String,
 }
 
-const NAMES: [&str; 27] = [
+const NAMES: [&str; 28] = [
     "fg",
     "muted",
     "faint",
@@ -25,6 +25,7 @@ const NAMES: [&str; 27] = [
     "bad",
     "warn",
     "grid",
+    "field",
     "role-subject",
     "role-time",
     "role-place",
@@ -74,6 +75,7 @@ impl Palette {
             Ink::Bad => "bad",
             Ink::Warn => "warn",
             Ink::Grid => "grid",
+            Ink::Field => "field",
             Ink::Role(r) => role_var(r),
             Ink::Rgb(r, g, b) => return format!("rgb({r} {g} {b})"),
         };

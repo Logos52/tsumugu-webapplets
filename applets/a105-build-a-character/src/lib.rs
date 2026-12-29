@@ -1,5 +1,4 @@
 pub mod frame;
-pub mod written;
 
 use frame::{Area, spots, way};
 use ts_kit::component::when_written;

@@ -1,0 +1,27 @@
+{
+ "applet": "taiwan-stroke-order-note",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2],"name":"Start","state":"prompt","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,2,0,0],"name":"Picture 1","state":"feedback","results":1,"completes":0},
+  {"act":"wait","ms":2700.0,"state":"feedback","results":1,"completes":0},
+  {"act":"key","path":[1,0,2,2],"key":"Enter","state":"prompt","results":1,"completes":0},
+  {"act":"click","path":[1,0,1,2,0,1],"name":"Picture 2","state":"feedback","results":2,"completes":0},
+  {"act":"wait","ms":1250.0,"state":"feedback","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Play again","state":"feedback","results":2,"completes":0},
+  {"act":"wait","ms":1250.0,"state":"feedback","results":2,"completes":0},
+  {"act":"key","path":[1,0,2,2],"key":"Enter","state":"prompt","results":2,"completes":0},
+  {"act":"click","path":[1,0,1,2,0,0],"name":"Picture 1","state":"feedback","results":3,"completes":0},
+  {"act":"wait","ms":1500.0,"state":"feedback","results":3,"completes":0},
+  {"act":"key","path":[1,0,2,2],"key":"Enter","state":"prompt","results":3,"completes":0},
+  {"act":"click","path":[1,0,1,2,0,0],"name":"Picture 1","state":"feedback","results":4,"completes":0},
+  {"act":"wait","ms":4250.0,"state":"feedback","results":4,"completes":0},
+  {"act":"key","path":[1,0,2,2],"key":"Enter","state":"prompt","results":4,"completes":0},
+  {"act":"click","path":[1,0,1,2,0,1],"name":"Picture 2","state":"feedback","results":5,"completes":0},
+  {"act":"wait","ms":4600.0,"state":"feedback","results":5,"completes":0},
+  {"act":"key","path":[1,0,2,2],"key":"Enter","state":"prompt","results":5,"completes":0},
+  {"act":"click","path":[1,0,1,2,0,1],"name":"Picture 2","state":"feedback","results":6,"completes":0},
+  {"act":"wait","ms":2200.0,"state":"feedback","results":6,"completes":0},
+  {"act":"key","path":[1,0,2,2],"key":"Enter","state":"done","results":6,"completes":1}
+ ]
+}

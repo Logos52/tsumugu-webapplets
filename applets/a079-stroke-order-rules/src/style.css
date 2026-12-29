@@ -1,0 +1,18 @@
+.rule { max-width: 46ch; font-size: 16px; line-height: 1.5; text-align: center; text-wrap: pretty; }
+.more { max-width: 52ch; margin-top: -4px; font-size: 14.5px; line-height: 1.5; text-align: center; text-wrap: pretty; color: var(--muted); }
+.shows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: min(100%, 520px); margin-inline: auto; }
+.show { min-width: 0; padding: 8px; background: var(--paper); border: 1px solid var(--field); border-radius: 12px; cursor: pointer; }
+.show[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.show > .order { display: block; width: 100%; aspect-ratio: 1; }
+.show > .en, .scene > .en { display: block; font-size: 13.5px; line-height: 1.3; text-align: center; text-wrap: balance; color: var(--muted); }
+.show > .en { margin-top: 4px; }
+.scene > .en { margin-top: -10px; }
+.note { min-height: 44px; max-width: 46ch; font-size: 15px; line-height: 1.45; text-align: center; text-wrap: balance; color: var(--muted); }
+.big { width: min(56%, 230px); margin-inline: auto; padding: 8px; background: var(--paper); border: 1px solid var(--edge); border-radius: 12px; }
+.big > .order { display: block; width: 100%; aspect-ratio: 1; }
+/* --ts-top is where the applet starts on its page, and 415 px is what the rest needs, so that the bar covers no choice on a low screen. */
+.bare .big { width: min(56%, 230px, max(130px, 100svh - var(--ts-top, 84px) - 415px)); }
+.ways { width: min(100%, 440px); margin-inline: auto; }
+.ways .opt { min-height: 50px; padding-block: 8px; }
+@container applet (max-width: 430px) { .shows { gap: 8px; } .show { padding: 5px; } .more { font-size: 14px; } .bare .big, .big { width: min(46%, max(130px, 100svh - var(--ts-top, 84px) - 490px)); } }
+.scene ~ .dock > .say { flex-basis: 130px; text-wrap: balance; }

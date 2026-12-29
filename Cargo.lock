@@ -143,6 +143,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "a079-stroke-order-rules"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a080-next-stroke-prediction"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a082-taiwan-stroke-order-note"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a085-fading-trace"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a097-write-from-memory"
 version = "0.1.0"
 dependencies = [
@@ -163,7 +203,57 @@ dependencies = [
 ]
 
 [[package]]
+name = "a100-missing-character"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a103-sound-series-explorer"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a104-semantic-family-sort"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a105-build-a-character"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a106-look-alike-discriminator"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a110-layout-sorter"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -1195,9 +1285,18 @@ dependencies = [
  "a060-sentence-unjumble",
  "a061-insert-the-particle",
  "a077-stroke-order-trace",
+ "a079-stroke-order-rules",
+ "a080-next-stroke-prediction",
+ "a082-taiwan-stroke-order-note",
+ "a085-fading-trace",
  "a097-write-from-memory",
  "a098-listen-and-write",
+ "a100-missing-character",
+ "a103-sound-series-explorer",
+ "a104-semantic-family-sort",
  "a105-build-a-character",
+ "a106-look-alike-discriminator",
+ "a110-layout-sorter",
  "ts-core",
  "wasm-bindgen",
 ]

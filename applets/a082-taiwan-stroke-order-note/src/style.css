@@ -1,0 +1,10 @@
+.pair { width: min(100%, 520px); margin-inline: auto; }
+.pair > .opts > .opt { min-height: 0; padding: 12px 12px 8px; }
+.pair .order { display: block; width: 100%; aspect-ratio: 1; }
+.pair .where { display: block; min-height: 20px; font-size: 14px; line-height: 20px; }
+.pair .opt .col { width: 100%; }
+.notes { display: grid; gap: 6px; width: min(100%, 520px); margin-inline: auto; font-size: 15px; line-height: 1.45; text-align: start; }
+.notes b { font-weight: 600; }
+@container applet (max-width: 430px) { .pair > .opts > .opt { padding: 8px 8px 4px; } .notes { font-size: 14.5px; } }
+/* side by side, each note is under its picture; --ts-top is where the applet starts on its page, and 374 px is what the rest needs above the bar at the bottom */
+@container applet (min-width: 540px) { .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .bare .pair { width: min(100%, 520px, max(330px, (100svh - var(--ts-top, 84px) - 374px) * 2)); } }

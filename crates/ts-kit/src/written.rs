@@ -1,6 +1,7 @@
-use ts_kit::component::Make;
-use ts_kit::packs::CharInfo;
-use ts_kit::prelude::*;
+use crate::component::Make;
+use crate::pad::Glyph;
+use std::rc::Rc;
+use ts_packs::CharInfo;
 
 const OWN: [(&str, &str); 6] = [
     ("湖", "氵3 古5 月4"),

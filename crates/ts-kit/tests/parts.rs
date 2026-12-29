@@ -1,6 +1,5 @@
 use ts_core::host::TestHost;
 use ts_ink::grid::GridKind;
-use ts_kit::bins::Bin;
 use ts_kit::columns::Side;
 use ts_kit::pad::{Did, Under};
 use ts_kit::paste::Own;
@@ -11,7 +10,7 @@ use ts_kit::typed::Look;
 struct Parts {
     which: String,
     tiles: Tiles,
-    bins: Bins,
+    sorting: Sorting,
     gaps: Gaps,
     cols: Columns,
     typed: Typed,
@@ -24,7 +23,7 @@ struct Parts {
 #[derive(Clone, Debug)]
 enum Msg {
     Tiles(TilesMsg),
-    Bins(BinsMsg),
+    Into(usize),
     Gaps(GapsMsg),
     Cols(ColumnsMsg),
     Typed(TypedMsg),
@@ -54,7 +53,11 @@ impl Applet for Parts {
         Ok(Parts {
             tiles: if which == "list" { Tiles::list(vec![2, 0, 3, 1]) } else { Tiles::bank(vec![2, 0, 3, 1]) },
             which,
-            bins: Bins::new(vec![0, 1, 2, 3]),
+            sorting: Sorting::new(
+                vec!["People".into(), "Drinks".into()],
+                WORDS.iter().enumerate().map(|(i, w)| (w.to_string(), i % 2)).collect(),
+                cx.now,
+            ),
             gaps: Gaps::new(2, vec![0, 1, 2]),
             cols: Columns::new(vec![0, 1, 2], vec![2, 0, 1]),
             typed: Typed::default(),
@@ -67,8 +70,11 @@ impl Applet for Parts {
     fn update(&mut self, m: Msg, cx: &mut Cx<Msg>) {
         match m {
             Msg::Tiles(m) => self.tiles.update(m, cx),
-            Msg::Bins(m) => {
-                self.bins.update(m, cx);
+            Msg::Into(g) => {
+                self.sorting.put(g, cx);
+                if self.sorting.goes_on() {
+                    self.sorting.go_on(cx);
+                }
             }
             Msg::Gaps(m) => self.gaps.update(m, cx),
             Msg::Cols(m) => {
@@ -86,9 +92,10 @@ impl Applet for Parts {
         let body = match self.which.as_str() {
             "tiles" => self.tiles.view(self.open, "Tap the words in order", face, Msg::Tiles),
             "list" => self.tiles.list_view(self.open, face, Msg::Tiles),
-            "bins" => {
-                let bin = |name: &'static str| Bin { name: name.into(), head: text(name), tint: "" };
-                self.bins.view(self.open, vec![bin("People"), bin("Drinks")], face, Msg::Bins)
+            "sorting" => {
+                let group = |name: &'static str| Group { name: name.into(), head: text(name) };
+                let face = |id: &str, _| span().zh().text(id.to_string());
+                return self.sorting.view("Where does it go?", face, vec![group("People"), group("Drinks")], Msg::Into, empty());
             }
             "gaps" => div()
                 .kid(self.gaps.gap(0, "Gap 1", self.open, face, Msg::Gaps))
@@ -171,9 +178,9 @@ fn a_number_of_another_question_changes_nothing() {
     let mut h = host("columns");
     h.msg(Msg::Cols(ColumnsMsg::Join(0, 7)));
     assert!(h.app().cols.pairs.is_empty());
-    let mut h = host("bins");
-    h.msg(Msg::Bins(BinsMsg::Put(7, 0)));
-    assert!(h.app().bins.at.iter().all(Option::is_none));
+    let mut h = host("sorting");
+    h.msg(Msg::Into(7));
+    assert!(h.app().sorting.run.marks.is_empty());
 }
 
 #[test]
@@ -241,20 +248,18 @@ fn a_list_is_rearranged() {
 }
 
 #[test]
-fn bins_by_number_tap_and_drag() {
-    let mut h = host("bins");
+fn a_card_goes_into_its_group_and_a_wrong_one_waits_for_the_reason() {
+    let mut h = host("sorting");
     h.key("1");
-    h.key("2");
-    assert_eq!(h.app().bins.at, [Some(0), Some(1), None, None]);
-    h.drag("3", "bin-1", 0);
-    h.click_id("tile-0");
-    assert_eq!(h.app().bins.next, Some(0), "a tile taken out is the next one again");
-    h.click_id("into-1");
-    h.click_id("into-0");
-    assert_eq!(h.app().bins.at, [Some(1), Some(1), Some(0), Some(1)]);
-    assert!(h.app().bins.all_placed());
-    h.carry("3", "bank", 0);
-    assert_eq!(h.app().bins.waiting().collect::<Vec<_>>(), [3]);
+    assert_eq!((h.app().sorting.run.at(), h.app().sorting.last()), (1, Some(WORDS[0])));
+    h.drag(WORDS[1], "group-1", 0);
+    assert_eq!(h.app().sorting.run.at(), 2);
+    h.click_id("group-1");
+    let s = &h.app().sorting;
+    assert_eq!((s.run.told(), s.chosen, s.group(), s.last()), (Some(Mark::Wrong), Some(1), 0, None));
+    h.msg(Msg::Into(0));
+    assert_eq!(h.app().sorting.run.marks.len(), 3, "the card is answered");
+    assert_eq!(h.app().sorting.missed(), [(WORDS[2].to_string(), 0)]);
 }
 
 #[test]

@@ -1,0 +1,14 @@
+.around { font-size: 26px; line-height: 1.6; text-align: center; max-width: 22em; text-wrap: balance; }
+.around .line { font-size: inherit; }
+.around .g { display: inline-flex; align-items: flex-end; vertical-align: bottom; }
+.around .cells { --cell: 34px; margin: 0 3px -1px; }
+.around .cellbox.pin > .r { font-size: .5em; }
+.around .cell { font-size: 1em; height: 1.37em; }
+.around .cells.whole .h { color: var(--accent); }
+.around.long { font-size: 23px; }
+.means { font-size: 15.5px; line-height: 1.45; max-width: 40ch; color: var(--muted); text-align: center; text-wrap: balance; }
+.again { padding: 4px 0; }
+.scene ~ .dock > .say { flex-basis: 130px; text-wrap: balance; }
+@container applet (max-width: 430px) {
+  .around { font-size: 23px; }
+}

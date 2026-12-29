@@ -83,6 +83,11 @@ impl Glyph {
         self.make.components[component].strokes.iter().map(move |i| self.stroke(*i, at, ink))
     }
 
+    pub fn drawn<M>(&self, ink: impl Fn(usize) -> Ink) -> Node<M> {
+        let ops = (0..self.count()).map(|i| self.stroke(i, full(), ink(i))).collect();
+        canvas(SIDE, SIDE, ops).class("drawn").hidden_from_readers()
+    }
+
     pub fn to_review(&self, w: &Written) -> Vec<usize> {
         let slip = |i: &usize| w.steps.get(*i).is_some_and(|s| s.shown || !s.wrong.is_empty());
         (0..self.make.components.len()).filter(|c| self.make.components[*c].strokes.iter().any(slip)).collect()
@@ -243,6 +248,14 @@ impl Glyphs {
         self.raw.contains_key(c) || matches!(self.ready.borrow().get(c), Some(Some(_)))
     }
 
+    pub fn face<M>(&self, c: &str, ink: impl Fn(&Glyph, usize) -> Ink) -> Node<M> {
+        let name = |class: &str| span().class(class).zh().text(c.to_string());
+        match self.get(c) {
+            Some(g) => span().class("written").kid(name("sr")).kid(g.drawn(|i| ink(&g, i))),
+            None => span().class("written").kid(name("typed")),
+        }
+    }
+
     pub fn exists(&self, c: &str) -> bool {
         self.has(c) || !c.is_empty() && self.others.contains(c)
     }
@@ -311,6 +324,15 @@ impl Glyphs {
         }
         out
     }
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+pub fn from_files(c: &str) -> Option<Rc<Glyph>> {
+    let read = |p: &str| std::fs::read_to_string(ts_core::host::root().join("packs").join(p)).ok();
+    let known: BTreeMap<String, StrokeData> = serde_json::from_str(&read("strokes.json")?).ok()?;
+    let made: BTreeMap<String, String> = serde_json::from_str(&read("strokes/parts.json")?).ok()?;
+    let more = || serde_json::from_str(&read(&format!("strokes/{:x}.json", c.chars().next()? as u32))?).ok();
+    Glyph::made(c, known.get(c).cloned().or_else(more)?, made.get(c).map(String::as_str))
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -836,13 +858,17 @@ pub struct Under {
 
     pub ink: Ink,
 
+    pub rest: f32,
+
+    pub past: f32,
+
     pub arrow: bool,
     pub numbers: bool,
 }
 
 impl Default for Under {
     fn default() -> Self {
-        Under { grid: GridKind::Tian, model: 0.0, ink: Ink::Accent, arrow: false, numbers: false }
+        Under { grid: GridKind::Tian, model: 0.0, ink: Ink::Accent, rest: 1.0, past: 0.0, arrow: false, numbers: false }
     }
 }
 
@@ -1023,8 +1049,11 @@ impl Quiz {
         let mut under = grid(u.grid, 0.0, 0.0, SIDE);
         if u.model > 0.0 {
             let turn = g.make.turns.iter().find(|t| t.strokes.contains(&next)).map_or(g.count(), |t| t.strokes.end);
-            under.extend(g.strokes(turn..g.count(), at, Ink::Line));
+            under.extend(g.strokes(turn..g.count(), at, Ink::Line).into_iter().map(|d| d.alpha(u.rest)));
             under.extend(g.strokes(next..turn, at, u.ink).into_iter().map(|d| d.alpha(u.model)));
+        }
+        if u.past > 0.0 {
+            under.extend(g.all(at, Ink::Fg).into_iter().map(|d| d.alpha(u.past)));
         }
         let settling =
             |i: usize| self.motions.iter().find_map(|(t, m)| matches!(m, Motion::Settle { stroke, .. } if *stroke == i).then_some((*t, m)));

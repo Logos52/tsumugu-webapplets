@@ -18,6 +18,8 @@ pub enum Ink {
     Warn,
 
     Grid,
+
+    Field,
     Role(Role),
     Rgb(u8, u8, u8),
 }

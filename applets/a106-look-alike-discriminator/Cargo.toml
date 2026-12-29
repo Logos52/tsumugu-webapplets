@@ -1,0 +1,23 @@
+[package]
+name = "a106-look-alike-discriminator"
+description = "The characters look nearly the same. Pick the one that fits the meaning"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["alone"]
+alone = []
+
+[dependencies]
+ts-kit.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen.workspace = true

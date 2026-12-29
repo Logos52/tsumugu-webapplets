@@ -133,7 +133,7 @@ impl<M> End<M> {
 }
 
 pub fn word_row<M>(vx: &Vx, w: &str, en: &str) -> Node<M> {
-    span().class("row grow").kid(zh::line(&[Tok::new(w)]).view(vx).class("small")).kid(span().class("grow").text(en.to_string()))
+    span().class("row grow").kid(zh::line(&[Tok::new(w)]).view(vx).class("small")).kid(span().class("grow").kid(zh::mixed(en)))
 }
 
 pub fn scene<M>(strip: Node<M>, body: Node<M>, dock: Node<M>) -> Node<M> {
