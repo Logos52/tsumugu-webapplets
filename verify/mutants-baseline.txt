@@ -1,0 +1,803 @@
+# cargo-mutants 27.1.0 baseline
+# crates: ts-sched, ts-packs, ts-core excluding crates/ts-core/src/web/
+# caught 813
+# missed 795
+# timeout 6
+# unviable 341
+# score 813/1608 = 50.6%
+# wall_seconds 2494
+crates/ts-core/src/app.rs:50:9: replace Applet::animating -> bool with true
+crates/ts-core/src/app.rs:108:9: replace Word::tones -> Vec<u8> with vec![]
+crates/ts-core/src/app.rs:108:9: replace Word::tones -> Vec<u8> with vec![0]
+crates/ts-core/src/app.rs:108:9: replace Word::tones -> Vec<u8> with vec![1]
+crates/ts-core/src/app.rs:112:9: replace Word::reading -> &str with ""
+crates/ts-core/src/app.rs:112:9: replace Word::reading -> &str with "xyzzy"
+crates/ts-core/src/app.rs:112:14: replace == with != in Word::reading
+crates/ts-core/src/app.rs:173:9: replace Env::has_pack -> bool with true
+crates/ts-core/src/app.rs:173:9: replace Env::has_pack -> bool with false
+crates/ts-core/src/app.rs:181:9: replace Env::word -> Option<&Word> with None
+crates/ts-core/src/app.rs:181:9: replace Env::word -> Option<&Word> with Some(Box::leak(Box::new(Default::default())))
+crates/ts-core/src/app.rs:104:36: replace == with != in Word::has_tag
+crates/ts-core/src/app.rs:104:9: replace Word::has_tag -> bool with true
+crates/ts-core/src/app.rs:185:9: replace Env::gloss -> String with "xyzzy".into()
+crates/ts-core/src/app.rs:185:9: replace Env::gloss -> String with String::new()
+crates/ts-core/src/app.rs:104:9: replace Word::has_tag -> bool with false
+crates/ts-core/src/app.rs:189:9: replace Env::spoken -> Vec<ts_lang::sandhi::Spoken> with vec![]
+crates/ts-core/src/app.rs:193:9: replace Env::clip -> Option<Clip> with None
+crates/ts-core/src/app.rs:197:9: replace Env::clip_word -> Option<Clip> with None
+crates/ts-core/src/app.rs:193:9: replace Env::clip -> Option<Clip> with Some(Default::default())
+crates/ts-core/src/app.rs:197:9: replace Env::clip_word -> Option<Clip> with Some(Default::default())
+crates/ts-core/src/app.rs:201:9: replace Env::toks -> Vec<Tok> with vec![]
+crates/ts-core/src/app.rs:201:9: replace Env::toks -> Vec<Tok> with vec![Default::default()]
+crates/ts-core/src/app.rs:206:5: replace fill -> Option<Word> with None
+crates/ts-core/src/app.rs:206:5: replace fill -> Option<Word> with Some(Default::default())
+crates/ts-core/src/app.rs:213:21: delete ! in fill
+crates/ts-core/src/app.rs:276:35: replace / with % in Recording::seconds
+crates/ts-core/src/app.rs:276:9: replace Recording::seconds -> f32 with 1.0
+crates/ts-core/src/app.rs:276:9: replace Recording::seconds -> f32 with -1.0
+crates/ts-core/src/app.rs:276:9: replace Recording::seconds -> f32 with 0.0
+crates/ts-core/src/app.rs:276:35: replace / with * in Recording::seconds
+crates/ts-core/src/app.rs:475:9: replace Scored::right -> Scored with Default::default()
+crates/ts-core/src/app.rs:484:9: replace Scored::hints -> Scored with Default::default()
+crates/ts-core/src/app.rs:480:9: replace Scored::error -> Scored with Default::default()
+crates/ts-core/src/app.rs:488:9: replace Scored::confidence -> Scored with Default::default()
+crates/ts-core/src/app.rs:492:9: replace Scored::ms -> Scored with Default::default()
+crates/ts-core/src/app.rs:501:9: replace Scored::skill -> Scored with Default::default()
+crates/ts-core/src/app.rs:531:9: replace Cx<M>::take -> Vec<Effect<M>> with vec![]
+crates/ts-core/src/app.rs:576:9: replace Cx<M>::complete with ()
+crates/ts-core/src/app.rs:534:9: replace Cx<M>::push with ()
+crates/ts-core/src/app.rs:558:9: replace Cx<M>::result with ()
+crates/ts-core/src/app.rs:580:9: replace Cx<M>::report with ()
+crates/ts-core/src/app.rs:584:9: replace Cx<M>::fail with ()
+crates/ts-core/src/app.rs:588:9: replace Cx<M>::announce with ()
+crates/ts-core/src/app.rs:592:9: replace Cx<M>::focus with ()
+crates/ts-core/src/app.rs:596:9: replace Cx<M>::after -> u32 with 0
+crates/ts-core/src/app.rs:596:33: replace + with - in Cx<M>::after
+crates/ts-core/src/app.rs:596:9: replace Cx<M>::after -> u32 with 1
+crates/ts-core/src/app.rs:596:33: replace + with * in Cx<M>::after
+crates/ts-core/src/app.rs:606:9: replace Cx<M>::play with ()
+crates/ts-core/src/app.rs:602:9: replace Cx<M>::cancel with ()
+crates/ts-core/src/app.rs:614:9: replace Cx<M>::play_back with ()
+crates/ts-core/src/app.rs:610:9: replace Cx<M>::say with ()
+crates/ts-core/src/app.rs:618:9: replace Cx<M>::hush with ()
+crates/ts-core/src/app.rs:621:9: replace Cx<M>::open_mic with ()
+crates/ts-core/src/app.rs:625:9: replace Cx<M>::record with ()
+crates/ts-core/src/app.rs:628:9: replace Cx<M>::stop_recording with ()
+crates/ts-core/src/app.rs:632:9: replace Cx<M>::listen with ()
+crates/ts-core/src/app.rs:635:9: replace Cx<M>::stop_listening with ()
+crates/ts-core/src/app.rs:642:9: replace Cx<M>::snap with ()
+crates/ts-core/src/app.rs:638:9: replace Cx<M>::camera with ()
+crates/ts-core/src/app.rs:645:9: replace Cx<M>::stop_camera with ()
+crates/ts-core/src/app.rs:648:9: replace Cx<M>::pick_photo with ()
+crates/ts-core/src/app.rs:652:9: replace Cx<M>::fetch_pack with ()
+crates/ts-core/src/app.rs:656:9: replace Cx<M>::fetch_file with ()
+crates/ts-core/src/app.rs:660:9: replace Cx<M>::post with ()
+crates/ts-core/src/app.rs:663:9: replace Cx<M>::sfx with ()
+crates/ts-core/src/app.rs:666:9: replace Cx<M>::fx with ()
+crates/ts-core/src/app.rs:670:9: replace Cx<M>::buzz with ()
+crates/ts-core/src/app.rs:674:9: replace Cx<M>::print with ()
+crates/ts-core/src/app.rs:677:9: replace Cx<M>::download with ()
+crates/ts-core/src/app.rs:686:9: replace Cx<M>::web with ()
+crates/ts-core/src/app.rs:681:9: replace Cx<M>::tell with ()
+crates/ts-core/src/app.rs:709:9: replace Vx<'_>::ruby_for -> Ruby with Default::default()
+crates/ts-core/src/app.rs:713:9: replace Vx<'_>::citation -> Str with Default::default()
+crates/ts-core/src/draw.rs:57:50: replace * with / in Xf::glyph
+crates/ts-core/src/draw.rs:60:25: replace + with - in Xf::apply
+crates/ts-core/src/draw.rs:60:15: replace * with / in Xf::apply
+crates/ts-core/src/draw.rs:60:41: replace * with / in Xf::apply
+crates/ts-core/src/draw.rs:63:27: replace / with * in Xf::invert
+crates/ts-core/src/draw.rs:63:16: replace - with + in Xf::invert
+crates/ts-core/src/draw.rs:63:55: replace / with * in Xf::invert
+crates/ts-core/src/engine.rs:79:9: replace Engine<A>::env -> Option<&Rc<Env>> with None
+crates/ts-core/src/engine.rs:85:9: replace Engine<A>::config -> &Config with Box::leak(Box::new(Default::default()))
+crates/ts-core/src/engine.rs:88:9: replace Engine<A>::app -> Option<&A> with None
+crates/ts-core/src/engine.rs:89:13: delete match arm Phase::Live(a) in Engine<A>::app
+crates/ts-core/src/engine.rs:122:16: delete ! in Engine<A>::load
+crates/ts-core/src/engine.rs:175:53: replace match guard !self.shell.prefs.sound with true in Engine<A>::finish
+crates/ts-core/src/engine.rs:176:34: replace match guard self.still with true in Engine<A>::finish
+crates/ts-core/src/engine.rs:175:53: replace match guard !self.shell.prefs.sound with false in Engine<A>::finish
+crates/ts-core/src/engine.rs:175:53: delete ! in Engine<A>::finish
+crates/ts-core/src/engine.rs:176:34: replace match guard self.still with false in Engine<A>::finish
+crates/ts-core/src/engine.rs:211:30: replace || with && in Engine<A>::send
+crates/ts-core/src/engine.rs:220:9: replace Engine<A>::animating -> bool with true
+crates/ts-core/src/engine.rs:220:9: replace Engine<A>::animating -> bool with false
+crates/ts-core/src/engine.rs:234:9: replace Engine<A>::state -> &'static str with ""
+crates/ts-core/src/engine.rs:243:9: replace Engine<A>::save -> bool with true
+crates/ts-core/src/engine.rs:243:9: replace Engine<A>::save -> bool with false
+crates/ts-core/src/engine.rs:234:9: replace Engine<A>::state -> &'static str with "xyzzy"
+crates/ts-core/src/engine.rs:245:16: replace == with != in Engine<A>::save
+crates/ts-core/src/engine.rs:282:9: replace Engine<A>::route -> Vec<R<A>> with vec![]
+crates/ts-core/src/engine.rs:271:13: delete match arm (Phase::Fail(f), _, _) in Engine<A>::view
+crates/ts-core/src/engine.rs:285:13: delete match arm On::Click in Engine<A>::route
+crates/ts-core/src/engine.rs:255:13: delete match arm (Phase::Live(a), Some(env), Some(store)) in Engine<A>::view
+crates/ts-core/src/engine.rs:290:39: replace && with || in Engine<A>::route
+crates/ts-core/src/engine.rs:320:13: delete match arm On::Drop in Engine<A>::route
+crates/ts-core/src/engine.rs:286:13: delete match arm On::Key in Engine<A>::route
+crates/ts-core/src/engine.rs:290:42: delete ! in Engine<A>::route
+crates/ts-core/src/engine.rs:290:27: replace == with != in Engine<A>::route
+crates/ts-core/src/engine.rs:294:88: replace && with || in Engine<A>::route
+crates/ts-core/src/engine.rs:294:55: replace || with && in Engine<A>::route
+crates/ts-core/src/engine.rs:294:73: replace && with || in Engine<A>::route
+crates/ts-core/src/engine.rs:294:44: replace == with != in Engine<A>::route
+crates/ts-core/src/engine.rs:294:76: delete ! in Engine<A>::route
+crates/ts-core/src/engine.rs:294:65: replace == with != in Engine<A>::route
+crates/ts-core/src/engine.rs:294:91: delete ! in Engine<A>::route
+crates/ts-core/src/engine.rs:296:78: replace && with || in Engine<A>::route
+crates/ts-core/src/engine.rs:296:46: replace && with || in Engine<A>::route
+crates/ts-core/src/engine.rs:296:39: replace == with != in Engine<A>::route
+crates/ts-core/src/engine.rs:296:81: delete ! in Engine<A>::route
+crates/ts-core/src/engine.rs:298:82: replace && with || in Engine<A>::route
+crates/ts-core/src/engine.rs:298:85: delete ! in Engine<A>::route
+crates/ts-core/src/engine.rs:298:50: replace && with || in Engine<A>::route
+crates/ts-core/src/engine.rs:300:25: delete match arm (true, None) in Engine<A>::route
+crates/ts-core/src/engine.rs:301:25: delete match arm (true, Some(_)) in Engine<A>::route
+crates/ts-core/src/engine.rs:302:30: replace match guard place with false in Engine<A>::route
+crates/ts-core/src/engine.rs:302:30: replace match guard place with true in Engine<A>::route
+crates/ts-core/src/engine.rs:307:47: replace || with && in Engine<A>::route
+crates/ts-core/src/engine.rs:307:36: replace == with != in Engine<A>::route
+crates/ts-core/src/engine.rs:308:73: replace || with && in Engine<A>::route
+crates/ts-core/src/engine.rs:307:57: replace == with != in Engine<A>::route
+crates/ts-core/src/engine.rs:308:90: replace == with != in Engine<A>::route
+crates/ts-core/src/engine.rs:309:61: replace && with || in Engine<A>::route
+crates/ts-core/src/engine.rs:309:50: replace == with != in Engine<A>::route
+crates/ts-core/src/engine.rs:309:93: replace == with != in Engine<A>::route
+crates/ts-core/src/engine.rs:309:114: delete ! in Engine<A>::route
+crates/ts-core/src/engine.rs:309:122: replace && with || in Engine<A>::route
+crates/ts-core/src/engine.rs:310:44: replace || with && in Engine<A>::route
+crates/ts-core/src/engine.rs:310:31: replace || with && in Engine<A>::route
+crates/ts-core/src/engine.rs:310:47: delete ! in Engine<A>::route
+crates/ts-core/src/engine.rs:316:21: delete match arm Some(Node::El(e)) in Engine<A>::route
+crates/ts-core/src/engine.rs:315:108: replace && with || in Engine<A>::route
+crates/ts-core/src/engine.rs:315:111: delete ! in Engine<A>::route
+crates/ts-core/src/engine.rs:332:5: replace chain -> Vec<&'a El<M>> with vec![]
+crates/ts-core/src/engine.rs:344:5: replace find -> Option<&'a Node<M>> with None
+crates/ts-core/src/engine.rs:352:5: replace key -> Option<Root<M>> with None
+crates/ts-core/src/engine.rs:358:9: replace || with && in key
+crates/ts-core/src/engine.rs:357:46: replace && with || in key
+crates/ts-core/src/engine.rs:357:56: replace != with == in key
+crates/ts-core/src/engine.rs:358:50: replace && with || in key
+crates/ts-core/src/engine.rs:358:21: replace == with != in key
+crates/ts-core/src/engine.rs:358:32: replace || with && in key
+crates/ts-core/src/engine.rs:358:42: replace == with != in key
+crates/ts-core/src/engine.rs:358:76: replace || with && in key
+crates/ts-core/src/engine.rs:358:98: replace == with != in key
+crates/ts-core/src/engine.rs:366:5: replace click -> Vec<Root<M>> with vec![]
+crates/ts-core/src/engine.rs:377:72: replace == with != in click
+crates/ts-core/src/engine.rs:370:22: replace == with != in click
+crates/ts-core/src/engine.rs:378:34: delete field payload from struct Event expression in click
+crates/ts-core/src/engine.rs:406:14: replace == with != in click
+crates/ts-core/src/engine.rs:378:58: delete field index from struct Event expression in click
+crates/ts-core/src/engine.rs:417:5: replace drags -> Vec<&str> with vec![]
+crates/ts-core/src/engine.rs:417:5: replace drags -> Vec<&str> with vec![""]
+crates/ts-core/src/engine.rs:417:5: replace drags -> Vec<&str> with vec!["xyzzy"]
+crates/ts-core/src/engine.rs:421:5: replace mark_picked with ()
+crates/ts-core/src/engine.rs:423:20: replace == with != in mark_picked
+crates/ts-core/src/engine.rs:427:36: replace != with == in mark_picked
+crates/ts-core/src/engine.rs:432:30: replace && with || in mark_picked
+crates/ts-core/src/engine.rs:432:12: delete ! in mark_picked
+crates/ts-core/src/host.rs:113:9: replace TestHost<A>::with_pack -> Self with Default::default()
+crates/ts-core/src/host.rs:187:9: replace TestHost<A>::reload with ()
+crates/ts-core/src/host.rs:163:9: replace TestHost<A>::load with ()
+crates/ts-core/src/host.rs:223:42: replace += with *= in TestHost<A>::take
+crates/ts-core/src/host.rs:215:67: delete field result from struct Step expression in TestHost<A>::other_result
+crates/ts-core/src/host.rs:221:9: replace TestHost<A>::take with ()
+crates/ts-core/src/host.rs:236:20: replace += with *= in TestHost<A>::at
+crates/ts-core/src/host.rs:236:20: replace += with -= in TestHost<A>::at
+crates/ts-core/src/host.rs:236:9: replace TestHost<A>::at with ()
+crates/ts-core/src/host.rs:237:33: replace + with * in TestHost<A>::at
+crates/ts-core/src/host.rs:241:9: replace TestHost<A>::effect with ()
+crates/ts-core/src/host.rs:254:23: replace += with -= in TestHost<A>::effect
+crates/ts-core/src/host.rs:247:63: delete ! in TestHost<A>::effect
+crates/ts-core/src/host.rs:254:48: replace + with - in TestHost<A>::effect
+crates/ts-core/src/host.rs:237:33: replace + with - in TestHost<A>::at
+crates/ts-core/src/host.rs:262:51: replace * with + in TestHost<A>::effect
+crates/ts-core/src/host.rs:254:48: replace + with * in TestHost<A>::effect
+crates/ts-core/src/host.rs:262:51: replace * with / in TestHost<A>::effect
+crates/ts-core/src/host.rs:263:34: replace += with *= in TestHost<A>::effect
+crates/ts-core/src/host.rs:254:23: replace += with *= in TestHost<A>::effect
+crates/ts-core/src/host.rs:263:34: replace += with -= in TestHost<A>::effect
+crates/ts-core/src/host.rs:295:32: replace match guard self.engine.online with true in TestHost<A>::effect
+crates/ts-core/src/host.rs:295:32: replace match guard self.engine.online with false in TestHost<A>::effect
+crates/ts-core/src/host.rs:304:43: replace += with -= in TestHost<A>::effect
+crates/ts-core/src/host.rs:304:43: replace += with *= in TestHost<A>::effect
+crates/ts-core/src/host.rs:310:9: replace TestHost<A>::hush with ()
+crates/ts-core/src/host.rs:310:37: delete ! in TestHost<A>::hush
+crates/ts-core/src/host.rs:314:9: replace TestHost<A>::hear with ()
+crates/ts-core/src/host.rs:320:9: replace TestHost<A>::send with ()
+crates/ts-core/src/host.rs:325:9: replace TestHost<A>::msg with ()
+crates/ts-core/src/host.rs:331:30: replace == with != in TestHost<A>::wait
+crates/ts-core/src/host.rs:329:9: replace TestHost<A>::wait with ()
+crates/ts-core/src/host.rs:331:75: replace + with - in TestHost<A>::wait
+crates/ts-core/src/host.rs:331:24: replace match guard s.act == "wait" with true in TestHost<A>::wait
+crates/ts-core/src/host.rs:332:41: delete field act from struct Step expression in TestHost<A>::wait
+crates/ts-core/src/host.rs:332:54: delete field ms from struct Step expression in TestHost<A>::wait
+crates/ts-core/src/host.rs:331:24: replace match guard s.act == "wait" with false in TestHost<A>::wait
+crates/ts-core/src/host.rs:338:28: replace + with - in TestHost<A>::run
+crates/ts-core/src/host.rs:331:75: replace + with * in TestHost<A>::wait
+crates/ts-core/src/host.rs:338:28: replace + with * in TestHost<A>::run
+crates/ts-core/src/host.rs:338:9: replace TestHost<A>::run with ()
+crates/ts-core/src/host.rs:341:68: replace + with - in TestHost<A>::run
+crates/ts-core/src/host.rs:341:68: replace + with * in TestHost<A>::run
+crates/ts-core/src/host.rs:341:77: replace / with % in TestHost<A>::run
+crates/ts-core/src/host.rs:343:38: replace match guard t <= end && f.is_none_or(|f| t <= f) with true in TestHost<A>::run
+crates/ts-core/src/host.rs:351:33: replace match guard f <= end with true in TestHost<A>::run
+crates/ts-core/src/host.rs:343:38: replace match guard t <= end && f.is_none_or(|f| t <= f) with false in TestHost<A>::run
+crates/ts-core/src/host.rs:351:33: replace match guard f <= end with false in TestHost<A>::run
+crates/ts-core/src/host.rs:343:47: replace && with || in TestHost<A>::run
+crates/ts-core/src/host.rs:343:40: replace <= with > in TestHost<A>::run
+crates/ts-core/src/host.rs:341:77: replace / with * in TestHost<A>::run
+crates/ts-core/src/host.rs:343:69: replace <= with > in TestHost<A>::run
+crates/ts-core/src/host.rs:345:69: replace == with != in TestHost<A>::run
+crates/ts-core/src/host.rs:351:35: replace <= with > in TestHost<A>::run
+crates/ts-core/src/host.rs:363:28: replace + with - in TestHost<A>::settle
+crates/ts-core/src/host.rs:363:28: replace + with * in TestHost<A>::settle
+crates/ts-core/src/host.rs:364:30: replace && with || in TestHost<A>::settle
+crates/ts-core/src/host.rs:364:24: replace < with == in TestHost<A>::settle
+crates/ts-core/src/host.rs:364:24: replace < with > in TestHost<A>::settle
+crates/ts-core/src/host.rs:363:9: replace TestHost<A>::settle with ()
+crates/ts-core/src/host.rs:364:24: replace < with <= in TestHost<A>::settle
+crates/ts-core/src/host.rs:364:55: replace || with && in TestHost<A>::settle
+crates/ts-core/src/host.rs:364:34: delete ! in TestHost<A>::settle
+crates/ts-core/src/host.rs:371:18: replace += with -= in TestHost<A>::days_later
+crates/ts-core/src/host.rs:371:18: replace += with *= in TestHost<A>::days_later
+crates/ts-core/src/host.rs:371:26: replace * with + in TestHost<A>::days_later
+crates/ts-core/src/host.rs:371:26: replace * with / in TestHost<A>::days_later
+crates/ts-core/src/host.rs:370:9: replace TestHost<A>::days_later with ()
+crates/ts-core/src/host.rs:379:9: replace TestHost<A>::state -> &'static str with ""
+crates/ts-core/src/host.rs:379:9: replace TestHost<A>::state -> &'static str with "xyzzy"
+crates/ts-core/src/host.rs:391:9: replace TestHost<A>::results -> &[AppletResult] with Vec::leak(Vec::new())
+crates/ts-core/src/host.rs:397:9: replace TestHost<A>::completes -> &[Value] with Vec::leak(Vec::new())
+crates/ts-core/src/host.rs:397:9: replace TestHost<A>::completes -> &[Value] with Vec::leak(vec![Default::default()])
+crates/ts-core/src/host.rs:403:9: replace TestHost<A>::ready -> usize with 0
+crates/ts-core/src/host.rs:407:9: replace TestHost<A>::said -> String with String::new()
+crates/ts-core/src/host.rs:403:9: replace TestHost<A>::ready -> usize with 1
+crates/ts-core/src/host.rs:407:9: replace TestHost<A>::said -> String with "xyzzy".into()
+crates/ts-core/src/host.rs:400:9: replace TestHost<A>::errors -> &[Fault] with Vec::leak(Vec::new())
+crates/ts-core/src/host.rs:411:9: replace TestHost<A>::card -> Option<String> with None
+crates/ts-core/src/host.rs:411:9: replace TestHost<A>::card -> Option<String> with Some(String::new())
+crates/ts-core/src/host.rs:411:9: replace TestHost<A>::card -> Option<String> with Some("xyzzy".into())
+crates/ts-core/src/host.rs:416:47: replace == with != in TestHost<A>::text
+crates/ts-core/src/host.rs:421:9: replace TestHost<A>::all_text -> String with String::new()
+crates/ts-core/src/host.rs:421:9: replace TestHost<A>::all_text -> String with "xyzzy".into()
+crates/ts-core/src/host.rs:424:9: replace TestHost<A>::shows -> bool with true
+crates/ts-core/src/host.rs:424:9: replace TestHost<A>::shows -> bool with false
+crates/ts-core/src/host.rs:415:9: replace TestHost<A>::text -> String with String::new()
+crates/ts-core/src/host.rs:415:9: replace TestHost<A>::text -> String with "xyzzy".into()
+crates/ts-core/src/host.rs:427:9: replace TestHost<A>::has_id -> bool with true
+crates/ts-core/src/host.rs:427:9: replace TestHost<A>::has_id -> bool with false
+crates/ts-core/src/host.rs:432:35: replace == with != in TestHost<A>::text_in
+crates/ts-core/src/host.rs:431:9: replace TestHost<A>::text_in -> String with String::new()
+crates/ts-core/src/host.rs:431:9: replace TestHost<A>::text_in -> String with "xyzzy".into()
+crates/ts-core/src/host.rs:436:9: replace TestHost<A>::attr -> Option<String> with None
+crates/ts-core/src/host.rs:436:9: replace TestHost<A>::attr -> Option<String> with Some(String::new())
+crates/ts-core/src/host.rs:436:9: replace TestHost<A>::attr -> Option<String> with Some("xyzzy".into())
+crates/ts-core/src/host.rs:438:17: replace == with != in TestHost<A>::attr
+crates/ts-core/src/host.rs:437:43: replace == with != in TestHost<A>::attr
+crates/ts-core/src/host.rs:442:9: replace TestHost<A>::controls -> Vec<String> with vec![]
+crates/ts-core/src/host.rs:443:54: replace && with || in TestHost<A>::controls
+crates/ts-core/src/host.rs:442:9: replace TestHost<A>::controls -> Vec<String> with vec![String::new()]
+crates/ts-core/src/host.rs:442:9: replace TestHost<A>::controls -> Vec<String> with vec!["xyzzy".into()]
+crates/ts-core/src/host.rs:448:35: replace == with != in TestHost<A>::canvas
+crates/ts-core/src/host.rs:443:57: delete ! in TestHost<A>::controls
+crates/ts-core/src/host.rs:455:9: replace TestHost<A>::by_id -> Option<Path> with None
+crates/ts-core/src/host.rs:456:55: replace == with != in TestHost<A>::by_id
+crates/ts-core/src/host.rs:455:9: replace TestHost<A>::by_id -> Option<Path> with Some(Default::default())
+crates/ts-core/src/host.rs:460:9: replace TestHost<A>::control -> Path with Default::default()
+crates/ts-core/src/host.rs:463:56: replace == with != in TestHost<A>::control
+crates/ts-core/src/host.rs:474:57: delete ! in TestHost<A>::control
+crates/ts-core/src/host.rs:484:9: replace TestHost<A>::did with ()
+crates/ts-core/src/host.rs:495:9: replace TestHost<A>::name_at -> String with String::new()
+crates/ts-core/src/host.rs:495:9: replace TestHost<A>::name_at -> String with "xyzzy".into()
+crates/ts-core/src/host.rs:500:9: replace TestHost<A>::keep with ()
+crates/ts-core/src/host.rs:506:59: replace != with == in TestHost<A>::keep
+crates/ts-core/src/host.rs:521:9: replace TestHost<A>::keep_focus with ()
+crates/ts-core/src/host.rs:524:49: replace == with != in TestHost<A>::keep_focus
+crates/ts-core/src/host.rs:512:9: replace TestHost<A>::fire with ()
+crates/ts-core/src/host.rs:524:62: replace && with || in TestHost<A>::keep_focus
+crates/ts-core/src/host.rs:535:9: replace TestHost<A>::click with ()
+crates/ts-core/src/host.rs:524:65: delete ! in TestHost<A>::keep_focus
+crates/ts-core/src/host.rs:545:9: replace TestHost<A>::press_at with ()
+crates/ts-core/src/host.rs:540:9: replace TestHost<A>::click_id with ()
+crates/ts-core/src/host.rs:545:46: delete field path from struct Step expression in TestHost<A>::press_at
+crates/ts-core/src/host.rs:545:32: delete field act from struct Step expression in TestHost<A>::press_at
+crates/ts-core/src/host.rs:556:41: delete field rect from struct Event expression in TestHost<A>::press
+crates/ts-core/src/host.rs:545:70: delete field name from struct Step expression in TestHost<A>::press_at
+crates/ts-core/src/host.rs:556:47: delete field room from struct Event expression in TestHost<A>::press
+crates/ts-core/src/host.rs:550:9: replace TestHost<A>::press with ()
+crates/ts-core/src/host.rs:561:70: replace == with != in TestHost<A>::tap_word
+crates/ts-core/src/host.rs:560:9: replace TestHost<A>::tap_word with ()
+crates/ts-core/src/host.rs:570:45: delete field path from struct Step expression in TestHost<A>::type_into
+crates/ts-core/src/host.rs:567:9: replace TestHost<A>::type_into with ()
+crates/ts-core/src/host.rs:570:88: delete field text from struct Step expression in TestHost<A>::type_into
+crates/ts-core/src/host.rs:570:32: delete field act from struct Step expression in TestHost<A>::type_into
+crates/ts-core/src/host.rs:577:29: replace == with != in TestHost<A>::set
+crates/ts-core/src/host.rs:570:68: delete field name from struct Step expression in TestHost<A>::type_into
+crates/ts-core/src/host.rs:578:32: delete field act from struct Step expression in TestHost<A>::set
+crates/ts-core/src/host.rs:578:44: delete field path from struct Step expression in TestHost<A>::set
+crates/ts-core/src/host.rs:576:9: replace TestHost<A>::set with ()
+crates/ts-core/src/host.rs:571:42: delete field value from struct Event expression in TestHost<A>::type_into
+crates/ts-core/src/host.rs:578:67: delete field name from struct Step expression in TestHost<A>::set
+crates/ts-core/src/host.rs:578:87: delete field text from struct Step expression in TestHost<A>::set
+crates/ts-core/src/host.rs:579:64: delete field checked from struct Event expression in TestHost<A>::set
+crates/ts-core/src/host.rs:584:9: replace TestHost<A>::key with ()
+crates/ts-core/src/host.rs:591:72: replace || with && in TestHost<A>::key_code
+crates/ts-core/src/host.rs:591:89: replace == with != in TestHost<A>::key_code
+crates/ts-core/src/host.rs:579:43: delete field value from struct Event expression in TestHost<A>::set
+crates/ts-core/src/host.rs:593:26: delete field key from struct Event expression in TestHost<A>::key_code
+crates/ts-core/src/host.rs:593:43: delete field code from struct Event expression in TestHost<A>::key_code
+crates/ts-core/src/host.rs:594:32: delete field act from struct Step expression in TestHost<A>::key_code
+crates/ts-core/src/host.rs:588:9: replace TestHost<A>::key_code with ()
+crates/ts-core/src/host.rs:594:44: delete field path from struct Step expression in TestHost<A>::key_code
+crates/ts-core/src/host.rs:594:67: delete field key from struct Step expression in TestHost<A>::key_code
+crates/ts-core/src/host.rs:594:84: delete field code from struct Step expression in TestHost<A>::key_code
+crates/ts-core/src/host.rs:596:41: replace || with && in TestHost<A>::key_code
+crates/ts-core/src/host.rs:596:55: replace && with || in TestHost<A>::key_code
+crates/ts-core/src/host.rs:596:30: replace == with != in TestHost<A>::key_code
+crates/ts-core/src/host.rs:596:22: replace && with || in TestHost<A>::key_code
+crates/ts-core/src/host.rs:596:48: replace == with != in TestHost<A>::key_code
+crates/ts-core/src/host.rs:596:58: delete ! in TestHost<A>::key_code
+crates/ts-core/src/host.rs:608:23: replace == with != in TestHost<A>::go_to
+crates/ts-core/src/host.rs:619:9: replace TestHost<A>::focused -> Option<&str> with None
+crates/ts-core/src/host.rs:603:9: replace TestHost<A>::focus with ()
+crates/ts-core/src/host.rs:619:9: replace TestHost<A>::focused -> Option<&str> with Some("xyzzy")
+crates/ts-core/src/host.rs:619:9: replace TestHost<A>::focused -> Option<&str> with Some("")
+crates/ts-core/src/host.rs:608:9: replace TestHost<A>::go_to with ()
+crates/ts-core/src/host.rs:624:73: replace == with != in TestHost<A>::drag
+crates/ts-core/src/host.rs:626:70: replace == with != in TestHost<A>::drag
+crates/ts-core/src/host.rs:630:13: delete field name from struct Step expression in TestHost<A>::drag
+crates/ts-core/src/host.rs:623:9: replace TestHost<A>::drag with ()
+crates/ts-core/src/host.rs:631:13: delete field path from struct Step expression in TestHost<A>::drag
+crates/ts-core/src/host.rs:632:13: delete field to from struct Step expression in TestHost<A>::drag
+crates/ts-core/src/host.rs:636:41: delete field payload from struct Event expression in TestHost<A>::drag
+crates/ts-core/src/host.rs:629:13: delete field act from struct Step expression in TestHost<A>::drag
+crates/ts-core/src/host.rs:636:66: delete field index from struct Event expression in TestHost<A>::drag
+crates/ts-core/src/host.rs:647:59: replace == with != in TestHost<A>::carry
+crates/ts-core/src/host.rs:657:67: replace && with || in TestHost<A>::carry
+crates/ts-core/src/host.rs:657:52: replace && with || in TestHost<A>::carry
+crates/ts-core/src/host.rs:633:13: delete field index from struct Step expression in TestHost<A>::drag
+crates/ts-core/src/host.rs:657:58: replace != with == in TestHost<A>::carry
+crates/ts-core/src/host.rs:641:9: replace TestHost<A>::carry with ()
+crates/ts-core/src/host.rs:667:9: replace TestHost<A>::drags -> Vec<String> with vec!["xyzzy".into()]
+crates/ts-core/src/host.rs:667:9: replace TestHost<A>::drags -> Vec<String> with vec![String::new()]
+crates/ts-core/src/host.rs:667:9: replace TestHost<A>::drags -> Vec<String> with vec![]
+crates/ts-core/src/host.rs:671:9: replace TestHost<A>::zones -> Vec<String> with vec![String::new()]
+crates/ts-core/src/host.rs:671:9: replace TestHost<A>::zones -> Vec<String> with vec![]
+crates/ts-core/src/host.rs:671:9: replace TestHost<A>::zones -> Vec<String> with vec!["xyzzy".into()]
+crates/ts-core/src/host.rs:676:9: replace TestHost<A>::draw with ()
+crates/ts-core/src/host.rs:679:9: replace TestHost<A>::draw_with with ()
+crates/ts-core/src/host.rs:682:32: delete field act from struct Step expression in TestHost<A>::draw_with
+crates/ts-core/src/host.rs:682:51: delete field name from struct Step expression in TestHost<A>::draw_with
+crates/ts-core/src/host.rs:682:45: delete field path from struct Step expression in TestHost<A>::draw_with
+crates/ts-core/src/host.rs:682:90: delete field size from struct Step expression in TestHost<A>::draw_with
+crates/ts-core/src/host.rs:684:27: replace == with != in TestHost<A>::draw_with
+crates/ts-core/src/host.rs:686:22: replace += with -= in TestHost<A>::draw_with
+crates/ts-core/src/host.rs:686:22: replace += with *= in TestHost<A>::draw_with
+crates/ts-core/src/host.rs:688:48: replace - with + in TestHost<A>::draw_with
+crates/ts-core/src/host.rs:682:68: delete field points from struct Step expression in TestHost<A>::draw_with
+crates/ts-core/src/host.rs:688:48: replace - with / in TestHost<A>::draw_with
+crates/ts-core/src/host.rs:693:9: replace TestHost<A>::canvas_size -> Option<[f32; 2]> with None
+crates/ts-core/src/host.rs:693:9: replace TestHost<A>::canvas_size -> Option<[f32; 2]> with Some([0.0; 2])
+crates/ts-core/src/host.rs:693:9: replace TestHost<A>::canvas_size -> Option<[f32; 2]> with Some([1.0; 2])
+crates/ts-core/src/host.rs:693:9: replace TestHost<A>::canvas_size -> Option<[f32; 2]> with Some([-1.0; 2])
+crates/ts-core/src/host.rs:694:43: replace == with != in TestHost<A>::canvas_size
+crates/ts-core/src/host.rs:698:9: replace TestHost<A>::device with ()
+crates/ts-core/src/host.rs:698:32: delete field act from struct Step expression in TestHost<A>::device
+crates/ts-core/src/host.rs:698:47: delete field text from struct Step expression in TestHost<A>::device
+crates/ts-core/src/host.rs:703:38: delete field pointer from struct Event expression in TestHost<A>::pointer
+crates/ts-core/src/host.rs:703:50: delete field kind from struct Event expression in TestHost<A>::pointer
+crates/ts-core/src/host.rs:701:9: replace TestHost<A>::pointer with ()
+crates/ts-core/src/host.rs:703:56: delete field at from struct Event expression in TestHost<A>::pointer
+crates/ts-core/src/host.rs:704:15: replace == with != in TestHost<A>::pointer
+crates/ts-core/src/host.rs:704:27: replace && with || in TestHost<A>::pointer
+crates/ts-core/src/host.rs:722:9: replace TestHost<A>::is_recording -> bool with true
+crates/ts-core/src/host.rs:722:9: replace TestHost<A>::is_recording -> bool with false
+crates/ts-core/src/host.rs:710:9: replace TestHost<A>::recorded with ()
+crates/ts-core/src/host.rs:716:9: replace TestHost<A>::mic with ()
+crates/ts-core/src/host.rs:725:9: replace TestHost<A>::heard with ()
+crates/ts-core/src/host.rs:731:9: replace TestHost<A>::photo with ()
+crates/ts-core/src/host.rs:738:9: replace TestHost<A>::answer -> Option<String> with None
+crates/ts-core/src/host.rs:738:9: replace TestHost<A>::answer -> Option<String> with Some(String::new())
+crates/ts-core/src/host.rs:738:9: replace TestHost<A>::answer -> Option<String> with Some("xyzzy".into())
+crates/ts-core/src/host.rs:743:9: replace TestHost<A>::online with ()
+crates/ts-core/src/host.rs:747:9: replace TestHost<A>::export -> String with String::new()
+crates/ts-core/src/host.rs:747:9: replace TestHost<A>::export -> String with "xyzzy".into()
+crates/ts-core/src/host.rs:754:9: replace TestHost<A>::audit -> Vec<String> with vec![]
+crates/ts-core/src/host.rs:750:9: replace TestHost<A>::import with ()
+crates/ts-core/src/host.rs:760:57: replace += with *= in TestHost<A>::audit
+crates/ts-core/src/host.rs:762:30: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:754:9: replace TestHost<A>::audit -> Vec<String> with vec![String::new()]
+crates/ts-core/src/host.rs:754:9: replace TestHost<A>::audit -> Vec<String> with vec!["xyzzy".into()]
+crates/ts-core/src/host.rs:760:57: replace += with -= in TestHost<A>::audit
+crates/ts-core/src/host.rs:768:20: delete ! in TestHost<A>::audit
+crates/ts-core/src/host.rs:772:36: replace || with && in TestHost<A>::audit
+crates/ts-core/src/host.rs:772:45: replace == with != in TestHost<A>::audit
+crates/ts-core/src/host.rs:775:64: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:775:31: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:772:90: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:772:57: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:775:22: replace == with != in TestHost<A>::audit
+crates/ts-core/src/host.rs:782:17: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:783:17: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:781:17: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:780:17: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:780:20: delete ! in TestHost<A>::audit
+crates/ts-core/src/host.rs:779:17: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:783:20: delete ! in TestHost<A>::audit
+crates/ts-core/src/host.rs:787:64: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:787:113: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:788:20: delete ! in TestHost<A>::audit
+crates/ts-core/src/host.rs:792:30: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:796:55: replace > with == in TestHost<A>::audit
+crates/ts-core/src/host.rs:796:55: replace > with >= in TestHost<A>::audit
+crates/ts-core/src/host.rs:796:55: replace > with < in TestHost<A>::audit
+crates/ts-core/src/host.rs:799:12: delete ! in TestHost<A>::audit
+crates/ts-core/src/host.rs:805:57: replace && with || in TestHost<A>::audit
+crates/ts-core/src/host.rs:805:12: delete ! in TestHost<A>::audit
+crates/ts-core/src/host.rs:805:60: delete ! in TestHost<A>::audit
+crates/ts-core/src/host.rs:820:5: replace shared_checks with ()
+crates/ts-core/src/host.rs:813:9: replace TestHost<A>::check_screen with ()
+crates/ts-core/src/host.rs:835:5: replace unrecorded -> Value with Default::default()
+crates/ts-core/src/host.rs:824:5: replace recorded -> Value with Default::default()
+crates/ts-core/src/host.rs:845:5: replace shared_checks_with with ()
+crates/ts-core/src/host.rs:854:49: replace == with != in shared_checks_with
+crates/ts-core/src/host.rs:868:32: replace && with || in shared_checks_with
+crates/ts-core/src/host.rs:868:19: replace == with != in shared_checks_with
+crates/ts-core/src/host.rs:868:42: replace == with != in shared_checks_with
+crates/ts-core/src/host.rs:906:5: replace read_pack -> Option<String> with Some(String::new())
+crates/ts-core/src/host.rs:906:5: replace read_pack -> Option<String> with None
+crates/ts-core/src/host.rs:906:5: replace read_pack -> Option<String> with Some("xyzzy".into())
+crates/ts-core/src/host.rs:917:5: replace pack_bytes -> Option<Rc<Vec<u8>>> with None
+crates/ts-core/src/host.rs:917:5: replace pack_bytes -> Option<Rc<Vec<u8>>> with Some(Rc::new(vec![]))
+crates/ts-core/src/host.rs:917:5: replace pack_bytes -> Option<Rc<Vec<u8>>> with Some(Rc::new(vec![0]))
+crates/ts-core/src/host.rs:917:5: replace pack_bytes -> Option<Rc<Vec<u8>>> with Some(Rc::new(vec![1]))
+crates/ts-core/src/host.rs:929:5: replace clip_ms -> f64 with 0.0
+crates/ts-core/src/host.rs:929:50: replace / with * in clip_ms
+crates/ts-core/src/host.rs:929:5: replace clip_ms -> f64 with 1.0
+crates/ts-core/src/host.rs:929:11: replace * with + in clip_ms
+crates/ts-core/src/host.rs:929:50: replace / with % in clip_ms
+crates/ts-core/src/host.rs:929:11: replace * with / in clip_ms
+crates/ts-core/src/host.rs:929:5: replace clip_ms -> f64 with -1.0
+crates/ts-core/src/host.rs:949:5: replace is_control -> bool with true
+crates/ts-core/src/host.rs:949:5: replace is_control -> bool with false
+crates/ts-core/src/host.rs:933:5: replace all -> Vec<(Path, &El<N>)> with vec![]
+crates/ts-core/src/host.rs:949:83: replace || with && in is_control
+crates/ts-core/src/host.rs:934:9: replace all::go with ()
+crates/ts-core/src/host.rs:953:5: replace holds_control -> bool with false
+crates/ts-core/src/host.rs:949:100: replace == with != in is_control
+crates/ts-core/src/host.rs:953:5: replace holds_control -> bool with true
+crates/ts-core/src/host.rs:953:42: replace || with && in holds_control
+crates/ts-core/src/host.rs:960:24: replace match guard e.get("aria-hidden") == Some("true") with true in text_of
+crates/ts-core/src/host.rs:957:5: replace text_of -> String with String::new()
+crates/ts-core/src/host.rs:960:24: replace match guard e.get("aria-hidden") == Some("true") with false in text_of
+crates/ts-core/src/host.rs:960:45: replace == with != in text_of
+crates/ts-core/src/host.rs:957:5: replace text_of -> String with "xyzzy".into()
+crates/ts-core/src/host.rs:966:45: replace && with || in text_of
+crates/ts-core/src/host.rs:966:26: replace && with || in text_of
+crates/ts-core/src/host.rs:965:52: delete ! in text_of
+crates/ts-core/src/host.rs:966:48: delete ! in text_of
+crates/ts-core/src/host.rs:970:26: replace && with || in text_of
+crates/ts-core/src/host.rs:966:29: delete ! in text_of
+crates/ts-core/src/host.rs:970:29: delete ! in text_of
+crates/ts-core/src/host.rs:980:5: replace name_of -> String with String::new()
+crates/ts-core/src/host.rs:980:5: replace name_of -> String with "xyzzy".into()
+crates/ts-core/src/host.rs:989:5: replace unmarked -> Vec<String> with vec![]
+crates/ts-core/src/host.rs:989:5: replace unmarked -> Vec<String> with vec![String::new()]
+crates/ts-core/src/host.rs:989:5: replace unmarked -> Vec<String> with vec!["xyzzy".into()]
+crates/ts-core/src/host.rs:992:24: replace && with || in unmarked
+crates/ts-core/src/host.rs:999:28: replace || with && in unmarked
+crates/ts-core/src/host.rs:992:16: delete ! in unmarked
+crates/ts-core/src/host.rs:1007:9: replace <impl Drop for TestHost<A>>::drop with ()
+crates/ts-core/src/host.rs:1007:12: delete ! in <impl Drop for TestHost<A>>::drop
+crates/ts-core/src/node.rs:48:9: replace Sample::pt -> [f32; 2] with [0.0; 2]
+crates/ts-core/src/node.rs:48:9: replace Sample::pt -> [f32; 2] with [1.0; 2]
+crates/ts-core/src/node.rs:48:9: replace Sample::pt -> [f32; 2] with [-1.0; 2]
+crates/ts-core/src/node.rs:86:9: replace Event::last -> Sample with Default::default()
+crates/ts-core/src/node.rs:251:13: delete match arm "style" in Node<M>::attr
+crates/ts-core/src/node.rs:250:13: delete match arm "class" in Node<M>::attr
+crates/ts-core/src/node.rs:399:9: replace El<M>::is_disabled -> bool with true
+crates/ts-core/src/node.rs:399:9: replace El<M>::is_disabled -> bool with false
+crates/ts-core/src/node.rs:408:9: replace El<M>::is_pressable -> bool with true
+crates/ts-core/src/node.rs:408:106: replace || with && in El<M>::is_pressable
+crates/ts-core/src/node.rs:408:69: replace == with != in El<M>::is_pressable
+crates/ts-core/src/node.rs:408:80: replace && with || in El<M>::is_pressable
+crates/ts-core/src/node.rs:408:83: delete ! in El<M>::is_pressable
+crates/ts-core/src/node.rs:408:118: replace == with != in El<M>::is_pressable
+crates/ts-core/src/reconcile.rs:42:29: replace || with && in rove_to
+crates/ts-core/src/reconcile.rs:42:17: replace || with && in rove_to
+crates/ts-core/src/reconcile.rs:57:56: replace && with || in proofs::rove_stays_inside_the_group
+crates/ts-core/src/reconcile.rs:57:43: replace && with || in proofs::rove_stays_inside_the_group
+crates/ts-core/src/reconcile.rs:54:9: replace proofs::rove_stays_inside_the_group with ()
+crates/ts-core/src/reconcile.rs:57:30: replace && with || in proofs::rove_stays_inside_the_group
+crates/ts-core/src/reconcile.rs:57:26: replace > with < in proofs::rove_stays_inside_the_group
+crates/ts-core/src/reconcile.rs:57:26: replace > with == in proofs::rove_stays_inside_the_group
+crates/ts-core/src/reconcile.rs:57:37: replace <= with > in proofs::rove_stays_inside_the_group
+crates/ts-core/src/reconcile.rs:57:26: replace > with >= in proofs::rove_stays_inside_the_group
+crates/ts-core/src/reconcile.rs:57:64: replace < with == in proofs::rove_stays_inside_the_group
+crates/ts-core/src/reconcile.rs:57:51: replace >= with < in proofs::rove_stays_inside_the_group
+crates/ts-core/src/reconcile.rs:57:64: replace < with > in proofs::rove_stays_inside_the_group
+crates/ts-core/src/reconcile.rs:57:64: replace < with <= in proofs::rove_stays_inside_the_group
+crates/ts-core/src/rng.rs:11:16: replace ^ with | in Rng::next_u64
+crates/ts-core/src/rng.rs:11:16: replace ^ with & in Rng::next_u64
+crates/ts-core/src/rng.rs:9:9: replace Rng::next_u64 -> u64 with 0
+crates/ts-core/src/rng.rs:9:9: replace Rng::next_u64 -> u64 with 1
+crates/ts-core/src/rng.rs:11:21: replace >> with << in Rng::next_u64
+crates/ts-core/src/rng.rs:12:16: replace ^ with | in Rng::next_u64
+crates/ts-core/src/rng.rs:12:16: replace ^ with & in Rng::next_u64
+crates/ts-core/src/rng.rs:13:11: replace ^ with | in Rng::next_u64
+crates/ts-core/src/rng.rs:13:11: replace ^ with & in Rng::next_u64
+crates/ts-core/src/rng.rs:12:21: replace >> with << in Rng::next_u64
+crates/ts-core/src/rng.rs:17:9: replace Rng::below -> usize with 0
+crates/ts-core/src/rng.rs:13:16: replace >> with << in Rng::next_u64
+crates/ts-core/src/rng.rs:17:9: replace Rng::below -> usize with 1
+crates/ts-core/src/rng.rs:17:14: replace == with != in Rng::below
+crates/ts-core/src/rng.rs:21:9: replace Rng::f64 -> f64 with 0.0
+crates/ts-core/src/rng.rs:21:9: replace Rng::f64 -> f64 with 1.0
+crates/ts-core/src/rng.rs:21:9: replace Rng::f64 -> f64 with -1.0
+crates/ts-core/src/rng.rs:21:40: replace / with % in Rng::f64
+crates/ts-core/src/rng.rs:21:40: replace / with * in Rng::f64
+crates/ts-core/src/rng.rs:21:26: replace >> with << in Rng::f64
+crates/ts-core/src/rng.rs:21:48: replace << with >> in Rng::f64
+crates/ts-core/src/rng.rs:24:9: replace Rng::chance -> bool with true
+crates/ts-core/src/rng.rs:24:9: replace Rng::chance -> bool with false
+crates/ts-core/src/rng.rs:24:20: replace < with == in Rng::chance
+crates/ts-core/src/rng.rs:24:20: replace < with > in Rng::chance
+crates/ts-core/src/rng.rs:24:20: replace < with <= in Rng::chance
+crates/ts-core/src/rng.rs:28:34: replace + with - in Rng::shuffle
+crates/ts-core/src/rng.rs:28:34: replace + with * in Rng::shuffle
+crates/ts-core/src/rng.rs:33:9: replace Rng::pick -> Option<&'a T> with None
+crates/ts-core/src/shell.rs:69:9: replace Shell::begin with ()
+crates/ts-core/src/shell.rs:70:25: delete field prefs from struct Shell expression in Shell::begin
+crates/ts-core/src/shell.rs:70:47: delete field ruby from struct Shell expression in Shell::begin
+crates/ts-core/src/shell.rs:70:66: delete field theme from struct Shell expression in Shell::begin
+crates/ts-core/src/shell.rs:74:9: replace Shell::ruby -> Ruby with Default::default()
+crates/ts-core/src/shell.rs:77:9: replace Shell::theme -> Theme with Default::default()
+crates/ts-core/src/shell.rs:80:37: replace + with - in Shell::announce
+crates/ts-core/src/shell.rs:80:9: replace Shell::announce with ()
+crates/ts-core/src/shell.rs:80:37: replace + with * in Shell::announce
+crates/ts-core/src/shell.rs:84:9: replace Shell::said -> &str with ""
+crates/ts-core/src/shell.rs:88:9: replace Shell::is_calm -> bool with true
+crates/ts-core/src/shell.rs:84:9: replace Shell::said -> &str with "xyzzy"
+crates/ts-core/src/shell.rs:88:9: replace Shell::is_calm -> bool with false
+crates/ts-core/src/shell.rs:88:36: replace && with || in Shell::is_calm
+crates/ts-core/src/shell.rs:88:19: replace == with != in Shell::is_calm
+crates/ts-core/src/shell.rs:92:9: replace Shell::card_word -> Option<&str> with None
+crates/ts-core/src/shell.rs:93:13: delete match arm Open::Card(t) in Shell::card_word
+crates/ts-core/src/shell.rs:92:9: replace Shell::card_word -> Option<&str> with Some("")
+crates/ts-core/src/shell.rs:92:9: replace Shell::card_word -> Option<&str> with Some("xyzzy")
+crates/ts-core/src/shell.rs:108:30: replace == with != in Shell::update
+crates/ts-core/src/shell.rs:101:12: delete ! in Shell::update
+crates/ts-core/src/shell.rs:172:30: delete ! in Shell::update
+crates/ts-core/src/shell.rs:107:26: replace == with != in Shell::update
+crates/ts-core/src/shell.rs:209:9: replace Shell::close with ()
+crates/ts-core/src/shell.rs:212:22: replace != with == in Shell::close
+crates/ts-core/src/shell.rs:238:61: replace == with != in Shell::view
+crates/ts-core/src/shell.rs:245:61: replace == with != in Shell::view
+crates/ts-core/src/shell.rs:252:17: delete match arm (Open::Help, ..) in Shell::view
+crates/ts-core/src/shell.rs:253:17: delete match arm (Open::Settings, ..) in Shell::view
+crates/ts-core/src/shell.rs:254:17: delete match arm (Open::Card(t), Some(env), Some(store)) in Shell::view
+crates/ts-core/src/shell.rs:270:111: replace == with != in Shell::settings
+crates/ts-core/src/shell.rs:275:41: replace == with != in Shell::settings
+crates/ts-core/src/shell.rs:277:87: replace == with != in Shell::settings
+crates/ts-core/src/shell.rs:311:51: delete ! in Shell::card
+crates/ts-core/src/shell.rs:299:22: delete ! in Shell::settings
+crates/ts-core/src/shell.rs:312:35: replace == with != in Shell::card
+crates/ts-core/src/shell.rs:314:32: replace > with == in Shell::card
+crates/ts-core/src/shell.rs:314:32: replace > with < in Shell::card
+crates/ts-core/src/shell.rs:315:26: replace - with + in Shell::card
+crates/ts-core/src/shell.rs:314:32: replace > with >= in Shell::card
+crates/ts-core/src/shell.rs:316:47: replace - with + in Shell::card
+crates/ts-core/src/shell.rs:316:47: replace - with / in Shell::card
+crates/ts-core/src/shell.rs:315:26: replace - with / in Shell::card
+crates/ts-core/src/shell.rs:316:30: replace + with - in Shell::card
+crates/ts-core/src/shell.rs:316:30: replace + with * in Shell::card
+crates/ts-core/src/shell.rs:316:41: replace / with % in Shell::card
+crates/ts-core/src/shell.rs:316:41: replace / with * in Shell::card
+crates/ts-core/src/shell.rs:316:54: replace / with * in Shell::card
+crates/ts-core/src/shell.rs:316:54: replace / with % in Shell::card
+crates/ts-core/src/shell.rs:316:85: replace - with + in Shell::card
+crates/ts-core/src/shell.rs:316:85: replace - with / in Shell::card
+crates/ts-core/src/shell.rs:317:38: replace && with || in Shell::card
+crates/ts-core/src/shell.rs:316:78: replace - with / in Shell::card
+crates/ts-core/src/shell.rs:316:78: replace - with + in Shell::card
+crates/ts-core/src/shell.rs:317:30: replace > with < in Shell::card
+crates/ts-core/src/shell.rs:317:30: replace > with == in Shell::card
+crates/ts-core/src/shell.rs:317:30: replace > with >= in Shell::card
+crates/ts-core/src/shell.rs:317:74: replace < with == in Shell::card
+crates/ts-core/src/shell.rs:317:74: replace < with > in Shell::card
+crates/ts-core/src/shell.rs:317:74: replace < with <= in Shell::card
+crates/ts-core/src/shell.rs:317:62: replace + with - in Shell::card
+crates/ts-core/src/shell.rs:317:50: replace - with + in Shell::card
+crates/ts-core/src/shell.rs:317:50: replace - with / in Shell::card
+crates/ts-core/src/shell.rs:317:62: replace + with * in Shell::card
+crates/ts-core/src/shell.rs:338:51: delete ! in Shell::card
+crates/ts-core/src/shell.rs:345:46: replace == with != in Shell::card
+crates/ts-core/src/shell.rs:347:22: delete ! in Shell::card
+crates/ts-core/src/shell.rs:359:45: replace == with != in Shell::card
+crates/ts-core/src/shell.rs:364:84: replace == with != in Shell::card
+crates/ts-core/src/shell.rs:372:5: replace tok_of -> Tok with Default::default()
+crates/ts-core/src/shell.rs:372:11: delete field w from struct Tok expression in tok_of
+crates/ts-core/src/shell.rs:372:27: delete field en from struct Tok expression in tok_of
+crates/ts-core/src/shell.rs:372:63: delete field py from struct Tok expression in tok_of
+crates/ts-core/src/shell.rs:372:45: delete field zy from struct Tok expression in tok_of
+crates/ts-core/src/shell.rs:389:14: delete ! in help
+crates/ts-core/src/shell.rs:410:9: delete match arm "help" in icon
+crates/ts-core/src/shell.rs:411:9: delete match arm "settings" in icon
+crates/ts-core/src/shell.rs:413:9: delete match arm "sound" in icon
+crates/ts-core/src/shell.rs:412:9: delete match arm "close" in icon
+crates/ts-core/src/shell.rs:414:9: delete match arm "mic" in icon
+crates/ts-core/src/shell.rs:416:9: delete match arm "play" in icon
+crates/ts-core/src/shell.rs:415:9: delete match arm "stop" in icon
+crates/ts-core/src/shell.rs:417:9: delete match arm "pause" in icon
+crates/ts-core/src/shell.rs:418:9: delete match arm "undo" in icon
+crates/ts-core/src/shell.rs:419:9: delete match arm "bin" in icon
+crates/ts-core/src/shell.rs:420:9: delete match arm "check" in icon
+crates/ts-core/src/shell.rs:421:9: delete match arm "cross" in icon
+crates/ts-core/src/shell.rs:422:9: delete match arm "next" in icon
+crates/ts-core/src/shell.rs:424:9: delete match arm "up" in icon
+crates/ts-core/src/shell.rs:423:9: delete match arm "back" in icon
+crates/ts-core/src/shell.rs:425:9: delete match arm "down" in icon
+crates/ts-core/src/shell.rs:426:9: delete match arm "lock" in icon
+crates/ts-core/src/shell.rs:428:9: delete match arm "print" in icon
+crates/ts-core/src/shell.rs:427:9: delete match arm "camera" in icon
+crates/ts-core/src/shell.rs:429:9: delete match arm "flag" in icon
+crates/ts-core/src/shell.rs:430:9: delete match arm "star" in icon
+crates/ts-core/src/shell.rs:431:9: delete match arm "clock" in icon
+crates/ts-core/src/store.rs:17:9: replace Kv::lasting -> bool with false
+crates/ts-core/src/store.rs:39:9: replace <impl Kv for Memory>::lasting -> bool with true
+crates/ts-core/src/store.rs:95:5: replace yes -> bool with false
+crates/ts-core/src/store.rs:166:9: replace Store::lasting -> bool with true
+crates/ts-core/src/store.rs:166:9: replace Store::lasting -> bool with false
+crates/ts-core/src/store.rs:213:9: replace Store::clear_own with ()
+crates/ts-core/src/store.rs:233:9: replace Store::reviews -> Rc<BTreeMap<String, ts_sched::fsrs::Card>> with Rc::new(BTreeMap::new())
+crates/ts-core/src/store.rs:236:9: replace Store::set_review with ()
+crates/ts-core/src/store.rs:242:9: replace Store::cards -> Rc<Vec<OwnCard>> with Rc::new(vec![])
+crates/ts-core/src/store.rs:233:9: replace Store::reviews -> Rc<BTreeMap<String, ts_sched::fsrs::Card>> with Rc::new(BTreeMap::from_iter([("xyzzy".into(), Default::default())]))
+crates/ts-core/src/store.rs:233:9: replace Store::reviews -> Rc<BTreeMap<String, ts_sched::fsrs::Card>> with Rc::new(BTreeMap::from_iter([(String::new(), Default::default())]))
+crates/ts-core/src/store.rs:242:9: replace Store::cards -> Rc<Vec<OwnCard>> with Rc::new(vec![Default::default()])
+crates/ts-core/src/store.rs:246:9: replace Store::put_card with ()
+crates/ts-core/src/store.rs:252:9: replace Store::remove_card with ()
+crates/ts-core/src/store.rs:246:89: replace == with != in Store::put_card
+crates/ts-core/src/store.rs:252:74: replace != with == in Store::remove_card
+crates/ts-core/src/store.rs:256:9: replace Store::prefs -> Prefs with Default::default()
+crates/ts-core/src/store.rs:259:9: replace Store::set_prefs with ()
+crates/ts-core/src/store.rs:284:36: replace match guard holds && *k == key && text.starts_with(t.as_str()) with false in Store::log
+crates/ts-core/src/store.rs:287:22: replace && with || in Store::log
+crates/ts-core/src/store.rs:284:48: replace == with != in Store::log
+crates/ts-core/src/store.rs:287:30: replace < with <= in Store::log
+crates/ts-core/src/store.rs:325:20: replace match guard log.fresh && *k == key && body.starts_with(t.as_str()) && body.len() == t.len() + usize::from(!t.is_empty()) + line.len() with false in Store::append
+crates/ts-core/src/store.rs:328:21: replace && with || in Store::append
+crates/ts-core/src/store.rs:327:21: replace && with || in Store::append
+crates/ts-core/src/store.rs:326:27: replace == with != in Store::append
+crates/ts-core/src/store.rs:328:35: replace == with != in Store::append
+crates/ts-core/src/store.rs:328:75: replace + with - in Store::append
+crates/ts-core/src/store.rs:328:75: replace + with * in Store::append
+crates/ts-core/src/store.rs:328:46: replace + with - in Store::append
+crates/ts-core/src/store.rs:328:46: replace + with * in Store::append
+crates/ts-core/src/store.rs:328:60: delete ! in Store::append
+crates/ts-core/src/store.rs:364:48: replace || with && in Store::import
+crates/ts-core/src/store.rs:370:32: replace || with && in Store::import
+crates/ts-core/src/store.rs:402:9: replace proofs::log_append_keeps_the_part_cap with ()
+crates/ts-core/src/store.rs:404:28: replace <= with > in proofs::log_append_keeps_the_part_cap
+crates/ts-core/src/store.rs:407:29: replace == with != in proofs::log_append_keeps_the_part_cap
+crates/ts-core/src/store.rs:414:19: replace + with - in proofs::log_append_keeps_the_part_cap
+crates/ts-core/src/store.rs:406:25: replace && with || in proofs::log_append_keeps_the_part_cap
+crates/ts-core/src/store.rs:409:19: delete ! in proofs::log_append_keeps_the_part_cap
+crates/ts-core/src/store.rs:414:19: replace + with * in proofs::log_append_keeps_the_part_cap
+crates/ts-core/src/store.rs:421:12: delete ! in proofs::log_append_keeps_the_part_cap
+crates/ts-core/src/time.rs:12:54: replace || with && in from_iso
+crates/ts-core/src/time.rs:12:37: replace || with && in from_iso
+crates/ts-core/src/time.rs:12:21: replace || with && in from_iso
+crates/ts-core/src/time.rs:12:16: replace < with == in from_iso
+crates/ts-core/src/time.rs:12:16: replace < with <= in from_iso
+crates/ts-core/src/time.rs:26:22: replace - with / in day
+crates/ts-core/src/time.rs:31:37: replace - with / in day
+crates/ts-core/src/time.rs:44:48: replace - with / in civil
+crates/ts-core/src/time.rs:44:33: replace + with - in civil
+crates/ts-core/src/types.rs:34:9: replace VocabItem::has_tag -> bool with true
+crates/ts-core/src/types.rs:34:9: replace VocabItem::has_tag -> bool with false
+crates/ts-core/src/types.rs:34:36: replace == with != in VocabItem::has_tag
+crates/ts-core/src/types.rs:38:9: replace VocabItem::level -> u8 with 0
+crates/ts-core/src/types.rs:38:9: replace VocabItem::level -> u8 with 1
+crates/ts-core/src/types.rs:67:9: replace Ruby::always -> Ruby with Default::default()
+crates/ts-core/src/types.rs:67:17: replace == with != in Ruby::always
+crates/ts-core/src/types.rs:148:37: replace || with && in Config::check
+crates/ts-core/src/types.rs:167:9: replace Config::flag -> bool with false
+crates/ts-core/src/types.rs:185:9: replace ErrorType::label -> &'static str with ""
+crates/ts-core/src/types.rs:164:9: replace Config::option -> Option<T> with None
+crates/ts-core/src/types.rs:167:9: replace Config::flag -> bool with true
+crates/ts-core/src/types.rs:185:9: replace ErrorType::label -> &'static str with "xyzzy"
+crates/ts-core/src/zh.rs:10:27: replace || with && in chars
+crates/ts-core/src/zh.rs:13:12: replace != with == in chars
+crates/ts-core/src/zh.rs:10:13: replace == with != in chars
+crates/ts-core/src/types.rs:232:9: replace AppletResult::skill -> Option<Skill> with None
+crates/ts-core/src/zh.rs:21:12: delete ! in chars
+crates/ts-core/src/zh.rs:25:24: replace match guard ruby == Ruby::Pinyin with true in chars
+crates/ts-core/src/zh.rs:14:46: replace == with != in chars
+crates/ts-core/src/zh.rs:25:24: replace match guard ruby == Ruby::Pinyin with false in chars
+crates/ts-core/src/zh.rs:25:29: replace == with != in chars
+crates/ts-core/src/zh.rs:37:20: replace == with != in zhuyin
+crates/ts-core/src/zh.rs:44:24: replace match guard !dot with true in zhuyin
+crates/ts-core/src/zh.rs:44:24: replace match guard !dot with false in zhuyin
+crates/ts-core/src/zh.rs:44:24: delete ! in zhuyin
+crates/ts-core/src/zh.rs:58:30: replace && with || in cells_gap
+crates/ts-core/src/zh.rs:55:23: replace == with != in cells_gap
+crates/ts-core/src/zh.rs:59:25: replace == with != in cells_gap
+crates/ts-core/src/zh.rs:65:13: delete match arm (Ruby::Zhuyin, Some(s)) in cells_gap
+crates/ts-core/src/zh.rs:66:13: delete match arm (Ruby::Pinyin, Some(s)) in cells_gap
+crates/ts-core/src/zh.rs:120:17: replace < with == in Line<'a>::view
+crates/ts-core/src/zh.rs:120:17: replace < with > in Line<'a>::view
+crates/ts-core/src/zh.rs:120:17: replace < with <= in Line<'a>::view
+crates/ts-core/src/zh.rs:122:15: replace += with -= in Line<'a>::view
+crates/ts-core/src/zh.rs:122:15: replace += with *= in Line<'a>::view
+crates/ts-core/src/zh.rs:123:39: replace && with || in Line<'a>::view
+crates/ts-core/src/zh.rs:123:21: replace < with == in Line<'a>::view
+crates/ts-core/src/zh.rs:123:21: replace < with > in Line<'a>::view
+crates/ts-core/src/zh.rs:123:21: replace < with <= in Line<'a>::view
+crates/ts-core/src/zh.rs:124:19: replace += with -= in Line<'a>::view
+crates/ts-core/src/zh.rs:124:19: replace += with *= in Line<'a>::view
+crates/ts-core/src/zh.rs:148:12: delete ! in Line<'a>::word
+crates/ts-core/src/zh.rs:196:5: replace syl -> Vec<Syl> with vec![]
+crates/ts-packs/src/lib.rs:32:9: replace Role::label -> &'static str with "xyzzy"
+crates/ts-packs/src/lib.rs:32:9: replace Role::label -> &'static str with ""
+crates/ts-packs/src/lib.rs:98:26: replace && with || in <impl From<Tok> for TokIn>::from
+crates/ts-packs/src/lib.rs:116:33: replace == with != in Tok::has
+crates/ts-packs/src/lib.rs:116:9: replace Tok::has -> bool with true
+crates/ts-packs/src/lib.rs:116:9: replace Tok::has -> bool with false
+crates/ts-packs/src/lib.rs:129:5: replace strip -> String with String::new()
+crates/ts-packs/src/lib.rs:129:5: replace strip -> String with "xyzzy".into()
+crates/ts-packs/src/lib.rs:129:26: delete ! in strip
+crates/ts-packs/src/lib.rs:129:46: replace && with || in strip
+crates/ts-packs/src/lib.rs:129:49: delete ! in strip
+crates/ts-sched/src/fsrs.rs:99:13: replace && with || in Card::memory
+crates/ts-sched/src/fsrs.rs:99:31: replace > with >= in Card::memory
+crates/ts-sched/src/fsrs.rs:100:32: replace > with >= in Card::memory
+crates/ts-sched/src/fsrs.rs:229:26: replace + with - in Scheduler::due_after
+crates/ts-sched/src/fsrs.rs:229:26: replace + with * in Scheduler::due_after
+crates/ts-sched/src/fsrs.rs:229:48: replace * with + in Scheduler::due_after
+crates/ts-sched/src/fsrs.rs:229:48: replace * with / in Scheduler::due_after
+crates/ts-sched/src/fsrs.rs:246:59: replace - with + in Scheduler::short_step
+crates/ts-sched/src/fsrs.rs:246:59: replace - with / in Scheduler::short_step
+crates/ts-sched/src/fsrs.rs:256:30: replace && with || in Scheduler::short_step
+crates/ts-sched/src/fsrs.rs:256:41: replace > with >= in Scheduler::short_step
+crates/ts-sched/src/fsrs.rs:265:21: replace < with == in Scheduler::fuzzed
+crates/ts-sched/src/fsrs.rs:265:21: replace < with <= in Scheduler::fuzzed
+crates/ts-sched/src/fsrs.rs:269:75: replace + with * in Scheduler::fuzzed
+crates/ts-sched/src/fsrs.rs:274:19: replace > with == in Scheduler::fuzzed
+crates/ts-sched/src/fsrs.rs:274:19: replace > with < in Scheduler::fuzzed
+crates/ts-sched/src/fsrs.rs:274:19: replace > with >= in Scheduler::fuzzed
+crates/ts-sched/src/fsrs.rs:275:35: replace + with - in Scheduler::fuzzed
+crates/ts-sched/src/fsrs.rs:275:35: replace + with * in Scheduler::fuzzed
+crates/ts-sched/src/fsrs.rs:360:30: replace / with * in Model::forgotten
+crates/ts-sched/src/fsrs.rs:360:39: replace * with + in Model::forgotten
+crates/ts-sched/src/fsrs.rs:372:25: replace > with >= in bounded_weights
+crates/ts-sched/src/fsrs.rs:395:9: replace proofs::due_after_is_finite_when_now_is_finite with ()
+crates/ts-sched/src/fsrs.rs:395:37: delete field max_days from struct Scheduler expression in proofs::due_after_is_finite_when_now_is_finite
+crates/ts-sched/src/fsrs.rs:404:9: replace proofs::max_interval_is_finite_and_bounded with ()
+crates/ts-sched/src/fsrs.rs:404:37: delete field max_days from struct Scheduler expression in proofs::max_interval_is_finite_and_bounded
+crates/ts-sched/src/fsrs.rs:412:9: replace proofs::memory_clamps_stability_and_difficulty with ()
+crates/ts-sched/src/fsrs.rs:412:27: delete field state from struct Card expression in proofs::memory_clamps_stability_and_difficulty
+crates/ts-sched/src/fsrs.rs:412:49: delete field stability from struct Card expression in proofs::memory_clamps_stability_and_difficulty
+crates/ts-sched/src/fsrs.rs:412:73: delete field difficulty from struct Card expression in proofs::memory_clamps_stability_and_difficulty
+crates/ts-sched/src/fsrs.rs:422:13: delete match arm 0 in proofs::default_next_keeps_finite_due_and_memory_bounds
+crates/ts-sched/src/fsrs.rs:421:9: replace proofs::default_next_keeps_finite_due_and_memory_bounds with ()
+crates/ts-sched/src/fsrs.rs:424:13: delete match arm 2 in proofs::default_next_keeps_finite_due_and_memory_bounds
+crates/ts-sched/src/fsrs.rs:423:13: delete match arm 1 in proofs::default_next_keeps_finite_due_and_memory_bounds
+crates/ts-sched/src/fsrs.rs:421:46: replace % with / in proofs::default_next_keeps_finite_due_and_memory_bounds
+crates/ts-sched/src/fsrs.rs:421:46: replace % with + in proofs::default_next_keeps_finite_due_and_memory_bounds
+crates/ts-sched/src/ladder.rs:82:39: replace match guard right != self.writing with true in Ladder::apply
+crates/ts-sched/src/ladder.rs:110:13: delete match arm 0 in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:109:9: replace proofs::ladder_moves_at_most_one_rung with ()
+crates/ts-sched/src/ladder.rs:111:13: delete match arm 1 in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:112:13: delete match arm 2 in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:109:44: replace % with / in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:109:44: replace % with + in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:118:13: delete match arm 0 in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:119:13: delete match arm 1 in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:120:13: delete match arm 2 in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:122:13: delete match arm 4 in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:121:13: delete match arm 3 in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:117:48: replace % with / in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:117:48: replace % with + in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:127:39: replace - with / in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/ladder.rs:127:39: replace - with + in proofs::ladder_moves_at_most_one_rung
+crates/ts-sched/src/session.rs:84:9: replace Relearn<T>::is_done -> bool with true

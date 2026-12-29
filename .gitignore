@@ -1,7 +1,12 @@
 /target
 /target-*
+/target-abba-head
+/target-abba-base
 /dist
 /verify/tla2tools.jar
 /verify/tla/states
+/mutants.out
+/mutants.out.old
+/.audit/
 .DS_Store
 *.log

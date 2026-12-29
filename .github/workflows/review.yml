@@ -1,0 +1,31 @@
+name: Review fields
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  review-fields:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      sha_under_test: ${{ steps.sha.outputs.sha_under_test }}
+      base_sha: ${{ steps.sha.outputs.base_sha }}
+      head_sha: ${{ steps.sha.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Record SHA under test
+        id: sha
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: bash verify/gates/record-sha.sh
+      - name: Check PR body fields
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 verify/gates/review-fields.py
