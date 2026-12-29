@@ -1,16 +1,13 @@
-use ts_kit::marking::{self, Got, Kind, Readings, Want};
+use ts_kit::marking::{self, At, Finder, Want};
 use ts_kit::packs::{Passage, SentencePack, text};
 use ts_kit::prelude::*;
 use ts_kit::typed::{Look, Typed, TypedMsg};
-
-type At = (usize, usize);
 
 #[derive(Clone)]
 pub struct Story {
     pub p: Passage,
     wants: Rc<Vec<Vec<Want>>>,
-    known: Rc<Readings>,
-    long: Rc<BTreeSet<Vec<char>>>,
+    finder: Rc<Finder>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -42,46 +39,7 @@ impl Story {
     }
 
     pub fn found(&self, typed: &str) -> BTreeSet<At> {
-        let all: Vec<Want> = self.wants.iter().flatten().cloned().collect();
-        let gots = marking::gots(typed, &all);
-        let within = self.within(&gots);
-        let heard = |w: &Want, g| marking::kind(w, g, &self.known) == Kind::Right;
-        let mut used = vec![false; gots.len()];
-        let mut words: Vec<(At, Vec<&Want>)> = vec![];
-        for (l, line) in self.wants.iter().enumerate() {
-            for w in line {
-                match words.last_mut() {
-                    Some((at, of)) if *at == (l, w.word) => of.push(w),
-                    _ => words.push(((l, w.word), vec![w])),
-                }
-            }
-        }
-        let mut longest_first: Vec<usize> = (0..words.len()).collect();
-        longest_first.sort_by_key(|i| std::cmp::Reverse(words[*i].1.len()));
-        let mut found = BTreeSet::new();
-        for (at, of) in longest_first.into_iter().map(|i| &words[i]) {
-            let n = of.len();
-            let here = |j: &usize| (n > 1 || !within[*j]) && (0..n).all(|k| !used[j + k] && heard(of[k], &gots[j + k]));
-            let place = (0..(gots.len() + 1).saturating_sub(n)).find(here);
-            if let Some(j) = place {
-                used[j..j + n].fill(true);
-                found.insert(*at);
-            }
-        }
-        found
-    }
-
-    fn within(&self, gots: &[Got]) -> Vec<bool> {
-        let most = self.long.iter().map(Vec::len).max().unwrap_or(1);
-        let mut out = vec![false; gots.len()];
-        let mut at = 0;
-        while at < gots.len() {
-            let run: Vec<char> = gots[at..].iter().take(most).map_while(|g| if let Got::Char(c) = g { Some(*c) } else { None }).collect();
-            let n = (2..=run.len()).rev().find(|n| self.long.contains(&run[..*n])).unwrap_or(1);
-            out[at..at + n].fill(n > 1);
-            at += n;
-        }
-        out
+        self.finder.found(&self.wants, typed)
     }
 }
 
@@ -110,13 +68,12 @@ impl Task for Story {
     const HEARD: bool = true;
 
     fn load(env: &Env) -> Result<Vec<Self>, Fault> {
-        let known = Rc::new(marking::readings(env));
         let pack = env.pack::<SentencePack>("sentences")?;
         let every = pack.sentences.iter().flat_map(|s| &s.t).chain(pack.passages.iter().flat_map(|p| &p.lines).flat_map(|l| &l.t));
-        let long = Rc::new(every.map(|t| t.w.chars().collect::<Vec<char>>()).filter(|w| w.len() > 1).collect::<BTreeSet<_>>());
+        let finder = Rc::new(Finder::new(env, every));
         let all = pack.passages;
         let wants = |p: &Passage| Rc::new(p.lines.iter().map(|l| marking::wants(env, &l.t)).collect());
-        Ok(all.into_iter().map(|p| Story { wants: wants(&p), p, known: known.clone(), long: long.clone() }).collect())
+        Ok(all.into_iter().map(|p| Story { wants: wants(&p), p, finder: finder.clone() }).collect())
     }
     fn id(&self) -> &str {
         &self.p.id

@@ -87,7 +87,7 @@ impl App {
         let picture = self.noun(w).and_then(|n| n.picture.as_ref()).and_then(|p| self.pictures.get(p));
         span()
             .class("thing")
-            .kid(picture.map_or_else(empty, |svg| picture_of(svg)))
+            .kid(picture.map_or_else(empty, picture_of))
             .kid(zh::chars(w, &zh::syl(vx.env, w), vx.ruby_for(w)).zh())
             .kid(span().class("en").text(self.noun(w).map_or(String::new(), |n| n.en.clone())))
     }

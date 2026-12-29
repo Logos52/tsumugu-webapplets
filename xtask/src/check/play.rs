@@ -589,6 +589,9 @@ impl Page<'_> {
         {
             return self.choose_with_keys(p);
         }
+        if let Ok(cell) = self.text("C.frame().then(()=>C.el.dataset.cell||'')")?.parse::<f64>() {
+            return self.slide_with_keys(s, cell);
+        }
         let pen = |me: &mut Self| -> Result<[f64; 2], Wrong> {
             let t = me.text("C.frame().then(()=>C.el.dataset.pen)")?;
             let mut n = t.split(',').map(|v| v.trim().parse::<f64>());
@@ -625,6 +628,30 @@ impl Page<'_> {
                 return wrong(format!("the arrow keys moved the pen to {},{} instead of {},{}", at[0], at[1], to[0], to[1]));
             }
             self.b.key(if i == last { "Enter" } else { " " }, "", false)?;
+        }
+        Ok(())
+    }
+
+    fn slide_with_keys(&mut self, s: &Step, cell: f64) -> Result<(), Wrong> {
+        let ends = if s.points.len() > 1 { [s.points.first(), s.points.last()] } else { [s.points.first(), None] };
+        for p in ends.into_iter().flatten() {
+            let mut left = 40;
+            loop {
+                let t = self.text("C.frame().then(()=>C.el.dataset.pen||'')")?;
+                let at: Vec<f64> = t.split(',').filter_map(|v| v.parse().ok()).collect();
+                let [x, y] = at[..] else { return wrong("a grid with data-cell has no data-pen=\"x,y\" while it has the focus") };
+                let key = match (p[0] - x, p[1] - y) {
+                    (d, _) if d.abs() > cell / 2.0 => ["ArrowLeft", "ArrowRight"][usize::from(d > 0.0)],
+                    (_, d) if d.abs() > cell / 2.0 => ["ArrowUp", "ArrowDown"][usize::from(d > 0.0)],
+                    _ => break,
+                };
+                if left == 0 {
+                    return wrong(format!("the arrow keys never came to {},{}", p[0], p[1]));
+                }
+                left -= 1;
+                self.b.key(key, "", false)?;
+            }
+            self.b.key("Enter", "", false)?;
         }
         Ok(())
     }

@@ -23,13 +23,16 @@ a016-keyboard-trainer = { path = "../../applets/a016-keyboard-trainer", default-
 a018-cloze-card = { path = "../../applets/a018-cloze-card", default-features = false }
 a021-one-word-many-sentences = { path = "../../applets/a021-one-word-many-sentences", default-features = false }
 a023-measure-word-picker = { path = "../../applets/a023-measure-word-picker", default-features = false }
+a027-word-search = { path = "../../applets/a027-word-search", default-features = false }
 a028-sentence-dictation = { path = "../../applets/a028-sentence-dictation", default-features = false }
 a029-dictogloss = { path = "../../applets/a029-dictogloss", default-features = false }
 a031-listen-and-sequence = { path = "../../applets/a031-listen-and-sequence", default-features = false }
 a032-true-false-audio = { path = "../../applets/a032-true-false-audio", default-features = false }
 a034-mark-the-words = { path = "../../applets/a034-mark-the-words", default-features = false }
 a035-paragraph-ordering = { path = "../../applets/a035-paragraph-ordering", default-features = false }
+a038-picture-description = { path = "../../applets/a038-picture-description", default-features = false }
 a041-word-bank-sentence = { path = "../../applets/a041-word-bank-sentence", default-features = false }
+a042-free-translation = { path = "../../applets/a042-free-translation", default-features = false }
 a044-substitution-drill = { path = "../../applets/a044-substitution-drill", default-features = false }
 a045-expansion-drill = { path = "../../applets/a045-expansion-drill", default-features = false }
 a046-question-answer-drill = { path = "../../applets/a046-question-answer-drill", default-features = false }

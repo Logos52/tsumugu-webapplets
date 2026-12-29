@@ -199,6 +199,67 @@ pub fn mark(want: &[Want], got: &[Got], known: &Readings) -> Vec<Mark> {
     out
 }
 
+pub type At = (usize, usize);
+
+pub struct Finder {
+    known: Readings,
+    long: BTreeSet<Vec<char>>,
+}
+
+impl Finder {
+    pub fn new<'a>(env: &Env, every: impl Iterator<Item = &'a Tok>) -> Finder {
+        let long = every.map(|t| t.w.chars().collect::<Vec<char>>()).filter(|w| w.len() > 1).collect();
+        Finder { known: readings(env), long }
+    }
+
+    pub fn exact(&self, want: &[Want], typed: &str) -> bool {
+        !typed.trim().is_empty() && mark(want, &gots(typed, want), &self.known).iter().all(|m| m.kind == Kind::Right)
+    }
+
+    pub fn found(&self, lines: &[Vec<Want>], typed: &str) -> BTreeSet<At> {
+        let all: Vec<Want> = lines.iter().flatten().cloned().collect();
+        let typed = gots(typed, &all);
+        let within = self.within(&typed);
+        let heard = |w: &Want, g| kind(w, g, &self.known) == Kind::Right;
+        let mut used = vec![false; typed.len()];
+        let mut words: Vec<(At, Vec<&Want>)> = vec![];
+        for (l, line) in lines.iter().enumerate() {
+            for w in line {
+                match words.last_mut() {
+                    Some((at, of)) if *at == (l, w.word) => of.push(w),
+                    _ => words.push(((l, w.word), vec![w])),
+                }
+            }
+        }
+        let mut longest_first: Vec<usize> = (0..words.len()).collect();
+        longest_first.sort_by_key(|i| std::cmp::Reverse(words[*i].1.len()));
+        let mut found = BTreeSet::new();
+        for (at, of) in longest_first.into_iter().map(|i| &words[i]) {
+            let n = of.len();
+            let here = |j: &usize| (n > 1 || !within[*j]) && (0..n).all(|k| !used[j + k] && heard(of[k], &typed[j + k]));
+            let place = (0..(typed.len() + 1).saturating_sub(n)).find(here);
+            if let Some(j) = place {
+                used[j..j + n].fill(true);
+                found.insert(*at);
+            }
+        }
+        found
+    }
+
+    fn within(&self, gots: &[Got]) -> Vec<bool> {
+        let most = self.long.iter().map(Vec::len).max().unwrap_or(1);
+        let mut out = vec![false; gots.len()];
+        let mut at = 0;
+        while at < gots.len() {
+            let run: Vec<char> = gots[at..].iter().take(most).map_while(|g| if let Got::Char(c) = g { Some(*c) } else { None }).collect();
+            let n = (2..=run.len()).rev().find(|n| self.long.contains(&run[..*n])).unwrap_or(1);
+            out[at..at + n].fill(n > 1);
+            at += n;
+        }
+        out
+    }
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Count {
     pub of: u32,

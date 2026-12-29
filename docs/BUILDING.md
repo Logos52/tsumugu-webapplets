@@ -105,6 +105,7 @@ Attributes the runtime understands, for parts of your own:
 | `data-fly` on a common parent | a tile that moves to another list or place inside it flies there. A tile that can no longer be dragged needs `data-tile` with the same payload |
 | `.drag(payload)`, `.zone(id, f)`, `data-ordered` on a zone | dragging with mouse, finger and keyboard; in a `data-ordered` zone the tiles open a place where the dragged one will land |
 | `data-spot="x,y"` on a canvas | where the choice lies that the arrow keys have marked, for a canvas on which a tap picks something. The browser check presses the arrow keys until this is the place of the tap, then Enter |
+| `data-cell="40"` with `data-pen="x,y"` | for a grid on which a slide marks several fields: the width of a field and the middle of the one that the arrow keys are on, both in units of the `viewBox`. The browser check goes there with the arrow keys and presses Enter on the first and the last field |
 | `.hotkey(key)` | this key presses the control from anywhere in the applet |
 | `.focus_here()` | takes the focus when the focused control disappears |
 | `data-roving` | one stop for the Tab key; the arrow keys move between the controls inside |

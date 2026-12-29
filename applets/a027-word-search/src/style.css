@@ -1,0 +1,21 @@
+.search { display: grid; justify-items: center; gap: 14px; width: 100%; }
+.grid { width: min(100%, 430px, max(280px, 100svh - var(--ts-top, 84px) - 330px)); aspect-ratio: 1; padding: 0; border: 1px solid var(--edge); border-radius: 12px; background: var(--paper); overflow: clip; container-type: inline-size; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.spots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(7, minmax(0, 1fr)); height: 100%; pointer-events: none; }
+.spot { display: grid; place-items: center; margin: 1px; border-radius: 8px; font-size: 7.4cqi; line-height: 1; }
+.spot.found { background: var(--ok-tile); color: var(--fg); }
+.spot.shown { background: var(--hush); color: var(--muted); }
+.spot.held { background: var(--accent-tile); color: var(--accent); }
+.spot.miss { background: var(--hush); }
+.spot.at { box-shadow: inset 0 0 0 2px var(--accent); }
+.clues { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; width: 100%; max-width: 520px; margin: 0; padding: 0; list-style: none; text-align: start; }
+.clue { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 46px; padding-block: 4px; border-top: 1px solid var(--edge); line-height: 1.3; }
+.clue > .en { flex: 1 1 60%; font-size: 15px; }
+.clue > .count { font-size: 13px; color: var(--muted); }
+.clue.found > .en, .clue.shown > .en { flex: 1 1 40%; color: var(--muted); }
+.clue.found > svg { color: var(--ok); }
+@container applet (min-width: 560px) {
+  .search { grid-template-columns: auto minmax(0, 280px); justify-content: center; align-items: start; gap: 28px; }
+  .grid { width: min(430px, 100cqw - 250px, max(300px, 100svh - var(--ts-top, 84px) - 210px)); }
+  .clues { grid-template-columns: minmax(0, 1fr); }
+  .clue { min-height: 52px; }
+}

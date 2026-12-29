@@ -1,0 +1,23 @@
+{
+ "applet": "picture-description",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,2],"name":"Start","state":"answering","results":0,"completes":0},
+  {"act":"type","path":[1,0,1,0,1,1,1],"name":"Describe the picture","text":"教室裡有一塊黑板。老師站在黑板的左邊。黑板的右邊有一張桌子，桌子上面有三本書。有兩個學生坐在椅子上看黑板。","state":"answering","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Check","state":"checked","results":1,"completes":0},
+  {"act":"wait","ms":300.0,"state":"checked","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":1,"completes":0},
+  {"act":"type","path":[1,0,1,0,1,1,1],"name":"Describe the picture","text":"你好","state":"answering","results":1,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Check","state":"checked","results":2,"completes":0},
+  {"act":"wait","ms":300.0,"state":"checked","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Next","state":"answering","results":2,"completes":0},
+  {"act":"type","path":[1,0,1,0,1,1,1],"name":"Describe the picture","text":"夜市裡有一個攤位。攤位上掛著五個紅色的燈籠。老闆站在桌子的後面。桌子上面有四杯果汁和一盤蘋果。攤位的右邊有兩個客人在排隊。","state":"answering","results":2,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"Check","state":"checked","results":3,"completes":0},
+  {"act":"wait","ms":300.0,"state":"checked","results":3,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":3,"completes":1},
+  {"act":"click","path":[1,0,3,1],"name":"Practice only this one","state":"answering","results":3,"completes":1},
+  {"act":"type","path":[1,0,1,0,1,1,1],"name":"Describe the picture","text":"今天下雨。有三個人在公車站等公車。他們站在站牌的右邊。每個人都撐著一把雨傘。紅色的雨傘在左邊，黃色的雨傘在中間。","state":"answering","results":3,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"Check","state":"checked","results":4,"completes":1},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":4,"completes":2}
+ ]
+}

@@ -1,0 +1,11 @@
+.task { gap: 16px; }
+.meaning { font-size: 22px; }
+.task > .field { width: 100%; max-width: 560px; text-align: start; }
+.field textarea { min-height: 84px; }
+.beside { display: grid; gap: 12px; width: 100%; max-width: 760px; }
+.half { padding: 14px 18px; border: 1px solid var(--edge); border-radius: 12px; background: var(--paper); text-align: start; }
+.half h3 { margin-bottom: 6px; font-size: 14px; font-weight: 550; color: var(--muted); }
+.half .typed { font-size: 24px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.half .w.hit { background: none; color: var(--ok); }
+@container applet (min-width: 640px) { .beside { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@container applet (max-width: 430px) { .meaning { font-size: 19px; } .half { padding: 10px 14px; } .half .typed { font-size: 21px; } }

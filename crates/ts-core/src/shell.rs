@@ -266,11 +266,15 @@ impl Shell {
                 (Open::Card(t), Some(env), Some(store)) => sh(self.card(t, env, &store.word(&t.w), width)),
                 _ => empty(),
             })
-            .kid(div().class("sr").role("status").attr("aria-live", "polite").id("ts-live").text(format!(
-                "{}{}",
-                self.said.0,
-                if self.said.1 % 2 == 1 { "\u{a0}" } else { "" }
-            )))
+            .kid(
+                div()
+                    .class("sr")
+                    .role("status")
+                    .attr("aria-live", "polite")
+                    .id("ts-live")
+                    .kid(zh::mixed(&self.said.0))
+                    .text(if self.said.1 % 2 == 1 { "\u{a0}" } else { "" }),
+            )
     }
 
     fn settings(&self, store: Option<&Store>) -> Node<ShellMsg> {

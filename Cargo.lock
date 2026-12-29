@@ -143,6 +143,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "a027-word-search"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a028-sentence-dictation"
 version = "0.1.0"
 dependencies = [
@@ -203,7 +213,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "a038-picture-description"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a041-word-bank-sentence"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a042-free-translation"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -1655,13 +1685,16 @@ dependencies = [
  "a021-one-word-many-sentences",
  "a023-measure-word-picker",
  "a024-classifier-sort",
+ "a027-word-search",
  "a028-sentence-dictation",
  "a029-dictogloss",
  "a031-listen-and-sequence",
  "a032-true-false-audio",
  "a034-mark-the-words",
  "a035-paragraph-ordering",
+ "a038-picture-description",
  "a041-word-bank-sentence",
+ "a042-free-translation",
  "a044-substitution-drill",
  "a045-expansion-drill",
  "a046-question-answer-drill",

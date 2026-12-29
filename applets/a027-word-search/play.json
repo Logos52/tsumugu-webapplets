@@ -1,0 +1,17 @@
+{
+ "applet": "word-search",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"click","path":[1,0,3],"name":"Start","state":"searching","results":0,"completes":0},
+  {"act":"draw","path":[1,0,1,1,0],"name":"grid","points":[[350.0,150.0],[450.0,150.0]],"size":[700.0,700.0],"state":"searching","results":1,"completes":0},
+  {"act":"draw","path":[1,0,1,1,0],"name":"grid","points":[[250.0,150.0]],"size":[700.0,700.0],"state":"searching","results":1,"completes":0},
+  {"act":"draw","path":[1,0,1,1,0],"name":"grid","points":[[250.0,250.0]],"size":[700.0,700.0],"state":"searching","results":2,"completes":0},
+  {"act":"key","path":[1,0,1,1,0],"key":"h","state":"searching","results":3,"completes":0},
+  {"act":"draw","path":[1,0,1,1,0],"name":"grid","points":[[450.0,550.0],[350.0,550.0]],"size":[700.0,700.0],"state":"searching","results":4,"completes":0},
+  {"act":"draw","path":[1,0,1,1,0],"name":"grid","points":[[50.0,450.0],[50.0,550.0]],"size":[700.0,700.0],"state":"searching","results":5,"completes":0},
+  {"act":"draw","path":[1,0,1,1,0],"name":"grid","points":[[550.0,150.0]],"size":[700.0,700.0],"state":"searching","results":5,"completes":0},
+  {"act":"draw","path":[1,0,1,1,0],"name":"grid","points":[[550.0,350.0]],"size":[700.0,700.0],"state":"told","results":6,"completes":0},
+  {"act":"wait","ms":300.0,"state":"told","results":6,"completes":0},
+  {"act":"click","path":[1,0,2,1],"name":"See the result","state":"done","results":6,"completes":1}
+ ]
+}

@@ -10,8 +10,11 @@ pub fn tsumugu_applets_start() {
     register::<a014_pitch_contour_mirror::App>();
     register::<a018_cloze_card::App>();
     register::<a023_measure_word_picker::App>();
+    register::<a027_word_search::App>();
     register::<a028_sentence_dictation::App>();
+    register::<a038_picture_description::App>();
     register::<a041_word_bank_sentence::App>();
+    register::<a042_free_translation::App>();
     register::<a044_substitution_drill::App>();
     register::<a045_expansion_drill::App>();
     register::<a046_question_answer_drill::App>();

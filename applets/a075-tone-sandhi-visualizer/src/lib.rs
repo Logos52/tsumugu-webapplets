@@ -179,11 +179,10 @@ impl Task for Change {
     }
     fn why(&self, _item: &Item, _right: bool) -> String {
         let w = &self.word.w;
-        let second = tone::name(self.written[1]);
         match self.rule {
             Some(Rule::ThirdThird) => "Two third tones in a row: the first becomes tone 2.".into(),
             Some(Rule::Yi) if self.spoken[0] == 2 => "一 becomes tone 2 before tone 4.".into(),
-            Some(Rule::Yi) => format!("一 becomes tone 4 before {second}, and before tones 1, 2 and 3 in general."),
+            Some(Rule::Yi) => "一 becomes tone 4 before tones 1, 2 and 3.".into(),
             Some(Rule::Bu) => "不 becomes tone 2 before another tone 4.".into(),
             None if self.written[0] == 3 => format!("{w} keeps its tones. Tone 3 changes only before another tone 3."),
             None if self.written[1] == 3 => format!("{w} keeps its tones. Tone 3 changes only the tone 3 before it."),
