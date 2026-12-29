@@ -78,7 +78,7 @@ impl App {
         let past = pick::record_of_items(&cx.store, App::META.slug);
         let mut all: Vec<&SoundSeries> = self.series.iter().collect();
         cx.rng.shuffle(&mut all);
-        all.sort_by_key(|s| past.get(&s.sound).map_or(0, |n| if *n < 0 { *n } else { 1 + n }));
+        all.sort_by_cached_key(|s| past.get(&s.sound).map_or(0, |n| if *n < 0 { *n } else { 1 + n }));
         let next: Vec<Item> = all.into_iter().take(ROUND).map(|s| App::item(&mut cx.rng, s)).collect();
         self.load(cx, &next);
         self.next = next;

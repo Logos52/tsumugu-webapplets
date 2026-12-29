@@ -108,7 +108,7 @@ impl App {
         let env = cx.env.clone();
         let fits = |w: &Word| (1..=LONGEST_WORD).contains(&w.syl.len()) && clip(&env, w).is_some();
         let mut words = pick::ranked(&mut cx.rng, &cx.store, env.meta.slug, &env.words, fits);
-        words.sort_by_key(|w| self.words.iter().any(|old| old.id == w.id));
+        words.sort_by_cached_key(|w| self.words.iter().any(|old| old.id == w.id));
         words.truncate(ROUND);
         self.next = words;
         self.load(cx, false);

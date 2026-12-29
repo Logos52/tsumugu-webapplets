@@ -6,6 +6,8 @@ pub mod component;
 pub mod diff;
 pub mod feel;
 pub mod gaps;
+#[macro_use]
+pub mod kept;
 pub mod marking;
 pub mod oneof;
 pub mod options;

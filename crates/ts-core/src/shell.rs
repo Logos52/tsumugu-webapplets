@@ -437,8 +437,9 @@ fn choice<const N: usize>(title: &'static str, of: [(&'static str, bool, ShellMs
     ])
 }
 
-pub fn icon<M>(name: &str) -> Node<M> {
-    let d: &'static str = match name {
+#[inline(never)]
+fn outline(name: &str) -> &'static str {
+    match name {
         "help" => "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5M12 17h.01",
         "settings" => {
             "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"
@@ -554,8 +555,11 @@ pub fn icon<M>(name: &str) -> Node<M> {
         "again" => "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5",
         "right" => "M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0M0 0m16 9-5.5 5.5L8 12",
         _ => "",
-    };
-    svg(24.0, 24.0).class("icon").hidden_from_readers().kid(sv("path").attr("d", d))
+    }
+}
+
+pub fn icon<M>(name: &str) -> Node<M> {
+    svg(24.0, 24.0).class("icon").hidden_from_readers().kid(sv("path").attr("d", outline(name)))
 }
 
 pub(crate) fn error_view(f: &Fault) -> Node<ShellMsg> {

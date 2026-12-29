@@ -60,7 +60,7 @@ impl App {
         let past = pick::record(&cx.store, env.meta.slug);
         let mut all = self.glyphs.practice(&env);
         cx.rng.shuffle(&mut all);
-        all.sort_by_key(|t| (past.get(&t.c).copied().unwrap_or(0), env.word(&t.word).map_or(9, |w| w.level)));
+        all.sort_by_cached_key(|t| (past.get(&t.c).copied().unwrap_or(0), env.word(&t.word).map_or(9, |w| w.level)));
         all.truncate(ROUND);
         cx.rng.shuffle(&mut all);
         self.next = all;

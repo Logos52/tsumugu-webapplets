@@ -99,14 +99,14 @@ impl App {
         let past = pick::record_of_items(&cx.store, App::META.slug);
         let mut all: Vec<&Sentence> = self.pack.values().collect();
         cx.rng.shuffle(&mut all);
-        all.sort_by_key(|s| past.get(&s.id).copied().unwrap_or(0));
+        all.sort_by_cached_key(|s| past.get(&s.id).copied().unwrap_or(0));
         let mut others = 0;
         all.retain(|s| {
             others += usize::from(!has_time_or_place(s));
             has_time_or_place(s) || others <= ROUND / 2
         });
         all.truncate(ROUND);
-        all.sort_by_key(|s| (s.level, s.words().len()));
+        all.sort_by_cached_key(|s| (s.level, s.words().len()));
         self.next = all.into_iter().map(|s| Item::new(s, &mut cx.rng)).collect();
         self.load(cx, &self.next);
     }

@@ -110,12 +110,12 @@ impl App {
                 (s.members.iter().map(of).min().unwrap_or(0), cx.rng.next_u64(), s)
             })
             .collect();
-        sets.sort_by_key(|(score, r, _)| (*score, *r));
+        sets.sort_by_cached_key(|(score, r, _)| (*score, *r));
         let mut next = vec![];
         for (_, _, s) in sets.into_iter().take(ROUND) {
             let mut all: Vec<&LookAlike> = s.members.iter().collect();
             cx.rng.shuffle(&mut all);
-            all.sort_by_key(|m| past.get(&m.c).copied().unwrap_or(0));
+            all.sort_by_cached_key(|m| past.get(&m.c).copied().unwrap_or(0));
             next.push(Item::new(&mut cx.rng, s, &all[0].c));
         }
         cx.rng.shuffle(&mut next);

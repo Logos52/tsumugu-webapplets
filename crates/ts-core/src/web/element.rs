@@ -40,7 +40,9 @@ fn callable(base: &Function, f: impl FnMut(JsValue, Array) -> JsValue + 'static)
     Proxy::new(base, &handler).into()
 }
 
-pub fn define(tag: &str, make: impl Fn(w::HtmlElement, JsValue) -> Rc<dyn Instance> + 'static) {
+pub type Make = fn(w::HtmlElement, JsValue) -> Rc<dyn Instance>;
+
+pub fn define(tag: &str, make: Make) {
     let win: JsValue = js::win().into();
     let registry = js::get(&win, "customElements");
     if js::call(&registry, "get", &[tag.into()]).is_some_and(|v| !v.is_undefined()) {

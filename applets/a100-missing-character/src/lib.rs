@@ -105,7 +105,7 @@ impl App {
                 out.push((level, i));
             }
         }
-        out.sort_by_key(|(level, _)| *level);
+        out.sort_by_cached_key(|(level, _)| *level);
         self.next = out.into_iter().map(|(_, i)| i).collect();
         let more = self.next.iter().cloned().chain(self.missed()).collect::<Vec<_>>();
         self.load(cx, &more);

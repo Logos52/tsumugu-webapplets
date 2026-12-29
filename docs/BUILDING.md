@@ -32,6 +32,7 @@ cargo xtask look listen-and-pick --size=1100x760 --dark
 cargo xtask check listen-and-pick           the full browser check: mouse, finger, keyboard, every screen, offline,
                                             reload, embedding, requests, size. It must pass
 cargo xtask check listen-and-pick --speed   the same and the speed, which takes about 40 seconds more
+cargo xtask build --one-program             every applet in one program, dist/all, the way tsumugu.cc loads them
 cargo xtask check --faults                  proves the check itself with faults planted in the smoke applet
 cargo xtask thumbs listen-and-pick          the small picture for the README; then run cargo xtask site
 ```
@@ -81,6 +82,7 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | `Tiles` | put tiles in order, from a bank or as a list. The other tiles make room for a dragged one. After a wrong order set `tiles.row` to the right order: the tiles slide there. Keep the learner's order in a field of its own and name it in the result. `row_view(..)` and `bank_view(..)` give the two parts alone, for example to put a full stop at the end of the row. Then put both into a `div().class("board")`: it gives the row the height that it needs in the end, so the bank stays where it is while the learner presses one word after another. `--room` and `--gap` on the board set the margins of both |
 | `Sorting` | sort cards into groups, one card at a time. A right card goes straight into its group and the next one comes; a wrong one stays, so the reason can be shown |
 | `Gaps` | fill gaps from a shared bank |
+| `oneof::..` | rounds in which one of a few answers is right, with the reason |
 | `Columns` | join two columns with lines |
 | `Typed` | a text field with a zhuyin keyboard |
 | `diff::..` | check a typed answer and correct it in its place: the right answer stands in the line, and under it what the learner wrote instead |
@@ -179,6 +181,9 @@ The look is the standard design of Tsumugu, the same as on tsumugu.cc, so that a
 
 ## What goes wrong easily
 
+- Code with a type parameter is compiled once for every applet that uses it. The engine isn't: the web runtime runs `Engine<Erased>`, one copy for all (`crates/ts-core/src/erased.rs`). A pack is read by the one function its type has (`Pack` in `ts-packs`), and saved state that many applets keep goes through `kept!` in `ts-kit`. A new pack type needs a line in `crates/ts-packs/src/read.rs`.
+- To sort, use `sort_by_cached_key`: it is compiled once for a kind of key, `sort_by_key` once for every place that calls it.
+- A CSS grid around the whole exercise is measured again whenever one part of it changes, with everything inside. Put big parts under each other with `display: flex`.
 - `cx.env` is shared. Write `let env = cx.env.clone();` before you use a word of it together with `cx`.
 - `save` must give the same value after a reload. Clear what belongs to the last item when the round ends.
 - A view that depends on time needs `animating` to be true, or it is not drawn again.

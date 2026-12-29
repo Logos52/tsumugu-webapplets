@@ -114,7 +114,7 @@ pub fn in_order<T: Task>(all: &[T], past: &BTreeMap<String, i32>, rng: &mut Rng,
     }
     let mut of: Vec<Vec<usize>> = of.into_values().collect();
     rng.shuffle(&mut of);
-    of.sort_by_key(|set| {
+    of.sort_by_cached_key(|set| {
         let known: Vec<i32> = set.iter().filter_map(|i| past.get(all[*i].id()).copied()).collect();
         match known.iter().min() {
             None => 0,
@@ -133,7 +133,7 @@ pub fn spread<T: Task>(all: &[T], past: &BTreeMap<String, i32>, rng: &mut Rng, n
     };
     let mut order: Vec<usize> = (0..all.len()).collect();
     rng.shuffle(&mut order);
-    order.sort_by_key(|i| rank(&all[*i]));
+    order.sort_by_cached_key(|i| rank(&all[*i]));
     let mut seen: BTreeMap<usize, usize> = BTreeMap::new();
     let mut keyed: Vec<(i32, usize, usize)> = vec![];
     for i in order {
@@ -141,7 +141,7 @@ pub fn spread<T: Task>(all: &[T], past: &BTreeMap<String, i32>, rng: &mut Rng, n
         keyed.push((rank(&all[i]), *nth, i));
         *nth += 1;
     }
-    keyed.sort_by_key(|(r, nth, _)| (*r, *nth));
+    keyed.sort_by_cached_key(|(r, nth, _)| (*r, *nth));
     keyed.truncate(n);
     rng.shuffle(&mut keyed);
     keyed.into_iter().map(|(_, _, i)| i).collect()
@@ -198,11 +198,12 @@ impl<T: Task> Rounds<T> {
 
     fn made(task: &T, cx: &mut Cx<Of<T>>) -> T::Item {
         let mut item = task.fresh(&mut cx.rng);
+        let mut other = cx.rng.clone();
         for _ in 0..OTHER_VOICES {
             if !T::HEARD || task.clips(&item, &cx.env).is_some() {
                 break;
             }
-            item = task.fresh(&mut cx.rng);
+            item = task.fresh(&mut other);
         }
         item
     }

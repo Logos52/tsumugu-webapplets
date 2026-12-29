@@ -75,7 +75,7 @@ impl App {
     }
     fn prepare(&mut self, cx: &mut Cx<Msg>) {
         let mut words = pick::words(cx, ROUND, can_be_asked);
-        words.sort_by_key(|w| (w.syl.len(), w.level));
+        words.sort_by_cached_key(|w| (w.syl.len(), w.level));
         self.next = words.into_iter().map(|w| w.id).collect();
         self.next_voice = cx.rng.below(Voice::COUNT);
         App::load(cx, &self.next, self.next_voice);

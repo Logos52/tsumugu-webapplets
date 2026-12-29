@@ -116,10 +116,10 @@ impl App {
         let past = pick::record_of_items(&cx.store, env.meta.slug);
         let mut words: Vec<&Word> = env.words.iter().filter(|w| self.fits(&env, w)).collect();
         cx.rng.shuffle(&mut words);
-        words.sort_by_key(|w| (past.get(&w.w).copied().unwrap_or(0), w.level));
+        words.sort_by_cached_key(|w| (past.get(&w.w).copied().unwrap_or(0), w.level));
         words.truncate(ROUND);
         cx.rng.shuffle(&mut words);
-        words.sort_by_key(|w| w.w.chars().count());
+        words.sort_by_cached_key(|w| w.w.chars().count());
         let first = cx.rng.below(Voice::COUNT);
         self.next = words.iter().enumerate().map(|(i, w)| Item { w: w.w.clone(), voice: Voice::turn(first + i) }).collect();
         self.load(cx, &self.next);

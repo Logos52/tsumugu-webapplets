@@ -1,6 +1,7 @@
 pub mod app;
 pub mod draw;
 pub mod engine;
+pub mod erased;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod host;
 pub mod node;

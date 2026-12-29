@@ -128,13 +128,13 @@ impl App {
         let past = pick::record_of_items(&cx.store, App::META.slug);
         let mut all: Vec<&Sentence> = self.pack.values().collect();
         cx.rng.shuffle(&mut all);
-        all.sort_by_key(|s| match past.get(&s.id) {
+        all.sort_by_cached_key(|s| match past.get(&s.id) {
             Some(n) if *n < 0 => (*n, 0),
             None => (0, s.level),
             Some(n) => (1 + *n, 0),
         });
         all.truncate(ROUND);
-        all.sort_by_key(|s| (s.level, needed(s)));
+        all.sort_by_cached_key(|s| (s.level, needed(s)));
         self.next = all.into_iter().map(|s| Item::new(s, &mut cx.rng)).collect();
         self.load(cx, &self.next);
     }

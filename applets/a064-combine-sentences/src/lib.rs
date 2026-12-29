@@ -59,7 +59,7 @@ impl Join {
     }
     pub fn said(&self, item: &Put) -> Option<Vec<Tok>> {
         let mut tries: Vec<Vec<Tok>> = (0..=self.repeated()).rev().map(|n| self.written(item, n)).collect();
-        tries.sort_by_key(|t| bare(t) != bare(&self.0.show));
+        tries.sort_by_cached_key(|t| bare(t) != bare(&self.0.show));
         tries.into_iter().find(|t| bare(t) == bare(&self.0.show) || self.0.accept.contains(&bare(t)))
     }
     fn marked(&self, vx: &Vx, t: &[Tok]) -> Node<Of<Self>> {

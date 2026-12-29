@@ -56,7 +56,7 @@ impl App {
         for (i, g) in groups.iter().enumerate() {
             let mut nouns: Vec<&ClassifiedNoun> = self.of(g).filter(|n| !n.accept[1..].iter().any(|a| groups.contains(a))).collect();
             cx.rng.shuffle(&mut nouns);
-            nouns.sort_by_key(|n| score(&n.w));
+            nouns.sort_by_cached_key(|n| score(&n.w));
             of.extend(nouns.into_iter().take(EACH).map(|n| (n.w.clone(), i)));
         }
         cx.rng.shuffle(&mut of);

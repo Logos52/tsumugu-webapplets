@@ -74,7 +74,7 @@ impl App {
         cx.rng.shuffle(&mut all);
         let one = |t: &Target| self.glyphs.get(&t.c).is_some_and(|g| g.count() == 1);
         all.retain(|t| !one(t));
-        all.sort_by_key(|t| (past.get(&t.c).copied().unwrap_or(0), env.word(&t.word).map_or(9, |w| w.level)));
+        all.sort_by_cached_key(|t| (past.get(&t.c).copied().unwrap_or(0), env.word(&t.word).map_or(9, |w| w.level)));
         all.truncate(ROUND);
         cx.rng.shuffle(&mut all);
         self.next = all;

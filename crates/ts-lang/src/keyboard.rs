@@ -127,7 +127,7 @@ impl Composer {
 
     pub fn text(&self) -> String {
         let mut letters = self.typed.clone();
-        letters.sort_by_key(|c| place(*c));
+        letters.sort_by_cached_key(|c| place(*c));
         letters.into_iter().collect()
     }
 

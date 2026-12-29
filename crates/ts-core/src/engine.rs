@@ -1,4 +1,5 @@
 use crate::app::*;
+use crate::erased::Runs;
 use crate::node::*;
 use crate::rng::Rng;
 use crate::shell::{Shell, ShellMsg};
@@ -37,7 +38,11 @@ pub struct PackWanted {
     pub given: Option<PackRef>,
 }
 
-pub struct Engine<A: Applet> {
+pub type Make<A> = fn(&mut Cx<<A as Runs>::Msg>, Option<Value>) -> Result<A, Fault>;
+
+pub struct Engine<A: Runs> {
+    meta: Meta,
+    make: Make<A>,
     pub phase: Phase<A>,
     pub shell: Shell,
     kv: Rc<dyn Kv>,
@@ -54,12 +59,20 @@ pub struct Engine<A: Applet> {
     wrong: Option<Fault>,
 }
 
-type R<A> = Root<<A as Applet>::Msg>;
+type R<A> = Root<<A as Runs>::Msg>;
 type Outs<A> = Vec<Out<R<A>>>;
 
 impl<A: Applet> Engine<A> {
     pub fn new(kv: Rc<dyn Kv>, seed: u64) -> Self {
+        Self::with(A::META, A::init, kv, seed)
+    }
+}
+
+impl<A: Runs> Engine<A> {
+    pub fn with(meta: Meta, make: Make<A>, kv: Rc<dyn Kv>, seed: u64) -> Self {
         Engine {
+            meta,
+            make,
             phase: Phase::Idle,
             shell: Shell::default(),
             kv,
@@ -97,7 +110,7 @@ impl<A: Applet> Engine<A> {
         self.save();
         match Config::parse(json) {
             Err(f) => {
-                self.store.get_or_insert_with(|| Store::new(self.kv.clone(), "guest", A::META.slug));
+                self.store.get_or_insert_with(|| Store::new(self.kv.clone(), "guest", self.meta.slug));
                 self.wrong = Some(f.clone());
                 (vec![], self.fail(f))
             }
@@ -119,14 +132,14 @@ impl<A: Applet> Engine<A> {
         if let Some(s) = self.config.seed {
             self.rng = Rng::new(s);
         }
-        let store = Store::new(self.kv.clone(), &self.config.learner_id, A::META.slug);
+        let store = Store::new(self.kv.clone(), &self.config.learner_id, self.meta.slug);
         self.shell.begin(&store, &self.config);
         self.store = Some(store);
         let mut names: Vec<&str> = vec!["lexicon"];
         if self.config.vocab.is_none() {
             names.push("vocab");
         }
-        for p in A::META.packs {
+        for p in self.meta.packs {
             if !names.contains(p) {
                 names.push(p);
             }
@@ -136,7 +149,7 @@ impl<A: Applet> Engine<A> {
 
     pub fn start(&mut self, packs: Result<BTreeMap<String, Rc<str>>, Fault>, now: f64) -> Outs<A> {
         let chosen = self.shell.prefs.lesson;
-        let built = packs.and_then(|p| Env::new(A::META, self.config.clone(), p, self.reach.clone(), chosen));
+        let built = packs.and_then(|p| Env::new(self.meta, self.config.clone(), p, self.reach.clone(), chosen));
         let env = match built {
             Ok(e) => Rc::new(e),
             Err(f) => return self.fail(f),
@@ -153,7 +166,7 @@ impl<A: Applet> Engine<A> {
 
     fn begin(&mut self, saved: Option<Value>, now: f64) -> Outs<A> {
         let mut cx = self.cx(now);
-        match A::init(&mut cx, saved) {
+        match (self.make)(&mut cx, saved) {
             Ok(a) => {
                 self.phase = Phase::Live(Box::new(a));
                 self.finish(cx)
@@ -303,12 +316,12 @@ impl<A: Applet> Engine<A> {
                     width: self.width,
                     notes: store.words(),
                 };
-                a.view(&vx).map(Root::App)
+                a.view(&vx)
             }
             (Phase::Fail(f), _, _) => crate::shell::error_view(f).map(Root::Shell),
             _ => crate::shell::loading_view().map(Root::Shell),
         };
-        let mut n = self.shell.view(&A::META, self.env.as_deref(), self.store.as_ref(), body, self.width);
+        let mut n = self.shell.view(&self.meta, self.env.as_deref(), self.store.as_ref(), body, self.width);
         if let Some(p) = &self.shell.picked {
             mark_picked(&mut n, p);
         }

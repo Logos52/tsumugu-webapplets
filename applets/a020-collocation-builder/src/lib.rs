@@ -75,7 +75,7 @@ impl OneOf for Pair {
             self.all.iter().filter(|v| !self.takes(v).is_some_and(|o| o.phrase_en == self.object().phrase_en)).collect();
         rng.shuffle(&mut others);
         let noun = &self.object().w;
-        others.sort_by_key(|v| !v.wrong.contains_key(noun) && self.takes(v).is_none());
+        others.sort_by_cached_key(|v| !v.wrong.contains_key(noun) && self.takes(v).is_none());
         others.into_iter().take(WRONG).map(|v| v.v.clone()).collect()
     }
     fn word(&self) -> String {

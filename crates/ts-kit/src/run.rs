@@ -2,7 +2,7 @@ use crate::feel;
 use ts_core::prelude::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
+#[serde(rename_all = "lowercase", remote = "Self")]
 pub enum Mark {
     Right,
 
@@ -12,7 +12,7 @@ pub enum Mark {
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
+#[serde(rename_all = "lowercase", remote = "Self")]
 pub enum Stage {
     #[default]
     Idle,
@@ -24,6 +24,7 @@ pub enum Stage {
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self")]
 pub struct Run {
     pub ids: Vec<String>,
 
@@ -38,6 +39,8 @@ pub struct Run {
     #[serde(skip)]
     shown: f64,
 }
+
+kept![Mark, Stage, Run];
 
 impl Run {
     pub fn start(ids: Vec<String>, now: f64) -> Run {

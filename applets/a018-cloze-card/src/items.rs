@@ -92,7 +92,7 @@ pub fn candidates(cx: &mut Cx<crate::Msg>, all: &[Sentence], cover: Cover, n: us
             out.push((level, i));
         }
     }
-    out.sort_by_key(|(level, _)| *level);
+    out.sort_by_cached_key(|(level, _)| *level);
     out.into_iter().map(|(_, i)| i.id()).collect()
 }
 const ALSO: &[(&str, &str, &str)] =

@@ -63,13 +63,13 @@ impl App {
         let score = |w: &str| past.get(w).copied().unwrap_or(0);
         let mut families: Vec<(i32, u64, &Family)> =
             self.families.iter().map(|f| (f.members.iter().map(|m| score(&m.w).clamp(-2, 2)).sum(), cx.rng.next_u64(), f)).collect();
-        families.sort_by_key(|(s, r, _)| (*s, *r));
+        families.sort_by_cached_key(|(s, r, _)| (*s, *r));
         let mut of: Vec<(String, usize)> = vec![];
         let mut groups: Vec<String> = vec![];
         for (_, _, f) in families.into_iter().take(GROUPS) {
             let mut members: Vec<&LexEntry> = f.members.iter().collect();
             cx.rng.shuffle(&mut members);
-            members.sort_by_key(|m| score(&m.w));
+            members.sort_by_cached_key(|m| score(&m.w));
             of.extend(members.iter().take(EACH).map(|m| (m.w.clone(), groups.len())));
             groups.push(f.part.clone());
         }

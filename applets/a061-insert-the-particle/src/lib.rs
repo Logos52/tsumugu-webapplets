@@ -77,7 +77,7 @@ impl App {
         let past = pick::record_of_items(&cx.store, App::META.slug);
         let mut all: Vec<(usize, &ParticleItem)> = self.pack.iter().enumerate().collect();
         cx.rng.shuffle(&mut all);
-        all.sort_by_key(|(at, p)| match past.get(&p.id) {
+        all.sort_by_cached_key(|(at, p)| match past.get(&p.id) {
             Some(n) if *n < 0 => (*n, 0),
             None => (0, at / ROUND),
             Some(n) => (1 + *n, 0),

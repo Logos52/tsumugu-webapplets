@@ -46,6 +46,13 @@ pub struct VocabList {
     pub items: Vec<VocabItem>,
 }
 
+impl ts_packs::Pack for VocabList {
+    #[inline(never)]
+    fn read(raw: &str) -> Result<Self, serde_json::Error> {
+        serde_json::from_str(raw)
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum VocabSource {

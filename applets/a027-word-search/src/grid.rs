@@ -50,7 +50,7 @@ impl Grid {
         let mut cells = vec![None; SIDE * SIDE];
         let mut places = vec![vec![]; words.len()];
         let mut order: Vec<usize> = (0..words.len()).collect();
-        order.sort_by_key(|i| std::cmp::Reverse(words[*i].w.chars().count()));
+        order.sort_by_cached_key(|i| std::cmp::Reverse(words[*i].w.chars().count()));
         for (n, i) in order.into_iter().enumerate() {
             let w: Vec<char> = words[i].w.chars().collect();
             let mut all: Vec<Vec<usize>> = vec![];

@@ -46,14 +46,14 @@ impl App {
         let past = pick::record(&cx.store, env.meta.slug);
         let mut all = self.glyphs.practice(&env);
         cx.rng.shuffle(&mut all);
-        all.sort_by_key(|t| (past.get(&t.c).copied().unwrap_or(0), env.word(&t.word).map_or(9, |w| w.level)));
+        all.sort_by_cached_key(|t| (past.get(&t.c).copied().unwrap_or(0), env.word(&t.word).map_or(9, |w| w.level)));
         all.truncate(ROUND);
         self.glyphs.gather(all.iter().map(|t| t.c.as_str()), cx, Msg::Strokes);
         cx.letters(all.iter().map(|t| t.word.as_str()).collect::<String>());
         self.next = all;
     }
     fn begin(&mut self, mut items: Vec<Target>, cx: &mut Cx<Msg>) {
-        items.sort_by_key(|t| self.glyphs.get(&t.c).map_or(usize::MAX, |g| g.count()));
+        items.sort_by_cached_key(|t| self.glyphs.get(&t.c).map_or(usize::MAX, |g| g.count()));
         self.run = Run::start(items.iter().map(Target::id).collect(), cx.now);
         self.items = items;
         self.open(cx);

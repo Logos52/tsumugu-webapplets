@@ -1,5 +1,4 @@
 use super::{Rt, dom, js};
-use crate::app::Applet;
 use crate::engine::Root;
 use crate::node::{Event, On};
 use crate::shell::ShellMsg;
@@ -111,7 +110,7 @@ fn size(e: &w::HtmlElement, (width, height): (f64, f64)) {
     let _ = e.style().set_property("height", &format!("{height}px"));
 }
 
-impl<A: Applet> Rt<A> {
+impl Rt {
     fn let_go(self: &Rc<Self>) {
         let old = self.drag.borrow_mut().take();
         if let Some(mut d) = old.filter(|d| d.ghost.is_some()) {

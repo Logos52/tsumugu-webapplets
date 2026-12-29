@@ -79,7 +79,7 @@ impl App {
         let past = pick::record(&cx.store, cx.env.meta.slug);
         let mut all: Vec<String> = self.region.iter().map(|r| r.c.clone()).collect();
         cx.rng.shuffle(&mut all);
-        all.sort_by_key(|c| past.get(c).copied().unwrap_or(0));
+        all.sort_by_cached_key(|c| past.get(c).copied().unwrap_or(0));
         all.truncate(ROUND);
         self.next = all;
     }

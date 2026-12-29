@@ -43,7 +43,7 @@ pub fn ranked(rng: &mut Rng, store: &Store, applet: &str, from: &[Word], fits: i
             (rank, level, rng.next_u64(), w)
         })
         .collect();
-    all.sort_by_key(|(a, b, c, _)| (*a, *b, *c));
+    all.sort_by_cached_key(|(a, b, c, _)| (*a, *b, *c));
     all.into_iter().map(|(_, _, _, w)| w.clone()).collect()
 }
 

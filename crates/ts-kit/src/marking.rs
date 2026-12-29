@@ -232,7 +232,7 @@ impl Finder {
             }
         }
         let mut longest_first: Vec<usize> = (0..words.len()).collect();
-        longest_first.sort_by_key(|i| std::cmp::Reverse(words[*i].1.len()));
+        longest_first.sort_by_cached_key(|i| std::cmp::Reverse(words[*i].1.len()));
         let mut found = BTreeSet::new();
         for (at, of) in longest_first.into_iter().map(|i| &words[i]) {
             let n = of.len();

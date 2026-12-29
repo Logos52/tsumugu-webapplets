@@ -128,7 +128,7 @@ impl App {
         for r in self.in_set().map(|r| &self.rules[r]) {
             let mut all: Vec<&RuleExample> = r.tests.iter().filter(|t| self.glyphs.get(&t.c).is_some()).collect();
             cx.rng.shuffle(&mut all);
-            all.sort_by_key(|t| past.get(&format!("{}@{}", r.id, t.c)).copied().unwrap_or(0));
+            all.sort_by_cached_key(|t| past.get(&format!("{}@{}", r.id, t.c)).copied().unwrap_or(0));
             out.extend(all.iter().take(TESTS).map(|t| format!("{}@{}", r.id, t.c)));
         }
         cx.rng.shuffle(&mut out);

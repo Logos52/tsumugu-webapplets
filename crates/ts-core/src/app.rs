@@ -10,7 +10,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 use ts_lang::lexicon::Lexicon;
 use ts_lang::syllable::{self, Syl};
-use ts_packs::{BookPack, BookWord, CueItem, LexEntry, Line, Sentence, Tok, TonePairWord};
+use ts_packs::{BookPack, BookWord, CueItem, LexEntry, Line, Pack, Sentence, Tok, TonePairWord};
 
 pub use ts_audio::sfx::Sfx;
 
@@ -184,14 +184,14 @@ impl Env {
     pub fn new(meta: Meta, config: Config, packs: BTreeMap<String, Rc<str>>, reach: Rc<Reach>, chosen: Option<u8>) -> Result<Env, Fault> {
         let parse = |name: &str| -> Result<Option<Vec<LexEntry>>, Fault> {
             match packs.get(name) {
-                Some(t) => serde_json::from_str(t).map(Some).map_err(|e| Fault::pack(name, e)),
+                Some(t) => Vec::<LexEntry>::read(t).map(Some).map_err(|e| Fault::pack(name, e)),
                 None => Ok(None),
             }
         };
         let mut entries = parse("lexicon")?.unwrap_or_default();
         let list: VocabList = match (&config.vocab, packs.get("vocab")) {
             (Some(v), _) => v.clone(),
-            (None, Some(t)) => serde_json::from_str(t).map_err(|e| Fault::pack("vocab", e))?,
+            (None, Some(t)) => VocabList::read(t).map_err(|e| Fault::pack("vocab", e))?,
             (None, None) => VocabList { version: 1, source: VocabSource::Student, items: vec![] },
         };
         let known: BTreeMap<String, LexEntry> = entries.iter().map(|e| (e.w.clone(), e.clone())).collect();
@@ -216,9 +216,9 @@ impl Env {
                 None => left_out.push(it.hanzi),
             }
         }
-        let mut book: Option<BookPack> = packs.get(BOOK).map(|t| serde_json::from_str(t)).transpose().map_err(|e| Fault::pack(BOOK, e))?;
+        let mut book: Option<BookPack> = packs.get(BOOK).map(|t| BookPack::read(t)).transpose().map_err(|e| Fault::pack(BOOK, e))?;
         if let Some(b) = &mut book {
-            b.lessons.sort_by_key(|l| l.lesson);
+            b.lessons.sort_by_cached_key(|l| l.lesson);
             let listed: BTreeSet<String> = entries.iter().map(|e| e.w.clone()).collect();
             let mut more: BTreeMap<String, LexEntry> = BTreeMap::new();
             for w in b.lessons.iter().flat_map(|l| of_the_book(b, l.lesson)).filter(|w| !listed.contains(&w.w)) {
@@ -311,9 +311,9 @@ impl Env {
         if self.page.is_empty() { format!("lesson {}, chosen", self.from) } else { self.page.clone() }
     }
 
-    pub fn pack<T: DeserializeOwned>(&self, name: &str) -> Result<T, Fault> {
+    pub fn pack<T: Pack>(&self, name: &str) -> Result<T, Fault> {
         let t = self.packs.get(name).ok_or_else(|| Fault::pack(name, "it is missing"))?;
-        serde_json::from_str(t).map_err(|e| Fault::pack(name, e))
+        T::read(t).map_err(|e| Fault::pack(name, e))
     }
     pub fn has_pack(&self, name: &str) -> bool {
         self.packs.contains_key(name)

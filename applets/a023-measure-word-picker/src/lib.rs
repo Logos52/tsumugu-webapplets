@@ -91,7 +91,7 @@ impl App {
         let mut all: Vec<&ClassifiedNoun> = self.pack.nouns.iter().collect();
         cx.rng.shuffle(&mut all);
         let level = |n: &ClassifiedNoun| env.word(&n.w).map_or(9, |w| w.level);
-        all.sort_by_key(|n| match past.get(&n.w) {
+        all.sort_by_cached_key(|n| match past.get(&n.w) {
             Some(s) if *s < 0 => (*s, 0),
             None => (0, level(n)),
             Some(s) => (1 + *s, 0),

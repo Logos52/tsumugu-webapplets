@@ -10,7 +10,8 @@ mod print;
 mod sound;
 
 use crate::app::*;
-use crate::engine::{Engine, Out, PackWanted, Phase, Root, chain};
+use crate::engine::{Engine, Make, Out, PackWanted, Phase, Root, chain};
+use crate::erased::{AnyMsg, Erased};
 use crate::node::{Event, Node, On, PointerKind, Rect, Sample};
 use crate::shell::ShellMsg;
 use crate::types::*;
@@ -47,7 +48,7 @@ pub fn register<A: Applet>() {
         }));
         load_fonts();
     });
-    element::define(&format!("{TAG}{}", A::META.slug), |host, early| Rt::<A>::begin(host, early));
+    element::define(&format!("{TAG}{}", A::META.slug), |host, early| Rt::begin(host, early, A::META, A::CSS, Erased::init::<A>));
 }
 
 fn stopped(host: &w::HtmlElement) {
@@ -182,19 +183,20 @@ impl<M: 'static> Port<M> {
     }
 }
 
-type Tree<A> = Node<Root<<A as Applet>::Msg>>;
+type Tree = Node<Root<AnyMsg>>;
 type Observer = (w::ResizeObserver, Closure<dyn FnMut()>);
 type OnFrame = Closure<dyn FnMut(f64)>;
-type AfterPaint<A> = Vec<Effect<Root<<A as Applet>::Msg>>>;
+type AfterPaint = Vec<Effect<Root<AnyMsg>>>;
 
-struct Rt<A: Applet> {
+struct Rt {
+    slug: &'static str,
     host: w::HtmlElement,
     root: w::ShadowRoot,
 
     mount: w::Element,
     layer: w::Element,
-    engine: RefCell<Engine<A>>,
-    tree: RefCell<Tree<A>>,
+    engine: RefCell<Engine<Erased>>,
+    tree: RefCell<Tree>,
     dom: RefCell<Dom>,
     pal: RefCell<Palette>,
     pal_old: Cell<bool>,
@@ -225,7 +227,7 @@ struct Rt<A: Applet> {
     rehearsed: Cell<bool>,
     told: Cell<bool>,
     ruby_told: Cell<Option<Ruby>>,
-    after: RefCell<AfterPaint<A>>,
+    after: RefCell<AfterPaint>,
     drag: RefCell<Option<drag::Drag>>,
 
     dropped: RefCell<Option<dom::Places>>,
@@ -240,7 +242,7 @@ struct Rt<A: Applet> {
     probe: Cell<bool>,
 }
 
-impl<A: Applet> element::Instance for Rc<Rt<A>> {
+impl element::Instance for Rc<Rt> {
     fn set_config(&self, v: JsValue) {
         *self.config.borrow_mut() = v.clone();
         self.start(&to_json(&v));
@@ -281,14 +283,14 @@ fn to_json(v: &JsValue) -> String {
     v.as_string().unwrap_or_else(|| js_sys::JSON::stringify(v).ok().and_then(|s| s.as_string()).unwrap_or_default())
 }
 
-impl<A: Applet> Rt<A> {
-    fn begin(host: w::HtmlElement, early: JsValue) -> Rc<dyn element::Instance> {
+impl Rt {
+    fn begin(host: w::HtmlElement, early: JsValue, meta: Meta, css: &str, init: Make<Erased>) -> Rc<dyn element::Instance> {
         let doc = js::doc();
         let root = host.shadow_root().unwrap_or_else(|| {
             host.attach_shadow(&w::ShadowRootInit::new(w::ShadowRootMode::Open)).expect("an element can hold a shadow root")
         });
         root.set_text_content(None);
-        style(&root, &[CSS, A::CSS]);
+        style(&root, &[CSS, css]);
         let make = |class: &str| {
             let e = doc.create_element("div").expect("div");
             e.set_class_name(class);
@@ -301,11 +303,12 @@ impl<A: Applet> Rt<A> {
         let watch = make("watch");
         let _ = watch.set_attribute("aria-hidden", "true");
         let seed = (js_sys::Math::random() * 9.0e15) as u64;
-        let engine = Engine::new(kv::open(), seed);
+        let engine = Engine::with(meta, init, kv::open(), seed);
         let tree = engine.view(js::now());
         let dom = Patch { doc: &doc, composing: false, changed: false, still: true }.create(&tree);
         let _ = mount.append_child(&dom.node);
-        let rt = Rc::new(Rt::<A> {
+        let rt = Rc::new(Rt {
+            slug: meta.slug,
             host,
             root,
             mount,
@@ -439,7 +442,7 @@ impl<A: Applet> Rt<A> {
         });
     }
 
-    fn post(self: &Rc<Self>, msgs: Vec<Root<A::Msg>>) {
+    fn post(self: &Rc<Self>, msgs: Vec<Root<AnyMsg>>) {
         if self.dead.get() {
             return;
         }
@@ -449,7 +452,7 @@ impl<A: Applet> Rt<A> {
             let out = self.engine.borrow_mut().send(m, now);
             self.take(out);
         }
-        self.schedule();
+        self.soon();
         if !self.save_due.replace(true) {
             let me = self.clone();
             js::later(250.0, move || {
@@ -459,7 +462,7 @@ impl<A: Applet> Rt<A> {
         }
     }
 
-    fn sender<E: 'static>(self: &Rc<Self>, on: Rc<dyn Fn(E) -> Option<Root<A::Msg>>>) -> Rc<dyn Fn(E)> {
+    fn sender<E: 'static>(self: &Rc<Self>, on: Rc<dyn Fn(E) -> Option<Root<AnyMsg>>>) -> Rc<dyn Fn(E)> {
         let weak = Rc::downgrade(self);
         let no = self.start_no.get();
         Rc::new(move |e| {
@@ -472,8 +475,8 @@ impl<A: Applet> Rt<A> {
         })
     }
 
-    fn take(self: &Rc<Self>, out: Vec<Out<Root<A::Msg>>>) {
-        let slug = A::META.slug;
+    fn take(self: &Rc<Self>, out: Vec<Out<Root<AnyMsg>>>) {
+        let slug = self.slug;
         for o in out {
             match o {
                 Out::Ready => {
@@ -496,12 +499,12 @@ impl<A: Applet> Rt<A> {
         }
     }
 
-    fn effect(self: &Rc<Self>, e: Effect<Root<A::Msg>>) {
+    fn effect(self: &Rc<Self>, e: Effect<Root<AnyMsg>>) {
         match e {
             Effect::Result(r) => emit(&self.host, "applet:result", &serde_json::to_value(r).unwrap_or(Value::Null)),
             Effect::Complete(v) => {
                 let mut d = json!({
-                    "applet": A::META.slug,
+                    "applet": self.slug,
                     "learnerId": self.engine.borrow().config().learner_id,
                     "at": crate::time::iso(js::now()),
                 });
@@ -604,7 +607,7 @@ impl<A: Applet> Rt<A> {
         }
     }
 
-    fn wait_for(self: &Rc<Self>, what: &str) -> impl FnOnce() + use<A> {
+    fn wait_for(self: &Rc<Self>, what: &str) -> impl FnOnce() + use<> {
         let reach = self.engine.borrow().reach.clone();
         reach.ask(what);
         let (me, what) = (self.clone(), what.to_string());
@@ -726,6 +729,19 @@ impl<A: Applet> Rt<A> {
         {
             self.frame_no.set(js::win().request_animation_frame(f.as_ref().unchecked_ref()).unwrap_or_default());
         }
+    }
+
+    fn soon(self: &Rc<Self>) {
+        self.schedule();
+        let me = Rc::downgrade(self);
+        js::later(0.0, move || {
+            if let Some(me) = me.upgrade()
+                && me.frame_due.get()
+            {
+                let _ = js::win().cancel_animation_frame(me.frame_no.get());
+                me.frame(js::win().performance().map_or(0.0, |p| p.now()));
+            }
+        });
     }
 
     fn frame(self: &Rc<Self>, t: f64) {

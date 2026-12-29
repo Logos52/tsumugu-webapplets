@@ -1,7 +1,7 @@
 use ts_core::app::Spoken;
 use ts_core::prelude::*;
 use ts_lang::script::{is_han, simplified_only};
-use ts_packs::{SentencePack, StoryPack};
+use ts_packs::{Pack, SentencePack, StoryPack};
 use ts_sched::known::{Tally, tally};
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -104,12 +104,12 @@ pub fn passages(env: &Env) -> Result<Vec<Text>, Fault> {
     if all.is_empty() {
         return Err(Fault::pack("sentences", "it has no passages"));
     }
-    all.sort_by_key(|t| t.level);
+    all.sort_by_cached_key(|t| t.level);
     Ok(all)
 }
 
 pub fn stories(json: &str) -> Result<Vec<Text>, Fault> {
-    let pack: StoryPack = serde_json::from_str(json).map_err(|e| Fault::pack("stories", e))?;
+    let pack = StoryPack::read(json).map_err(|e| Fault::pack("stories", e))?;
     let all: Vec<Text> = pack
         .stories
         .into_iter()

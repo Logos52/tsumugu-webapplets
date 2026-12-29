@@ -112,7 +112,7 @@ impl App {
         let past = pick::record_of_items(&cx.store, env.meta.slug);
         let mut all = self.families(&env);
         cx.rng.shuffle(&mut all);
-        all.sort_by_key(|(f, mine)| past.get(&f.id()).copied().unwrap_or(0) + if *mine == 0 { HEAD_START } else { 0 });
+        all.sort_by_cached_key(|(f, mine)| past.get(&f.id()).copied().unwrap_or(0) + if *mine == 0 { HEAD_START } else { 0 });
         all.truncate(ROUND);
         let mut next = vec![];
         for (mut f, mine) in all {
