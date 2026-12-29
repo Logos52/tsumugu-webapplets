@@ -48,6 +48,12 @@ pub fn tsumugu_applets_start() {
     register::<a032_true_false_audio::App>();
     register::<a034_mark_the_words::App>();
     register::<a035_paragraph_ordering::App>();
+    register::<a088_worksheet_export::App>();
+    register::<a089_copybook_builder::App>();
+    register::<a090_stroke_order_rows::App>();
+    register::<a092_brush_canvas::App>();
+    register::<a094_eight_strokes_of_yong::App>();
+    register::<a096_brush_replay::App>();
     packs_ahead(&[
         "lexicon",
         "vocab",

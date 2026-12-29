@@ -665,6 +665,7 @@ pub enum Effect<M> {
     Print {
         pages: Rc<Vec<String>>,
         mm: (f32, f32),
+        on: OnFn<bool, M>,
     },
     Download {
         name: String,
@@ -713,7 +714,7 @@ impl<M: 'static> Effect<M> {
             Effect::Sfx(s) => Effect::Sfx(s),
             Effect::Fx(x) => Effect::Fx(x),
             Effect::Buzz(n) => Effect::Buzz(n),
-            Effect::Print { pages, mm } => Effect::Print { pages, mm },
+            Effect::Print { pages, mm, on: g } => Effect::Print { pages, mm, on: on(g, f) },
             Effect::Download { name, mime, bytes } => Effect::Download { name, mime, bytes },
             Effect::Tell => Effect::Tell,
             Effect::WordsFrom(n) => Effect::WordsFrom(n),
@@ -950,8 +951,8 @@ impl<M: 'static> Cx<M> {
         self.out.push(Effect::Buzz(ms));
     }
 
-    pub fn print(&mut self, pages: Vec<String>, mm: (f32, f32)) {
-        self.out.push(Effect::Print { pages: Rc::new(pages), mm });
+    pub fn print(&mut self, pages: Vec<String>, mm: (f32, f32), on: impl Fn(bool) -> Option<M> + 'static) {
+        self.out.push(Effect::Print { pages: Rc::new(pages), mm, on: Rc::new(on) });
     }
     pub fn download(&mut self, name: impl Into<String>, mime: &'static str, bytes: Vec<u8>) {
         self.out.push(Effect::Download { name: name.into(), mime, bytes: Rc::new(bytes) });

@@ -72,6 +72,8 @@ C.look = () => {
     }
     if (/\p{Script=Han}/u.test(t) && c.lang != 'zh-Hant-TW') out.lang.push([t.trim().slice(0, 40), C.desc(e), c.lang]);
     const svg = e.ownerSVGElement;
+    // What a printed sheet shows in gray is there to be written over.
+    if (e.matches('text.trace')) return;
     text(t.trim(), boxes, e, c, svg ? s.fill : s.webkitTextFillColor, parseFloat(s.fontSize) * (svg ? lines[0].height / full : 1), +s.fontWeight >= 700);
   };
   const walk = (n, c) => {
@@ -84,7 +86,8 @@ C.look = () => {
     if (s.clipPath != 'none' && r.width <= 1) c.away = true;
     if (s.transform != 'none') { const m = new DOMMatrix(s.transform); c.turn += Math.atan2(m.b, m.a); }
     if (+s.opacity < 1) { c.fade *= +s.opacity; c.group ??= box(r); }
-    if (n.lang) c.lang = n.lang;
+    const said = n.lang || n.getAttribute('lang');
+    if (said) c.lang = said;
     if (seen && !c.away && !c.clips.length && (r.left < host.left - 1 || r.right > host.right + 1)) out.outside.push([C.desc(n), Math.max(host.left - r.left, r.right - host.right)]);
     if (s.overflowX != 'visible' && s.display != 'inline') {
       const hide = v => v == 'hidden' || v == 'clip', l = r.left + x0 + n.clientLeft, t = r.top + y0 + n.clientTop;

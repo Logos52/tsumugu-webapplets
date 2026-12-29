@@ -91,6 +91,7 @@ pub struct TestHost<A: Applet> {
     pub fx: Vec<Fx>,
     pub downloads: Vec<(String, Rc<Vec<u8>>)>,
     pub printed: Vec<Rc<Vec<String>>>,
+    pub can_print: bool,
 
     pub network: Vec<String>,
     broken_packs: BTreeMap<String, Option<String>>,
@@ -169,6 +170,7 @@ impl<A: Applet> TestHost<A> {
             fx: vec![],
             downloads: vec![],
             printed: vec![],
+            can_print: true,
             network: vec![],
             broken_packs,
             steps: vec![],
@@ -358,7 +360,12 @@ impl<A: Applet> TestHost<A> {
                 self.fx.push(f);
             }
             Effect::Buzz(_) | Effect::Tell | Effect::WordsFrom(_) | Effect::Announce(_) => {}
-            Effect::Print { pages, .. } => self.printed.push(pages),
+            Effect::Print { pages, on, .. } => {
+                if self.can_print {
+                    self.printed.push(pages);
+                }
+                self.hear(&on, self.can_print);
+            }
             Effect::Download { name, bytes, .. } => self.downloads.push((name, bytes)),
         }
     }

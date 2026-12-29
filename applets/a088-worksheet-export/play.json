@@ -1,0 +1,15 @@
+{
+ "applet": "worksheet-export",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"type","path":[1,0,0,0,1,0,1],"name":"Your own characters","text":"永寫","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,1,2,0,2],"name":"None","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,1,2,1,0],"name":"永","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,1,2,1,1],"name":"寫, xiě, to write","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,2,2,1,2],"name":"Nine","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,2,3,1,0],"name":"Large","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,2,0,1,1],"name":"Every square","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,2,1,1,2],"name":"3","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,1],"name":"Print","state":"printed","results":0,"completes":1}
+ ]
+}

@@ -161,6 +161,19 @@ pub fn pages(paper: Paper, rows: &[Row]) -> Vec<String> {
     plan.iter().enumerate().map(|(i, of)| page(paper, rows, of, i, count)).collect()
 }
 
+pub fn one(paper: Paper, rows: &[Row], at: usize) -> Option<Leaf> {
+    let plan = broken(rows, paper.room().1);
+    let of = plan.len();
+    let at = at.min(of.checked_sub(1)?);
+    Some(Leaf { svg: page(paper, rows, &plan[at], at, of), at, of })
+}
+
+pub struct Leaf {
+    pub svg: String,
+    pub at: usize,
+    pub of: usize,
+}
+
 fn page(paper: Paper, rows: &[Row], of: &[(usize, f32)], index: usize, count: usize) -> String {
     let (w, h) = paper.size();
     let (mut defs, mut body) = (String::new(), String::new());
@@ -323,7 +336,8 @@ fn text(out: &mut String, at: [f32; 2], size: f32, align: Align, shade: Shade, b
     };
     let _ = write!(
         out,
-        r#"<text x="{}" y="{}" lang="zh-Hant-TW" font-family="{FONT}" font-size="{size}" fill="{}" text-anchor="{anchor}" xml:space="preserve">{}</text>"#,
+        r#"<text{} x="{}" y="{}" lang="zh-Hant-TW" font-family="{FONT}" font-size="{size}" fill="{}" text-anchor="{anchor}" xml:space="preserve">{}</text>"#,
+        if Shade::FADING.contains(&shade) { r#" class="trace""# } else { "" },
         number(at[0]),
         number(at[1]),
         shade.color(),

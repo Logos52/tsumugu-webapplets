@@ -1,0 +1,18 @@
+{
+ "applet": "copybook-builder",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"type","path":[1,0,0,2,0,1],"name":"Title","text":"Night market","state":"idle","results":0,"completes":0},
+  {"act":"set","path":[1,0,0,0,0,2,0,0],"name":"Add to the copybook","text":"p02","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,0,2,1],"name":"Add","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,0,1,2,1],"name":"Move At the night market up","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,0,1,0,2],"name":"Take out Lesson 1: Welcome to Taiwan","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,2,1,1,1],"name":"Down","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,0,3],"name":"Add your own text","state":"idle","results":0,"completes":0},
+  {"act":"type","path":[1,0,0,0,0,4,2,1],"name":"Chinese text","text":"今天天氣很好。我們去公園吧！","state":"idle","results":0,"completes":0},
+  {"act":"type","path":[1,0,0,0,0,4,3,1],"name":"Title or source","text":"My day","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,0,4,5],"name":"Add this text","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,2,2,1,1],"name":"Trace","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,1],"name":"Print","state":"printed","results":0,"completes":1}
+ ]
+}

@@ -8,7 +8,7 @@ use ts_ink::sheet::{self, Mark, Paper, Row, Shade};
 use ts_lang::script::{is_han, simplified_only};
 
 pub const CSS: &str = include_str!("paper.css");
-pub const SHOWN: usize = 3;
+const FEW: usize = 18;
 const AT_FIRST: usize = 8;
 const OWN: usize = 60;
 
@@ -83,6 +83,7 @@ pub struct Picked {
     pub own: String,
     pub chosen: Vec<String>,
     pub of: Vec<String>,
+    pub open: bool,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -91,6 +92,7 @@ pub enum PickedMsg {
     One(String),
     All,
     None,
+    Open,
 }
 
 fn typed(own: &str) -> Vec<String> {
@@ -152,6 +154,7 @@ impl Picked {
             },
             PickedMsg::All => self.chosen = self.all(env, list).into_iter().map(|t| t.c).collect(),
             PickedMsg::None => self.chosen.clear(),
+            PickedMsg::Open => self.open = !self.open,
         }
     }
 
@@ -164,6 +167,9 @@ impl Picked {
             btn("").zh().text(t.c.clone()).id(format!("c-{}", t.c)).pressed(on).aria(name).on_click(wrap(PickedMsg::One(t.c)))
         };
         let typing = wrap.clone();
+        let all = self.all(vx.env, list);
+        let count = all.len();
+        let shown = if self.open || count <= FEW { count } else { FEW };
         div()
             .class("picked")
             .kid(
@@ -187,7 +193,15 @@ impl Picked {
                         btn("All").class("quiet").id("all").on_click(wrap(PickedMsg::All)),
                         btn("None").class("quiet").id("none").on_click(wrap(PickedMsg::None)),
                     ]))
-                    .kid(div().class("chars").kids(self.all(vx.env, list).into_iter().map(one))),
+                    .kid(div().class("chars").kids(all.into_iter().take(shown).map(one)))
+                    .kid(when(count > FEW, || {
+                        let label = if self.open { "Show fewer".to_string() } else { format!("Show all {count}") };
+                        btn(label)
+                            .class("quiet more")
+                            .id("more")
+                            .attr("aria-expanded", if self.open { "true" } else { "false" })
+                            .on_click(wrap(PickedMsg::Open))
+                    })),
             )
     }
 }
@@ -272,11 +286,13 @@ pub fn sum<'a>(row: &mut Row<'a>, one: &'a One, right: f32) {
 }
 
 pub struct Desk<M> {
-    pub pages: Vec<String>,
+    pub leaf: Option<sheet::Leaf>,
+    pub first: Vec<Node<M>>,
     pub sets: Vec<Node<M>>,
     pub empty: &'static str,
     pub waiting: bool,
     pub lost: bool,
+    pub stuck: bool,
     pub name: String,
 }
 
@@ -285,26 +301,47 @@ pub fn count(n: usize, one: &str, many: &str) -> String {
 }
 
 impl<M: Clone + 'static> Desk<M> {
-    pub fn view(self, print: M) -> Node<M> {
-        let pages = self.pages;
-        let n = pages.len();
+    pub fn view(self, print: M, leaf: impl Fn(usize) -> M) -> Node<M> {
+        let n = self.leaf.as_ref().map_or(0, |l| l.of);
         let note = match n {
             0 => self.empty.to_string(),
             _ if self.lost => "The shapes of some characters could not be loaded. Connect to the internet and choose them again.".into(),
+            _ if self.stuck => "This window cannot print. Open Tsumugu in your browser and print from there.".into(),
             _ => format!("{}. To keep a file, choose Save as PDF in the print window.", count(n, "page", "pages")),
         };
-        let page = |(i, svg): (usize, String)| {
-            div().class("sheet").key(format!("page{i}")).kid(picture(svg, format!("Page {} of {n}: {}", i + 1, self.name)))
-        };
-        let paper = div()
-            .class("papers")
-            .kids(pages.into_iter().take(SHOWN).enumerate().map(page))
-            .kid(when(n == 0, || p(self.empty).class("nothing")))
-            .kid(when(n > SHOWN, || p(format!("And {} more.", count(n - SHOWN, "page", "pages"))).class("muted")));
+        let shown = self.leaf.map_or_else(
+            || p(self.empty).class("nothing"),
+            |l| {
+                let to = |sign: &str, name: &str, i: Option<usize>| {
+                    let b = btn("").class("quiet").aria(format!("{name} page")).kid(icon(sign)).id(sign.to_string());
+                    match i {
+                        Some(i) => b.on_click(leaf(i)),
+                        None => b.disabled(true),
+                    }
+                };
+                let (at, before, after) = (l.at + 1, l.at.checked_sub(1), Some(l.at + 1).filter(|i| *i < n));
+                let turns = div()
+                    .class("turns")
+                    .kid(to("back", "Previous", before))
+                    .kid(p(format!("Page {at} of {n}")).role("status"))
+                    .kid(to("next", "Next", after));
+                div()
+                    .class("leaf")
+                    .kid(div().class("sheet").kid(picture(l.svg, format!("Page {at} of {n}: {}", self.name))))
+                    .kid(when(n > 1, || turns))
+            },
+        );
+        let paper = div().class("papers").kid(shown);
         let go = btn("Print").class("go").id("print").disabled(n == 0 || self.waiting).on_click(print);
         div()
             .class("desk")
-            .kid(div().class("maker").kid(paper).kid(div().class("sets").kids(self.sets)))
+            .kid(
+                div()
+                    .class("maker")
+                    .kid(div().class("sets first").kids(self.first))
+                    .kid(paper)
+                    .kid(div().class("sets rest").kids(self.sets)),
+            )
             .kid(crate::screen::dock(note, vec![go]))
     }
 }
@@ -354,7 +391,10 @@ pub enum SheetsMsg<S> {
     Picked(PickedMsg),
     Look(LookMsg),
     Set(S),
+    Leaf(usize),
     Print,
+    Printed(usize),
+    NoPrinter,
 }
 
 #[derive(Default, Serialize, Deserialize)]
@@ -372,6 +412,8 @@ pub struct Sheets<K: Kind> {
     pub picked: Picked,
     pub list: Vec<Target>,
     printed: u32,
+    stuck: bool,
+    at: usize,
     glyphs: Glyphs,
     lost: BTreeSet<String>,
 }
@@ -397,13 +439,13 @@ impl<K: Kind> Sheets<K> {
     fn waiting(&self, of: &[One]) -> bool {
         of.iter().any(|o| o.glyph.is_none() && self.glyphs.exists(&o.of.c) && !self.lost.contains(&o.of.c))
     }
-    fn pages(&self, of: &[One]) -> Vec<String> {
+    fn rows<'a>(&self, of: &'a [One]) -> Vec<Row<'a>> {
         if of.is_empty() {
             return vec![];
         }
         let mut rows = vec![name_and_date(self.look.paper.room().0)];
         rows.extend(self.kind.rows(of, &self.look));
-        sheet::pages(self.look.paper, &rows)
+        rows
     }
 }
 
@@ -425,6 +467,8 @@ impl<K: Kind> Applet for Sheets<K> {
             picked: s.picked,
             list,
             printed: s.printed,
+            stuck: false,
+            at: 0,
             glyphs,
             lost: BTreeSet::new(),
         };
@@ -459,34 +503,46 @@ impl<K: Kind> Applet for Sheets<K> {
                 cx.sfx(Sfx::Tap);
                 self.kind.set(s);
             }
+            SheetsMsg::Leaf(i) => {
+                cx.sfx(Sfx::Tap);
+                self.at = i;
+            }
             SheetsMsg::Print => {
-                let pages = self.pages(&self.items(&cx.env, cx.ruby.always()));
+                let pages = sheet::pages(self.look.paper, &self.rows(&self.items(&cx.env, cx.ruby.always())));
                 if !pages.is_empty() {
-                    self.printed += 1;
-                    cx.complete(json!({ "pages": pages.len(), "characters": self.chosen(&cx.env).len() }));
-                    cx.print(pages, self.look.paper.size());
+                    let n = pages.len();
+                    cx.print(pages, self.look.paper.size(), move |ok| Some(if ok { SheetsMsg::Printed(n) } else { SheetsMsg::NoPrinter }));
                 }
             }
+            SheetsMsg::Printed(n) => {
+                self.stuck = false;
+                self.printed += 1;
+                cx.complete(json!({ "pages": n, "characters": self.chosen(&cx.env).len() }));
+            }
+            SheetsMsg::NoPrinter => self.stuck = true,
         }
     }
 
     fn view(&self, vx: &Vx) -> Node<Of<K>> {
         let of = self.items(vx.env, vx.ruby.always());
-        let mut sets = vec![book::chooser(vx.env, SheetsMsg::From), self.picked.view(vx, &self.list, SheetsMsg::Picked)];
+        let first = vec![book::chooser(vx.env, SheetsMsg::From), self.picked.view(vx, &self.list, SheetsMsg::Picked)];
+        let mut sets = vec![];
         for (title, all) in self.kind.choices() {
             sets.push(choice(title, all.into_iter().map(|(label, on, s)| (label, on, SheetsMsg::Set(s))).collect()));
         }
         sets.extend(self.look.sets(SheetsMsg::Look));
         let name = of.iter().map(|o| o.of.c.as_str()).collect::<Vec<_>>().join(" ");
         Desk {
-            pages: self.pages(&of),
+            leaf: sheet::one(self.look.paper, &self.rows(&of), self.at),
+            first,
             sets,
             empty: "Choose a character to see the sheet.",
             waiting: self.waiting(&of),
             lost: of.iter().any(|o| self.lost.contains(&o.of.c)),
+            stuck: self.stuck,
             name,
         }
-        .view(SheetsMsg::Print)
+        .view(SheetsMsg::Print, SheetsMsg::Leaf)
     }
 
     fn state(&self) -> &'static str {

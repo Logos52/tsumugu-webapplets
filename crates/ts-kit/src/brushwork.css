@@ -2,9 +2,9 @@
 .pair > .model { grid-area: model; width: 100%; }
 .pair > .about { grid-area: about; display: grid; gap: 6px; justify-items: start; width: 100%; text-align: start; }
 .pair > .yours { grid-area: yours; width: min(100%, 400px, max(230px, 100svh - var(--ts-top, 84px) - 350px)); }
-.pair .pad { width: 100%; }
+.pair .pad:not(.small) { width: 100%; }
 .pair .cap { display: none; }
-@container applet (min-width: 640px) {
+@container applet (min-width: 560px) {
   .pair { --side: min(336px, 50cqw - 28px, max(220px, 100svh - var(--ts-top, 84px) - 330px)); grid-template-columns: var(--side) var(--side); grid-template-areas: "about about" "model yours"; justify-content: center; gap: 14px 24px; }
   .pair > .about { justify-items: center; text-align: center; }
   .pair > .yours { width: 100%; }

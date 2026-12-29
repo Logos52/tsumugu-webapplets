@@ -27,6 +27,24 @@ struct Moved {
 
 pub type Places = HashMap<String, Spot>;
 
+const BIG: usize = 4000;
+const WAITING: &str = "tsMarkup";
+
+fn is_big<M>(e: &El<M>) -> bool {
+    e.markup.as_ref().is_some_and(|m| m.len() > BIG)
+}
+
+fn fill_late(el: &w::Element, markup: &str) {
+    js::set(el, WAITING, &markup.into());
+    let el = el.clone();
+    js::after_the_next_frame(move || {
+        if let Some(m) = js::get(&el, WAITING).as_string() {
+            js::delete(&el, WAITING);
+            el.set_inner_html(&m);
+        }
+    });
+}
+
 pub struct Patch<'a> {
     pub doc: &'a w::Document,
 
@@ -103,6 +121,12 @@ impl Patch<'_> {
                 if a.tag == b.tag && a.key == b.key && a.markup == b.markup && a.canvas.is_some() == b.canvas.is_some() =>
             {
                 self.patch_el(a, b, dom)
+            }
+            (Node::El(a), Node::El(b)) if a.tag == b.tag && a.key == b.key && is_big(a) && is_big(b) => {
+                self.patch_el(a, b, dom);
+                if let Some(m) = &b.markup {
+                    fill_late(dom.node.unchecked_ref(), m);
+                }
             }
             _ => {
                 let fresh = self.create(new);

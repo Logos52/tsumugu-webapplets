@@ -50,6 +50,12 @@ a079-stroke-order-rules = { path = "../../applets/a079-stroke-order-rules", defa
 a080-next-stroke-prediction = { path = "../../applets/a080-next-stroke-prediction", default-features = false }
 a082-taiwan-stroke-order-note = { path = "../../applets/a082-taiwan-stroke-order-note", default-features = false }
 a085-fading-trace = { path = "../../applets/a085-fading-trace", default-features = false }
+a088-worksheet-export = { path = "../../applets/a088-worksheet-export", default-features = false }
+a089-copybook-builder = { path = "../../applets/a089-copybook-builder", default-features = false }
+a090-stroke-order-rows = { path = "../../applets/a090-stroke-order-rows", default-features = false }
+a092-brush-canvas = { path = "../../applets/a092-brush-canvas", default-features = false }
+a094-eight-strokes-of-yong = { path = "../../applets/a094-eight-strokes-of-yong", default-features = false }
+a096-brush-replay = { path = "../../applets/a096-brush-replay", default-features = false }
 a097-write-from-memory = { path = "../../applets/a097-write-from-memory", default-features = false }
 a098-listen-and-write = { path = "../../applets/a098-listen-and-write", default-features = false }
 a100-missing-character = { path = "../../applets/a100-missing-character", default-features = false }

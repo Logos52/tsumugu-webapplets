@@ -1,0 +1,15 @@
+{
+ "applet": "stroke-order-rows",
+ "config": {"seed":7},
+ "steps": [
+  {"act":"type","path":[1,0,0,0,1,0,1],"name":"Your own characters","text":"好國","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,1,2,0,2],"name":"None","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,1,2,1,0],"name":"好, hǎo, good","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,0,1,2,1,1],"name":"國, guó, in 美國 (the United States)","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,2,1,1,1],"name":"Star","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,2,2,1,2],"name":"Small","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,2,0,1,1],"name":"2","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,0,2,3,1,1],"name":"Letter","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,1,1],"name":"Print","state":"printed","results":0,"completes":1}
+ ]
+}

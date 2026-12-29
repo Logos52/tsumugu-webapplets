@@ -1,9 +1,12 @@
 use super::js;
+use std::cell::Cell;
+use std::rc::Rc;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::closure::Closure;
 
 const ID: &str = "tsumugu-print";
 const SHORTER: f32 = 0.4;
+const OPENS_WITHIN: f64 = 700.0;
 
 fn style((w, h): (f32, f32)) -> String {
     let high = h - SHORTER;
@@ -18,21 +21,32 @@ fn clear() {
     }
 }
 
-pub fn print(pages: &[String], mm: (f32, f32)) {
+fn once(event: &str, f: impl FnOnce() + 'static) {
+    let only = js::object(&[("once", true.into())]);
+    js::call(&js::win(), "addEventListener", &[event.into(), Closure::once_into_js(f).unchecked_into(), only]);
+}
+
+pub fn print(pages: &[String], mm: (f32, f32), tell: Rc<dyn Fn(bool)>) {
     clear();
     let doc = js::doc();
-    let (Some(body), Ok(sheets)) = (doc.body(), doc.create_element("div")) else { return };
+    let (Some(body), Ok(sheets)) = (doc.body(), doc.create_element("div")) else { return tell(false) };
     sheets.set_id(ID);
     sheets.set_attribute("aria-hidden", "true").ok();
     sheets.set_inner_html(&(style(mm) + &pages.concat()));
     if body.append_child(&sheets).is_err() {
-        return;
+        return tell(false);
     }
-    js::later(60.0, || {
-        let win = js::win();
-        let done = Closure::once_into_js(clear);
-        let once = js::object(&[("once", true.into())]);
-        js::call(&win, "addEventListener", &["afterprint".into(), done.unchecked_into(), once]);
-        let _ = win.print();
+    js::later(60.0, move || {
+        let opened = Rc::new(Cell::new(false));
+        let seen = opened.clone();
+        once("beforeprint", move || seen.set(true));
+        once("afterprint", clear);
+        let _ = js::win().print();
+        js::later(OPENS_WITHIN, move || {
+            if !opened.get() {
+                clear();
+            }
+            tell(opened.get());
+        });
     });
 }

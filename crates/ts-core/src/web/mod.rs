@@ -589,7 +589,7 @@ impl<A: Applet> Rt<A> {
             Effect::Buzz(ms) => {
                 js::call(&js::win().navigator(), "vibrate", &[ms.into()]);
             }
-            Effect::Print { pages, mm } => print::print(&pages, mm),
+            Effect::Print { pages, mm, on } => print::print(&pages, mm, self.sender(on)),
             Effect::Download { name, mime, bytes } => download(&name, mime, &bytes),
             Effect::Tell => {
                 let init = w::CustomEventInit::new();

@@ -1,0 +1,11 @@
+.face-of { width: 132px; }
+.about .line { font-size: 26px; }
+.about .tip { max-width: 44ch; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.again { display: flex; align-items: baseline; gap: 12px; }
+.again .line { font-size: 24px; }
+.dock .say p .line { font-size: 20px; }
+.pair.single { grid-template-areas: "about about" "yours yours"; }
+@container applet (min-width: 640px) {
+  .pair.single > .yours { width: var(--side); }
+  .about .line { font-size: 30px; }
+}

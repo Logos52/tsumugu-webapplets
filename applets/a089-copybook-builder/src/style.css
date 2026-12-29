@@ -1,0 +1,10 @@
+.parts-in { display: grid; gap: 6px; width: 100%; list-style: none; }
+.parts-in > li { display: flex; align-items: center; gap: 2px; min-height: 46px; padding-inline-start: 14px; border: 1px solid var(--edge); border-radius: 10px; }
+.parts-in > li > .grow { flex: 1; min-width: 0; font-size: 15px; line-height: 1.35; }
+.parts-in .quiet { width: 44px; min-height: 44px; padding: 0; }
+.parts-in .quiet > .icon { width: 18px; height: 18px; }
+.adding { display: flex; gap: 8px; }
+.adding > .pick { position: relative; flex: 1; min-width: 0; }
+.sets > .from { width: 100%; }
+.paste { gap: 12px; }
+.paste h2 { font-size: 16px; font-weight: 550; }

@@ -278,7 +278,7 @@ C.hop = () => {
 // What would make a run depend on this computer, speak aloud, or send sound to a server.
 delete window.SpeechRecognition;
 delete window.webkitSpeechRecognition;
-window.print = () => { C.prints++; };
+window.print = () => { C.prints++; window.dispatchEvent(new Event('beforeprint')); };
 })()"#;
 
 const CLOCK: &str = r#"(() => {
