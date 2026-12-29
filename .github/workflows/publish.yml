@@ -230,7 +230,7 @@ jobs:
           key: bench
           cache-on-failure: true
       - name: Install GNU time
-        run: sudo apt-get update -qq && sudo apt-get install -y time
+        run: sudo apt-get update -qq && sudo apt-get install -y time util-linux
       - name: Interleaved ABBA bench gate
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}

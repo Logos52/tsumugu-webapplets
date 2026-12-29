@@ -9,10 +9,11 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ROUNDS = 5
-TIME_LIMIT = 0.30
+ROUNDS = 9
+TIME_LIMIT = 0.20
 MEM_LIMIT = 0.10
 BENCHES = ["fsrs_next", "fsrs_recall", "session_relearn", "pack_load"]
+PIN = ["taskset", "-c", "0"] if shutil.which("taskset") else []
 
 
 def run(cmd, cwd=None, env=None):
@@ -48,8 +49,9 @@ def measure(binary: Path) -> dict:
     for name in BENCHES:
         env = os.environ.copy()
         env["TS_PACKS_DIR"] = str(ROOT / "packs")
+        cmd = PIN + ["/usr/bin/time", "-v", str(binary), "measure", name]
         timed = subprocess.run(
-            ["/usr/bin/time", "-v", str(binary), "measure", name],
+            cmd,
             check=True,
             text=True,
             capture_output=True,
@@ -76,19 +78,19 @@ def median(values):
     return statistics.median(values)
 
 
+def median_of_round_medians(samples, name, key):
+    if len(samples) % 2 != 0:
+        raise SystemExit("expected two samples per side in each ABBA round")
+    round_medians = []
+    for i in range(0, len(samples), 2):
+        round_medians.append(median([samples[i][name][key], samples[i + 1][name][key]]))
+    return median(round_medians)
+
+
 def pct(new, old):
     if old == 0:
         return 0.0
     return (new - old) / old
-
-
-def summarize(label, samples):
-    rows = []
-    for name in BENCHES:
-        times = [s[name]["ns"] for s in samples]
-        mems = [s[name]["rss_kb"] for s in samples]
-        rows.append((name, median(times), median(mems), min(times), max(times)))
-    return rows
 
 
 def write_summary(text: str):
@@ -107,6 +109,26 @@ def copy_bench_crate(src_root: Path, dst_root: Path):
     if dst.exists():
         shutil.rmtree(dst)
     shutil.copytree(src, dst)
+
+
+def warmup(binary: Path):
+    measure(binary)
+
+
+def collect_abba(bin_a: Path, bin_b: Path):
+    a_samples = []
+    b_samples = []
+    order = []
+    for _ in range(ROUNDS):
+        for side in ("A", "B", "B", "A"):
+            binary = bin_a if side == "A" else bin_b
+            sample = measure(binary)
+            order.append(side)
+            if side == "A":
+                a_samples.append(sample)
+            else:
+                b_samples.append(sample)
+    return a_samples, b_samples, order
 
 
 def main():
@@ -131,42 +153,28 @@ def main():
     try:
         subprocess.run(["git", "worktree", "add", "--detach", str(base_tree), base], cwd=ROOT, check=True)
         copy_bench_crate(ROOT, base_tree)
-        base_has_crate = (base_tree / "crates" / "ts-sched").exists()
-        if not base_has_crate:
+        if not (base_tree / "crates" / "ts-sched").exists():
             raise SystemExit("base tree is missing ts-sched")
         base_bin = build(base_tree, base_bin_dir)
 
-        a_samples = []
-        b_samples = []
-        order = []
-        for _ in range(ROUNDS):
-            for side in ("A", "B", "B", "A"):
-                binary = base_bin if side == "A" else head_bin
-                sample = measure(binary)
-                order.append(side)
-                if side == "A":
-                    a_samples.append(sample)
-                else:
-                    b_samples.append(sample)
+        warmup(base_bin)
+        warmup(head_bin)
 
-        aa_first = []
-        aa_second = []
-        for _ in range(ROUNDS):
-            for side in ("A", "B", "B", "A"):
-                sample = measure(head_bin)
-                if side == "A":
-                    aa_first.append(sample)
-                else:
-                    aa_second.append(sample)
+        a_samples, b_samples, order = collect_abba(base_bin, head_bin)
+        aa_first, aa_second, _ = collect_abba(head_bin, head_bin)
 
-        measured = len(a_samples) * len(BENCHES) + len(b_samples) * len(BENCHES)
+        measured = (len(a_samples) + len(b_samples) + len(aa_first) + len(aa_second)) * len(BENCHES)
         if measured == 0:
             raise SystemExit("0 benches measured")
 
+        pin_note = "taskset -c 0" if PIN else "unpinned"
         lines = [
             "### ABBA bench gate",
             "",
             f"- rounds: {ROUNDS} of A B B A",
+            f"- warmup: one discarded pass of every bench on each binary",
+            f"- pin: {pin_note}",
+            f"- estimator: median of per-round medians",
             f"- order: {' '.join(order)}",
             f"- time threshold: {TIME_LIMIT:.0%}",
             f"- memory threshold: {MEM_LIMIT:.0%}",
@@ -179,14 +187,14 @@ def main():
         noise_time = []
         noise_mem = []
         for name in BENCHES:
-            a_ns = median([s[name]["ns"] for s in a_samples])
-            b_ns = median([s[name]["ns"] for s in b_samples])
-            a_rss = median([s[name]["rss_kb"] for s in a_samples])
-            b_rss = median([s[name]["rss_kb"] for s in b_samples])
-            aa_a_ns = median([s[name]["ns"] for s in aa_first])
-            aa_b_ns = median([s[name]["ns"] for s in aa_second])
-            aa_a_rss = median([s[name]["rss_kb"] for s in aa_first])
-            aa_b_rss = median([s[name]["rss_kb"] for s in aa_second])
+            a_ns = median_of_round_medians(a_samples, name, "ns")
+            b_ns = median_of_round_medians(b_samples, name, "ns")
+            a_rss = median_of_round_medians(a_samples, name, "rss_kb")
+            b_rss = median_of_round_medians(b_samples, name, "rss_kb")
+            aa_a_ns = median_of_round_medians(aa_first, name, "ns")
+            aa_b_ns = median_of_round_medians(aa_second, name, "ns")
+            aa_a_rss = median_of_round_medians(aa_first, name, "rss_kb")
+            aa_b_rss = median_of_round_medians(aa_second, name, "rss_kb")
             dt = pct(b_ns, a_ns)
             dm = pct(b_rss, a_rss)
             nt = abs(pct(aa_b_ns, aa_a_ns))

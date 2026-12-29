@@ -41,13 +41,17 @@ There were no benches in the tree. `crates/ts-bench` adds a small divan bench se
 
 The bench job builds the merge-base (or the recorded base SHA) and the commit under test on the same runner. The bench crate from the commit under test is copied onto the base tree so both sides run the same harness against their own library code.
 
-The two binaries run interleaved A B B A for 5 rounds. ABBA gives each side one run after the other side and one run after a gap, so linear drift cancels. Source: https://techgopal.com/post/benchmarking-honestly and https://mercemay.com/articles/performance-engineering/measurement/variance-reduction-by-pairing-and-interleaving/
+The two binaries run interleaved A B B A for 9 rounds. ABBA gives each side one run after the other side and one run after a gap, so linear drift cancels. Source: https://techgopal.com/post/benchmarking-honestly and https://mercemay.com/articles/performance-engineering/measurement/variance-reduction-by-pairing-and-interleaving/
 
-Each sample records nanoseconds and peak RSS from `/usr/bin/time -v`. Both binaries read pack files from the same `TS_PACKS_DIR`, so pack loading does not compare two filesystems. Builds use one codegen unit and `--remap-path-prefix` so path names do not change the binary.
+Each binary gets one discarded warmup pass. When `taskset` is present, every measurement is pinned to CPU 0. Source: https://man7.org/linux/man-pages/man1/taskset.1.html
 
-The job fails when the head median is more than 30% slower or more than 10% larger in peak RSS than the base median.
+Each sample records nanoseconds and peak RSS from `/usr/bin/time -v`. Both binaries read pack files from the same `TS_PACKS_DIR`, so pack loading does not compare two filesystems. Builds use one codegen unit and `--remap-path-prefix` so path names do not change the binary. The reported time and memory for each side is the median of the per-round medians.
 
-Those thresholds sit above the noise measured on the agent machine. Three A-vs-A runs of the head binary, using the same ABBA schedule, showed time noise of 7.5%, 17.2%, and 8.9% to 13.4%. Peak RSS noise stayed at or below 3.5%. Two builds of the same library code still differed by as much as 20.4% in median time. A 10% time gate would fail a pull request that changed no engine code. 30% time and 10% memory sit above that noise. If the A-vs-A time noise in the job is 30% or more, the job fails because the threshold would not be justified. Kalibera and Jones discuss repeated measurement and noise: https://doi.org/10.1145/2464157.2464160
+The job fails when the head median is more than 20% slower or more than 10% larger in peak RSS than the base median.
+
+The first CI run, before this tighter harness, used 5 ABBA rounds and a 30% time gate. That run measured max A-vs-A time noise of 0.9% and max A-vs-A memory noise of 1.6%. 30% was loose next to that CI noise.
+
+After warmup, `taskset`, 9 rounds, and median of medians, six local A-vs-A runs measured max time noise of 1.5%, 15.7%, 5.0%, 3.0%, 11.9%, and 6.0%. Peak RSS noise stayed at or below 2.0%. Two of those runs also compared two builds of the same library: one differed by 11.7% on `pack_load`. A 10% time gate failed two of the six local runs. 20% time is the tightest round figure above the worst A-vs-A noise of 15.7%. 10% memory sits above the RSS noise. If the A-vs-A time noise in the job is 20% or more, the job fails because the threshold would not be justified. Kalibera and Jones discuss repeated measurement and noise: https://doi.org/10.1145/2464157.2464160
 
 This is the Step 5 speed gate of the Rust loop.
 
