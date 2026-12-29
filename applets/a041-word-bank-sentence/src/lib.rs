@@ -310,8 +310,8 @@ impl App {
         let (have, need) = (item.tiles.row.len(), needed(s));
         let note = match have.saturating_sub(need) {
             0 => format!("{have} of {need} words"),
-            1 => "One word too many".to_string(),
-            more => format!("{more} words too many"),
+            1 => "One word too many. Press a word to take it out.".to_string(),
+            more => format!("{more} words too many. Press a word to take it out."),
         };
         let check = btn("Check").class("go").id("check").key("go").hotkey("Enter").disabled(have != need).on_click(Msg::Check);
         dock(note, vec![check])

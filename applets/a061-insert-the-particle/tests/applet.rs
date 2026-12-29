@@ -108,7 +108,7 @@ fn the_verdict_says_which_half_was_right() {
     for (form, at, head, error) in [
         (true, false, "Right word, wrong place", ErrorType::Order),
         (false, true, "Right place, wrong word", ErrorType::Form),
-        (false, false, "Not this one", ErrorType::Form),
+        (false, false, "Wrong word, wrong place", ErrorType::Form),
     ] {
         let mut h = only("particle-06");
         answer(&mut h, form, at);

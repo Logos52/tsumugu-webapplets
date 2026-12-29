@@ -7,7 +7,9 @@
 .yours { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; }
 .typed { display: inline-flex; flex-wrap: wrap; align-items: baseline; font-size: 22px; line-height: 1.5; }
 .typed .syl { padding-inline: 4px; font-family: var(--font-ui); font-size: 19px; }
-.typed .bad { padding-inline: 3px; border-radius: 5px; background: var(--press); color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+/* No line through a wrong character: it would look like one more stroke. */
+.typed .bad { position: relative; margin-inline: 2px; padding-inline: 4px; border-radius: 5px; background: var(--press); color: var(--muted); }
+.typed .bad::after { content: "×"; position: absolute; top: -9px; right: -3px; font: 600 13px/1 var(--font-ui); }
 .typed .none { align-self: center; width: 20px; height: 24px; margin-inline: 3px; border: 1.5px dashed var(--field); border-radius: 5px; }
 .keyed { gap: 8px; }
 .keyed > .scene { gap: 10px; }

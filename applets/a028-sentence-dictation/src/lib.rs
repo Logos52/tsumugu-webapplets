@@ -349,7 +349,7 @@ impl App {
     fn told(&self, vx: &Vx) -> Node<Msg> {
         let s = self.sentence();
         let wrong = self.wrong_words();
-        let mark = |k: usize| if wrong.contains(&k) { "hit" } else { "" };
+        let mark = |k: usize| if self.gave_up || wrong.contains(&k) { "" } else { "hit" };
         let yours = (!wrong.is_empty() || self.marks.iter().any(|m| m.kind != Kind::Right)).then(|| self.yours());
         let body = div().class("scene").kid(self.sound(vx)).kid(self.speaker.problem()).kid(
             div()

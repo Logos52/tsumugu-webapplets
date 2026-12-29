@@ -326,7 +326,7 @@ impl App {
             (true, true) => "Right",
             (true, false) => "Right word, wrong place",
             (false, true) => "Right place, wrong word",
-            (false, false) => "Not this one",
+            (false, false) => "Wrong word, wrong place",
         };
         verdict(form && place, head)
             .kid(el("p").kid(zh::mixed(&p.why)))

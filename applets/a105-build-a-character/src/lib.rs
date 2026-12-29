@@ -293,7 +293,8 @@ impl App {
             .kid(
                 div()
                     .class("cue")
-                    .kid(h2(c.en.clone()).class("ask"))
+                    .kid(h2("Which parts make this character?").class("ask"))
+                    .kid(el("p").class("means").text(c.en.clone()))
                     .kid(el("p").class("sound").attr("lang", "zh-Latn").text(reading(c, vx))),
             )
             .kid(div().class("bench").kid(if told { self.whole(c) } else { self.frame() }).kid(if told {
@@ -393,8 +394,10 @@ impl App {
     }
 
     fn ready(&self) -> Node<Msg> {
-        let full = self.now().0.gaps.is_full();
-        dock("", vec![btn("Check").class("go").id("check").key("go").hotkey("Enter").disabled(!full).on_click(Msg::Check)])
+        let gaps = &self.now().0.gaps;
+        let full = gaps.is_full();
+        let note = if gaps.fill.iter().any(Option::is_some) { "Press a part again to take it back." } else { "" };
+        dock(note, vec![btn("Check").class("go").id("check").key("go").hotkey("Enter").disabled(!full).on_click(Msg::Check)])
     }
 
     fn verdict(&self) -> Node<Msg> {

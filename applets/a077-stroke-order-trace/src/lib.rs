@@ -88,6 +88,7 @@ pub struct App {
     pub run: Run,
     pub items: Vec<Target>,
     pub next: Vec<Target>,
+    aside: Option<(Deck, Vec<Target>)>,
     pub deck: Deck,
     chosen: bool,
     pub speed: Speed,
@@ -267,6 +268,7 @@ impl Applet for App {
             run: Run::default(),
             items: vec![],
             next: vec![],
+            aside: None,
             deck: s.deck.unwrap_or(if mine.is_empty() { Deck::Words } else { Deck::Mine }),
             chosen: s.deck.is_some(),
             speed: s.speed,
@@ -312,9 +314,14 @@ impl Applet for App {
         match msg {
             Msg::From(n) => cx.words_from(n),
             Msg::Deck(d) => {
-                self.deck = d;
                 self.chosen = true;
-                self.prepare(cx);
+                if d != self.deck {
+                    let was = (std::mem::replace(&mut self.deck, d), std::mem::take(&mut self.next));
+                    match self.aside.replace(was) {
+                        Some((of, next)) if of == d && !next.is_empty() => self.next = next,
+                        _ => self.prepare(cx),
+                    }
+                }
             }
             Msg::Start => {
                 let items = std::mem::take(&mut self.next);
