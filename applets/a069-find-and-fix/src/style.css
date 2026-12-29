@@ -1,0 +1,26 @@
+.text { width: 100%; text-align: start; }
+.text > .line { justify-content: flex-start; font-size: 23px; row-gap: 2px; }
+.text .g { align-items: flex-end; }
+.word.w { margin: 0; padding: 1px 3px 3px; border: 0; border-radius: 7px; background: none; color: inherit; font: inherit; cursor: pointer; }
+@media (hover: hover) { .word.w:hover { background: var(--on); } }
+.word.w.on { background: var(--accent-tile); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.word.w.fine { background: var(--on); }
+.fix { display: inline-flex; align-items: flex-end; gap: 5px; padding: 1px 3px 3px; }
+.fix > s { margin-bottom: 2px; line-height: 1.35; color: var(--faint); font-size: .8em; text-decoration-thickness: 1.5px; }
+.fix > .new { display: inline-flex; padding: 0 4px; border-radius: 6px; }
+.fix.good > .new { background: var(--ok-tile); color: var(--ok); }
+.fix.told > .new { background: var(--press); }
+.panel-in { display: grid; align-content: start; justify-items: center; gap: 10px; width: 100%; min-height: 128px; padding: 14px 16px; border-radius: 12px; background: var(--hush); }
+.panel-in > p { max-width: 58ch; font-size: 16px; line-height: 1.5; text-align: start; justify-self: start; }
+.panel-in h3 { font-size: 16px; font-weight: 550; }
+.panel-in .opts { max-width: 420px; }
+.panel-in .opt { min-height: 60px; }
+.b { font-weight: 550; }
+.after { display: grid; gap: 12px; width: 100%; text-align: start; }
+.after .muted { font-size: 15px; line-height: 1.45; }
+.whys { display: grid; gap: 6px; margin: 0; padding: 12px 0 0 18px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
+@container applet (max-width: 430px) {
+  .dock > .say { flex-basis: 100px; }
+  .text > .line { font-size: 21px; }
+  .word.w { padding-inline: 2px; }
+}

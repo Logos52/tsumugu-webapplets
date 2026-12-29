@@ -1,0 +1,31 @@
+.happens { max-width: 52ch; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+.time { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 480px; }
+.time::before { content: ""; position: absolute; left: 5%; right: 5%; top: 21px; height: 2px; border-radius: 1px; background: var(--edge); }
+.time::after { content: ""; position: absolute; right: 5%; top: 17px; width: 8px; height: 8px; border: solid var(--edge); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.stop { position: relative; z-index: 1; display: grid; justify-items: center; gap: 4px; min-height: 64px; padding: 10px 4px 6px; border: 0; border-radius: 12px; background: none; color: var(--fg); font: inherit; font-size: 15px; font-weight: 550; cursor: pointer; }
+.stop:disabled { cursor: default; color: var(--faint); opacity: 1; }
+.dot { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid var(--field); border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 5px var(--paper); }
+.dot svg { width: 14px; height: 14px; stroke-width: 3; }
+@media (hover: hover) { .stop:hover:enabled .dot { border-color: var(--accent); background: var(--accent-tile); } }
+.stop.on { color: var(--accent-ink); }
+.stop.on .dot { border: 7px solid var(--accent); }
+.stop.right { color: var(--ok); }
+.stop.right .dot { border-color: var(--ok); background: var(--ok); color: var(--paper); }
+.stop.wrong { color: var(--fg); }
+.stop.wrong .dot { border: 7px solid var(--faint); }
+.model { display: grid; justify-items: center; gap: 2px; }
+.model .line { font-size: 26px; }
+.task > .opts { max-width: 480px; }
+.task > .opts { grid-template-columns: repeat(4, 1fr) 1.7fr; }
+.task > .opts > .opt { min-height: 72px; }
+.marker { display: inline-flex; align-items: flex-end; white-space: nowrap; }
+.marker .gap { padding: 0 2px 2px; color: var(--muted); }
+@container applet (max-width: 430px) {
+  .happens { font-size: 16px; line-height: 1.45; }
+  .model .line { font-size: 24px; }
+  .task > .opts { gap: 6px; }
+  .task > .opts > .opt { min-height: 74px; padding: 4px 2px 18px; }
+  .task > .opts > .opt > .n { display: none; }
+  .task > .opts > .opt > .tag { top: auto; bottom: 0; left: 0; right: 0; display: grid; justify-items: center; }
+  .stop { min-height: 58px; }
+}

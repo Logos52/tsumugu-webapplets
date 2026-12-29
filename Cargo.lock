@@ -103,6 +103,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "a044-substitution-drill"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a045-expansion-drill"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a046-question-answer-drill"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a047-fill-in-the-blank"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "a048-matching-columns"
 version = "0.1.0"
 dependencies = [
@@ -124,6 +164,86 @@ dependencies = [
 
 [[package]]
 name = "a061-insert-the-particle"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a062-complement-builder"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a063-transformation-drill"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a064-combine-sentences"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a065-aspect-timeline"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a068-grammaticality-judgment"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a069-find-and-fix"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a071-worked-example"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-kit",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "a073-word-order-rail"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -1281,9 +1401,21 @@ dependencies = [
  "a023-measure-word-picker",
  "a028-sentence-dictation",
  "a041-word-bank-sentence",
+ "a044-substitution-drill",
+ "a045-expansion-drill",
+ "a046-question-answer-drill",
+ "a047-fill-in-the-blank",
  "a048-matching-columns",
  "a060-sentence-unjumble",
  "a061-insert-the-particle",
+ "a062-complement-builder",
+ "a063-transformation-drill",
+ "a064-combine-sentences",
+ "a065-aspect-timeline",
+ "a068-grammaticality-judgment",
+ "a069-find-and-fix",
+ "a071-worked-example",
+ "a073-word-order-rail",
  "a077-stroke-order-trace",
  "a079-stroke-order-rules",
  "a080-next-stroke-prediction",

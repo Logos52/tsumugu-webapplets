@@ -137,7 +137,7 @@ impl Applet for App {
         keys: &[Keys::Numbers],
         note: "",
     };
-    const CSS: &'static str = include_str!("style.css");
+    const CSS: &'static str = concat!(include_str!("../../../crates/ts-kit/src/places.css"), include_str!("style.css"));
 
     fn init(cx: &mut Cx<Msg>, saved: Option<Value>) -> Result<Self, Fault> {
         let mut pack = cx.env.pack::<GrammarPack>("grammar")?.particles;
@@ -252,36 +252,12 @@ impl App {
 
     fn open(&self, vx: &Vx) -> Node<Msg> {
         let (item, p) = self.now();
-        let last = p.t.len();
         let n = item.options.len();
-        let word = |t: &Tok| span().class("w").kid(zh::chars(&t.w, &vx.env.lex.syllables(t), vx.ruby_for(&t.w)));
-        let groups = p.t.iter().enumerate().map(|(i, t)| {
-            let at = i + 1;
-            let here = item.place == Some(at);
-            let name = if at == last { format!("At the end, after {}", t.w) } else { format!("After {}, before {}", t.w, p.t[at].w) };
-            let (name, face) = match item.chosen.filter(|_| here).map(|c| &item.options[c]) {
-                Some(c) => (format!("{c}. {name}"), zh::chars(c, &zh::syl(vx.env, c), vx.ruby)),
-                None => (name, empty()),
-            };
-            let place = button()
-                .class("w tap place zone")
-                .class_if(here, "now")
-                .id(format!("place-{at}"))
-                .aria(name)
-                .pressed(here)
-                .attr("tabindex", if at == item.place.unwrap_or(1) { "0" } else { "-1" })
-                .zone(format!("place-{at}"), move |e| e.payload.parse().ok().filter(|i| *i < n).map(|i| Msg::Put(i, at)))
-                .on_click(Msg::Place(at))
-                .kid(face);
-            span().class("g").kid(word(t)).kid(place).kid(when(at == last, || span().class("pu").text("。")))
-        });
-        span()
-            .class("line")
-            .class_if(item.chosen.is_some() && item.place.is_none(), "where")
-            .zh()
-            .role("group")
-            .attr("data-roving", "")
-            .kids(groups)
+        let chosen = item.chosen.map(|c| Tok::new(item.options[c].as_str()));
+        places(&p.t)
+            .held(item.place, chosen.as_ref())
+            .lit(chosen.is_some() && item.place.is_none())
+            .view(vx, Msg::Place, move |w, at| w.parse().ok().filter(|i| *i < n).map(|i| Msg::Put(i, at)))
     }
 
     fn answer(&self, vx: &Vx) -> Node<Msg> {

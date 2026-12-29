@@ -1,0 +1,2 @@
+.add .tile { padding: 6px 16px 8px; font-size: 26px; cursor: grab; }
+.add .tile.used { opacity: .35; }

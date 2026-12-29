@@ -12,9 +12,21 @@ pub fn tsumugu_applets_start() {
     register::<a023_measure_word_picker::App>();
     register::<a028_sentence_dictation::App>();
     register::<a041_word_bank_sentence::App>();
+    register::<a044_substitution_drill::App>();
+    register::<a045_expansion_drill::App>();
+    register::<a046_question_answer_drill::App>();
+    register::<a047_fill_in_the_blank::App>();
     register::<a048_matching_columns::App>();
     register::<a060_sentence_unjumble::App>();
     register::<a061_insert_the_particle::App>();
+    register::<a062_complement_builder::App>();
+    register::<a063_transformation_drill::App>();
+    register::<a064_combine_sentences::App>();
+    register::<a065_aspect_timeline::App>();
+    register::<a068_grammaticality_judgment::App>();
+    register::<a069_find_and_fix::App>();
+    register::<a071_worked_example::App>();
+    register::<a073_word_order_rail::App>();
     register::<a077_stroke_order_trace::App>();
     register::<a079_stroke_order_rules::App>();
     register::<a080_next_stroke_prediction::App>();
@@ -39,6 +51,7 @@ pub fn tsumugu_applets_start() {
         "book1",
         "classifiers",
         "grammar",
+        "drills",
         "components",
     ]);
 }

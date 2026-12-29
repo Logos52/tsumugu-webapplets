@@ -1,0 +1,13 @@
+.add { display: grid; justify-items: center; gap: 4px; }
+.add .tile { padding: 6px 16px 8px; font-size: 26px; cursor: grab; }
+.row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 8px; margin-top: 8px; }
+.row .tile { min-width: 48px; min-height: 56px; padding: 4px 10px 6px; font-size: 24px; }
+.row .pu { font-size: 24px; line-height: 48px; }
+.model { display: grid; justify-items: center; min-height: 64px; align-content: center; }
+.model .line { font-size: 28px; }
+.w.swap { border-radius: 6px; box-shadow: 0 2px 0 var(--accent); }
+.task > .opts { max-width: 460px; }
+.task > .opts > .opt { min-height: 72px; }
+@container applet (max-width: 430px) {
+  .model .line { font-size: 25px; }
+}

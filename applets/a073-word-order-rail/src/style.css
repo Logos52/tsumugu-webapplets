@@ -1,0 +1,23 @@
+.task { gap: 18px; }
+.rails { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, auto); justify-content: center; gap: 0; width: 100%; padding: 12px 8px 14px; border-radius: 14px; background: var(--hush); }
+.lane { display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: 8px; min-width: 88px; padding: 0 6px; border-left: 1px solid var(--edge); }
+.lane:first-child { border-left: 0; }
+.lane > .name { font-size: 14px; font-weight: 550; color: var(--muted); }
+.lane.unused { opacity: .55; }
+.lane .slot { width: 100%; min-width: 76px; min-height: 62px; margin: 0; padding: 2px 6px 4px; border: 1.5px dashed var(--field); border-radius: 10px; background: none; }
+.lane .slot:disabled { opacity: 1; }
+.lane .slot.now { border-color: var(--accent); background: var(--accent-row); }
+.lane .slot.full { border: 1px solid var(--edge); background: var(--paper); }
+.lane .slot.hit { border-color: color-mix(in srgb, var(--ok) 45%, transparent); background: var(--ok-tile); }
+.lane .slot .line, .bank .tile .line { font-size: 23px; }
+.bank .tile { min-height: 58px; padding: 2px 12px 4px; }
+.read .line { font-size: 26px; }
+@container applet (max-width: 640px) {
+  .rails { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 10px 0; padding: 10px 6px 12px; }
+  .lane { gap: 4px; min-width: 0; padding: 0 4px; }
+  .lane:nth-child(4) { border-left: 0; }
+  .lane .slot { min-width: 0; min-height: 52px; padding: 1px 2px 3px; }
+  .lane .slot .line, .bank .tile .line { font-size: 20px; }
+  .bank { gap: 8px; }
+  .bank .tile { min-height: 50px; padding-inline: 11px; }
+}

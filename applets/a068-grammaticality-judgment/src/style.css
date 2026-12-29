@@ -1,0 +1,12 @@
+.task { gap: 16px; }
+.first { display: grid; justify-items: center; gap: 1px; }
+.first .muted { font-size: 15px; line-height: 1.4; }
+.whole { display: grid; justify-items: center; gap: 4px; padding-block: 10px; }
+.whole .line { font-size: 28px; }
+.task > .opts { max-width: 460px; }
+.task > .opts > .opt { min-height: 60px; font-size: 16.5px; }
+.task > .lines { justify-items: center; }
+.board .lines { text-align: start; }
+@container applet (max-width: 430px) {
+  .whole .line { font-size: 26px; }
+}

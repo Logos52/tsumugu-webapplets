@@ -1,0 +1,18 @@
+.asked { display: grid; justify-items: center; gap: 10px; width: 100%; text-align: center; }
+.asked .muted { font-size: 15px; line-height: 1.4; }
+.asked .model { font-size: 26px; }
+.asked .model + .muted { margin-top: -6px; }
+.lines > .means { font-size: 16px; line-height: 1.4; text-align: start; }
+.board .means:empty { display: none; }
+.dock p .zh { white-space: normal; }
+@container applet (max-width: 430px) {
+  .board { --gap: 10px 7px; --room: 11px 38px 12px 12px; }
+  .board .closing { bottom: 12px; }
+  .asked { gap: 7px; }
+  .asked .model { font-size: 24px; }
+  .asked .muted { font-size: 14px; }
+}
+@media (max-height: 740px) {
+  .board { --gap: 10px 8px; --room: 11px 40px 12px 13px; }
+  .board .closing { bottom: 12px; }
+}

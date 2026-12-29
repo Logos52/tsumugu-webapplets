@@ -1,0 +1,7 @@
+.scene.top { gap: 14px; }
+.task { display: grid; justify-items: center; gap: 14px; width: 100%; text-align: center; }
+.meaning { max-width: 40ch; font-size: 18px; font-weight: 550; line-height: 1.4; text-wrap: balance; }
+.means { max-width: 40ch; font-size: 17px; line-height: 1.45; text-wrap: balance; }
+.lines { display: grid; gap: 4px; justify-items: center; }
+.said { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 12px; }
+.task > .opts { max-width: 420px; margin-top: 6px; }

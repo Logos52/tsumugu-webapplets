@@ -55,7 +55,8 @@ impl<M> Start<M> {
         }
     }
     pub fn view(self) -> Node<M> {
-        div().class("start").kid(self.scene).kid(p(self.lead).class("lead")).kids(self.more).kid(match self.closed {
+        let lead = if self.lead.chars().any(ts_lang::script::is_han) { el("p").kid(zh::mixed(&self.lead)) } else { p(self.lead) };
+        div().class("start").kid(self.scene).kid(lead.class("lead")).kids(self.more).kid(match self.closed {
             Some(why) => p(why).class("closed"),
             None => btn(self.label).class("go").id("go").attr("data-start", "").hotkey("Enter").focus_here().on_click(self.go),
         })

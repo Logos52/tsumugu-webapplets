@@ -1,4 +1,5 @@
 pub mod book;
+pub mod build;
 pub mod columns;
 pub mod component;
 pub mod diff;
@@ -9,8 +10,10 @@ pub mod order;
 pub mod pad;
 pub mod paste;
 pub mod pick;
+pub mod places;
 pub mod record;
 pub mod review;
+pub mod rounds;
 pub mod run;
 pub mod screen;
 pub mod sorting;
@@ -29,11 +32,14 @@ pub use {ts_audio as audio, ts_ink as ink, ts_lang as lang, ts_packs as packs, t
 
 pub mod prelude {
 
+    pub use crate::build::{Build, Builder, Built, Goal};
     pub use crate::columns::{Columns, ColumnsMsg};
     pub use crate::gaps::{Gaps, GapsMsg};
     pub use crate::options::options;
     pub use crate::pad::{Glyph, Glyphs, Pad, PadMsg, Player, PlayerMsg, Quiz, Target, Under};
+    pub use crate::places::places;
     pub use crate::review::{Rating, Recall};
+    pub use crate::rounds::{Answer, Of, RoundMsg, Rounds, Task, in_order, said};
     pub use crate::run::{Mark, Run, Stage};
     pub use crate::screen::{Told, check, choice, dock, end, scene, start, verdict};
     pub use crate::sorting::{Group, Sorting};

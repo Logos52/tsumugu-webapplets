@@ -1,0 +1,8 @@
+.task { gap: 12px; }
+.half { display: grid; justify-items: center; gap: 2px; width: 100%; }
+.half .muted { font-size: 15px; line-height: 1.4; }
+.half .sentence { min-height: 0; margin-top: 0; }
+.half .sentence > .line { font-size: 26px; }
+.task > .opts { max-width: 300px; margin-top: 0; }
+.task > .opts > .opt { min-height: 64px; }
+.opt.used:not(.on) { opacity: .5; }
