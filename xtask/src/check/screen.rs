@@ -124,7 +124,9 @@ C.look = () => {
         const t = getComputedStyle(k);
         for (const v of [t.fill, t.stroke]) if (v != 'none' && !v.startsWith('url')) all.add(v);
       }
-      out.icons.push({at: C.desc(C.list[c.control]), box: box(r), colours: [...all], fade: c.fade, off: c.off});
+      // As with a text, a bar can stand over it, and a later step of the scrolling shows it.
+      const under = [r.top + 1, (r.top + r.bottom) / 2, r.bottom - 1].map(y => root.elementFromPoint((r.left + r.right) / 2, y)).some(h => h && layer(h) != c.layer);
+      if (!under) out.icons.push({at: C.desc(C.list[c.control]), box: box(r), colours: [...all], fade: c.fade, off: c.off});
     }
     for (const k of n.childNodes) walk(k, c);
   };

@@ -10,6 +10,7 @@ pub fn tsumugu_applets_start() {
     register::<a014_pitch_contour_mirror::App>();
     register::<a018_cloze_card::App>();
     register::<a023_measure_word_picker::App>();
+    register::<a028_sentence_dictation::App>();
     register::<a041_word_bank_sentence::App>();
     register::<a048_matching_columns::App>();
     register::<a060_sentence_unjumble::App>();
@@ -17,5 +18,6 @@ pub fn tsumugu_applets_start() {
     register::<a077_stroke_order_trace::App>();
     register::<a097_write_from_memory::App>();
     register::<a098_listen_and_write::App>();
-    packs_ahead(&["lexicon", "vocab", "sentences", "strokes", "strokes/index", "writing", "book1", "classifiers", "grammar"]);
+    register::<a105_build_a_character::App>();
+    packs_ahead(&["lexicon", "vocab", "sentences", "strokes", "strokes/index", "writing", "book1", "classifiers", "grammar", "components"]);
 }

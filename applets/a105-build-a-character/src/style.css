@@ -1,0 +1,41 @@
+.scene.top { --em: 184px; gap: 16px; }
+.bench { display: flex; align-items: center; justify-content: center; gap: 28px; width: 100%; }
+.cue { display: grid; justify-items: center; gap: 2px; text-align: center; }
+.cue > .ask { margin: 0; font-size: 22px; }
+.sound { margin: 0; color: var(--muted); font-size: 18px; }
+.frame { position: relative; flex: none; width: calc(var(--em) + 26px); height: calc(var(--em) + 26px); border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.em { position: absolute; inset: 12px; }
+.place { position: absolute; border: 1.5px dashed var(--field); border-radius: 9px; background: none; cursor: pointer; }
+.place.now, .place.can-drop { border-color: var(--accent); background: var(--accent-row); }
+.place.full { border-width: 0; background: none; }
+.place.full.can-drop { border-width: 1.5px; }
+.place[data-over] { border-style: solid; border-color: var(--accent); background: var(--accent-tile); }
+@media (hover: hover) { .place.full:hover { background: var(--hush); } }
+/* The parts are drawn over the places and let every press through to them. */
+.ink { position: absolute; inset: 0; font-size: var(--em); line-height: 1; transform-origin: 0 0; pointer-events: none; user-select: none; }
+.ink::before { content: attr(data-part); }
+.bench > .bank, .bench > .parts { width: 320px; }
+.bench > .bank { min-height: 0; padding: 0; gap: 10px; }
+.tile.part { width: 100px; min-width: 44px; height: 64px; padding: 0; justify-content: center; font-size: 28px; }
+.tile.part.in { border-style: dashed; border-color: var(--field); background: none; box-shadow: none; color: var(--muted); }
+.parts { display: grid; gap: 10px; text-align: start; }
+.row { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+.row p { margin: 0; font-size: 15px; line-height: 1.45; }
+.row > .glyph { font-size: 32px; line-height: 1.25; text-align: center; }
+.role { color: var(--muted); font-size: 13px; }
+.yours { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.glyphs { display: inline-flex; gap: 6px; font-size: 24px; }
+.glyphs .bad { padding-inline: 3px; border-radius: 5px; background: var(--press); color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.again { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; width: 100%; }
+.again > .big { font-size: 28px; }
+@container applet (max-width: 640px) {
+  .bench { flex-direction: column; gap: 16px; }
+  .bench > .bank, .bench > .parts { width: 100%; max-width: 380px; }
+  .bench > .bank { gap: 8px; }
+  .tile.part { width: calc((100% - 5 * 8px) / 6); height: 56px; }
+}
+@container applet (max-width: 430px) {
+  .scene.top { --em: 168px; gap: 14px; }
+  .bench > .bank { gap: 6px; }
+  .tile.part { width: calc((100% - 5 * 6px) / 6); }
+}

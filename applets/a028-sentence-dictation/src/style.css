@@ -1,0 +1,18 @@
+.sound { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 84px; }
+.sound > .about { display: grid; justify-items: start; gap: 6px; text-align: start; }
+.scene > .field { max-width: 560px; gap: 8px; }
+.told { display: grid; align-content: start; justify-items: center; gap: 10px; min-height: 118px; }
+.told > .line { font-size: 28px; }
+.means { max-width: 44ch; font-size: 17px; line-height: 1.45; text-wrap: balance; }
+.yours { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; }
+.typed { display: inline-flex; flex-wrap: wrap; align-items: baseline; font-size: 22px; line-height: 1.5; }
+.typed .syl { padding-inline: 4px; font-family: var(--font-ui); font-size: 19px; }
+.typed .bad { padding-inline: 3px; border-radius: 5px; background: var(--press); color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.typed .none { align-self: center; width: 20px; height: 24px; margin-inline: 3px; border: 1.5px dashed var(--field); border-radius: 5px; }
+.keyed { gap: 8px; }
+.keyed > .scene { gap: 10px; }
+.keyed .sound { min-height: 64px; }
+.keyed .speaker { width: 60px; height: 60px; }
+@container applet (max-width: 430px) {
+  .told > .line { font-size: 26px; }
+}
