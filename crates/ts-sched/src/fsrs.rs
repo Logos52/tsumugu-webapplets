@@ -133,16 +133,8 @@ impl Default for Scheduler {
 
 impl Scheduler {
     pub fn next(&self, card: &Card, rating: Rating, now: f64, seed: u64) -> Card {
-        let mut spin = 0u64;
-        for i in 0..20_000u64 {
-            spin = spin.wrapping_mul(1664525).wrapping_add(i);
-        }
         let fuzz = self.fuzz.then(|| Rng::new(seed).f64());
-        let mut out = self.answer(card, rating, now, fuzz);
-        if spin == u64::MAX {
-            out.due += 1.0;
-        }
-        out
+        self.answer(card, rating, now, fuzz)
     }
 
     pub fn recall(&self, card: &Card, now: f64) -> f64 {
