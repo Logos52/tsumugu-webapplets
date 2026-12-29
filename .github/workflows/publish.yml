@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  merge_group:
+    types: [checks_requested]
   workflow_dispatch:
 
 permissions:
@@ -17,34 +19,85 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
+  guards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      sha_under_test: ${{ steps.sha.outputs.sha_under_test }}
+      base_sha: ${{ steps.sha.outputs.base_sha }}
+      head_sha: ${{ steps.sha.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Record SHA under test
+        id: sha
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+        run: bash verify/gates/record-sha.sh
+      - name: Zero-work self-check
+        run: bash verify/gates/zero-work.sh self-check
+      - name: Review-field self-check
+        run: python3 verify/gates/review-fields.py self-check
+
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      sha_under_test: ${{ steps.sha.outputs.sha_under_test }}
+      base_sha: ${{ steps.sha.outputs.base_sha }}
+      head_sha: ${{ steps.sha.outputs.head_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Record SHA under test
+        id: sha
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+        run: bash verify/gates/record-sha.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           cache-on-failure: true
-      - run: cargo fmt --all --check
-      - run: cargo xtask no-comments
-      - run: cargo xtask packs
-      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: bash verify/gates/run-lint.sh
 
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      sha_under_test: ${{ steps.sha.outputs.sha_under_test }}
+      base_sha: ${{ steps.sha.outputs.base_sha }}
+      head_sha: ${{ steps.sha.outputs.head_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Record SHA under test
+        id: sha
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+        run: bash verify/gates/record-sha.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           cache-on-failure: true
-      - run: cargo test --workspace --quiet
+      - run: bash verify/gates/run-tests.sh
 
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      sha_under_test: ${{ steps.sha.outputs.sha_under_test }}
+      base_sha: ${{ steps.sha.outputs.base_sha }}
+      head_sha: ${{ steps.sha.outputs.head_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Record SHA under test
+        id: sha
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+        run: bash verify/gates/record-sha.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           cache-on-failure: true
@@ -81,8 +134,19 @@ jobs:
   formal:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      sha_under_test: ${{ steps.sha.outputs.sha_under_test }}
+      base_sha: ${{ steps.sha.outputs.base_sha }}
+      head_sha: ${{ steps.sha.outputs.head_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Record SHA under test
+        id: sha
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+        run: bash verify/gates/record-sha.sh
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: formal
@@ -111,11 +175,72 @@ jobs:
             curl -sSfL --retry 3 -o verify/tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
           fi
           echo "b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7  verify/tla2tools.jar" | sha256sum --check --quiet
-      - run: bash verify/formal.sh
+      - run: bash verify/gates/run-formal.sh
+
+  mutants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      sha_under_test: ${{ steps.sha.outputs.sha_under_test }}
+      base_sha: ${{ steps.sha.outputs.base_sha }}
+      head_sha: ${{ steps.sha.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Record SHA under test
+        id: sha
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+        run: bash verify/gates/record-sha.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: mutants
+          cache-on-failure: true
+      - name: Install cargo-mutants
+        run: cargo install --locked cargo-mutants --version 27.1.0
+      - name: Mutation gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: bash verify/gates/mutants.sh
+
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      sha_under_test: ${{ steps.sha.outputs.sha_under_test }}
+      base_sha: ${{ steps.sha.outputs.base_sha }}
+      head_sha: ${{ steps.sha.outputs.head_sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Record SHA under test
+        id: sha
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+        run: bash verify/gates/record-sha.sh
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: bench
+          cache-on-failure: true
+      - name: Install GNU time
+        run: sudo apt-get update -qq && sudo apt-get install -y time
+      - name: Interleaved ABBA bench gate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: |
+          python3 verify/gates/bench_abba.py
+          bash verify/gates/zero-work.sh check benches "$(cat /tmp/benches-measured-count)"
 
   publish:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [lint, test, build, formal]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'merge_group'
+    needs: [lint, test, build, formal, mutants, bench]
     runs-on: ubuntu-latest
     permissions:
       pages: write
