@@ -1,12 +1,17 @@
 pub mod frame;
+pub mod written;
 
 use frame::{Area, spots, way};
+use ts_kit::component::when_written;
 use ts_kit::gaps::{Gaps, GapsMsg};
 use ts_kit::packs::{CharInfo, ComponentPack, PartRole};
+use ts_kit::pad::{Fetched, SIDE, full};
 use ts_kit::prelude::*;
 
 const ROUND: usize = 8;
 const BANK: usize = 6;
+const LEAD: f64 = 350.0;
+const RATE: f32 = 1.4;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Item {
@@ -34,6 +39,10 @@ pub struct App {
     pub run: Run,
     pub items: Vec<Item>,
     next: Vec<Item>,
+    glyphs: Glyphs,
+    pub player: Option<Player>,
+    order: Vec<Vec<usize>>,
+    lead: f64,
 }
 
 #[derive(Clone, Debug)]
@@ -45,6 +54,8 @@ pub enum Msg {
     Put(usize, usize),
     Out(usize),
     Check,
+    Strokes(Fetched),
+    Again,
     Next,
 }
 
@@ -104,11 +115,30 @@ impl App {
         });
         let next: Vec<Item> = all.into_iter().take(ROUND).map(|c| self.item(c, &mut cx.rng)).collect();
         cx.letters(next.iter().flat_map(|i| i.bank.iter().chain([&i.id])).map(String::as_str).collect::<String>());
+        self.gather(&next, cx);
         self.next = next;
     }
+    fn gather(&self, items: &[Item], cx: &mut Cx<Msg>) {
+        self.glyphs.gather(items.iter().map(|i| i.id.as_str()), cx, Msg::Strokes);
+    }
     fn begin(&mut self, items: Vec<Item>, cx: &mut Cx<Msg>) {
+        self.player = None;
         self.run = Run::start(items.iter().map(|i| i.id.clone()).collect(), cx.now);
         self.items = items;
+    }
+
+    fn write(&mut self, play: bool, cx: &mut Cx<Msg>) {
+        let c = self.now().1.clone();
+        self.player = self.glyphs.get(&c.c).map(|g| written::remade(&c, g)).and_then(|g| {
+            self.order = written::of(&c, &g)?;
+            let mut p = Player::new(g);
+            p.speed = RATE;
+            Some(p)
+        });
+        self.lead = cx.now + LEAD;
+        if let Some(p) = &mut self.player {
+            if play && !cx.still { p.play(cx.now) } else { p.show(p.glyph.count()) }
+        }
     }
 
     fn set(&mut self, m: GapsMsg, cx: &mut Cx<Msg>) {
@@ -148,6 +178,7 @@ impl App {
         let mark = if error.is_none() { Mark::Right } else { Mark::Wrong };
         let ms = self.run.judge(cx, mark, "frame");
         cx.result(r.ms(ms));
+        self.write(true, cx);
         cx.focus("next");
     }
 }
@@ -177,8 +208,8 @@ impl Applet for App {
         no: 105,
         slug: "build-a-character",
         title: "Build a character",
-        how: "You see what a character means and how it sounds. Choose its parts, and press Check. Press a part again to take it back.",
-        packs: &["components"],
+        how: "You see what a character means and how it sounds. Choose its parts, and press Check. Press a part again to take it back. Then watch how the parts are written, one after another.",
+        packs: &["components", "strokes", "strokes/index", "strokes/parts"],
         states: &["idle", "building", "told", "done", "error"],
         keys: &[Keys::Numbers],
         note: "",
@@ -192,7 +223,17 @@ impl Applet for App {
         if chars.is_empty() {
             return Err(Fault::pack("components", "it has no characters with their parts"));
         }
-        let mut app = App { pack: chars, base, run: Run::default(), items: vec![], next: vec![] };
+        let mut app = App {
+            pack: chars,
+            base,
+            run: Run::default(),
+            items: vec![],
+            next: vec![],
+            glyphs: Glyphs::new(&cx.env)?,
+            player: None,
+            order: vec![],
+            lead: 0.0,
+        };
         if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok())
             && s.items.iter().map(|i| &i.id).eq(&s.run.ids)
             && s.items.is_empty() == (s.run.stage == Stage::Idle)
@@ -201,6 +242,10 @@ impl Applet for App {
         {
             (app.run, app.items) = (s.run, s.items);
             app.run.resume(cx.now);
+            app.gather(&app.items, cx);
+            if app.run.stage == Stage::Told {
+                app.write(false, cx);
+            }
         }
         if matches!(app.run.stage, Stage::Idle | Stage::Done) {
             app.prepare(cx);
@@ -228,7 +273,15 @@ impl Applet for App {
             Msg::Put(g, i) => self.set(GapsMsg::Put(g, i), cx),
             Msg::Out(i) => self.set(GapsMsg::Out(i), cx),
             Msg::Check => self.check(cx),
+            Msg::Strokes(f) => {
+                let here = self.run.stage == Stage::Told && self.player.is_none() && self.now().0.id == f.c;
+                if self.glyphs.take(f).is_ok() && here {
+                    self.write(true, cx);
+                }
+            }
+            Msg::Again => self.write(true, cx),
             Msg::Next => {
+                self.player = None;
                 if self.run.next(cx, json!({})) {
                     self.prepare(cx);
                 }
@@ -272,6 +325,19 @@ impl Applet for App {
     fn save(&self) -> Value {
         json!(Saved { run: self.run.clone(), items: self.items.clone() })
     }
+
+    fn animating(&self) -> bool {
+        self.player.as_ref().is_some_and(|p| p.playing)
+    }
+    fn tick(&mut self, cx: &mut Cx<Msg>) {
+        if let Some(p) = &mut self.player {
+            if p.playing && cx.now < self.lead {
+                p.play(cx.now);
+            } else {
+                p.tick(cx.now);
+            }
+        }
+    }
 }
 
 fn reading(c: &CharInfo, vx: &Vx) -> String {
@@ -306,8 +372,30 @@ impl App {
     }
 
     fn whole(&self, c: &CharInfo) -> Node<Msg> {
-        let em = div().class("em").kid(span().class("ink").zh().text(c.c.clone()));
+        let em = match &self.player {
+            Some(p) => {
+                let name = span().class("sr").zh().text(c.c.clone());
+                div().class("em").kid(name).kid(canvas(SIDE, SIDE, self.written(p)).hidden_from_readers())
+            }
+            None => div().class("em").kid(span().class("ink").zh().text(c.c.clone())),
+        };
         div().class("frame").class("told").id("frame").key("frame").kid(em)
+    }
+
+    fn writing(&self) -> Option<usize> {
+        let p = self.player.as_ref().filter(|p| p.playing && p.place() > 0.0)?;
+        self.order.iter().position(|own| own.contains(&p.done()))
+    }
+
+    fn written(&self, p: &Player) -> Vec<Draw> {
+        let (now, at, g) = (self.writing(), full(), &p.glyph);
+        let own = |i: usize| now.is_some_and(|k| self.order[k].contains(&i));
+        let mut ops = g.all(at, Ink::Line);
+        ops.extend((0..p.done()).map(|i| g.stroke(i, at, if own(i) { Ink::Accent } else { Ink::Fg })));
+        if p.playing && p.part(p.done()) > 0.0 {
+            ops.push(g.part(p.done(), p.part(p.done()), at, Ink::Accent));
+        }
+        ops
     }
 
     fn frame(&self) -> Node<Msg> {
@@ -372,14 +460,20 @@ impl App {
 
     fn parts(&self, c: &CharInfo) -> Node<Msg> {
         let placed = self.now().0.placed();
-        let rows = c.parts.iter().map(|p| {
+        let now = self.writing();
+        let rows = c.parts.iter().enumerate().map(|(i, p)| {
             let role = match p.role {
                 PartRole::Meaning => "Meaning",
                 PartRole::Sound => "Sound",
                 PartRole::Form => "Shape",
             };
+            let role = match self.player.as_ref().and_then(|_| self.order.get(i)) {
+                Some(own) => format!("{role}, {}", when_written(own, &self.order)),
+                None => role.to_string(),
+            };
             div()
                 .class("row")
+                .class_if(now == Some(i), "writing")
                 .kid(span().class("glyph").zh().text(p.c.clone()))
                 .kid(div().kid(span().class("role").text(role)).kid(el("p").kid(zh::mixed(&p.note))))
         });
@@ -411,7 +505,8 @@ impl App {
             Some(_) if same > 0 => format!("{same} of {} parts right", c.parts.len()),
             Some(_) => "Not these parts".to_string(),
         };
-        verdict(error.is_none(), head).next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next).view()
+        let again = when(self.player.is_some(), || btn("Watch again").class("btn").id("again").hotkey("w").on_click(Msg::Again));
+        verdict(error.is_none(), head).button(again).next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next).view()
     }
 }
 

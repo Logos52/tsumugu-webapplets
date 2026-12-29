@@ -6,6 +6,10 @@ This folder and `../strokes.json` hold stroke outlines and centre lines of 2320 
 
 This file is written by `cargo xtask strokes`.
 
+## Components
+
+`parts.json` says which strokes belong to which component, for the 2000 characters that have more than one. The entry of 國 is `囗2- 或8 -囗1`: two strokes of 囗, the eight strokes of 或, then the last stroke of 囗. A hyphen marks a component whose strokes are not written in one go. The name of a component is only a name, because some of them are rare or not characters at all. This file is made by hand from the dictionaries of AnimCJK and Make Me a Hanzi and is under the GNU Lesser General Public License, see `../../licenses/lgpl/NOTICE`.
+
 ## Changes to the AnimCJK data, made on 2026-12-17
 
 - The one file `graphicsZhHant.txt` was split into these files. The field with the character became the key or the field `c`. Everything outside the Unicode block U+4E00 to U+9FFF was left out, such as kana, single strokes and rare characters.

@@ -19,5 +19,17 @@ pub fn tsumugu_applets_start() {
     register::<a097_write_from_memory::App>();
     register::<a098_listen_and_write::App>();
     register::<a105_build_a_character::App>();
-    packs_ahead(&["lexicon", "vocab", "sentences", "strokes", "strokes/index", "writing", "book1", "classifiers", "grammar", "components"]);
+    packs_ahead(&[
+        "lexicon",
+        "vocab",
+        "sentences",
+        "strokes",
+        "strokes/index",
+        "strokes/parts",
+        "writing",
+        "book1",
+        "classifiers",
+        "grammar",
+        "components",
+    ]);
 }

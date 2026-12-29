@@ -134,6 +134,45 @@ fn the_right_parts_make_the_character_and_every_part_is_explained() {
 }
 
 #[test]
+fn every_stroke_belongs_to_one_part() {
+    let h = Host::new();
+    let glyphs = Glyphs::new(&h.env()).unwrap();
+    let folder = ts_kit::host::root().join("packs/strokes");
+    let makes: BTreeMap<String, String> = serde_json::from_str(&std::fs::read_to_string(folder.join("parts.json")).unwrap()).unwrap();
+    for c in &h.app().pack {
+        let g = glyphs.get(&c.c).unwrap_or_else(|| {
+            let file = std::fs::read_to_string(folder.join(format!("{:x}.json", c.c.chars().next().unwrap() as u32))).unwrap();
+            Glyph::made(&c.c, serde_json::from_str(&file).unwrap(), makes.get(&c.c).map(String::as_str)).unwrap()
+        });
+        let g = written::remade(c, g);
+        let of = written::of(c, &g).unwrap_or_else(|| panic!("{}: {:?}", c.c, g.make));
+        let mut all = of.concat();
+        all.sort_unstable();
+        assert_eq!(all, (0..g.count()).collect::<Vec<_>>(), "{}", c.c);
+    }
+}
+
+#[test]
+fn after_the_check_the_parts_are_written_one_after_another() {
+    let mut h = only("國");
+    answer(&mut h);
+    let t = h.text_in("parts");
+    assert!(t.contains("starts first, closes last") && t.contains("written in between"), "{t}");
+    let playing = |h: &Host| h.app().player.as_ref().unwrap().playing;
+    assert!(playing(&h));
+    h.settle(20_000.0);
+    assert!(!playing(&h));
+    h.click("Watch again");
+    assert!(playing(&h));
+    h.click("See the result");
+    assert_eq!(h.state(), "done");
+    let mut h = only("道");
+    answer(&mut h);
+    let t = h.text_in("parts");
+    assert!(t.contains("written first") && t.contains("written last"), "{t}");
+}
+
+#[test]
 fn a_wrong_part_and_a_wrong_place_are_told_apart() {
     let mut h = only("打");
     build(&mut h, &["丁".to_string(), "扌".to_string()]);

@@ -1,4 +1,4 @@
-use ts_kit::pad::{Did, Fetched, Written, told};
+use ts_kit::pad::{Did, Fetched, Written, told_by_component};
 use ts_kit::prelude::*;
 
 const ROUND: usize = 6;
@@ -124,11 +124,12 @@ impl Applet for App {
         slug: "write-from-memory",
         title: "Write from memory",
         how: "Read the meaning and the reading, then write the missing character in the square, stroke by stroke. After two wrong tries you see the next stroke.",
-        packs: &["book1", "strokes", "strokes/index"],
+        packs: &["book1", "strokes", "strokes/index", "strokes/parts"],
         states: &["idle", "writing", "mistake", "hint", "complete", "done", "error"],
         keys: &[Keys::Pen],
         note: "",
     };
+    const CSS: &'static str = ".scene ~ .dock > .say { flex-basis: 130px; text-wrap: balance; }";
 
     fn init(cx: &mut Cx<Msg>, saved: Option<Value>) -> Result<Self, Fault> {
         let mut app = App {
@@ -295,16 +296,18 @@ impl App {
         let hint = btn("Show the next stroke").class("btn").id("hint").hotkey("h").disabled(self.quiz.is_none()).on_click(Msg::Hint);
         match (&self.said, &self.quiz) {
             (Some(say), _) => verdict(Told::Bad, say.clone()).button(hint).button(draw).view(),
-            (None, Some(q)) => dock(format!("Stroke {} of {}", q.next() + 1, q.glyph.count()), vec![hint, draw]),
+            (None, Some(q)) => dock(q.glyph.make.plain(q.next()), vec![hint, draw]),
             _ => dock("", vec![hint]),
         }
     }
 
     fn verdict(&self, vx: &Vx, w: &Word) -> Node<Msg> {
         let Some(q) = &self.quiz else { return empty() };
-        let (kind, head) = told(q.glyph.count(), q.clean(), q.mark());
+        let written = q.written();
+        let (kind, head) = told_by_component(&q.glyph, &written);
         verdict(kind, head)
-            .kid(screen::word_row(vx, &w.w, &w.en))
+            .kid(when(!q.glyph.make.many(), || screen::word_row(vx, &w.w, &w.en)))
+            .kid(q.glyph.reviewed(&written, false))
             .next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next)
             .view()
     }

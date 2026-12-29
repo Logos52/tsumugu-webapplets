@@ -1,3 +1,5 @@
+.sums { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.sums:empty { display: none; }
 .heard { min-height: 66px; }
 .heard > .speaker { flex: none; }
 .heard > .cells { gap: 8px; }

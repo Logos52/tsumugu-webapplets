@@ -22,6 +22,7 @@
 .parts { display: grid; gap: 10px; text-align: start; }
 .row { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
 .row p { margin: 0; font-size: 15px; line-height: 1.45; }
+.row.writing > .glyph { color: var(--accent); }
 .row > .glyph { font-size: 32px; line-height: 1.25; text-align: center; }
 .role { color: var(--muted); font-size: 13px; }
 .yours { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }

@@ -416,3 +416,25 @@ fn reviews_have_their_own_dates() {
     assert_eq!(review::due(&store, now + 4e10).len(), 2);
     assert_eq!(review::wait(&write, now), "1 min");
 }
+
+#[test]
+fn the_components_of_every_character_can_be_read() {
+    let folder = ts_kit::host::root().join("packs");
+    let read = |name: &str| std::fs::read_to_string(folder.join(name)).unwrap();
+    let own: ts_kit::packs::StrokePack = serde_json::from_str(&read("strokes.json")).unwrap();
+    let all: BTreeMap<String, String> = serde_json::from_str(&read("strokes/parts.json")).unwrap();
+    assert!(all.len() > 1900);
+    for (c, of) in &all {
+        let data = own.get(c).cloned().unwrap_or_else(|| {
+            let code = c.chars().next().unwrap() as u32;
+            serde_json::from_str(&read(&format!("strokes/{code:x}.json"))).unwrap()
+        });
+        let g = Glyph::made(c, data, Some(of)).unwrap();
+        assert!(g.make.many(), "{c}: {of}");
+        for i in 0..g.make.components.len() {
+            let (own, fit) = g.piece(i).unwrap();
+            assert_eq!(own.count(), g.make.components[i].strokes.len(), "{c}");
+            assert!((1.0..=1.75).contains(&fit.scale));
+        }
+    }
+}

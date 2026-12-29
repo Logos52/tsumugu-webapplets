@@ -14,12 +14,17 @@ All files were downloaded on 2026-12-17, the last one of the table on 2026-12-26
 | CNS11643 `MapingTables.zip`, release 2026-10-28 | https://data.cns11643.gov.tw/opendata/MapingTables.zip | `605cadc2074cb5399bf03a268ab1f66a52384f08acb27021178c13d041cb87d2` |
 | Unihan database, Unicode 18.0.0 | https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip | `4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e` |
 | Unicode licence | https://www.unicode.org/license.txt | `e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96` |
+| AnimCJK `dictionaryZhHant.txt` | https://raw.githubusercontent.com/parsimonhi/animCJK/5bcfadee2ecdea8f87bea22fef6985017b116191/dictionaryZhHant.txt | `8dcd443af2718a718bc27239d466f2e1da6a590952eceec3b8b662c2855e7b9d` |
+| Make Me a Hanzi `dictionary.txt` | https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/dictionary.txt | `744bb05d5b0742e9ee35c37791f94d56a173349b3367569e7ca11e510364d203` |
 | Make Me a Hanzi `graphics.txt` | https://raw.githubusercontent.com/skishore/makemeahanzi/bddc96d41bef78427ed0e034e9f7e31d71fd1b92/graphics.txt | `a28c478b5178e98f67f510b2d52fde08a69dc664654ef43498253b9b764d46ee` |
 | taiwan-strokes 1.0.0 | https://registry.npmjs.org/taiwan-strokes/-/taiwan-strokes-1.0.0.tgz | `2affab32a4f585c40e0b4496e173e2585d0786720ce479b110d7212c4a2da9d7` |
 
 ## What is used for what
 
 - **AnimCJK** (Arphic Public License, see `arphic/NOTICE`): the stroke outlines and centre lines.
+- **AnimCJK and Make Me a Hanzi, the two dictionary files** (GNU Lesser General Public License, see `lgpl/NOTICE`):
+  which strokes of a character belong to which component, in `packs/strokes/parts.json`. They were downloaded on
+  2026-12-29 by hand, not by `cargo xtask strokes`.
 - **CNS11643** (Open Government Data License, version 1.0, see `cns11643/NOTICE`): stroke types, stroke
   counts, radicals and zhuyin.
 - **Unihan** (Unicode License V3, see `unicode/LICENSE`): `kRSUnicode`, to cross-check radicals and remaining

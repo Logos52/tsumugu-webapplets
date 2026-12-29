@@ -1,3 +1,4 @@
+use crate::component::{self, Fit, Make};
 use crate::run::Mark;
 use crate::screen::Told;
 use serde_json::value::RawValue;
@@ -7,10 +8,12 @@ use ts_core::prelude::*;
 use ts_ink::brush::{Dab, Style, ribbon};
 use ts_ink::geom;
 use ts_ink::grid::{GridKind, Weight};
-use ts_ink::matcher::{CharGrader, Opts, StrokeVerdict, explain};
+use ts_ink::matcher::{CharGrader, Opts, StrokeVerdict};
 use ts_packs::StrokeData;
 
 pub const SIDE: f32 = 1024.0;
+const FACE: f32 = 44.0;
+const SIGN: f32 = 24.0;
 
 pub fn full() -> Xf {
     Xf::glyph(0.0, 0.0, SIDE)
@@ -38,6 +41,8 @@ pub struct Glyph {
     medians: Vec<Rc<[Pt]>>,
     lengths: Vec<f32>,
     spots: OnceCell<Vec<Pt>>,
+    fits: OnceCell<Vec<Fit>>,
+    pub make: Make,
 }
 
 impl PartialEq for Glyph {
@@ -48,6 +53,11 @@ impl PartialEq for Glyph {
 
 impl Glyph {
     pub fn new(c: &str, data: StrokeData) -> Option<Rc<Glyph>> {
+        Glyph::made(c, data, None)
+    }
+
+    pub fn made(c: &str, data: StrokeData, of: Option<&str>) -> Option<Rc<Glyph>> {
+        let make = of.and_then(|t| Make::read(t, data.strokes.len())).unwrap_or_else(|| Make::one(c, data.strokes.len()));
         let fit = !data.strokes.is_empty() && data.strokes.len() == data.medians.len() && data.medians.iter().all(|m| m.len() > 1);
         fit.then(|| {
             Rc::new(Glyph {
@@ -57,8 +67,60 @@ impl Glyph {
                 lengths: data.medians.iter().map(|m| geom::length(m)).collect(),
                 data,
                 spots: OnceCell::new(),
+                fits: OnceCell::new(),
+                make,
             })
         })
+    }
+
+    pub fn piece(&self, component: usize) -> Option<(Rc<Glyph>, Fit)> {
+        let of = self.make.components.get(component)?;
+        let (data, fit) = component::alone(&self.data, &of.strokes);
+        Glyph::new(&of.name, data).map(|g| (g, fit))
+    }
+
+    pub fn component(&self, component: usize, at: Xf, ink: Ink) -> impl Iterator<Item = Draw> + '_ {
+        self.make.components[component].strokes.iter().map(move |i| self.stroke(*i, at, ink))
+    }
+
+    pub fn to_review(&self, w: &Written) -> Vec<usize> {
+        let slip = |i: &usize| w.steps.get(*i).is_some_and(|s| s.shown || !s.wrong.is_empty());
+        (0..self.make.components.len()).filter(|c| self.make.components[*c].strokes.iter().any(slip)).collect()
+    }
+
+    pub fn reviewed<M>(&self, w: &Written, whole: bool) -> Node<M> {
+        if !self.make.many() {
+            return empty();
+        }
+        let again = self.to_review(w);
+        let inks: Vec<Ink> =
+            (0..self.make.components.len()).map(|i| if whole || again.contains(&i) { Ink::Accent } else { Ink::Fg }).collect();
+        self.sum(&inks, Some(Ink::Fg), format!("{} is made of {} components", self.c, inks.len()))
+    }
+
+    fn fits(&self) -> &[Fit] {
+        let outline = |i: &usize| self.outlines.get(*i).map(|o| &**o);
+        let of = |c: &component::Component| Fit::of(component::area(c.strokes.iter().filter_map(outline)));
+        self.fits.get_or_init(|| self.make.components.iter().map(of).collect())
+    }
+
+    pub fn sum<M>(&self, inks: &[Ink], whole: Option<Ink>, said: impl Into<Str>) -> Node<M> {
+        let (mut ops, mut x) = (vec![], 0.0);
+        let sign = |x: f32, s: &'static str| Draw::text([x + SIGN / 2.0, FACE / 2.0], s, 22.0, Ink::Muted);
+        for (i, ink) in inks.iter().enumerate().take(self.make.components.len()) {
+            if i > 0 {
+                ops.push(sign(x, "+"));
+                x += SIGN;
+            }
+            ops.extend(self.component(i, self.fits()[i].on(Xf::glyph(x, 0.0, FACE)), *ink));
+            x += FACE;
+        }
+        if let Some(ink) = whole {
+            ops.push(sign(x, "="));
+            ops.extend(self.all(Xf::glyph(x + SIGN, 0.0, FACE), ink));
+            x += SIGN + FACE;
+        }
+        canvas(x, FACE, ops).class("sum").style(format!("--w:{x}px")).aria(said)
     }
 
     pub fn count(&self) -> usize {
@@ -124,7 +186,7 @@ impl Glyph {
         (range.start..range.end.min(self.count()))
             .flat_map(|i| {
                 let p = at.apply(spots[i]);
-                [Draw::dot(p, 36.0 * k, Ink::Surface).alpha(0.85), Draw::text(p, (i + 1).to_string(), 54.0 * k, ink)]
+                [Draw::dot(p, 36.0 * k, Ink::Surface).alpha(0.85), Draw::text(p, (self.make.spot(i).stroke + 1).to_string(), 54.0 * k, ink)]
             })
             .collect()
     }
@@ -146,6 +208,7 @@ impl Glyph {
 
 pub struct Glyphs {
     raw: BTreeMap<String, Box<RawValue>>,
+    makes: BTreeMap<String, String>,
     ready: RefCell<BTreeMap<String, Option<Rc<Glyph>>>>,
     others: String,
 }
@@ -159,16 +222,21 @@ pub struct Fetched {
 impl Glyphs {
     pub fn new(env: &Env) -> Result<Glyphs, Fault> {
         let others = if env.has_pack("strokes/index") { env.pack("strokes/index")? } else { String::new() };
-        Ok(Glyphs { raw: env.pack("strokes")?, ready: RefCell::default(), others })
+        let makes = if env.has_pack("strokes/parts") { env.pack("strokes/parts")? } else { BTreeMap::new() };
+        Ok(Glyphs { raw: env.pack("strokes")?, makes, ready: RefCell::default(), others })
     }
 
     pub fn get(&self, c: &str) -> Option<Rc<Glyph>> {
         if let Some(g) = self.ready.borrow().get(c) {
             return g.clone();
         }
-        let g = serde_json::from_str(self.raw.get(c)?.get()).ok().and_then(|d| Glyph::new(c, d));
+        let g = serde_json::from_str(self.raw.get(c)?.get()).ok().and_then(|d| Glyph::made(c, d, self.made_of(c)));
         self.ready.borrow_mut().insert(c.to_string(), g.clone());
         g
+    }
+
+    fn made_of(&self, c: &str) -> Option<&str> {
+        self.makes.get(c).map(String::as_str)
     }
 
     pub fn has(&self, c: &str) -> bool {
@@ -207,7 +275,7 @@ impl Glyphs {
     pub fn take(&self, f: Fetched) -> Result<Rc<Glyph>, Fault> {
         let name = format!("strokes of {}", f.c);
         let data: StrokeData = serde_json::from_str(&f.text?).map_err(|e| Fault::pack(&name, e))?;
-        let g = Glyph::new(&f.c, data).ok_or_else(|| Fault::pack(&name, "it has no strokes"))?;
+        let g = Glyph::made(&f.c, data, self.made_of(&f.c)).ok_or_else(|| Fault::pack(&name, "it has no strokes"))?;
         self.ready.borrow_mut().insert(f.c, Some(g.clone()));
         Ok(g)
     }
@@ -529,6 +597,7 @@ pub struct Player {
 }
 
 const PAUSE: f64 = 260.0;
+const BETWEEN: f64 = 620.0;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum PlayerMsg {
@@ -546,7 +615,7 @@ impl Player {
             .map(|i| {
                 let from = t;
                 let to = from + 180.0 + f64::from(glyph.length(i)) * 0.55;
-                t = to + PAUSE;
+                t = to + if glyph.make.turns.iter().any(|t| t.strokes.end == i + 1) { BETWEEN } else { PAUSE };
                 (from, to)
             })
             .collect();
@@ -712,6 +781,19 @@ pub fn told(strokes: usize, clean: usize, mark: Mark) -> (Told, String) {
     }
 }
 
+pub fn told_by_component(g: &Glyph, w: &Written) -> (Told, String) {
+    let mark = w.mark();
+    let again: Vec<String> = g.to_review(w).iter().map(|i| (i + 1).to_string()).collect();
+    let (Some((last, more)), true) = (again.split_last(), g.make.many()) else {
+        return told(g.count(), w.clean(), mark);
+    };
+    let which = if more.is_empty() { format!("omponent {last}") } else { format!("omponents {} and {last}", more.join(", ")) };
+    match mark {
+        Mark::Wrong => (Told::Bad, format!("C{which} to practice again")),
+        _ => (Told::Ok, format!("Right, with a second try in c{which}")),
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum Did {
     Right { stroke: usize },
@@ -775,6 +857,7 @@ pub struct Quiz {
     pub steps: Vec<Step>,
 
     pub now: Step,
+    earlier: Vec<Step>,
     help_after: u32,
     motions: Vec<(f64, Motion)>,
 }
@@ -782,11 +865,16 @@ pub struct Quiz {
 impl Quiz {
     pub fn new(glyph: Rc<Glyph>, leniency: f32) -> Quiz {
         let grader = CharGrader::new(glyph.data.clone(), Opts { leniency, ..Opts::default() });
-        Quiz { glyph, pad: Pad::default(), grader, steps: vec![], now: Step::default(), help_after: 3, motions: vec![] }
+        Quiz { glyph, pad: Pad::default(), grader, steps: vec![], now: Step::default(), earlier: vec![], help_after: 3, motions: vec![] }
     }
 
     pub fn help_after(mut self, tries: u32) -> Quiz {
         self.help_after = tries;
+        self
+    }
+
+    pub fn after(mut self, earlier: Vec<Step>) -> Quiz {
+        self.earlier = earlier;
         self
     }
 
@@ -819,7 +907,7 @@ impl Quiz {
         self.steps.iter().filter(|s| s.wrong.is_empty() && !s.shown).count()
     }
     fn all(&self) -> impl Iterator<Item = &Step> {
-        self.steps.iter().chain([&self.now])
+        self.earlier.iter().chain(&self.steps).chain([&self.now])
     }
 
     pub fn mistakes(&self) -> u32 {
@@ -856,7 +944,7 @@ impl Quiz {
             self.now.shown = true;
             self.motions.retain(|(_, m)| !matches!(m, Motion::Show { .. }));
             self.motions.push((cx.now, Motion::Show { stroke: self.next() }));
-            cx.announce(format!("Showing stroke {}", self.next() + 1));
+            cx.announce(format!("Showing {}", self.glyph.make.name_of(self.next())));
         }
     }
 
@@ -872,7 +960,7 @@ impl Quiz {
         self.now.shown = true;
         self.steps.push(std::mem::take(&mut self.now));
         self.motions.retain(|(_, m)| !matches!(m, Motion::Show { .. }));
-        cx.announce(format!("Stroke {} is written", stroke + 1));
+        cx.announce(format!("Written: {}", self.glyph.make.name_of(stroke)));
         Some(Did::Right { stroke })
     }
 
@@ -904,7 +992,7 @@ impl Quiz {
                     self.motions.push((cx.now, Motion::Fade { outline: d.outline }));
                 }
                 cx.sfx(Sfx::Wrong);
-                let say = explain(&verdict, stroke + 1);
+                let say = self.glyph.make.explain(&verdict, stroke);
                 cx.announce(say.clone());
                 if self.help_after > 0 && self.now.wrong.len() as u32 >= self.help_after {
                     self.show(cx);
@@ -934,7 +1022,9 @@ impl Quiz {
         let next = self.next();
         let mut under = grid(u.grid, 0.0, 0.0, SIDE);
         if u.model > 0.0 {
-            under.extend(g.strokes(next..g.count(), at, u.ink).into_iter().map(|d| d.alpha(u.model)));
+            let turn = g.make.turns.iter().find(|t| t.strokes.contains(&next)).map_or(g.count(), |t| t.strokes.end);
+            under.extend(g.strokes(turn..g.count(), at, Ink::Line));
+            under.extend(g.strokes(next..turn, at, u.ink).into_iter().map(|d| d.alpha(u.model)));
         }
         let settling =
             |i: usize| self.motions.iter().find_map(|(t, m)| matches!(m, Motion::Settle { stroke, .. } if *stroke == i).then_some((*t, m)));

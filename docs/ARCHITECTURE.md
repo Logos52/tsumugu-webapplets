@@ -72,7 +72,7 @@ Nothing is sent anywhere. The exceptions are features that cannot work alone, an
 
 `cargo xtask packs` checks every pack: only Traditional characters, every word in the dictionary, every answer key complete, every reference valid. It stops at the first pack that fails. The types are in `ts-packs`, with a comment on every field.
 
-`cargo xtask strokes` builds the stroke data from AnimCJK and compares the order with the stroke types of CNS11643, the character database of the Taiwanese government. The characters in `xtask/src/more.txt` come from Make Me a Hanzi where AnimCJK has none, in the stroke order that the Ministry of Education shows. To add a character, put it there and run the command: it says when a stroke does not fit.
+`cargo xtask strokes` builds the stroke data from AnimCJK and compares the order with the stroke types of CNS11643, the character database of the Taiwanese government. The characters in `xtask/src/more.txt` come from Make Me a Hanzi where AnimCJK has none, in the stroke order that the Ministry of Education shows. To add a character, put it there and run the command: it says when a stroke does not fit. Which strokes belong to which component is in `packs/strokes/parts.json`, in a format that `packs/strokes/README.md` explains. A character that is not in that file counts as one component.
 
 Lessons of textbooks are named by book and lesson number only. No text, word list or audio from a textbook is in this repository.
 

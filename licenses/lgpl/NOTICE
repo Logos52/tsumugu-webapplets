@@ -1,0 +1,34 @@
+Which strokes belong to which component
+
+Files in this repository that hold this data:
+  packs/strokes/parts.json
+
+Origin
+  AnimCJK, https://github.com/parsimonhi/animCJK
+  file dictionaryZhHant.txt, field "acjk",
+  commit 5bcfadee2ecdea8f87bea22fef6985017b116191
+  Copyright 2016-2026 FM&SH
+
+  Make Me a Hanzi, https://github.com/skishore/makemeahanzi
+  file dictionary.txt, fields "decomposition" and "matches",
+  commit bddc96d41bef78427ed0e034e9f7e31d71fd1b92
+  It is derived from Unihan and CJKlib.
+
+Licence
+  GNU Lesser General Public License, version 3 or later. The unaltered text is
+  in LGPL.txt in this folder, and the GNU General Public License that it builds
+  on is in GPL-3.txt. The file listed above stays under this licence, changes
+  included. The rest of this repository is under its own licence. The data is
+  kept in a separate file and is not compiled into any program, so it can be
+  replaced by a changed one.
+  There is no warranty for this data.
+
+Changes, made on 2026-12-29
+  1. Only the split into components was taken, for 2000 characters. The other
+     characters of packs/strokes are one component.
+  2. The strokes were counted in the order that packs/strokes has.
+  3. A character is split into its direct components. A component of ten or more
+     strokes is split further. Single strokes were joined to their neighbours,
+     and characters whose strokes cannot be told apart stay whole.
+  4. Characters that the two sources split in another way than Taiwan writes
+     them were corrected by hand, and all of them were looked through.

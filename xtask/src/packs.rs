@@ -68,6 +68,7 @@ struct Packs {
     stroke_files: StrokePack,
 
     stroke_index: Option<String>,
+    stroke_parts: Option<String>,
 }
 
 struct Problem {
@@ -120,6 +121,7 @@ pub fn packs(root: &Path, args: &[String]) -> Result<(), String> {
     let strokes = read_folder(&folder.join("strokes"))?;
     packs.stroke_files = stroke_files(&strokes, &mut report);
     packs.stroke_index = strokes.get("index").cloned();
+    packs.stroke_parts = strokes.get("parts").cloned();
     check(&packs, &mut report);
     recordings(&folder, &files, &mut report);
 
@@ -235,6 +237,7 @@ fn load(files: &BTreeMap<String, String>, report: &mut Report) -> Packs {
                 $($name: read(files, &mut known, report, stringify!($name)),)*
                 stroke_files: StrokePack::new(),
                 stroke_index: None,
+                stroke_parts: None,
             }
         };
     }
@@ -276,7 +279,7 @@ fn load(files: &BTreeMap<String, String>, report: &mut Report) -> Packs {
 
 fn stroke_files(files: &BTreeMap<String, String>, report: &mut Report) -> StrokePack {
     let mut out = StrokePack::new();
-    for (name, text) in files.iter().filter(|(name, _)| *name != "index") {
+    for (name, text) in files.iter().filter(|(name, _)| *name != "index" && *name != "parts") {
         let file = format!("strokes/{name}.json");
         match serde_json::from_str::<StrokeFile>(text) {
             Ok(s) => {
@@ -386,6 +389,7 @@ fn check(p: &Packs, report: &mut Report) {
     c.components();
     c.strokes();
     c.stroke_index();
+    c.stroke_parts();
     c.writing();
     c.radicals();
     c.pictures();
@@ -1418,6 +1422,27 @@ impl Checker<'_> {
         }
     }
 
+    fn stroke_parts(&mut self) {
+        let (Some(text), Some(pack)) = (&self.p.stroke_parts, &self.p.strokes) else { return };
+        self.open("strokes/parts.json");
+        let all: BTreeMap<String, String> = match serde_json::from_str(text) {
+            Ok(all) => all,
+            Err(e) => return self.error(format!("is not a list of characters with their components: {e}")),
+        };
+        for (c, of) in &all {
+            let Some(data) = pack.get(c).or_else(|| self.p.stroke_files.get(c)) else {
+                self.error(format!("{c} has components and no strokes"));
+                continue;
+            };
+            let counts = of.split(' ').map(|w| w.trim_matches('-').trim_start_matches(|x: char| !x.is_ascii_digit()).parse::<usize>());
+            match counts.sum::<Result<usize, _>>() {
+                Ok(n) if n == data.strokes.len() => {}
+                Ok(n) => self.error(format!("the components of {c} have {n} strokes, and {c} has {}", data.strokes.len())),
+                Err(_) => self.error(format!("{of:?} does not say how many strokes each component of {c} has")),
+            }
+        }
+    }
+
     fn drawn(&mut self, what: &str, c: &str, strokes: &[usize]) {
         let data = self.p.strokes.as_ref().and_then(|s| s.get(c));
         let Some(data) = data.or_else(|| self.p.stroke_files.get(c)) else {
@@ -2144,6 +2169,20 @@ mod tests {
         packs.stroke_index = Some("\"一七\"".into());
         check(&packs, &mut report);
         assert!(lines(&report.errors)[0].contains("do not agree about 丁七"));
+    }
+
+    #[test]
+    fn components_have_all_the_strokes() {
+        let shape = json!({"strokes": ["M0,0Z", "M0,0Z", "M0,0Z"], "medians": [[[0, 0]], [[0, 0]], [[0, 0]]]});
+        let mut report = Report::default();
+        let mut packs = load(&[("strokes".into(), json!({"亡": shape}).to_string())].into(), &mut report);
+        packs.stroke_parts = Some(json!({"亡": "亠2- 乚1"}).to_string());
+        check(&packs, &mut report);
+        assert_eq!(lines(&report.errors), [""; 0]);
+        packs.stroke_parts = Some(json!({"亡": "亠2 乚2", "丁": "一1 亅1"}).to_string());
+        check(&packs, &mut report);
+        let all = lines(&report.errors).join("\n");
+        assert!(all.contains("丁 has components and no strokes") && all.contains("have 4 strokes, and 亡 has 3"), "{all}");
     }
 
     #[test]

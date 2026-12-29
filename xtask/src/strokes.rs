@@ -1172,6 +1172,13 @@ fn lexicon_chars(paths: &Paths) -> Res<BTreeSet<char>> {
     Ok(out)
 }
 
+const COMPONENTS: &str = "## Components\n\n\
+    `parts.json` says which strokes belong to which component, for the 2000 characters that have more than one. \
+    The entry of 國 is `囗2- 或8 -囗1`: two strokes of 囗, the eight strokes of 或, then the last stroke of 囗. \
+    A hyphen marks a component whose strokes are not written in one go. \
+    The name of a component is only a name, because some of them are rare or not characters at all. \
+    This file is made by hand from the dictionaries of AnimCJK and Make Me a Hanzi and is under the GNU Lesser General Public License, see `../../licenses/lgpl/NOTICE`.";
+
 fn readme(checked: &Checked, added: &Added, set: &BTreeSet<char>) -> String {
     let of = |f: fn(&Outcome) -> bool| -> String { checked.outcomes.iter().filter(|o| f(o.1)).map(|o| *o.0).collect() };
     let mut reordered = String::new();
@@ -1205,6 +1212,7 @@ fn readme(checked: &Checked, added: &Added, set: &BTreeSet<char>) -> String {
          named after its code point. `index.json` is one string with every available character. The format is that of \
          Hanzi Writer: 1024 units wide, y pointing up, baseline at 124.\n\n\
          This file is written by `cargo xtask strokes`.\n\n\
+         {COMPONENTS}\n\n\
          ## Changes to the AnimCJK data, made on {CHANGED}\n\n\
          - The one file `graphicsZhHant.txt` was split into these files. The field with the character became the key \
          or the field `c`. Everything outside the Unicode block U+4E00 to U+9FFF was left out, such as \
@@ -1286,7 +1294,7 @@ pub fn strokes(root: &Path) -> Res<()> {
     let folder = paths.pack("strokes");
     if folder.exists() {
         for f in fs::read_dir(&folder).map_err(|e| e.to_string())?.flatten() {
-            if f.path().extension().is_some_and(|x| x == "json") {
+            if f.path().extension().is_some_and(|x| x == "json") && f.file_name() != "parts.json" {
                 fs::remove_file(f.path()).map_err(|e| e.to_string())?;
             }
         }

@@ -1,6 +1,7 @@
 pub mod bins;
 pub mod book;
 pub mod columns;
+pub mod component;
 pub mod diff;
 pub mod feel;
 pub mod gaps;

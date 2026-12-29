@@ -222,7 +222,7 @@ impl Applet for App {
         slug: "listen-and-write",
         title: "Listen and write",
         how: "Listen to the word and write its characters in the square, one after another. After two wrong tries you see the next stroke. If you can’t remember a character, let it be shown and trace it.",
-        packs: &["book1", "strokes", "strokes/index"],
+        packs: &["book1", "strokes", "strokes/index", "strokes/parts"],
         states: &["idle", "writing", "mistake", "hint", "complete", "done", "error"],
         keys: &[Keys::Pen],
         note: "",
@@ -428,19 +428,32 @@ impl App {
         };
         match &self.said {
             Some(say) => verdict(Told::Bad, say.clone()).button(when(stuck || !self.seen, || show)).view(),
-            None if self.seen && !stuck => dock("Trace the character.", vec![slow]),
+            None if self.seen && !stuck => dock(self.tracing(), vec![slow]),
             None => dock("", vec![slow, show]),
+        }
+    }
+
+    fn tracing(&self) -> String {
+        match self.quiz.as_ref().filter(|q| q.glyph.make.many() && q.next() > 0 && !q.done()) {
+            Some(q) => format!("{}.", q.glyph.make.say(q.next())),
+            None => "Trace the character.".into(),
         }
     }
 
     fn verdict(&self, w: &Word) -> Node<Msg> {
         let sum = |of: fn(&Part) -> usize| self.parts.iter().map(of).sum::<usize>();
         let (kind, head) = told(sum(|p| p.written.steps.len()), sum(Part::clean), self.mark());
+        let slips = self.parts.iter().filter(|p| p.mark() != Mark::Right);
         let again: Vec<String> =
             w.w.chars().zip(&self.parts).filter(|(_, p)| p.mark() != Mark::Right).map(|(c, _)| c.to_string()).collect();
         let which = again.len() < self.parts.len() && !again.is_empty();
         verdict(kind, head)
             .kid(when(which, || p("").kid(zh::mixed(&format!("Look again at {}.", again.join(" and "))))))
+            .kid(
+                div()
+                    .class("sums")
+                    .kids(again.iter().zip(slips).filter_map(|(c, p)| Some(self.glyphs.get(c)?.reviewed(&p.written, p.seen)))),
+            )
             .next(if self.run.is_last() { "See the result" } else { "Next" }, Msg::Next)
             .view()
     }

@@ -43,7 +43,7 @@ fn round(h: &mut Host, mut each: impl FnMut(&mut Host)) {
 fn drawn(h: &Host) -> Vec<Draw> {
     let view = h.view();
     let list = all(&view);
-    let of = list.iter().find_map(|(_, e)| e.canvas.as_ref()).expect("no canvas");
+    let of = list.iter().filter_map(|(_, e)| e.canvas.as_ref()).find(|c| c.w == c.h).expect("no canvas");
     of.ops.to_vec()
 }
 fn strokes_in(h: &Host, of: Ink) -> usize {
@@ -192,9 +192,9 @@ fn tracing_works_with_finger_mouse_and_stylus() {
         let mut h = Host::new();
         h.click("Start");
         h.click("Trace it");
-        for i in 0..quiz(&h).glyph.count() {
-            assert_eq!((h.state(), quiz(&h).next()), ("tracing", i), "{kind:?}");
-            let line = stroke(&h, i);
+        while h.state() != "complete" {
+            assert_eq!(h.state(), "tracing", "{kind:?}");
+            let line = stroke(&h, quiz(&h).next());
             h.draw_with("pad", &line, kind, pressure);
         }
         assert_eq!(h.state(), "complete", "{kind:?}");
@@ -287,7 +287,7 @@ fn the_other_characters_can_be_chosen_on_the_last_screen() {
 fn the_strokes_are_written_one_after_another() {
     let mut h = Host::new();
     h.click("Start");
-    let (g, mut done, mut seen) = (quiz(&h).glyph.clone(), 0, BTreeSet::new());
+    let (g, mut done, mut seen) = (player(&h).glyph.clone(), 0, BTreeSet::new());
     assert_eq!((h.state(), strokes_in(&h, Ink::Line), strokes_in(&h, Ink::Fg)), ("animating", g.count(), 0));
     while player(&h).playing {
         h.wait(50.0);
@@ -401,8 +401,7 @@ fn watching_again_keeps_the_traced_strokes() {
 
 #[test]
 fn the_finished_character_shows_which_strokes_went_wrong() {
-    let mut h = Host::new();
-    h.click("Start");
+    let mut h = one("我");
     h.click("Trace it");
     trace_one(&mut h);
     wrong(&mut h);
@@ -555,6 +554,131 @@ fn a_character_outside_the_practice_set_is_fetched() {
     h.key("Enter");
     round(&mut h, |_| {});
     assert_eq!(h.results().len(), 2);
+}
+
+fn one(c: &str) -> Host {
+    let mut h =
+        Host::with(json!({ "vocab": { "version": 1, "source": "student", "items": [{ "id": "one", "hanzi": c, "gloss": "one" }] } }));
+    h.click("Start");
+    assert_eq!(h.app().item().c, c);
+    h
+}
+fn alone(h: &Host) -> Option<usize> {
+    h.app().alone()
+}
+fn trace_alone(h: &mut Host) {
+    let k = alone(h);
+    while alone(h) == k {
+        trace_one(h);
+    }
+}
+
+#[test]
+fn every_component_is_traced_by_itself_before_the_character_is_put_together() {
+    let mut h = one("語");
+    assert_eq!(player(&h).glyph.count(), 14, "first the whole character is written");
+    h.click("Trace it");
+    assert_eq!((alone(&h), quiz(&h).glyph.count()), (Some(0), 7));
+    assert!(h.shows("Component 1 of 語") && h.shows("Stroke 1 of 7. Start at the dot"), "{}", h.text());
+    trace_alone(&mut h);
+    assert_eq!((h.state(), alone(&h), quiz(&h).glyph.count(), quiz(&h).next()), ("tracing", Some(1), 7, 0));
+    assert!(h.said().contains("Now component 2"), "{}", h.said());
+    trace_alone(&mut h);
+    assert_eq!((h.state(), alone(&h), quiz(&h).glyph.count(), quiz(&h).next()), ("tracing", None, 14, 0));
+    assert!(h.shows("Put 語 together") && h.shows("Component 1: stroke 1 of 7."), "{}", h.text());
+    assert!(h.results().is_empty());
+    for _ in 0..7 {
+        trace_one(&mut h);
+    }
+    assert!(h.shows("Component 2: stroke 1 of 7."), "{}", h.text());
+    trace_rest(&mut h);
+    assert!(h.shows("No mistakes"), "{}", h.text());
+    assert_eq!((h.results().len(), h.last().correct), (1, Some(true)));
+    let parts = &h.last().detail.as_ref().unwrap()["components"];
+    assert_eq!(parts[0], json!({ "c": "言", "strokes": 7, "mistakes": 0 }));
+}
+
+#[test]
+fn the_component_flies_to_its_place_and_never_holds_up_the_pen() {
+    let mut h = one("語");
+    h.click("Trace it");
+    trace_alone(&mut h);
+    let all = drawn(&h).len();
+    h.wait(300.0);
+    assert_eq!((strokes_in(&h, Ink::Line), strokes_in(&h, Ink::Accent)), (14, 7));
+    h.wait(700.0);
+    assert_ne!(drawn(&h).len(), all, "the next component is there");
+    let mut h = one("語");
+    h.click("Trace it");
+    trace_alone(&mut h);
+    trace_one(&mut h);
+    assert_eq!((h.state(), alone(&h), quiz(&h).next()), ("tracing", Some(1), 1));
+}
+
+#[test]
+fn a_box_is_started_filled_and_closed() {
+    let mut h = one("國");
+    h.click("Trace it");
+    trace_alone(&mut h);
+    trace_alone(&mut h);
+    assert!(h.shows("Start the box: stroke 1 of 3."), "{}", h.text());
+    let inside = stroke(&h, 2);
+    h.draw("pad", &inside);
+    assert!(h.shows("That is the inside. Start the box first."), "{}", h.text());
+    trace_one(&mut h);
+    trace_one(&mut h);
+    assert!(h.shows("Write the inside: stroke 1 of 8."), "{}", h.text());
+    let close = stroke(&h, 10);
+    h.draw("pad", &close);
+    assert!(h.shows("That closes the box. Write the inside first."), "{}", h.text());
+    while quiz(&h).next() < 10 {
+        trace_one(&mut h);
+    }
+    assert!(h.shows("Close the box: stroke 3 of 3."), "{}", h.text());
+    trace_one(&mut h);
+    assert!(h.shows("2 mistakes, in components 1 and 2"), "{}", h.text());
+}
+
+#[test]
+fn a_component_that_is_known_is_not_traced_alone_again() {
+    let mut h = one("語");
+    h.click("Trace it");
+    trace_rest(&mut h);
+    assert!(h.app().known.contains("言7") && h.app().known.contains("吾7"));
+    h.key("Enter");
+    h.click("Practice again");
+    h.click("Trace it");
+    assert_eq!((alone(&h), quiz(&h).glyph.count()), (None, 14));
+    assert!(h.shows("You know these components. Now put them together."), "{}", h.text());
+    wrong(&mut h);
+    wrong(&mut h);
+    trace_rest(&mut h);
+    assert!(h.shows("2 mistakes, in component 1"), "{}", h.text());
+    assert!(!h.app().known.contains("言7") && h.app().known.contains("吾7"), "two mistakes bring the component back");
+}
+
+#[test]
+fn a_component_that_stands_twice_is_traced_alone_once() {
+    let mut h = one("多");
+    h.click("Trace it");
+    trace_alone(&mut h);
+    assert_eq!((alone(&h), quiz(&h).glyph.count()), (None, 6));
+}
+
+#[test]
+fn a_reload_keeps_the_component() {
+    let mut h = one("語");
+    h.click("Trace it");
+    wrong(&mut h);
+    trace_alone(&mut h);
+    trace_one(&mut h);
+    let saved = h.saved();
+    h.reload();
+    assert_eq!((h.state(), alone(&h), quiz(&h).next()), ("tracing", Some(1), 1));
+    assert_eq!(h.saved(), saved);
+    trace_rest(&mut h);
+    assert!(h.shows("1 mistake, in component 1"), "{}", h.text());
+    assert_eq!((mistakes(h.last()), h.last().correct, h.last().error_type), (1, Some(false), Some(ErrorType::Shape)));
 }
 
 fn learning(words: Value) -> Host {
