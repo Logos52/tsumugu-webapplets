@@ -22,4 +22,4 @@
   .use { padding: 3px 9px; gap: 6px; }
   .field textarea { min-height: 72px; }
 }
-@media (max-height: 740px) { .dock { position: static; } }
+@media (max-height: 800px) { .dock { position: static; } }

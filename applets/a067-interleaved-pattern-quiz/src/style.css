@@ -4,4 +4,4 @@
 @container applet (max-width: 430px) {
   .scene-en { font-size: 17px; }
 }
-@media (max-height: 740px) { .dock { position: static; } }
+@media (max-height: 800px) { .dock { position: static; } }

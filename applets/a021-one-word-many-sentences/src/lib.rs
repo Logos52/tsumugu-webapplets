@@ -65,7 +65,7 @@ impl Task for Use {
             let Some(s) = sorts.iter().find(|s| s.id == id) else { continue };
             let once = |c: &&ts_kit::packs::SortCard| c.t.iter().filter(|t| t.w == w).count() == 1;
             let cards: Vec<_> = s.cards.iter().filter(once).collect();
-            for (n, half) in cards.chunks_exact(EACH).enumerate() {
+            for (n, half) in cards.as_chunks::<EACH>().0.iter().enumerate() {
                 all.extend(half.iter().enumerate().filter_map(|(k, c)| {
                     Some(Use {
                         id: format!("{w}-{}", n * EACH + k),

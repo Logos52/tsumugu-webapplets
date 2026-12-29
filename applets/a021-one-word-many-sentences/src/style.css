@@ -10,3 +10,4 @@
   .task > .opts { grid-template-columns: 1fr; gap: 8px; }
   .task > .opts > .opt { min-height: 50px; justify-content: flex-start; padding-left: 34px; text-align: start; }
 }
+@media (max-height: 800px) { .dock { position: static; } }
