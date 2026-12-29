@@ -2,7 +2,7 @@
  "applet": "stroke-order-trace",
  "config": {"seed":7},
  "steps": [
-  {"act":"click","path":[1,0,2,1,1],"name":"Different in Taiwan","state":"idle","results":0,"completes":0},
+  {"act":"click","path":[1,0,2,0,1,1],"name":"Different in Taiwan","state":"idle","results":0,"completes":0},
   {"act":"click","path":[1,0,4],"name":"Start","state":"animating","results":0,"completes":0},
   {"act":"click","path":[1,0,2,2],"name":"Trace it","state":"tracing","results":0,"completes":0},
   {"act":"wait","ms":200.0,"state":"tracing","results":0,"completes":0},

@@ -592,7 +592,7 @@ impl<A: Applet> Rt<A> {
             }
             e @ (Effect::Fx(_) | Effect::Web(_)) => self.after.borrow_mut().push(e),
 
-            Effect::Report(_) | Effect::Fail(_) | Effect::Announce(_) => {}
+            Effect::Report(_) | Effect::Fail(_) | Effect::Announce(_) | Effect::WordsFrom(_) => {}
         }
     }
 

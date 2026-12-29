@@ -10,7 +10,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 use ts_lang::lexicon::Lexicon;
 use ts_lang::syllable::{self, Syl};
-use ts_packs::{CueItem, LexEntry, Line, Sentence, Tok, TonePairWord};
+use ts_packs::{BookPack, BookWord, CueItem, LexEntry, Line, Sentence, Tok, TonePairWord};
 
 pub use ts_audio::sfx::Sfx;
 
@@ -130,8 +130,13 @@ pub struct Env {
 
     pub words: Vec<Word>,
 
+    pub from: u8,
+    pub page: String,
+    pub book: Option<Rc<BookPack>>,
+    everyday: Rc<Vec<Word>>,
+
     pub left_out: Vec<String>,
-    pub lex: Lexicon,
+    pub lex: Rc<Lexicon>,
     packs: BTreeMap<String, Rc<str>>,
     by_word: BTreeMap<String, usize>,
     reach: Rc<Reach>,
@@ -176,7 +181,7 @@ impl Reach {
 }
 
 impl Env {
-    pub fn new(meta: Meta, config: Config, packs: BTreeMap<String, Rc<str>>, reach: Rc<Reach>) -> Result<Env, Fault> {
+    pub fn new(meta: Meta, config: Config, packs: BTreeMap<String, Rc<str>>, reach: Rc<Reach>, chosen: Option<u8>) -> Result<Env, Fault> {
         let parse = |name: &str| -> Result<Option<Vec<LexEntry>>, Fault> {
             match packs.get(name) {
                 Some(t) => serde_json::from_str(t).map(Some).map_err(|e| Fault::pack(name, e)),
@@ -211,8 +216,99 @@ impl Env {
                 None => left_out.push(it.hanzi),
             }
         }
-        let by_word = words.iter().enumerate().map(|(i, w)| (w.w.clone(), i)).collect();
-        Ok(Env { meta, config, words, left_out, lex: Lexicon::new(entries), packs, by_word, reach })
+        let mut book: Option<BookPack> = packs.get(BOOK).map(|t| serde_json::from_str(t)).transpose().map_err(|e| Fault::pack(BOOK, e))?;
+        if let Some(b) = &mut book {
+            b.lessons.sort_by_key(|l| l.lesson);
+            let listed: BTreeSet<String> = entries.iter().map(|e| e.w.clone()).collect();
+            let mut more: BTreeMap<String, LexEntry> = BTreeMap::new();
+            for w in b.lessons.iter().flat_map(|l| of_the_book(b, l.lesson)).filter(|w| !listed.contains(&w.w)) {
+                more.entry(w.w.clone()).or_insert(LexEntry { w: w.w, zy: w.zy, py: w.py, en: w.en, pos: None, mw: vec![], audio: vec![] });
+            }
+            entries.extend(more.into_values());
+        }
+        let mut env = Env {
+            meta,
+            config,
+            words: vec![],
+            from: EVERYDAY,
+            page: String::new(),
+            book: book.map(Rc::new),
+            everyday: Rc::new(words),
+            left_out,
+            lex: Rc::new(Lexicon::new(entries)),
+            packs,
+            by_word: BTreeMap::new(),
+            reach,
+        };
+        env.take_words(chosen);
+        Ok(env)
+    }
+
+    pub(crate) fn with_lesson(&self, lesson: u8) -> Env {
+        let mut env = Env {
+            meta: self.meta,
+            config: self.config.clone(),
+            words: vec![],
+            from: EVERYDAY,
+            page: String::new(),
+            book: self.book.clone(),
+            everyday: self.everyday.clone(),
+            left_out: self.left_out.clone(),
+            lex: self.lex.clone(),
+            packs: self.packs.clone(),
+            by_word: BTreeMap::new(),
+            reach: self.reach.clone(),
+        };
+        env.take_words(Some(lesson));
+        env
+    }
+
+    fn take_words(&mut self, chosen: Option<u8>) {
+        self.words = self.everyday.to_vec();
+        if self.book.is_some() {
+            let first = if self.config.vocab.is_some() { EVERYDAY } else { FIRST_LESSON };
+            let asked = self.option("lesson", first);
+            let given: Vec<String> = self.option("words", vec![]);
+            let own: Vec<Word> = given.iter().filter_map(|w| self.find(w)).collect();
+            self.page = match (own.is_empty(), self.config.flag("stay")) {
+                (false, _) => given.join(" "),
+                (true, true) => format!("lesson {asked}"),
+                (true, false) => String::new(),
+            };
+            let from = if self.page.is_empty() { chosen.unwrap_or(asked) } else { asked };
+            let lesson = self.lesson_words(from);
+            if !own.is_empty() {
+                self.words = own;
+            } else if !lesson.is_empty() {
+                (self.from, self.words) = (from, lesson);
+            }
+        }
+        self.by_word = self.words.iter().enumerate().map(|(i, w)| (w.w.clone(), i)).collect();
+    }
+
+    fn find(&self, w: &str) -> Option<Word> {
+        let of_a_lesson =
+            || self.book.iter().flat_map(|b| &b.lessons).find_map(|l| self.lesson_words(l.lesson).into_iter().find(|x| x.w == w));
+        self.everyday.iter().find(|x| x.w == w).cloned().or_else(of_a_lesson)
+    }
+
+    pub fn lesson_words(&self, lesson: u8) -> Vec<Word> {
+        let of = self.book.as_ref().map(|b| of_the_book(b, lesson)).unwrap_or_default();
+        let with_kind = |w: Word| Word { pos: self.lex.get(&w.w).and_then(|e| e.pos.clone()).unwrap_or_default(), ..w };
+        of.into_iter().map(with_kind).collect()
+    }
+
+    pub fn met_words(&self) -> Vec<Word> {
+        let mut out = self.words.clone();
+        for lesson in (FIRST_LESSON..self.from).rev() {
+            let new: Vec<Word> = self.lesson_words(lesson).into_iter().filter(|w| out.iter().all(|x| x.w != w.w)).collect();
+            out.extend(new);
+        }
+        out
+    }
+
+    pub(crate) fn words_key(&self) -> String {
+        if self.page.is_empty() { format!("lesson {}, chosen", self.from) } else { self.page.clone() }
     }
 
     pub fn pack<T: DeserializeOwned>(&self, name: &str) -> Result<T, Fault> {
@@ -265,6 +361,32 @@ impl Env {
     pub fn toks(&self, text: &str) -> Vec<Tok> {
         self.lex.segment(text).into_iter().map(|s| Tok::new(s.w)).collect()
     }
+}
+
+pub const EVERYDAY: u8 = 0;
+const FIRST_LESSON: u8 = 1;
+const BOOK: &str = "book1";
+
+fn of_the_book(book: &BookPack, lesson: u8) -> Vec<Word> {
+    let word = |w: &BookWord| {
+        let syl = syllable::parse_pinyin(&w.py)?;
+        let zy = syl.iter().map(Syl::zhuyin).collect::<Vec<_>>().join(" ");
+        Some(Word {
+            id: format!("b{}l{lesson}-{}", book.book, w.w),
+            w: w.w.clone(),
+            syl,
+            zy,
+            py: w.py.clone(),
+            en: w.en.clone(),
+            level: 1,
+            lesson: Some(LessonRef { book: book.book, lesson }),
+            audio: w.audio.clone(),
+            parts: w.parts.clone(),
+            ..Word::default()
+        })
+    };
+    let of = book.lessons.iter().find(|l| l.lesson == lesson);
+    of.map(|l| l.words.iter().filter_map(word).collect()).unwrap_or_default()
 }
 
 fn fill(it: &VocabItem, lex: Option<&LexEntry>) -> Option<Word> {
@@ -539,6 +661,7 @@ pub enum Effect<M> {
     },
 
     Tell,
+    WordsFrom(u8),
     #[cfg(target_arch = "wasm32")]
     Web(WithPage<M>),
 }
@@ -581,6 +704,7 @@ impl<M: 'static> Effect<M> {
             Effect::Print => Effect::Print,
             Effect::Download { name, mime, bytes } => Effect::Download { name, mime, bytes },
             Effect::Tell => Effect::Tell,
+            Effect::WordsFrom(n) => Effect::WordsFrom(n),
             #[cfg(target_arch = "wasm32")]
             Effect::Web(g) => {
                 let f = f.clone();
@@ -821,6 +945,9 @@ impl<M: 'static> Cx<M> {
         self.out.push(Effect::Download { name: name.into(), mime, bytes: Rc::new(bytes) });
     }
 
+    pub fn words_from(&mut self, lesson: u8) {
+        self.out.push(Effect::WordsFrom(lesson));
+    }
     pub fn tell(&mut self) {
         self.out.push(Effect::Tell);
     }

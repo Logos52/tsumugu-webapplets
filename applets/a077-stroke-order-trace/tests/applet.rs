@@ -69,7 +69,7 @@ fn mistakes(r: &AppletResult) -> u64 {
 
 fn play(h: &mut Host) {
     h.click("Different in Taiwan");
-    h.click("Everyday words");
+    h.click("Words of a lesson");
     h.click("Start");
     h.wait(1300.0);
     h.key(" ");
@@ -459,32 +459,27 @@ fn each_of_the_13_characters_says_what_is_particular_in_taiwan() {
 
 #[test]
 fn a_round_has_5_characters_and_those_with_few_strokes_come_first() {
-    for deck in ["Everyday words", "Different in Taiwan"] {
+    for deck in ["Words of a lesson", "Different in Taiwan"] {
         let mut h = Host::new();
         h.click(deck);
         h.click("Start");
-        let n: Vec<usize> = h.app().items.iter().map(|t| glyph(&h, &t.c).count()).collect();
+        let mut n = vec![];
+        round(&mut h, |h| n.push(quiz(h).glyph.count()));
         assert!(n.len() == 5 && n.is_sorted(), "{deck}: {n:?}");
     }
 }
 
 #[test]
 fn each_character_stands_with_its_reading_and_its_meaning() {
-    let mut h = Host::new();
+    let mut h = Host::with(json!({ "options": { "lesson": 0 } }));
     let chars = h.env().pack::<ts_kit::packs::WritingPack>("writing").unwrap().chars;
     h.click("Start");
     while h.state() != "done" {
         let t = h.app().item().clone();
-        let (own, word) = (chars.iter().find(|e| e.w == t.c).unwrap(), h.env().word(&t.word).unwrap().clone());
+        let (own, word) = (chars.iter().find(|e| e.w == t.c), h.env().word(&t.word).unwrap().clone());
         let around = format!("in {}, {}", word.w, word.en);
         let here = word.py.split(' ').nth(t.place).unwrap().to_string();
-        let en = if t.word == t.c {
-            word.en
-        } else if own.py == here {
-            own.en.clone()
-        } else {
-            String::new()
-        };
+        let en = if t.word == t.c { word.en } else { own.filter(|e| e.py == here).map_or_else(String::new, |e| e.en.clone()) };
         for screen in ["animating", "tracing", "complete"] {
             assert_eq!(h.state(), screen);
             assert!(h.shows(&en), "{}: {}", t.c, h.text());
@@ -573,17 +568,17 @@ fn my_words_are_the_ones_the_student_marked_and_only_then() {
         { "id": "行", "hanzi": "行", "gloss": "OK" },
     ]);
     let mut h = learning(mine);
-    assert!(h.shows("My words") && h.shows("Everyday words") && h.shows("that you marked as learning"), "{}", h.text());
+    assert!(h.shows("My words") && h.shows("Words of a lesson") && h.shows("that you marked as learning"), "{}", h.text());
     assert_eq!(h.app().deck, Deck::Mine);
     let next: BTreeSet<String> = h.app().next.iter().map(|t| t.c.clone()).collect();
     assert_eq!(next, ["銀", "行"].map(String::from).into());
-    h.click("Everyday words");
-    assert!(h.shows("The characters of common words."));
+    h.click("Words of a lesson");
+    assert!(h.shows("The characters of this lesson’s words."));
     h.reload();
     assert_eq!(h.app().deck, Deck::Words, "the choice is kept");
 
     let none = learning(json!([]));
-    assert!(!none.shows("My words") && none.shows("Everyday words"), "{}", none.text());
+    assert!(!none.shows("My words") && none.shows("Words of a lesson"), "{}", none.text());
     assert_eq!(none.app().deck, Deck::Words);
 }
 
@@ -593,7 +588,7 @@ fn a_deck_that_was_never_chosen_makes_room_for_my_words() {
     h.click("Start");
     round(&mut h, |_| {});
     assert!(h.app().save()["deck"].is_null());
-    h.click("Everyday words");
+    h.click("Words of a lesson");
     assert_eq!(h.app().save()["deck"], json!("words"));
 }
 

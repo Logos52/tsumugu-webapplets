@@ -2,7 +2,6 @@ use a048_matching_columns::board::{BOARDS, PAIRS};
 use a048_matching_columns::*;
 use std::collections::BTreeSet;
 use ts_kit::host::{TestHost, list_of, shared_checks_with};
-use ts_kit::packs::BookPack;
 use ts_kit::prelude::*;
 
 type Host = TestHost<App>;
@@ -110,8 +109,8 @@ fn the_steps_with_sounds() {
 
 #[test]
 fn every_lesson_gives_three_boards_of_pairs_that_cannot_be_mixed_up() {
-    let book: BookPack = lesson(1, 1).env().pack("book1").unwrap();
-    assert_eq!(book.lessons.len(), 15);
+    let env = lesson(1, 1).env();
+    assert_eq!(env.book.as_ref().unwrap().lessons.len(), 15);
     for n in 0..=15 {
         for seed in 1..=12 {
             let mut h = lesson(n, seed);
@@ -125,7 +124,7 @@ fn every_lesson_gives_three_boards_of_pairs_that_cannot_be_mixed_up() {
                 for (at, i) in b.left.iter().enumerate() {
                     for j in &b.left[at + 1..] {
                         let (x, y) = (&round.words[*i], &round.words[*j]);
-                        assert!(!book::too_near(&book, x, y), "{} and {}", x.w, y.w);
+                        assert!(!book::too_near(&env, x, y), "{} and {}", x.w, y.w);
                     }
                 }
             }
@@ -138,7 +137,7 @@ fn every_word_of_book_one_has_a_recording() {
     for n in 1..=15 {
         let h = lesson(n, 1);
         let env = h.env();
-        let all = book::words(&env, &env.pack("book1").unwrap(), n);
+        let all = env.lesson_words(n);
         assert!(all.len() >= 30, "lesson {n}: {}", all.len());
         for w in all {
             assert!(env.clip_word(&w).is_some(), "{}", w.w);
@@ -214,7 +213,7 @@ fn another_lesson_can_be_chosen_after_a_round() {
     partner(&mut h, other);
     finish(&mut h);
     h.set("Words from", "4");
-    assert!(h.shows(&missed) && h.shows("Buy things and ask what they cost"));
+    assert!(h.state() == "idle" && !h.shows(&missed) && h.shows("Buy things and ask what they cost"));
     h.click("Start");
     assert!(h.app().round.words.iter().all(|w| w.lesson.is_some_and(|l| l.lesson == 4)));
 }
@@ -260,8 +259,7 @@ fn the_words_can_be_changed_during_a_round_and_the_kind_after_one() {
 fn a_phrase_is_read_in_its_parts() {
     let h = lesson(1, 1);
     let env = h.env();
-    let book = env.pack("book1").unwrap();
-    let w = book::words(&env, &book, 15).into_iter().find(|w| w.w == "不用了").unwrap();
+    let w = env.lesson_words(15).into_iter().find(|w| w.w == "不用了").unwrap();
     assert_eq!(w.parts, ["不用", "了"]);
 }
 
@@ -317,9 +315,8 @@ fn small_lists_give_smaller_boards_and_one_word_none() {
 fn the_change_of_tone_of_yi_and_bu_is_written() {
     let h = lesson(3, 1);
     let env = h.env();
-    let book = env.pack("book1").unwrap();
     let read = |n: u8, w: &str| {
-        let all = book::words(&env, &book, n);
+        let all = env.lesson_words(n);
         let w = all.iter().find(|x| x.w == w).unwrap();
         zh::as_said(&w.w, &w.syl).iter().map(Syl::pinyin).collect::<Vec<_>>().join(" ")
     };

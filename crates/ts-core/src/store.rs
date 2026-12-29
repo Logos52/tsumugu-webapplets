@@ -89,6 +89,8 @@ pub struct Prefs {
     pub theme: Option<Theme>,
     #[serde(default = "yes")]
     pub sound: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lesson: Option<u8>,
 }
 
 fn yes() -> bool {
@@ -105,7 +107,7 @@ fn log_should_drop_oldest(parts: usize) -> bool {
 
 impl Default for Prefs {
     fn default() -> Self {
-        Prefs { ruby: None, theme: None, sound: true }
+        Prefs { ruby: None, theme: None, sound: true, lesson: None }
     }
 }
 

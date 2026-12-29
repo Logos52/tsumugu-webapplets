@@ -121,6 +121,11 @@ impl<A: Applet> TestHost<A> {
         Self::build(json!({}), BTreeMap::from([(name.to_string(), text.map(str::to_string))]))
     }
 
+    pub fn saved(&mut self) -> Value {
+        self.engine.save();
+        self.store().own().unwrap_or_default()
+    }
+
     pub fn with_saved(own: &str) -> Self {
         let mut h = Self::new();
         h.store().set_own(own);
@@ -352,7 +357,7 @@ impl<A: Applet> TestHost<A> {
                 }
                 self.fx.push(f);
             }
-            Effect::Buzz(_) | Effect::Tell | Effect::Announce(_) => {}
+            Effect::Buzz(_) | Effect::Tell | Effect::WordsFrom(_) | Effect::Announce(_) => {}
             Effect::Print => self.printed += 1,
             Effect::Download { name, bytes, .. } => self.downloads.push((name, bytes)),
         }

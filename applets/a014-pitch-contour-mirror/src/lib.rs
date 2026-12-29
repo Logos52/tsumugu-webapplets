@@ -2,7 +2,6 @@ pub mod chart;
 
 use ts_kit::audio::pitch::{self, Contour, Heard as Line};
 use ts_kit::lang::sandhi;
-use ts_kit::packs::BookPack;
 use ts_kit::prelude::*;
 use ts_kit::voice::{Pause, from_to, trim};
 
@@ -34,12 +33,9 @@ pub struct Take {
     pub line: Contour,
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Default, Serialize, Deserialize)]
+#[serde(default)]
 struct Saved {
-    from: u8,
-    round_from: u8,
-    #[serde(default)]
-    page: String,
     run: Run,
     words: Vec<String>,
 }
@@ -53,9 +49,6 @@ struct Playing {
 }
 
 pub struct App {
-    book: BookPack,
-    pub source: book::Source,
-    round_from: u8,
     pub run: Run,
     pub words: Vec<Word>,
     pub next: Vec<Word>,
@@ -113,9 +106,8 @@ fn louder(r: Recording) -> Recording {
 impl App {
     fn prepare(&mut self, cx: &mut Cx<Msg>) {
         let env = cx.env.clone();
-        let pool = self.source.words(&env, &self.book, self.source.lesson);
         let fits = |w: &Word| (1..=LONGEST_WORD).contains(&w.syl.len()) && clip(&env, w).is_some();
-        let mut words = pick::ranked(&mut cx.rng, &cx.store, env.meta.slug, &pool, fits);
+        let mut words = pick::ranked(&mut cx.rng, &cx.store, env.meta.slug, &env.words, fits);
         words.sort_by_key(|w| self.words.iter().any(|old| old.id == w.id));
         words.truncate(ROUND);
         self.next = words;
@@ -241,12 +233,7 @@ impl Applet for App {
 
     fn init(cx: &mut Cx<Msg>, saved: Option<Value>) -> Result<Self, Fault> {
         let env = cx.env.clone();
-        let book: BookPack = env.pack("book1")?;
-        let source = book::Source::new(&env, &book);
         let mut app = App {
-            book,
-            round_from: source.lesson,
-            source,
             run: Run::default(),
             words: vec![],
             next: vec![],
@@ -261,13 +248,10 @@ impl Applet for App {
             dot: 0.0,
         };
         if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok()) {
-            let here = s.page == app.source.page;
-            app.source.choose(s.from);
-            let pool = app.source.words(&env, &app.book, s.round_from);
-            let words: Vec<Word> = s.words.iter().filter_map(|id| pool.iter().find(|w| w.id == *id).cloned()).collect();
-            if here && words.len() == s.words.len() && words.len() == s.run.ids.len() {
+            let words: Vec<Word> = s.words.iter().filter_map(|id| env.words.iter().find(|w| w.id == *id).cloned()).collect();
+            if words.len() == s.words.len() && words.len() == s.run.ids.len() {
                 app.takes = vec![None; words.len()];
-                (app.round_from, app.run, app.words) = (s.round_from, s.run, words);
+                (app.run, app.words) = (s.run, words);
                 app.run.resume(cx.now);
             }
         }
@@ -280,10 +264,7 @@ impl Applet for App {
 
     fn update(&mut self, msg: Msg, cx: &mut Cx<Msg>) {
         match msg {
-            Msg::From(n) => {
-                self.source.choose(n);
-                self.prepare(cx);
-            }
+            Msg::From(n) => cx.words_from(n),
             Msg::Start => {
                 if self.next.is_empty() {
                     self.prepare(cx);
@@ -292,7 +273,6 @@ impl Applet for App {
                     return;
                 }
                 self.words = std::mem::take(&mut self.next);
-                self.round_from = self.source.lesson;
                 self.takes = vec![None; self.words.len()];
                 self.run = Run::start(self.words.iter().map(|w| w.id.clone()).collect(), cx.now);
                 self.ask(cx);
@@ -324,7 +304,7 @@ impl Applet for App {
                 cx.hush();
                 self.run.record(Mark::Skip, cx.now);
                 let said = self.takes.iter().flatten().count();
-                if self.run.next(cx, json!({ "said": said, "lesson": self.round_from })) {
+                if self.run.next(cx, json!({ "said": said, "lesson": cx.env.from })) {
                     self.phase = Phase::Ready;
                     self.prepare(cx);
                 } else {
@@ -356,8 +336,7 @@ impl Applet for App {
 
     fn save(&self) -> Value {
         let words = self.words.iter().map(|w| w.id.clone()).collect();
-        let (from, page) = (self.source.chosen, self.source.page.clone());
-        json!(Saved { from, round_from: self.round_from, page, run: self.run.clone(), words })
+        json!(Saved { run: self.run.clone(), words })
     }
 
     fn animating(&self) -> bool {
@@ -375,7 +354,7 @@ impl App {
         let there_are = !self.next.is_empty();
         start("Hear a word, say it, then listen to both and look at the two lines.", Msg::Start)
             .sign("mic")
-            .kid(self.source.chooser(vx.env, &self.book, Msg::From))
+            .kid(book::chooser(vx.env, Msg::From))
             .kid(
                 p("Your browser asks for the microphone when you press it. What you say stays on this device and is gone when you leave.")
                     .class("note"),
@@ -397,8 +376,7 @@ impl App {
         end(&Run::default(), Msg::Start)
             .score("That was the last word")
             .review("Hear each word and yourself again", rows.collect())
-            .kid(self.source.chooser(vx.env, &self.book, Msg::From))
-            .label(if self.source.lesson == self.round_from { "Practice again" } else { "Start" })
+            .kid(book::chooser(vx.env, Msg::From))
             .view()
     }
 

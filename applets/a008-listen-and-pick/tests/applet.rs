@@ -67,7 +67,7 @@ fn four_options_with_one_right() {
 
 #[test]
 fn wrong_options_share_the_tone_or_the_initial() {
-    let h = Host::new();
+    let h = Host::with(json!({ "options": { "lesson": 0 } }));
     let env = h.env();
     let mut rng = Rng::new(7);
     let mut full = 0;

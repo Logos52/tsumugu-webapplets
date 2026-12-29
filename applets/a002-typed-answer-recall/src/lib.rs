@@ -43,6 +43,7 @@ pub struct App {
 
 #[derive(Clone, Debug)]
 pub enum Msg {
+    From(u8),
     Ask(Ask),
     Start,
     OnlyMissed,
@@ -145,7 +146,7 @@ impl Applet for App {
         slug: "typed-answer-recall",
         title: "Type it from memory",
         how: "Look at the word and type how it sounds or what it means, from memory. You can type the sound in pinyin with tone numbers, in pinyin with tone marks, or in Zhuyin. After you check, the right answer is shown, and what you typed stands under it with the wrong part crossed out.",
-        packs: &[],
+        packs: &["book1"],
         states: &["idle", "prompt", "typing", "correct", "wrong", "done", "error"],
         keys: &[],
         note: "",
@@ -175,6 +176,7 @@ impl Applet for App {
 
     fn update(&mut self, msg: Msg, cx: &mut Cx<Msg>) {
         match msg {
+            Msg::From(n) => cx.words_from(n),
             Msg::Ask(a) => self.ask = a,
             Msg::Start => {
                 let ids = std::mem::take(&mut self.next);
@@ -234,13 +236,16 @@ impl Applet for App {
 
     fn view(&self, vx: &Vx) -> Node<Msg> {
         match self.run.stage {
-            Stage::Idle => {
-                start("You see a word. Type its sound or its meaning from memory.", Msg::Start).sign("keyboard").kid(self.what()).view()
-            }
+            Stage::Idle => start("You see a word. Type its sound or its meaning from memory.", Msg::Start)
+                .sign("keyboard")
+                .kid(book::chooser(vx.env, Msg::From))
+                .kid(self.what())
+                .view(),
             Stage::Done => {
                 let missed = self.run.missed().into_iter().filter_map(|id| find(vx.env, id));
                 end(&self.run, Msg::Start)
                     .review("Look at these again", missed.map(|w| screen::word_row(vx, &w.w, &w.en)).collect())
+                    .kid(book::chooser(vx.env, Msg::From))
                     .kid(self.what())
                     .only_missed(Msg::OnlyMissed)
                     .view()

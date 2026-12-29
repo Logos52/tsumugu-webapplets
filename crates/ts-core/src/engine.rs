@@ -135,24 +135,40 @@ impl<A: Applet> Engine<A> {
     }
 
     pub fn start(&mut self, packs: Result<BTreeMap<String, Rc<str>>, Fault>, now: f64) -> Outs<A> {
-        let built = packs.and_then(|p| Env::new(A::META, self.config.clone(), p, self.reach.clone()));
+        let chosen = self.shell.prefs.lesson;
+        let built = packs.and_then(|p| Env::new(A::META, self.config.clone(), p, self.reach.clone(), chosen));
         let env = match built {
             Ok(e) => Rc::new(e),
             Err(f) => return self.fail(f),
         };
-        self.env = Some(env);
         let saved = self.store.as_ref().and_then(Store::own);
         self.saved = saved.as_ref().map(Value::to_string).unwrap_or_default();
+        let same_words = env.book.is_none() || saved.as_ref().is_some_and(|s| s[WORDS] == env.words_key());
+        self.env = Some(env);
+        let saved = if same_words { saved } else { saved.map(without_the_round) };
+        let mut out = vec![Out::Ready];
+        out.extend(self.begin(saved, now));
+        out
+    }
+
+    fn begin(&mut self, saved: Option<Value>, now: f64) -> Outs<A> {
         let mut cx = self.cx(now);
         match A::init(&mut cx, saved) {
             Ok(a) => {
                 self.phase = Phase::Live(Box::new(a));
-                let mut out = vec![Out::Ready];
-                out.extend(self.finish(cx));
-                out
+                self.finish(cx)
             }
             Err(f) => self.fail(f),
         }
+    }
+
+    fn words_from(&mut self, lesson: u8, now: f64) -> Outs<A> {
+        let (Some(env), Some(store), Phase::Live(a)) = (&self.env, &self.store, &self.phase) else { return vec![] };
+        let saved = without_the_round(a.save());
+        self.shell.prefs.lesson = Some(lesson);
+        store.set_prefs(self.shell.prefs);
+        self.env = Some(Rc::new(env.with_lesson(lesson)));
+        self.begin(Some(saved), now)
     }
 
     fn fail(&mut self, f: Fault) -> Outs<A> {
@@ -175,6 +191,7 @@ impl<A: Applet> Engine<A> {
         self.rng = cx.rng.clone();
         let wrap: Rc<dyn Fn(A::Msg) -> R<A>> = Rc::new(Root::App);
         let mut out = Vec::new();
+        let mut lesson = None;
         for e in cx.take() {
             match e {
                 Effect::Fail(f) => out.extend(self.fail(f)),
@@ -182,8 +199,12 @@ impl<A: Applet> Engine<A> {
                 Effect::Announce(s) => self.shell.announce(s),
                 Effect::Sfx(_) | Effect::Buzz(_) if !self.shell.prefs.sound => {}
                 Effect::Fx(_) if self.still => {}
+                Effect::WordsFrom(n) => lesson = Some(n),
                 e => out.push(Out::Effect(e.map(&wrap))),
             }
+        }
+        if let Some(n) = lesson {
+            out.extend(self.words_from(n, cx.now));
         }
         out
     }
@@ -253,7 +274,11 @@ impl<A: Applet> Engine<A> {
 
     pub fn save(&mut self) -> bool {
         let (Phase::Live(a), Some(store)) = (&self.phase, &self.store) else { return false };
-        let raw = a.save().to_string();
+        let mut kept = a.save();
+        if let (Some(env), Value::Object(m)) = (self.env.as_ref().filter(|e| e.book.is_some()), &mut kept) {
+            m.insert(WORDS.into(), env.words_key().into());
+        }
+        let raw = kept.to_string();
         if raw == self.saved {
             return false;
         }
@@ -342,6 +367,15 @@ impl<A: Applet> Engine<A> {
             _ => chain.iter().rev().filter_map(|e| e.handler(kind)).find_map(|h| h.run(ev)).into_iter().collect(),
         }
     }
+}
+
+const WORDS: &str = "wordsFrom";
+
+fn without_the_round(mut saved: Value) -> Value {
+    if let Value::Object(m) = &mut saved {
+        m.remove("run");
+    }
+    saved
 }
 
 pub fn chain<'a, M>(tree: &'a Node<M>, path: &[usize]) -> Vec<&'a El<M>> {

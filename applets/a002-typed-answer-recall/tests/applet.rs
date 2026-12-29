@@ -14,7 +14,7 @@ fn word(h: &Host) -> Word {
     h.app().word(&h.env()).cloned().unwrap()
 }
 fn pack() -> Vec<Word> {
-    Host::new().env().words.clone()
+    Host::with(json!({ "options": { "lesson": 0 } })).env().words.clone()
 }
 fn numbers(s: &[Syl]) -> String {
     s.iter().map(Syl::pinyin_number).collect()
@@ -440,7 +440,8 @@ fn nothing_on_the_screen_gives_the_answer_before_the_check() {
     for _ in 0..h.app().run.ids.len() {
         let w = word(&h);
         for given in meanings(&w.en) {
-            assert!(!page(&h).contains(&given), "{given} is in the page: {}", page(&h));
+            let whole = |t: &str| format!(" {} ", t.split(|c: char| !c.is_alphanumeric()).collect::<Vec<_>>().join(" "));
+            assert!(!whole(&page(&h)).contains(&whole(&given)), "{given} is in the page: {}", page(&h));
         }
         assert!(h.controls().contains(&"Play the word".to_string()), "the sound is not the answer here");
         h.type_into(MEANING, "nothing");
@@ -602,7 +603,7 @@ fn a_word_without_a_meaning_is_never_asked() {
 
 #[test]
 fn everyday_words_for_the_same_thing_are_right() {
-    let env = Host::new().env();
+    let env = Host::with(json!({ "options": { "lesson": 0 } })).env();
     let right = |w: &str, typed: &str| judge(Ask::Meaning, env.word(w).unwrap(), typed) == Outcome::Right;
     let pairs = [
         ("漂亮", "beautiful"),

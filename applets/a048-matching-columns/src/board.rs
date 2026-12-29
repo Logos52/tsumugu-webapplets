@@ -1,4 +1,3 @@
-use ts_kit::packs::BookPack;
 use ts_kit::prelude::*;
 
 pub const PAIRS: usize = 5;
@@ -13,24 +12,23 @@ pub struct Board {
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Round {
-    pub from: u8,
     pub words: Vec<Word>,
     pub boards: Vec<Board>,
 }
 
 impl Round {
-    pub fn deal(rng: &mut Rng, book: &BookPack, from: u8, ranked: Vec<Word>) -> Round {
+    pub fn deal(rng: &mut Rng, env: &Env, ranked: Vec<Word>) -> Round {
         let many = (ranked.len() / PAIRS).clamp(1, BOARDS);
         let mut boards: Vec<Vec<Word>> = vec![vec![]; many];
         for w in ranked {
-            let fits = |b: &&mut Vec<Word>| b.len() < PAIRS && b.iter().all(|o| !book::too_near(book, o, &w));
+            let fits = |b: &&mut Vec<Word>| b.len() < PAIRS && b.iter().all(|o| !book::too_near(env, o, &w));
             if let Some(b) = boards.iter_mut().find(fits) {
                 b.push(w);
             }
         }
         boards.retain(|b| b.len() > 1);
         let voice = rng.below(Voice::COUNT);
-        let mut round = Round { from, ..Round::default() };
+        let mut round = Round::default();
         for (n, b) in boards.into_iter().enumerate() {
             let first = round.words.len();
             let mut left: Vec<usize> = (first..first + b.len()).collect();

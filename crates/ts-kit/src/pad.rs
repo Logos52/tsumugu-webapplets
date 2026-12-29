@@ -220,7 +220,7 @@ impl Glyphs {
     }
 
     pub fn practice(&self, env: &Env) -> Vec<Target> {
-        self.of(&env.words, env.config.vocab.is_some() && env.online())
+        self.of(&env.words, (env.config.vocab.is_some() || env.book.is_some()) && env.online())
     }
 
     pub fn of(&self, words: &[Word], can_fetch: bool) -> Vec<Target> {

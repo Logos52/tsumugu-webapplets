@@ -1,7 +1,6 @@
 pub mod board;
 
 use board::*;
-use ts_kit::packs::BookPack;
 use ts_kit::prelude::*;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -12,14 +11,11 @@ pub enum With {
     Sounds,
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Default, Serialize, Deserialize)]
+#[serde(default)]
 struct Saved {
     with: With,
-    from: u8,
     run: Run,
-    round_from: u8,
-    #[serde(default)]
-    page: String,
     words: Vec<String>,
     boards: Vec<Board>,
     at: usize,
@@ -28,10 +24,7 @@ struct Saved {
 }
 
 pub struct App {
-    book: BookPack,
     pub with: With,
-
-    pub source: book::Source,
     pub run: Run,
     pub round: Round,
     pub next: Round,
@@ -73,11 +66,10 @@ impl App {
 
     fn prepare(&mut self, cx: &mut Cx<Msg>) {
         let env = cx.env.clone();
-        let pool = self.source.words(&env, &self.book, self.source.lesson);
         let heard = self.with == With::Sounds;
         let mut rng = Rng::new(self.luck);
-        let ranked = pick::ranked(&mut rng, &cx.store, env.meta.slug, &pool, |w| !heard || env.clip_word(w).is_some());
-        self.next = Round::deal(&mut rng, &self.book, self.source.lesson, ranked);
+        let ranked = pick::ranked(&mut rng, &cx.store, env.meta.slug, &env.words, |w| !heard || env.clip_word(w).is_some());
+        self.next = Round::deal(&mut rng, &env, ranked);
         cx.preload(self.next.clips(&env));
     }
 
@@ -184,10 +176,7 @@ impl Applet for App {
 
     fn init(cx: &mut Cx<Msg>, saved: Option<Value>) -> Result<Self, Fault> {
         let env = cx.env.clone();
-        let book: BookPack = env.pack("book1")?;
         let mut app = App {
-            source: book::Source::new(&env, &book),
-            book,
             with: env.option("match", With::default()),
             run: Run::default(),
             round: Round::default(),
@@ -202,21 +191,18 @@ impl Applet for App {
             speaking: None,
         };
         if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok()) {
-            let here = s.page == app.source.page;
-            app.source.choose(s.from);
-            let pool = app.source.words(&env, &app.book, s.round_from);
-            let words: Vec<Word> = s.words.iter().filter_map(|id| pool.iter().find(|w| w.id == *id).cloned()).collect();
+            app.with = s.with;
+            let words: Vec<Word> = s.words.iter().filter_map(|id| env.words.iter().find(|w| w.id == *id).cloned()).collect();
             let known = |i: &usize| *i < words.len();
-            let whole = here
-                && words.len() == s.words.len()
+            let whole = words.len() == s.words.len()
                 && words.len() == s.run.ids.len()
                 && s.at < s.boards.len()
                 && s.boards.iter().all(|b| b.left.iter().chain(&b.right).all(known))
                 && s.joined.iter().all(known)
                 && s.slips.iter().all(|(a, b)| known(a) && known(b));
             if whole {
-                app.round = Round { from: s.round_from, words, boards: s.boards };
-                (app.with, app.run, app.at, app.joined, app.slips) = (s.with, s.run, s.at, s.joined, s.slips);
+                app.round = Round { words, boards: s.boards };
+                (app.run, app.at, app.joined, app.slips) = (s.run, s.at, s.joined, s.slips);
                 app.run.resume(cx.now);
             }
         }
@@ -234,10 +220,7 @@ impl Applet for App {
                 self.with = w;
                 self.prepare(cx);
             }
-            Msg::From(n) => {
-                self.source.choose(n);
-                self.prepare(cx);
-            }
+            Msg::From(n) => cx.words_from(n),
             Msg::Start => {
                 if self.next.boards.is_empty() {
                     self.prepare(cx);
@@ -263,7 +246,7 @@ impl Applet for App {
             Msg::Next => {
                 cx.hush();
                 self.clear();
-                if self.run.next(cx, json!({ "with": self.with, "lesson": self.round.from })) {
+                if self.run.next(cx, json!({ "with": self.with, "lesson": cx.env.from })) {
                     self.prepare(cx);
                 } else {
                     self.at += 1;
@@ -309,10 +292,7 @@ impl Applet for App {
     fn save(&self) -> Value {
         json!(Saved {
             with: self.with,
-            from: self.source.chosen,
             run: self.run.clone(),
-            round_from: self.round.from,
-            page: self.source.page.clone(),
             words: self.round.words.iter().map(|w| w.id.clone()).collect(),
             boards: self.round.boards.clone(),
             at: self.at,
@@ -334,7 +314,7 @@ impl App {
     fn first(&self, vx: &Vx) -> Node<Msg> {
         let page = start("Press a word on the left and its partner on the right.", Msg::Start)
             .sign("pairs")
-            .kid(self.source.chooser(vx.env, &self.book, Msg::From))
+            .kid(book::chooser(vx.env, Msg::From))
             .kid(self.kinds());
         let page = match (self.next.boards.is_empty(), self.with) {
             (false, _) => page,
@@ -357,9 +337,8 @@ impl App {
         });
         end(&self.run, Msg::Start)
             .review("Look at these again", rows.collect())
-            .kid(self.source.chooser(vx.env, &self.book, Msg::From))
+            .kid(book::chooser(vx.env, Msg::From))
             .kid(self.kinds())
-            .label(if self.source.lesson == self.round.from { "Practice again" } else { "Start" })
             .view()
     }
 

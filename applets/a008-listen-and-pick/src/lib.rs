@@ -53,7 +53,8 @@ impl Choice {
     }
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Default, Serialize, Deserialize)]
+#[serde(default)]
 struct Saved {
     show: Show,
     run: Run,
@@ -73,6 +74,7 @@ pub struct App {
 
 #[derive(Clone, Debug)]
 pub enum Msg {
+    From(u8),
     Show(Show),
     Start,
     Play,
@@ -134,7 +136,7 @@ impl Applet for App {
         slug: "listen-and-pick",
         title: "Listen and pick",
         how: "Listen to the word and press the option you heard. The four options sound alike, so listen to the tone and to the first sound.",
-        packs: &[],
+        packs: &["book1"],
         states: &["idle", "playing", "choosing", "feedback", "done", "error"],
         keys: &[Keys::Numbers],
         note: "",
@@ -151,12 +153,13 @@ impl Applet for App {
             speaker: Speaker::default(),
             comparing: false,
         };
-        if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok())
-            && s.items.len() == s.run.ids.len()
-        {
-            (app.show, app.run, app.items) = (s.show, s.run, s.items);
-            app.speaker.plays = s.replays;
-            app.run.resume(cx.now);
+        if let Some(s) = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok()) {
+            app.show = s.show;
+            if s.items.len() == s.run.ids.len() {
+                (app.run, app.items) = (s.run, s.items);
+                app.speaker.plays = s.replays;
+                app.run.resume(cx.now);
+            }
         }
         let env = cx.env.clone();
         match app.run.stage {
@@ -168,6 +171,7 @@ impl Applet for App {
 
     fn update(&mut self, msg: Msg, cx: &mut Cx<Msg>) {
         match msg {
+            Msg::From(n) => cx.words_from(n),
             Msg::Show(s) => self.show = s,
             Msg::Start => {
                 if self.next.is_empty() {
@@ -236,6 +240,7 @@ impl Applet for App {
                 ];
                 start("You hear a word. Find it among four words that sound alike.", Msg::Start)
                     .sign("headphones")
+                    .kid(book::chooser(vx.env, Msg::From))
                     .kid(when(there_are, || choice("The options show", shows)))
                     .needs_recordings(vx, there_are)
                     .view()
@@ -245,6 +250,7 @@ impl Applet for App {
                 end(&self.run, Msg::Start)
                     .review("Listen to these again", rows.map(|w| screen::word_row(vx, &w.w, &w.en)).collect())
                     .only_missed(Msg::OnlyMissed)
+                    .kid(book::chooser(vx.env, Msg::From))
                     .view()
             }
             stage => self.question(vx, stage == Stage::Told),

@@ -1,3 +1,4 @@
+use crate::book::listed_as_near;
 use std::borrow::Cow;
 use std::collections::BTreeMap;
 use ts_core::prelude::*;
@@ -83,9 +84,10 @@ fn best(env: &Env, w: &Word, n: usize, mut rank: impl FnMut(&Word) -> (bool, f32
     let mut from = |pool: &[Word]| {
         let mut all: Vec<((bool, f32), &Word)> = pool.iter().map(|o| (rank(o), o)).collect();
         all.sort_by(|(a, _), (b, _)| b.0.cmp(&a.0).then(b.1.total_cmp(&a.1)));
-        distinct(w, all.into_iter().map(|(_, o)| o), n)
+        distinct(env, w, all.into_iter().map(|(_, o)| o), n)
     };
-    let own = if env.words.len() < ENOUGH { vec![] } else { from(&env.words) };
+    let met = env.met_words();
+    let own = if met.len() < ENOUGH { vec![] } else { from(&met) };
     if own.len() == n { own } else { from(&with_the_dictionary(env)) }
 }
 
@@ -104,13 +106,13 @@ pub fn others(rng: &mut Rng, env: &Env, w: &Word, n: usize) -> Vec<Word> {
     })
 }
 
-fn distinct<'a>(right: &Word, from: impl Iterator<Item = &'a Word>, n: usize) -> Vec<Word> {
+fn distinct<'a>(env: &Env, right: &Word, from: impl Iterator<Item = &'a Word>, n: usize) -> Vec<Word> {
     let mut out: Vec<Word> = Vec::new();
     for o in from {
         if out.len() == n {
             break;
         }
-        if out.iter().chain([right]).all(|x| x.w != o.w && x.syl != o.syl && !same_meaning(&x.en, &o.en)) {
+        if out.iter().chain([right]).all(|x| x.w != o.w && x.syl != o.syl && !same_meaning(&x.en, &o.en) && !listed_as_near(env, x, o)) {
             out.push(o.clone());
         }
     }

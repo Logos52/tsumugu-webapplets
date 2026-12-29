@@ -272,9 +272,8 @@ fn a_line_is_open_where_there_is_no_voice() {
 #[test]
 fn every_lesson_has_two_rounds_of_words_whose_recording_has_the_right_tones() {
     let h = Host::new();
-    let book: ts_kit::packs::BookPack = h.env().pack("book1").unwrap();
-    for l in &book.lessons {
-        let words = book::words(&h.env(), &book, l.lesson);
+    for l in &h.env().book.as_ref().unwrap().lessons {
+        let words = h.env().lesson_words(l.lesson);
         let clear: Vec<&Word> = words.iter().filter(|w| clip(&h.env(), w).is_some()).collect();
         assert!(clear.len() >= 2 * ROUND, "lesson {}: {}", l.lesson, clear.len());
         let all: Vec<&str> = words.iter().filter(|w| clip(&h.env(), w).is_none()).map(|w| w.w.as_str()).collect();
@@ -291,9 +290,7 @@ fn a_page_can_give_its_own_words() {
     let given = ["你好", "水", "雨傘", "蘋果", "牛奶", "水果", "咖啡", "電視", "老師"];
     let mut h = Host::with(json!({ "options": { "words": given } }));
     assert!(!h.has_id("words-from"), "no list to choose another lesson");
-    assert!(given.iter().all(|w| {
-        h.app().source.words(&h.env(), &h.env().pack("book1").unwrap(), 1).iter().any(|x| x.w == *w && clip(&h.env(), x).is_some())
-    }));
+    assert!(given.iter().all(|w| { h.env().words.iter().any(|x| x.w == *w && clip(&h.env(), x).is_some()) }));
     h.click("Start");
     let first = hanzi(&h);
     assert!(first.len() == ROUND && first.iter().all(|w| given.contains(&w.as_str())), "{first:?}");
@@ -311,10 +308,11 @@ fn a_lesson_that_stays_leaves_the_other_page_alone() {
     assert!(!h.has_id("words-from"));
     h.click("Start");
     assert!(h.app().words.iter().all(|w| w.lesson.is_some_and(|l| l.lesson == 11)));
-    let kept = h.app().save();
-    assert_eq!((h.state(), &kept["page"], &kept["from"]), ("ready", &json!("lesson 11"), &json!(1)));
-    let mut kept = kept;
-    kept["from"] = json!(4);
-    let h = Host::with_saved(&kept.to_string());
-    assert_eq!((h.state(), h.app().source.lesson, h.app().source.chosen), ("idle", 4, 4));
+    let kept = h.saved();
+    assert_eq!((h.state(), &kept["wordsFrom"]), ("ready", &json!("lesson 11")));
+    let mut h = Host::with_saved(&kept.to_string());
+    assert_eq!((h.state(), h.env().from), ("idle", 1));
+    h.set("Words from", "4");
+    h.reload();
+    assert_eq!((h.state(), h.env().from), ("idle", 4), "the lesson that was chosen stays chosen");
 }

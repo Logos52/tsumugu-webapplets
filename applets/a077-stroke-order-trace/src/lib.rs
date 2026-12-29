@@ -109,6 +109,7 @@ pub struct App {
 
 #[derive(Clone, Debug)]
 pub enum Msg {
+    From(u8),
     Deck(Deck),
     Start,
     OnlyMissed,
@@ -241,7 +242,7 @@ impl Applet for App {
         slug: "stroke-order-trace",
         title: "Stroke order",
         how: "Watch how the character is written, then press Trace it. Draw each stroke along its arrow. After a wrong stroke you see the right one and try again.",
-        packs: &["strokes", "strokes/index", "writing"],
+        packs: &["book1", "strokes", "strokes/index", "writing"],
         states: &["idle", "animating", "tracing", "stroke-wrong", "complete", "done", "error"],
         keys: &[Keys::Pen],
         note: "",
@@ -260,7 +261,7 @@ impl Applet for App {
         let learning = env.option("learning", Vec::<VocabItem>::new());
         let bare = |it: &VocabItem| Word { id: it.id.clone(), w: it.hanzi.clone(), en: it.gloss.clone(), ..Word::default() };
         let mine: Vec<Word> = learning.iter().map(|it| env.fill(it).unwrap_or_else(|| bare(it))).collect();
-        let mine = if glyphs.of(&mine, env.online()).is_empty() { vec![] } else { mine };
+        let mine = if !env.page.is_empty() || glyphs.of(&mine, env.online()).is_empty() { vec![] } else { mine };
         let s = saved.and_then(|v| serde_json::from_value::<Saved>(v).ok()).unwrap_or_default();
         let mut app = App {
             run: Run::default(),
@@ -284,7 +285,7 @@ impl Applet for App {
             lead: 0.0,
             written: Written::default(),
         };
-        if app.deck == Deck::Mine && app.mine.is_empty() {
+        if app.deck == Deck::Mine && app.mine.is_empty() || !env.page.is_empty() {
             app.deck = Deck::Words;
         }
         if app.deck == Deck::Words && !app.own {
@@ -309,6 +310,7 @@ impl Applet for App {
 
     fn update(&mut self, msg: Msg, cx: &mut Cx<Msg>) {
         match msg {
+            Msg::From(n) => cx.words_from(n),
             Msg::Deck(d) => {
                 self.deck = d;
                 self.chosen = true;
@@ -373,8 +375,8 @@ impl Applet for App {
         match self.run.stage {
             Stage::Idle => start("Watch how a character is written. Then trace it.", Msg::Start)
                 .sign("pencil")
-                .kid(self.decks(vx.env.config.vocab.is_some()))
-                .kid(self.about(vx.env.config.vocab.is_some()))
+                .kid(self.decks(vx.env))
+                .kid(self.about(vx.env))
                 .view(),
             Stage::Done => self.result(vx),
             stage => self.work(vx, stage == Stage::Told),
@@ -427,17 +429,22 @@ impl App {
         self.mine.iter().find(|x| x.w == w).or_else(|| env.word(w))
     }
 
-    fn decks(&self, given: bool) -> Node<Msg> {
+    fn decks(&self, env: &Env) -> Node<Msg> {
         let mine = (!self.mine.is_empty()).then_some(("My words", Deck::Mine));
-        let words = self.own.then_some((if given { "Your own words" } else { "Everyday words" }, Deck::Words));
+        let given = if env.config.vocab.is_some() { "Your own words" } else { "Words of a lesson" };
+        let words = self.own.then_some((given, Deck::Words));
         let of: Vec<_> = mine.into_iter().chain(words).chain([("Different in Taiwan", Deck::Taiwan)]).collect();
-        when(of.len() > 1, || choice("Characters", of.into_iter().map(|(name, d)| (name.into(), self.deck == d, Msg::Deck(d))).collect()))
+        let decks = when(of.len() > 1 && env.page.is_empty(), || {
+            choice("Characters", of.into_iter().map(|(name, d)| (name.into(), self.deck == d, Msg::Deck(d))).collect())
+        });
+        div().class("col").kid(decks).kid(when(self.deck == Deck::Words, || book::chooser(env, Msg::From)))
     }
 
-    fn about(&self, given: bool) -> Node<Msg> {
+    fn about(&self, env: &Env) -> Node<Msg> {
         let deck = match self.deck {
             Deck::Mine => "The characters of the words that you marked as learning.".to_string(),
-            Deck::Words if given => "The characters of your own list of words.".to_string(),
+            Deck::Words if env.from != EVERYDAY || !env.page.is_empty() => "The characters of this lesson’s words.".to_string(),
+            Deck::Words if env.config.vocab.is_some() => "The characters of your own list of words.".to_string(),
             Deck::Words => "The characters of common words.".to_string(),
             Deck::Taiwan => format!("{} characters whose strokes are taught differently in mainland China.", self.region.len()),
         };
@@ -555,11 +562,7 @@ impl App {
 
     fn result(&self, vx: &Vx) -> Node<Msg> {
         let rows = self.items.iter().zip(&self.tally).filter(|(_, t)| t.mistakes > 0).map(|(t, n)| self.row(vx, t, n.mistakes));
-        end(&self.run, Msg::Start)
-            .review("Look at these again", rows.collect())
-            .kid(self.decks(vx.env.config.vocab.is_some()))
-            .only_missed(Msg::OnlyMissed)
-            .view()
+        end(&self.run, Msg::Start).review("Look at these again", rows.collect()).kid(self.decks(vx.env)).only_missed(Msg::OnlyMissed).view()
     }
 
     fn row(&self, vx: &Vx, t: &Target, mistakes: u32) -> Node<Msg> {

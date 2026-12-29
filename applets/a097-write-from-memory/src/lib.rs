@@ -32,6 +32,7 @@ pub struct App {
 
 #[derive(Clone, Debug)]
 pub enum Msg {
+    From(u8),
     Start,
     Strokes(Fetched),
     Pad(PadMsg),
@@ -123,7 +124,7 @@ impl Applet for App {
         slug: "write-from-memory",
         title: "Write from memory",
         how: "Read the meaning and the reading, then write the missing character in the square, stroke by stroke. After two wrong tries you see the next stroke.",
-        packs: &["strokes", "strokes/index"],
+        packs: &["book1", "strokes", "strokes/index"],
         states: &["idle", "writing", "mistake", "hint", "complete", "done", "error"],
         keys: &[Keys::Pen],
         note: "",
@@ -165,6 +166,7 @@ impl Applet for App {
 
     fn update(&mut self, msg: Msg, cx: &mut Cx<Msg>) {
         match msg {
+            Msg::From(n) => cx.words_from(n),
             Msg::Start => {
                 let items = std::mem::take(&mut self.next);
                 self.begin(items, self.next_voice, cx);
@@ -216,11 +218,16 @@ impl Applet for App {
         match self.run.stage {
             Stage::Idle => start("You get the meaning and the reading of a word. Write the missing character from memory.", Msg::Start)
                 .sign("pen")
+                .kid(book::chooser(vx.env, Msg::From))
                 .view(),
             Stage::Done => {
                 let again = self.run.missed().into_iter().filter_map(|id| self.items.iter().find(|t| t.id() == id));
                 let row = |t: &Target| screen::word_row(vx, &t.word, vx.env.word(&t.word).map_or("", |w| &w.en));
-                end(&self.run, Msg::Start).review("Write these again", again.map(row).collect()).only_missed(Msg::OnlyMissed).view()
+                end(&self.run, Msg::Start)
+                    .review("Write these again", again.map(row).collect())
+                    .only_missed(Msg::OnlyMissed)
+                    .kid(book::chooser(vx.env, Msg::From))
+                    .view()
             }
             stage => self.write(vx, stage == Stage::Told),
         }
