@@ -3,3 +3,7 @@
 .means { max-width: 36ch; font-size: 17px; text-wrap: balance; }
 .scene > .opts { max-width: 460px; }
 .scene > .opts > .opt { min-height: 76px; }
+@media (max-height: 700px) {
+  .bare .counted > .cells { --cell: clamp(44px, (100cqi - 48px) / (var(--n) * .96), 60px); }
+  .bare .scene > .opts > .opt { min-height: 60px; }
+}
