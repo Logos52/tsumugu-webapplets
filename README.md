@@ -177,9 +177,15 @@ An applet is a value with a few functions. `init` reads the data and the saved s
 
 `cargo test --workspace` plays every applet through its own interface, without a browser. The test also writes the steps of one whole round to `play.json`. `cargo xtask look` repeats these steps in Chrome and reports every difference. On every push GitHub checks the format, the data and the code, runs the tests, builds all applets and publishes the site.
 
+## The words of Book 1
+
+Some exercises can use the words of one lesson of Book 1. That list, `packs/book1.json`, is not in this repository, because its lessons follow a textbook. Everything builds without it, and the exercises then use the everyday words. The tests of the exercises that use it fail without it.
+
 ## Sound
 
 The recordings in this repository were made with the Qwen3-TTS speech model on a computer, before they were published. They are not recordings of people. There are six voices, named 沈文, 金多恩, 白龍, 星野, 阿迪 and 阮草. The files are MP3 files in `packs/audio/`.
+
+The 333 recordings in `packs/audio/reader/` were made with Kokoro, another speech model, and checked by speech recognition only.
 
 - 沈文 says every word: the 326 words of the word list and the 45 words of `sounds.json` that are not in it. The other five voices say the 312 words of the list that have one or two syllables, and the 10 words with 一 or 不.
 - 97 of the 191 sentences, all 43 lines of the texts and 16 sentences about grammar have one recording each, in one of the six voices. "Put it in order" plays the sentences. No applet plays the texts or the grammar sentences yet.

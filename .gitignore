@@ -5,3 +5,4 @@
 /verify/tla/states
 .DS_Store
 *.log
+/packs/book1.json
