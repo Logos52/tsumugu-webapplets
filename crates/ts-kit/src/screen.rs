@@ -142,10 +142,18 @@ pub fn scene<M>(strip: Node<M>, body: Node<M>, dock: Node<M>) -> Node<M> {
 }
 
 pub fn out_of_reach<M>(vx: &Vx, strip: Node<M>, leave_out: M) -> Node<M> {
+    closed(vx, strip, leave_out, "recording")
+}
+
+pub fn no_picture<M>(vx: &Vx, strip: Node<M>, leave_out: M) -> Node<M> {
+    closed(vx, strip, leave_out, "picture")
+}
+
+fn closed<M>(vx: &Vx, strip: Node<M>, leave_out: M, what: &str) -> Node<M> {
     let why = if vx.online {
-        "This question has no recording."
+        format!("This question has no {what}.")
     } else {
-        "There is no connection, and this recording has not been loaded. The question opens when you are online again."
+        format!("There is no connection, and this {what} has not been loaded. The question opens when you are online again.")
     };
     let go = btn("Leave it out").class("go").id("next").key("go").hotkey("Enter").focus_here().on_click(leave_out);
     scene(strip, div().class("scene").kid(p(why).class("closed")), dock("", vec![go]))

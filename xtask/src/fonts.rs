@@ -93,7 +93,7 @@ fn used(root: &Path) -> Result<BTreeMap<char, u32>, String> {
     while let Some(p) = todo.pop() {
         let name = p.file_name().and_then(|n| n.to_str()).unwrap_or_default().to_string();
         if p.is_dir() {
-            if !matches!(name.as_str(), "strokes" | "target" | "tests") {
+            if !matches!(name.as_str(), "strokes" | "painted" | "target" | "tests") {
                 todo.extend(fs::read_dir(&p).map_err(|e| e.to_string())?.flatten().map(|e| e.path()));
             }
         } else if (name.ends_with(".json") && name != "strokes.json") || name.ends_with(".rs") {

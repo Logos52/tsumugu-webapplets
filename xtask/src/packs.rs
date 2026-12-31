@@ -69,6 +69,7 @@ struct Packs {
 
     stroke_index: Option<String>,
     stroke_parts: Option<String>,
+    painted: Option<BTreeSet<String>>,
 }
 
 struct Problem {
@@ -122,6 +123,7 @@ pub fn packs(root: &Path, args: &[String]) -> Result<(), String> {
     packs.stroke_files = stroke_files(&strokes, &mut report);
     packs.stroke_index = strokes.get("index").cloned();
     packs.stroke_parts = strokes.get("parts").cloned();
+    packs.painted = Some(read_folder(&folder.join("painted"))?.into_keys().collect());
     check(&packs, &mut report);
     recordings(&folder, &files, &mut report);
 
@@ -238,6 +240,7 @@ fn load(files: &BTreeMap<String, String>, report: &mut Report) -> Packs {
                 stroke_files: StrokePack::new(),
                 stroke_index: None,
                 stroke_parts: None,
+                painted: None,
             }
         };
     }
@@ -377,6 +380,7 @@ fn check(p: &Packs, report: &mut Report) {
     c.lexicon();
     c.vocab();
     c.book();
+    c.painted();
     c.sentences();
     c.stories();
     c.pattern_pack();
@@ -654,8 +658,44 @@ impl Checker<'_> {
         }
     }
 
-    fn book(&mut self) {
+    fn read_and_told(&mut self, w: &str, py: &str, en: &str) {
         const LONGEST_MEANING: usize = 30;
+        match parse_reading(w, py) {
+            Some(syl) if syl.len() == w.chars().filter(|c| is_han(*c)).count() => {
+                let zy = join(syl.iter().map(Syl::zhuyin));
+                self.reading(w, &zy, py, false);
+            }
+            _ => self.error(format!("the pinyin \"{py}\" of {w} cannot be read")),
+        }
+        let n = en.chars().count();
+        if en.trim() != en || !(1..=LONGEST_MEANING).contains(&n) {
+            self.error(format!("the meaning has {n} letters or a space at its end"));
+        }
+    }
+
+    fn painted(&mut self) {
+        let Some(pack) = &self.p.book1 else { return };
+        self.open("book1.json");
+        let all: Vec<&BookPicture> = pack.lessons.iter().flat_map(|l| &l.pictures).collect();
+        self.unique("picture", all.iter().map(|p| p.id.as_str()));
+        self.unique("word of a picture", all.iter().map(|p| p.w.as_str()));
+        for p in all {
+            self.at(&p.id);
+            self.read_and_told(&p.w, &p.py, &p.en);
+            if p.alt.trim().is_empty() || p.set.trim().is_empty() {
+                self.error("the description or the set of the picture is empty");
+            }
+            if !p.parts.is_empty() && p.parts.concat() != p.w {
+                self.error(format!("its parts give {}", p.parts.concat()));
+            }
+            if self.p.painted.as_ref().is_some_and(|files| !files.contains(&p.id)) {
+                self.error(format!("the picture has no file painted/{}.json", p.id));
+            }
+        }
+        self.close();
+    }
+
+    fn book(&mut self) {
         let Some(pack) = &self.p.book1 else { return };
         self.open("book1.json");
         let taught: BTreeSet<&str> = pack.lessons.iter().flat_map(|l| &l.words).map(|w| w.w.as_str()).collect();
@@ -674,17 +714,7 @@ impl Checker<'_> {
             self.unique("meaning", l.words.iter().map(|w| w.en.as_str()));
             for w in &l.words {
                 self.at(&w.w);
-                match parse_reading(&w.w, &w.py) {
-                    Some(syl) if syl.len() == w.w.chars().filter(|c| is_han(*c)).count() => {
-                        let zy = join(syl.iter().map(Syl::zhuyin));
-                        self.reading(&w.w, &zy, &w.py, false);
-                    }
-                    _ => self.error(format!("the pinyin \"{}\" of {} cannot be read", w.py, w.w)),
-                }
-                let n = w.en.chars().count();
-                if w.en.trim() != w.en || !(1..=LONGEST_MEANING).contains(&n) {
-                    self.error(format!("the meaning has {n} letters or a space at its end"));
-                }
+                self.read_and_told(&w.w, &w.py, &w.en);
                 if !w.parts.is_empty() && w.parts.concat() != w.w {
                     self.error(format!("its parts give {}", w.parts.concat()));
                 }
@@ -1890,7 +1920,8 @@ mod tests {
             "book1": {"version": 1, "book": 1, "near": [["去", "來"]], "lessons": [
                 {"lesson": 1, "title": "Going out", "goal": "Say where you go", "words": [
                     {"w": "去", "py": "qù", "en": "to go", "audio": [{"speaker": "a", "url": "audio/a.mp3"}]},
-                    {"w": "來", "py": "lái", "en": "to come", "audio": [{"speaker": "a", "url": "audio/b.mp3"}]}]}]},
+                    {"w": "來", "py": "lái", "en": "to come", "audio": [{"speaker": "a", "url": "audio/b.mp3"}]}],
+                 "pictures": [{"id": "go", "w": "去", "py": "qù", "en": "to go", "set": "do", "alt": "x"}]}]},
             "lessons": {"version": 1, "citation": "Book {book}, lesson {lesson}", "notice": "x",
                 "skills": [{"id": "k", "label": "x", "kind": "tones", "lesson": {"book": 1, "lesson": 15}}]}
         });
@@ -1971,6 +2002,8 @@ mod tests {
             ("book1", "/lessons/0/words/0/en", json!("to go somewhere that is far away"), "the meaning has 32 letters"),
             ("book1", "/lessons/0/words/0/audio", json!([]), "there is no recording"),
             ("book1", "/lessons/0/words/0/parts", json!(["去", "了"]), "its parts give 去了"),
+            ("book1", "/lessons/0/pictures/0/py", json!("qù le"), "[go] the pinyin \"qù le\" of 去 cannot be read"),
+            ("book1", "/lessons/0/pictures/0/alt", json!(" "), "[go] the description or the set of the picture is empty"),
             ("book1", "/near/0/0", json!("走"), "is in the list of near words and in no lesson"),
             ("sentences", "/sentences/0/t/1", json!("明天"), "明天 has no role"),
             ("sentences", "/sentences/0/t/1", json!({"w": "明天", "r": "punct"}), "明天 in t has the role punct but is a word"),

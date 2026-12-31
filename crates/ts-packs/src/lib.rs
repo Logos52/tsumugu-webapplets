@@ -179,6 +179,26 @@ pub struct BookLesson {
 
     pub goal: String,
     pub words: Vec<BookWord>,
+
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pictures: Vec<BookPicture>,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct BookPicture {
+    pub id: String,
+    pub w: String,
+    pub py: String,
+    pub en: String,
+    pub set: String,
+
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub parts: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub not: Vec<String>,
+    pub alt: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub audio: Vec<AudioRef>,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]

@@ -1,4 +1,4 @@
-use ts_kit::packs::PicturePack;
+use ts_kit::packs::{BookPicture, Picture, PicturePack};
 use ts_kit::prelude::*;
 
 const OTHERS: usize = 3;
@@ -30,11 +30,39 @@ fn could_be(a: &str, b: &str) -> bool {
 }
 
 #[derive(Clone, Debug)]
-pub struct Seen {
+pub enum Art {
+    Drawn(Rc<str>),
+    Painted(String),
+}
+
+#[derive(Clone, Debug)]
+pub struct Shown {
     pub word: Word,
-    pub svg: Rc<str>,
+    pub art: Art,
     pub alt: String,
-    pub all: Rc<Vec<(String, Rc<str>, String)>>,
+    pub set: String,
+    pub not: Vec<String>,
+    pub line: Vec<Tok>,
+    pub new: bool,
+}
+
+impl Shown {
+    fn may_stand_beside(&self, o: &Shown) -> bool {
+        let (a, b) = (&self.word.w, &o.word.w);
+        a != b && !could_be(a, b) && !self.not.contains(b) && !o.not.contains(a)
+    }
+    fn is_like(&self, o: &Shown) -> bool {
+        if self.set.is_empty() { together(&KINDS, &self.word.w, &o.word.w) } else { self.set == o.set }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Seen {
+    pub id: String,
+    pub word: Word,
+    pub way: Option<bool>,
+    pub all: Rc<Vec<Shown>>,
+    pub gallery: Rc<Gallery>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -67,9 +95,43 @@ impl Seen {
         let play = Play::one(clip);
         item.speaker.play(cx, if late { play.after_the_answer() } else { play }, sound);
     }
-    fn at(&self, w: &str) -> Option<&(String, Rc<str>, String)> {
-        self.all.iter().find(|p| p.0 == w)
+    fn at(&self, w: &str) -> Option<&Shown> {
+        self.all.iter().find(|p| p.word.w == w)
     }
+    fn me(&self) -> &Shown {
+        self.at(&self.word.w).unwrap_or(&self.all[0])
+    }
+    fn face(&self, p: &Shown, alt: &str) -> Node<Of<Self>> {
+        let art = match &p.art {
+            Art::Drawn(svg) => Some(svg.clone()),
+            Art::Painted(id) => self.gallery.get(id),
+        };
+        art.map_or_else(empty, |art| picture(art, alt.to_string()))
+    }
+}
+
+fn drawn(env: &Env) -> Result<Vec<Shown>, Fault> {
+    let find = |w: &str| {
+        let known = env.everyday().iter().find(|x| x.w == w).or_else(|| env.word(w)).cloned();
+        known.or_else(|| env.fill(&VocabItem { id: w.into(), hanzi: w.into(), ..VocabItem::default() }))
+    };
+    let of = |p: Picture| {
+        let word = find(&p.w?)?;
+        let line = vec![Tok::new(word.w.as_str())];
+        Some(Shown { word, art: Art::Drawn(p.svg.into()), alt: p.alt, set: String::new(), not: vec![], line, new: false })
+    };
+    Ok(env.pack::<PicturePack>("pictures")?.pictures.into_values().filter_map(of).collect())
+}
+
+fn painted(env: &Env) -> Vec<Shown> {
+    if env.page.is_empty() {
+        return vec![];
+    }
+    let of = |(p, word): (BookPicture, Word)| {
+        let (line, new) = (env.toks(&word.w), word.lesson.is_some_and(|l| l.lesson == env.from));
+        Shown { word, art: Art::Painted(p.id), alt: p.alt, set: p.set, not: p.not, line, new }
+    };
+    env.pictures().into_iter().map(of).collect()
 }
 
 impl Task for Seen {
@@ -80,7 +142,7 @@ impl Task for Seen {
         slug: "picture-word-card",
         title: "Pick the picture",
         how: "Read or hear a word and pick its picture. The other way round, look at a picture and pick its word. There is no English, so the word goes straight to the thing.",
-        packs: &["pictures"],
+        packs: &["pictures", "book1"],
         states: &["idle", "answering", "checked", "done", "error"],
         keys: &[Keys::Numbers],
         note: "",
@@ -93,39 +155,51 @@ impl Task for Seen {
     const HEARD: bool = true;
 
     fn load(env: &Env) -> Result<Vec<Self>, Fault> {
-        let find = |w: &str| {
-            let known = env.word(w).or_else(|| env.everyday().iter().find(|x| x.w == w)).cloned();
-            known.or_else(|| env.fill(&VocabItem { id: w.into(), hanzi: w.into(), ..VocabItem::default() }))
-        };
-        let all: Vec<(String, Rc<str>, String)> = env
-            .pack::<PicturePack>("pictures")?
-            .pictures
-            .into_values()
-            .filter_map(|p| Some((p.w?, p.svg.into(), p.alt)))
-            .filter(|(w, ..)| find(w).is_some())
-            .collect();
-        let all = Rc::new(all);
+        let own = painted(env);
+        let all = Rc::new(if own.len() > OTHERS { own } else { drawn(env)? });
+        let gallery = Rc::new(Gallery::default());
         let of =
-            |(w, svg, alt): &(String, Rc<str>, String)| Some(Seen { word: find(w)?, svg: svg.clone(), alt: alt.clone(), all: all.clone() });
-        Ok(if all.len() > OTHERS { all.iter().filter_map(of).collect() } else { vec![] })
+            |id: String, p: &Shown, way: Option<bool>| Seen { id, word: p.word.clone(), way, all: all.clone(), gallery: gallery.clone() };
+        let tasks = |p: &Shown| match &p.art {
+            Art::Drawn(_) => vec![of(p.word.w.clone(), p, None)],
+            Art::Painted(id) => vec![of(id.clone(), p, Some(false)), of(format!("{id}, its word"), p, Some(true))],
+        };
+        Ok(if all.len() > OTHERS { all.iter().flat_map(tasks).collect() } else { vec![] })
     }
     fn id(&self) -> &str {
-        self.word.w.as_str()
+        &self.id
     }
     fn letters(&self) -> String {
-        self.all.iter().map(|p| p.0.as_str()).collect()
+        self.all.iter().map(|p| p.word.w.as_str()).collect()
+    }
+    fn choose(all: &[Self], past: &BTreeMap<String, i32>, rng: &mut Rng) -> Vec<usize> {
+        let mut of: Vec<usize> = (0..all.len()).filter(|i| all[*i].way == Some(false)).collect();
+        if of.is_empty() {
+            return spread(all, past, rng, Self::ROUND);
+        }
+        rng.shuffle(&mut of);
+        of.sort_by_cached_key(|i| (!all[*i].me().new, need(past, &all[*i].id).min(need(past, &all[*i + 1].id))));
+        of.truncate(Self::ROUND / 2);
+        rng.shuffle(&mut of);
+        let mut words: Vec<usize> = of.iter().map(|i| i + 1).collect();
+        rng.shuffle(&mut words);
+        if of.last().map(|i| i + 1) == words.first().copied() {
+            words.rotate_left(1);
+        }
+        of.extend(words);
+        of
     }
     fn fresh(&self, rng: &mut Rng) -> Item {
-        let w = &self.word.w;
-        let mut others: Vec<String> = self.all.iter().map(|p| p.0.clone()).filter(|x| x != w && !could_be(x, w)).collect();
+        let me = self.me();
+        let mut others: Vec<&Shown> = self.all.iter().filter(|p| me.may_stand_beside(p)).collect();
         rng.shuffle(&mut others);
-        let (mut near, far): (Vec<String>, Vec<String>) = others.into_iter().partition(|x| together(&KINDS, x, w));
+        let (mut near, far): (Vec<&Shown>, Vec<&Shown>) = others.into_iter().partition(|p| me.is_like(p));
         let more = near.split_off(near.len().min(NEAR));
         near.extend(far.into_iter().chain(more));
-        near.truncate(OTHERS);
+        let others = near.into_iter().take(OTHERS).map(|p| p.word.w.clone()).collect();
         Item {
-            named: rng.below(3) == 0,
-            of: pick::mix(rng, w.clone(), near).0,
+            named: self.way.unwrap_or(rng.below(3) == 0),
+            of: pick::mix(rng, self.word.w.clone(), others).0,
             voice: Voice::turn(rng.below(Voice::COUNT)),
             ..Item::default()
         }
@@ -135,6 +209,16 @@ impl Task for Seen {
     }
     fn clips(&self, item: &Item, env: &Env) -> Option<Vec<Clip>> {
         Some(self.clip(item, env).into_iter().collect())
+    }
+    fn gallery(&self) -> Option<&Rc<Gallery>> {
+        Some(&self.gallery)
+    }
+    fn shown(&self, item: &Item) -> Vec<String> {
+        let painted = |w: &String| match &self.at(w)?.art {
+            Art::Painted(id) => Some(id.clone()),
+            Art::Drawn(_) => None,
+        };
+        item.of.iter().filter(|w| !item.named || **w == self.word.w).filter_map(painted).collect()
     }
     fn opened(&self, item: &mut Item, cx: &mut Cx<Of<Self>>) {
         if !item.named {
@@ -180,13 +264,13 @@ impl Task for Seen {
         let ask = if item.named { "Which word is it?" } else { "Which picture is it?" };
         let mut list = options(ask, |i| RoundMsg::Do(Act::Pick(i))).cols(2).chosen(item.chosen);
         for (i, w) in item.of.iter().enumerate() {
-            let Some((_, svg, alt)) = self.at(w) else { continue };
+            let Some(p) = self.at(w) else { continue };
             list = if item.named {
-                list.word(w, &zh::syl(vx.env, w), vx.ruby_for(w))
+                list.add(w.clone(), zh::said(&p.word, vx.ruby_for(w)))
             } else {
-                let name = if told.is_some() { format!("{w}. {alt}") } else { alt.clone() };
-                let under = span().class("zh-under").kid(when(told.is_some(), || zh::chars(w, &zh::syl(vx.env, w), Ruby::None).zh()));
-                list.add(name, span().class("col").key(format!("p{i}")).kid(picture(svg.clone(), "").class("pic")).kid(under))
+                let name = if told.is_some() { format!("{w}. {}", p.alt) } else { p.alt.clone() };
+                let under = span().class("zh-under").kid(when(told.is_some(), || zh::chars(w, &p.word.syl, Ruby::None).zh()));
+                list.add(name, span().class("col").key(format!("p{i}")).kid(self.face(p, "")).kid(under))
             };
         }
         if told.is_some() {
@@ -198,13 +282,14 @@ impl Task for Seen {
             })
         };
         let top = if item.named {
-            div().class("top shown").kid(picture(self.svg.clone(), self.alt.clone()).class("pic")).kid(hear())
+            div().class("top shown").kid(self.face(self.me(), &self.me().alt)).kid(hear())
         } else {
-            div().class("top").kid(zh::word(&self.word, vx.ruby)).kid(hear())
+            div().class("top").kid(zh::said(&self.word, vx.ruby)).kid(hear())
         };
         div()
             .class("task")
             .class(if item.named { "words" } else { "pictures" })
+            .class(if matches!(self.me().art, Art::Painted(_)) { "painted" } else { "" })
             .kid(h2(ask).class("ask"))
             .kid(top)
             .kid(item.speaker.problem())
@@ -214,7 +299,7 @@ impl Task for Seen {
         format!("{} is “{}”.", self.word.w, self.word.en)
     }
     fn line(&self) -> Vec<Tok> {
-        vec![Tok::new(self.word.w.as_str())]
+        self.me().line.clone()
     }
     fn meaning(&self) -> String {
         self.word.en.clone()

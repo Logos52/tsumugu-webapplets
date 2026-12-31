@@ -332,8 +332,9 @@ impl<A: Applet> TestHost<A> {
             Effect::StopCamera => {}
             Effect::Fetch { url, body, on } => match url.strip_prefix("pack:") {
                 Some(p) => {
+                    let given = self.config["packs"].get(p.trim_end_matches(".json")).map(Value::to_string);
                     let r = if self.engine.reach.online() {
-                        read_pack(p).ok_or_else(|| Fault::pack(p, "it is missing"))
+                        given.or_else(|| read_pack(p)).ok_or_else(|| Fault::pack(p, "it is missing"))
                     } else {
                         Err(Fault::pack(p, "there is no connection"))
                     };

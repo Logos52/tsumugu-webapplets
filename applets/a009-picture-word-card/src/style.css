@@ -17,3 +17,43 @@
   .bare .pictures .opt .pic, .bare .pictures .opt .pic svg { width: 80px; height: 80px; }
   .bare .words .opt { min-height: 64px; }
 }
+/* Painted pictures fill their button. The word comes up over the picture's foot, so nothing moves. */
+.scene:has(.painted) { width: 100%; max-width: 750px; margin-inline: auto; }
+.painted .pic img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+.painted.pictures > .opts { --cols: 4; max-width: none; }
+.painted.pictures .opt { display: block; min-height: 0; padding: 0; overflow: hidden; background: var(--hush); }
+.painted.pictures .opt .pic { display: block; width: 100%; height: auto; aspect-ratio: 1; }
+.painted.pictures .opt .col { display: block; }
+.painted .zh-under { position: absolute; inset: auto 0 0; height: auto; padding: 4px 6px 5px; background: var(--paper); }
+.painted .zh-under:empty { display: none; }
+.painted .zh-under .cs { font-size: 20px; line-height: 28px; }
+.painted.pictures .opt > :is(.n, .tag) { top: 8px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--paper); color: var(--muted); }
+.painted.pictures .opt > .n { left: 8px; }
+.painted.pictures .opt.right { border-color: var(--ok); outline: 3px solid var(--ok); outline-offset: -2px; }
+.painted.pictures .opt.right :is(.tag, .zh-under) { color: var(--ok); }
+.painted.pictures .opt.wrong { border-color: var(--muted); outline: 2px solid var(--muted); outline-offset: -1px; }
+.painted.pictures .opt.dim .pic { opacity: .5; }
+/* The picture on the left, its four words beside it. The button for the sound lies on the picture, so nothing moves when it comes. */
+.painted.words { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px 20px; width: 100%; }
+.painted.words > * { grid-column: 1 / -1; }
+.painted.words > .top { position: relative; grid-column: 1; }
+.painted.words > .opts { grid-column: 2; grid-auto-rows: 1fr; max-width: none; margin: 0; }
+.painted.words > .top .pic { width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--hush); }
+.painted.words > .top .speaker { position: absolute; right: 10px; bottom: 10px; width: 48px; height: 48px; }
+.painted.words .opt { padding-inline: 14px; }
+@media (hover: none) and (pointer: coarse) { .painted.pictures .opt > .n { display: none; } }
+@container applet (max-width: 660px) {
+  .painted.words { grid-template-columns: 220px minmax(0, 1fr); }
+  .painted.words .opt { padding-inline: 8px; }
+  .painted.words .opt .cs { font-size: 34px; }
+}
+@container applet (max-width: 540px) {
+  .painted.pictures > .opts { --cols: 2; max-width: 420px; }
+  .painted.words { grid-template-columns: minmax(0, 1fr); }
+  .painted.words > .opts { grid-column: 1; }
+  .painted.words > .top { width: 220px; justify-self: center; }
+  @media (max-height: 700px) {
+    .painted.pictures > .opts { max-width: 316px; }
+    .painted.words > .top { width: 170px; }
+  }
+}

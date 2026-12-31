@@ -10,7 +10,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 use ts_lang::lexicon::Lexicon;
 use ts_lang::syllable::{self, Syl};
-use ts_packs::{BookPack, BookWord, CueItem, LexEntry, Line, Pack, Sentence, Tok, TonePairWord};
+use ts_packs::{BookPack, BookPicture, BookWord, CueItem, LexEntry, Line, Pack, Sentence, Tok, TonePairWord};
 
 pub use ts_audio::sfx::Sfx;
 
@@ -307,6 +307,16 @@ impl Env {
         out
     }
 
+    pub fn pictures(&self) -> Vec<(BookPicture, Word)> {
+        let Some(book) = &self.book else { return vec![] };
+        let met = book.lessons.iter().filter(|l| l.lesson <= self.from);
+        let of = |lesson: u8, p: &BookPicture| {
+            let w = BookWord { w: p.w.clone(), py: p.py.clone(), en: p.en.clone(), parts: p.parts.clone(), audio: p.audio.clone() };
+            Some((p.clone(), book_word(book, lesson, &w)?))
+        };
+        met.flat_map(|l| l.pictures.iter().filter_map(move |p| of(l.lesson, p))).collect()
+    }
+
     pub(crate) fn words_key(&self) -> String {
         if self.page.is_empty() { format!("lesson {}, chosen", self.from) } else { self.page.clone() }
     }
@@ -374,28 +384,29 @@ impl Env {
 
 pub const EVERYDAY: u8 = 0;
 const FIRST_LESSON: u8 = 1;
-const BOOK: &str = "book1";
+pub(crate) const BOOK: &str = "book1";
 
 fn of_the_book(book: &BookPack, lesson: u8) -> Vec<Word> {
-    let word = |w: &BookWord| {
-        let syl = syllable::parse_pinyin(&w.py)?;
-        let zy = syl.iter().map(Syl::zhuyin).collect::<Vec<_>>().join(" ");
-        Some(Word {
-            id: format!("b{}l{lesson}-{}", book.book, w.w),
-            w: w.w.clone(),
-            syl,
-            zy,
-            py: w.py.clone(),
-            en: w.en.clone(),
-            level: 1,
-            lesson: Some(LessonRef { book: book.book, lesson }),
-            audio: w.audio.clone(),
-            parts: w.parts.clone(),
-            ..Word::default()
-        })
-    };
     let of = book.lessons.iter().find(|l| l.lesson == lesson);
-    of.map(|l| l.words.iter().filter_map(word).collect()).unwrap_or_default()
+    of.map(|l| l.words.iter().filter_map(|w| book_word(book, lesson, w)).collect()).unwrap_or_default()
+}
+
+fn book_word(book: &BookPack, lesson: u8, w: &BookWord) -> Option<Word> {
+    let syl = syllable::parse_pinyin(&w.py)?;
+    let zy = syl.iter().map(Syl::zhuyin).collect::<Vec<_>>().join(" ");
+    Some(Word {
+        id: format!("b{}l{lesson}-{}", book.book, w.w),
+        w: w.w.clone(),
+        syl,
+        zy,
+        py: w.py.clone(),
+        en: w.en.clone(),
+        level: 1,
+        lesson: Some(LessonRef { book: book.book, lesson }),
+        audio: w.audio.clone(),
+        parts: w.parts.clone(),
+        ..Word::default()
+    })
 }
 
 fn fill(it: &VocabItem, lex: Option<&LexEntry>) -> Option<Word> {

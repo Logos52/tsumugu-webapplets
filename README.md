@@ -181,6 +181,8 @@ An applet is a value with a few functions. `init` reads the data and the saved s
 
 Some exercises can use the words of one lesson of Book 1. That list, `packs/book1.json`, is not in this repository, because its lessons follow a textbook. Everything builds without it, and the exercises then use the everyday words. The tests of the exercises that use it fail without it.
 
+The same file can name painted pictures for a lesson (`pictures`), one file each in `packs/painted/`, which isn't here either. “Pick the picture” uses them on the page of a lesson that has at least four, and the line drawings of `packs/pictures.json` everywhere else.
+
 ## Sound
 
 The recordings in this repository were made with the Qwen3-TTS speech model on a computer, before they were published. They are not recordings of people. There are six voices, named 沈文, 金多恩, 白龍, 星野, 阿迪 and 阮草. The files are MP3 files in `packs/audio/`.

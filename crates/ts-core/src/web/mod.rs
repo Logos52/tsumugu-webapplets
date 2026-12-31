@@ -410,6 +410,8 @@ impl Rt {
             return;
         }
         let me = self.clone();
+        let left_out = |p: &PackWanted| p.given.is_none() && p.name == BOOK && PACKS.iter().all(|(name, _)| *name != BOOK);
+        let wanted: Vec<PackWanted> = wanted.into_iter().filter(|p| !left_out(p)).collect();
         spawn_local(async move {
             let jobs: Vec<_> = wanted
                 .iter()

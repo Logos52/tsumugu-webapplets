@@ -1,4 +1,5 @@
 use crate::pad::{Fetched, Glyphs};
+use crate::painted::{Arrived, Gallery};
 use crate::pick;
 use crate::run::{Mark, Run, Stage};
 use crate::screen::{self, dock, end, start, verdict};
@@ -78,6 +79,12 @@ pub trait Task: Clone + 'static {
     fn drawn(&self, _item: &Self::Item) -> Vec<String> {
         vec![]
     }
+    fn gallery(&self) -> Option<&Rc<Gallery>> {
+        None
+    }
+    fn shown(&self, _item: &Self::Item) -> Vec<String> {
+        vec![]
+    }
     fn opened(&self, _item: &mut Self::Item, _cx: &mut Cx<Of<Self>>) {}
     fn act(&self, item: &mut Self::Item, act: Self::Act, cx: &mut Cx<Of<Self>>) -> bool;
     fn told(&self, _item: &mut Self::Item, _cx: &mut Cx<Of<Self>>) {}
@@ -125,12 +132,16 @@ pub fn in_order<T: Task>(all: &[T], past: &BTreeMap<String, i32>, rng: &mut Rng,
     of.into_iter().take(sets).flatten().collect()
 }
 
-pub fn spread<T: Task>(all: &[T], past: &BTreeMap<String, i32>, rng: &mut Rng, n: usize) -> Vec<usize> {
-    let rank = |t: &T| match past.get(t.id()) {
+pub fn need(past: &BTreeMap<String, i32>, id: &str) -> i32 {
+    match past.get(id) {
         Some(n) if *n < 0 => *n,
         None => 0,
         Some(n) => 1 + *n,
-    };
+    }
+}
+
+pub fn spread<T: Task>(all: &[T], past: &BTreeMap<String, i32>, rng: &mut Rng, n: usize) -> Vec<usize> {
+    let rank = |t: &T| need(past, t.id());
     let mut order: Vec<usize> = (0..all.len()).collect();
     rng.shuffle(&mut order);
     order.sort_by_cached_key(|i| rank(&all[*i]));
@@ -155,6 +166,7 @@ pub enum RoundMsg<A> {
     Check,
     LeaveOut,
     Strokes(Fetched),
+    Picture(Arrived),
     Next,
 }
 
@@ -214,14 +226,24 @@ impl<T: Task> Rounds<T> {
     }
 
     fn gather<'a>(&'a self, cx: &mut Cx<Of<T>>, of: impl Iterator<Item = &'a (String, T::Item)>) {
-        let all: BTreeSet<String> = of.flat_map(|(id, item)| self.task(id).drawn(item)).collect();
+        let (mut drawn, mut shown) = (BTreeSet::new(), BTreeSet::new());
+        for (id, item) in of {
+            drawn.extend(self.task(id).drawn(item));
+            shown.extend(self.task(id).shown(item));
+        }
         if let Some(g) = self.all[0].glyphs() {
-            g.gather(all.iter().map(String::as_str), cx, RoundMsg::Strokes);
+            g.gather(drawn.iter().map(String::as_str), cx, RoundMsg::Strokes);
+        }
+        if let Some(g) = self.all[0].gallery() {
+            g.gather(shown, cx, RoundMsg::Picture);
         }
     }
 
     fn open(&mut self, cx: &mut Cx<Of<T>>) {
         let (at, task) = (self.run.at(), self.now().1.clone());
+        if let Some(g) = task.gallery() {
+            g.gather(task.shown(&self.items[at]).into_iter().collect(), cx, RoundMsg::Picture);
+        }
         task.opened(&mut self.items[at], cx);
     }
 
@@ -257,6 +279,9 @@ impl<T: Task> Rounds<T> {
         let (item, t) = self.now();
         if T::HEARD && !told && t.clips(item, vx.env).is_none() {
             return screen::out_of_reach(vx, self.run.strip(), RoundMsg::LeaveOut);
+        }
+        if !told && t.gallery().is_some_and(|g| t.shown(item).iter().any(|id| !g.has(id))) {
+            return screen::no_picture(vx, self.run.strip(), RoundMsg::LeaveOut);
         }
         let right = told.then(|| self.run.told() == Some(Mark::Right));
         let foot = match right {
@@ -342,6 +367,11 @@ impl<T: Task> Applet for Rounds<T> {
                     let _ = g.take(f);
                 }
             }
+            RoundMsg::Picture(a) => {
+                if let Some(g) = self.all[0].gallery() {
+                    let _ = g.take(a);
+                }
+            }
             RoundMsg::Next => self.go_on(cx),
         }
     }
@@ -353,14 +383,16 @@ impl<T: Task> Applet for Rounds<T> {
                 start(T::LEAD, RoundMsg::Start).sign(T::SIGN).needs_recordings(vx, there_are).view()
             }
             Stage::Done => {
+                let mut listed = BTreeSet::new();
                 let row = |id: &str| {
-                    let t = self.task(id);
-                    div().kid(zh::line(&t.line()).view(vx).class("small")).kid(p("").class("muted").kid(zh::mixed(&t.meaning())))
+                    let (line, meaning) = (self.task(id).line(), self.task(id).meaning());
+                    let new = listed.insert((ts_packs::text(&line), meaning.clone()));
+                    new.then(|| div().kid(zh::line(&line).view(vx).class("small")).kid(p("").class("muted").kid(zh::mixed(&meaning))))
                 };
-                end(&self.run, RoundMsg::Start)
-                    .review("Look at these again", self.run.missed().into_iter().map(row).collect())
-                    .only_missed(RoundMsg::OnlyMissed)
-                    .view()
+                let rows: Vec<_> = self.run.missed().into_iter().filter_map(row).collect();
+                let page = end(&self.run, RoundMsg::Start);
+                let page = if rows.is_empty() { page } else { page.score(format!("{} to look at again", rows.len())) };
+                page.review("Look at these again", rows).only_missed(RoundMsg::OnlyMissed).view()
             }
             stage => self.exercise(vx, stage == Stage::Told),
         }
