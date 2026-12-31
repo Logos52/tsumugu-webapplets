@@ -677,6 +677,8 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 @media (max-height: 740px) {
   .dock:not(.ok, .bad, .info, :has(.go:enabled)), .stage:has(.bank) .dock:not(.ok, .bad, .info) { position: static; }
 }
+/* A verdict can be long. On the lowest phones it follows the exercise too, so it hides no answer, and the program brings it into view. */
+@media (max-height: 700px) { .dock:is(.ok, .bad, .info) { position: static; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition: none !important; }
