@@ -105,7 +105,8 @@ impl Task for Search {
 
     fn ask(&self, item: &Item, vx: &Vx, told: Option<bool>) -> Node<Of<Self>> {
         let lines = self.p.lines.iter().enumerate().map(|(l, line)| {
-            let face = |k: usize| zh::chars(&line.t[k].w, &vx.env.lex.syllables(&line.t[k]), vx.ruby_for(&line.t[k].w));
+            let syl = zh::in_line(vx.env, &line.t, |_| true);
+            let face = |k: usize| zh::chars(&line.t[k].w, &syl[k], vx.ruby_for(&line.t[k].w));
             let mark = |k: usize| match (self.want.contains(&(l, k)), item.marked.contains(&(l, k))) {
                 (true, true) => "hit",
                 (true, false) => "missed",

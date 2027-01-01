@@ -108,6 +108,7 @@ impl Task for Story {
         let face = |i: usize| Face::word(vx, &self.words[i]);
         let lines = self.p.lines.iter().enumerate().map(|(l, line)| {
             let here = |k: usize| self.gaps.iter().position(|g| *g == (l, k));
+            let syl = zh::in_line(vx.env, &line.t, |k| told.is_some() || here(k).is_none());
             let mut out = span().class("line").zh();
             let mut k = 0;
             while k < line.t.len() {
@@ -122,7 +123,7 @@ impl Task for Story {
                         return span().class("pu").text(t.w.clone());
                     }
                     let Some(g) = here(k) else {
-                        return span().class("w").kid(zh::chars(&t.w, &vx.env.lex.syllables(t), vx.ruby_for(&t.w)));
+                        return span().class("w").kid(zh::chars(&t.w, &syl[k], vx.ruby_for(&t.w)));
                     };
                     let hit = item.laid.get(g).copied().flatten().map(|w| self.words[w].w == t.w);
                     item.gaps.gap(g, &format!("Gap {}", g + 1), told.is_none(), |i| face(i).mark(hit), RoundMsg::Do)

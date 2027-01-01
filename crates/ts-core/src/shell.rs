@@ -316,7 +316,7 @@ impl Shell {
 
     fn card(&self, t: &WordTap, env: &Env, note: &WordNote, width: f32) -> Node<ShellMsg> {
         let tok = tok_of(t);
-        let syl = env.lex.syllables(&tok);
+        let syl = crate::zh::as_said(&t.w, &env.lex.syllables(&tok));
         let entry = env.lex.get(&t.w);
         let gloss = env.gloss(&tok);
         let mine = env.word(&t.w);

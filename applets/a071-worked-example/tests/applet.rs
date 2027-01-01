@@ -75,7 +75,7 @@ fn the_whole_sentence_stands_in_the_bar() {
     let env = h.env();
     let said = |id: &str| zh::sentence(&env, &h.app().all.iter().find(|t| t.id == id).unwrap().line());
     assert_eq!(said("fd-ba/1"), "Māma bǎ yīfú xǐ gānjìng le.");
-    assert_eq!(said("fd-order/3"), "Wǒmen xīngqítiān zài cāntīng gēn nǎinai yīqǐ chīfàn.");
+    assert_eq!(said("fd-order/3"), "Wǒmen xīngqítiān zài cāntīng gēn nǎinai yìqǐ chīfàn.");
     h.click("Start");
     let whole = ts_kit::packs::text(&h.app().now().1.line());
     assert!(!h.shows(&whole));

@@ -75,9 +75,17 @@ impl Text {
         if self.choices(e)[0] == OUT { "Leave it out" } else { "" }
     }
 
-    fn word(&self, k: usize, item: &Item, vx: &Vx, open: bool) -> Node<Of<Self>> {
+    fn now(&self, item: &Item) -> Vec<Tok> {
+        let mut now = self.0.t.clone();
+        for (e, _) in item.fixed.iter().enumerate().filter(|(_, f)| f.is_some()) {
+            now[self.error(e).at] = Tok::new(self.choices(e)[0]);
+        }
+        now
+    }
+
+    fn word(&self, k: usize, item: &Item, vx: &Vx, open: bool, syl: &[Syl]) -> Node<Of<Self>> {
         let t = &self.0.t[k];
-        let face = |t: &Tok| zh::chars(&t.w, &vx.env.lex.syllables(t), vx.ruby_for(&t.w));
+        let face = |t: &Tok| zh::chars(&t.w, syl, vx.ruby_for(&t.w));
         let e = self.0.errors.iter().position(|e| e.at == k);
         let fixed = e.filter(|e| item.fixed[*e].is_some());
         if let Some(e) = fixed {
@@ -251,6 +259,7 @@ impl Task for Text {
     }
 
     fn ask(&self, item: &Item, vx: &Vx, told: Option<bool>) -> Node<Of<Self>> {
+        let said = zh::in_line(vx.env, &self.now(item), |_| true);
         let mut line = span().class("line").zh().role("group").aria("The text").attr("data-roving", "");
         let mut k = 0;
         while k < self.0.t.len() {
@@ -261,7 +270,7 @@ impl Task for Text {
             }
             line = line.kid(span().class("g").kids((from..k).map(|k| {
                 let t = &self.0.t[k];
-                if t.is_punct() { span().class("pu").text(t.w.clone()) } else { self.word(k, item, vx, told.is_none()) }
+                if t.is_punct() { span().class("pu").text(t.w.clone()) } else { self.word(k, item, vx, told.is_none(), &said[k]) }
             })));
         }
         let why = (0..self.0.errors.len()).map(|e| el("li").kid(zh::mixed(&self.error(e).why)));

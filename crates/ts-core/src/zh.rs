@@ -7,6 +7,14 @@ use ts_lang::syllable::{Syl, join_pinyin};
 use ts_packs::Tok;
 
 pub fn chars<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
+    if ruby != Ruby::None && syl.len() > 1 && w.contains(['一', '不']) {
+        written(w, &as_said(w, syl), ruby)
+    } else {
+        written(w, syl, ruby)
+    }
+}
+
+fn written<M>(w: &str, syl: &[Syl], ruby: Ruby) -> Node<M> {
     let han = w.chars().filter(|c| is_han(*c)).count();
     if ruby == Ruby::None || syl.is_empty() {
         return span().class("cs").text(w.to_string());
@@ -39,21 +47,47 @@ pub fn said<M>(w: &Word, ruby: Ruby) -> Node<M> {
         let n = part.chars().filter(|c| is_han(*c)).count().min(rest.len());
         let (own, after) = rest.split_at(n);
         rest = after;
-        chars(part, own, ruby)
+        written(part, own, ruby)
     }))
 }
 
 pub fn as_said(w: &str, syl: &[Syl]) -> Vec<Syl> {
-    let said = sandhi::apply(&[(w.to_string(), syl.to_vec())]);
-    let changes = |s: &sandhi::Spoken| matches!(s.rule, Some(sandhi::Rule::Yi | sandhi::Rule::Bu));
-    syl.iter()
-        .enumerate()
-        .map(|(i, s)| match said.get(i).filter(|x| changes(x)) {
-            Some(x) => Syl { tone: x.spoken, ..s.clone() },
-            None => s.clone(),
-        })
-        .collect()
+    in_line_of(&[(w.to_string(), syl.to_vec())]).concat()
 }
+
+pub fn in_line(env: &Env, toks: &[Tok], open: impl Fn(usize) -> bool) -> Vec<Vec<Syl>> {
+    let own: Vec<(String, Vec<Syl>)> = toks.iter().map(|t| (t.w.clone(), env.lex.syllables(t))).collect();
+    let seen: Vec<(String, Vec<Syl>)> =
+        own.iter().enumerate().map(|(k, (w, syl))| (w.clone(), if open(k) { syl.clone() } else { vec![] })).collect();
+    in_line_of(&seen).into_iter().zip(own).map(|(said, (_, syl))| if said.is_empty() { syl } else { said }).collect()
+}
+
+fn in_line_of(words: &[(String, Vec<Syl>)]) -> Vec<Vec<Syl>> {
+    let mut said = sandhi::apply(words).into_iter();
+    let mut before = None;
+    let mut of = |(w, syl): &(String, Vec<Syl>)| {
+        let han: Vec<char> = w.chars().filter(|c| is_han(*c)).collect();
+        let alone = han == ['個'];
+        let out = syl.iter().enumerate().map(|(i, s)| {
+            let (c, next) = (han.get(i).copied().filter(|_| han.len() == syl.len()), said.next());
+            let counts = c == Some('個') && s.tone == 4 && before.is_some_and(|b| alone || BEFORE_GE.contains(b));
+            before = c.or(Some(' '));
+            match next {
+                _ if counts => Syl { tone: 5, ..s.clone() },
+                Some(x) if matches!(x.rule, Some(sandhi::Rule::Yi | sandhi::Rule::Bu)) => Syl { tone: x.spoken, ..s.clone() },
+                _ => s.clone(),
+            }
+        });
+        let out: Vec<Syl> = out.collect();
+        if syl.is_empty() {
+            before = han.first().map(|_| ' ');
+        }
+        out
+    };
+    words.iter().map(&mut of).collect()
+}
+
+const BEFORE_GE: &str = "一二兩三四五六七八九十百千幾這那哪每半";
 
 pub fn zhuyin<M>(s: &Syl) -> Node<M> {
     let (letters, tone) = s.zhuyin_parts();
@@ -111,12 +145,13 @@ pub struct Line<'a> {
     tap: bool,
     gloss: bool,
     closed: bool,
+    within: Option<(&'a [Tok], usize)>,
     id: &'a str,
     mark: Option<&'a dyn Fn(usize) -> &'static str>,
 }
 
 pub fn line(toks: &[Tok]) -> Line<'_> {
-    Line { toks, ruby: None, tap: true, gloss: true, closed: false, id: "", mark: None }
+    Line { toks, ruby: None, tap: true, gloss: true, closed: false, within: None, id: "", mark: None }
 }
 
 impl<'a> Line<'a> {
@@ -138,6 +173,11 @@ impl<'a> Line<'a> {
 
     pub fn closed(mut self) -> Self {
         self.closed = true;
+        self
+    }
+
+    pub fn within(mut self, whole: &'a [Tok], from: usize) -> Self {
+        self.within = Some((whole, from));
         self
     }
 
@@ -165,6 +205,8 @@ impl<'a> Line<'a> {
         if self.tap {
             out = out.attr("data-roving", "");
         }
+        let (whole, from) = self.within.unwrap_or((self.toks, 0));
+        let said = in_line(vx.env, whole, |_| true);
         let mut first = true;
         let mut i = 0;
         while i < self.toks.len() {
@@ -178,7 +220,7 @@ impl<'a> Line<'a> {
                 if t.is_punct() {
                     return span().class("pu").text(t.w.clone());
                 }
-                let n = self.word(vx, k, first);
+                let n = self.word(vx, k, first, said.get(from + k).map_or(&[], Vec::as_slice));
                 first = false;
                 n
             }));
@@ -187,11 +229,11 @@ impl<'a> Line<'a> {
         out
     }
 
-    fn word<M>(&self, vx: &Vx, k: usize, first: bool) -> Node<M> {
+    fn word<M>(&self, vx: &Vx, k: usize, first: bool, syl: &[Syl]) -> Node<M> {
         let t = &self.toks[k];
         let ruby = self.ruby.unwrap_or_else(|| vx.ruby_for(&t.w));
         let plain = self.closed && ruby != Ruby::Zhuyin;
-        let body = chars(&t.w, &vx.env.lex.syllables(t), if plain { Ruby::None } else { ruby });
+        let body = written(&t.w, syl, if plain { Ruby::None } else { ruby });
         let mut n = span().class("w").kid(body);
         if let Some(f) = self.mark {
             n = n.class(f(k));
@@ -223,7 +265,7 @@ impl<'a> Line<'a> {
 
 pub fn sentence(env: &Env, toks: &[Tok]) -> String {
     let mut out = String::new();
-    for t in toks {
+    for (t, syl) in toks.iter().zip(in_line(env, toks, |_| true)) {
         if t.is_punct() {
             out.extend(t.w.chars().filter_map(|c| match c {
                 '。' => Some('.'),
@@ -239,9 +281,10 @@ pub fn sentence(env: &Env, toks: &[Tok]) -> String {
         if !out.is_empty() {
             out.push(' ');
         }
-        match env.lex.syllables(t) {
-            syl if syl.is_empty() => out.push_str(&t.w),
-            syl => out.push_str(&join_pinyin(&syl)),
+        if syl.is_empty() {
+            out.push_str(&t.w);
+        } else {
+            out.push_str(&join_pinyin(&syl));
         }
     }
     let mut c = out.chars();
@@ -277,6 +320,26 @@ pub fn syl(env: &Env, w: &str) -> Vec<Syl> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn words_in_a_line_are_written_as_they_are_said() {
+        let said = |words: &[(&str, &str)]| {
+            let of: Vec<_> = words.iter().map(|(w, py)| (w.to_string(), ts_lang::syllable::parse_pinyin(py).unwrap_or_default())).collect();
+            in_line_of(&of).iter().map(|syl| join_pinyin(syl)).collect::<Vec<_>>().join(" ")
+        };
+        let one = ("一", "yī");
+        let ge = ("個", "gè");
+        assert_eq!(said(&[one, ge, ("人", "rén")]), "yí ge rén");
+        assert_eq!(said(&[one, ("張", "zhāng")]), "yì zhāng");
+        assert_eq!(said(&[("不", "bù"), ("去", "qù")]), "bú qù");
+        assert_eq!(said(&[("不", "bù"), ("清楚", "qīng chǔ")]), "bù qīngchǔ");
+        assert_eq!(said(&[("第一", "dì yī"), ge, ("人", "rén")]), "dìyī ge rén");
+        assert_eq!(said(&[("他", "tā"), ("個子", "gè zi"), ("高", "gāo")]), "tā gèzi gāo");
+        assert_eq!(said(&[("一起", "yī qǐ")]), "yìqǐ");
+        assert_eq!(said(&[ge]), "gè");
+        assert_eq!(said(&[("一個蘋果", "yī gè píng guǒ")]), "yí ge píngguǒ".replace(' ', ""));
+        assert_eq!(said(&[("不", "bù"), ("是", "")]), "bù ");
+    }
 
     #[test]
     fn mixed_text_marks_the_chinese() {

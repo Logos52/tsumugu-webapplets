@@ -50,6 +50,7 @@ impl Swap {
 
     fn row(&self, item: &Item, vx: &Vx) -> Node<Of<Self>> {
         let last = self.of.t.len() - 1;
+        let syl = zh::in_line(vx.env, &self.of.t, |_| true);
         let n = self.of.t.iter().enumerate().filter(|(_, t)| !t.is_punct()).map(|(i, t)| {
             let gloss = vx.env.gloss(t);
             let name = if gloss.is_empty() { t.w.clone() } else { format!("{}, {gloss}", t.w) };
@@ -61,7 +62,7 @@ impl Swap {
                 .on_click(RoundMsg::Do(i))
                 .zone(format!("word-{i}"), move |_| Some(RoundMsg::Do(i)))
                 .class_if(item.chosen == Some(i), "on")
-                .kid(zh::chars(&t.w, &vx.env.lex.syllables(t), vx.ruby_for(&t.w)).zh())
+                .kid(zh::chars(&t.w, &syl[i], vx.ruby_for(&t.w)).zh())
         });
         let end = when(self.of.t[last].is_punct(), || span().class("pu").zh().text(self.of.t[last].w.clone()));
         div().class("row").role("group").aria("The words of the sentence").kids(n).kid(end)

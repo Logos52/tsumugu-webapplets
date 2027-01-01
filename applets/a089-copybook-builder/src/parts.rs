@@ -50,7 +50,8 @@ fn pieces(w: &str, syl: &[Syl], punct: bool, glyphs: &Glyphs, ruby: Ruby) -> Vec
 }
 
 fn verse(env: &Env, l: &Line, glyphs: &Glyphs, ruby: Ruby) -> Verse {
-    let of = l.t.iter().flat_map(|t| pieces(&t.w, &env.lex.syllables(t), t.is_punct(), glyphs, ruby)).collect();
+    let said = zh::in_line(env, &l.t, |_| true);
+    let of = l.t.iter().zip(&said).flat_map(|(t, syl)| pieces(&t.w, syl, t.is_punct(), glyphs, ruby)).collect();
     Verse { of, en: l.en.clone() }
 }
 

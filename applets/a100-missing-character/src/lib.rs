@@ -314,13 +314,13 @@ impl App {
         let marks = s.t[i.at + 1..].iter().take_while(|t| t.is_punct()).count();
         let after = s.t[i.at + 1..].iter().take(marks).map(|t| span().class("pu").text(t.w.clone()));
         let gap = if told { usize::MAX } else { i.place };
-        let word = zh::cells_gap(&t.w, &vx.env.lex.syllables(t), vx.ruby.always(), gap).class_if(told, "whole");
+        let word = zh::cells_gap(&t.w, &zh::in_line(vx.env, &s.t, |_| true)[i.at], vx.ruby.always(), gap).class_if(told, "whole");
         let around = div()
             .class("around")
             .class_if(s.t.iter().filter(|t| !t.is_punct()).count() > 8, "long")
-            .kid(zh::line(&s.t[..i.at]).view(vx))
+            .kid(zh::line(&s.t[..i.at]).within(&s.t, 0).view(vx))
             .kid(span().class("g").zh().kid(word).kids(after))
-            .kid(zh::line(&s.t[i.at + 1 + marks..]).view(vx));
+            .kid(zh::line(&s.t[i.at + 1 + marks..]).within(&s.t, i.at + 1 + marks).view(vx));
         let pad = match &self.quiz {
             Some(q) => q.view(vx, !told, "Write the missing character", &Under::default(), Msg::Pad),
             None => p("Loading the strokes.").class("muted"),

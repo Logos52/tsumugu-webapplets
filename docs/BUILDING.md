@@ -191,6 +191,7 @@ The look is the standard design of Tsumugu, the same as on tsumugu.cc, so that a
 - Random choices belong in `update`. A `view` is called many times.
 - Two elements with the same id break focus and effects. Ids inside a list carry the index.
 - A sentence inside a button must not open the dictionary card: use `zh::line(..).plain()` there.
+- In a sentence 一, 不 and 個 are written the way they are said (yí ge rén). `zh::line` does that, and `zh::in_line` gives the sounds where you draw the words yourself. A word that is still missing must not show in its neighbor's tone: pass only the words on screen, and `.within(..)` the whole sentence once the answer is there.
 - A word of the learner's own list may be missing from a pack. Look it up and handle `None`; do not `unwrap`.
 - Text that the learner has to recall must not be in the page before the answer, not even for screen readers. The same goes for ids, drag payloads and hotkeys: number the things on the screen by their place, not by their answer.
 - A button that takes the place of another one is the same element for the browser and keeps its focus. Give both a `.key(..)`. The main button of `check(..)` and `verdict(..)` has the key `go`.

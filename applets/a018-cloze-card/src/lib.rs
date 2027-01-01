@@ -320,12 +320,14 @@ impl App {
             How::Type => format!("Type the missing {what}"),
         };
         let words = s.t.iter().filter(|t| !t.is_punct()).count();
+        let (whole, after) = (self.whole(vx.env, s, t), self.item.at + 1 + self.marks_after(s));
+        let part = |of: &[Tok], from: usize| if told { zh::line(of).within(&whole, from).view(vx) } else { zh::line(of).view(vx) };
         let sentence = div()
             .class("cloze")
             .class_if(words > 9, "long")
-            .kid(zh::line(&s.t[..self.item.at]).view(vx))
+            .kid(part(&s.t[..self.item.at], 0))
             .kid(self.blank(vx, s, t, told))
-            .kid(zh::line(&s.t[self.item.at + 1 + self.marks_after(s)..]).view(vx));
+            .kid(part(&s.t[after..], after));
         let body =
             div().class("scene top").kid(h2(ask).class("ask")).kid(sentence).kid(p(s.en.clone()).class("means")).kid(match self.how {
                 How::Pick => self.options(vx, told),
@@ -336,10 +338,16 @@ impl App {
     fn marks_after(&self, s: &Sentence) -> usize {
         s.t[self.item.at + 1..].iter().take_while(|t| t.is_punct()).count()
     }
+    fn whole(&self, env: &Env, s: &Sentence, t: &Tok) -> Vec<Tok> {
+        let given = self.item.given.as_deref().filter(|g| self.item.gap.is_none() && self.is_right(env, g));
+        let mut whole = s.t.clone();
+        whole[self.item.at] = given.filter(|g| *g != t.w).map_or_else(|| t.clone(), Tok::new);
+        whole
+    }
     fn blank(&self, vx: &Vx, s: &Sentence, t: &Tok, told: bool) -> Node<Msg> {
-        let given = self.item.given.as_deref();
-        let w = given.filter(|g| self.item.gap.is_none() && self.is_right(vx.env, g)).unwrap_or(&t.w);
-        let syl = vx.env.lex.syllables(&if w == t.w { t.clone() } else { Tok::new(w) });
+        let whole = self.whole(vx.env, s, t);
+        let w = whole[self.item.at].w.as_str();
+        let syl = zh::in_line(vx.env, &whole, |_| true).swap_remove(self.item.at);
         let word = if told {
             span().class("w hit").kid(zh::chars(w, &syl, vx.ruby_for(w)))
         } else {

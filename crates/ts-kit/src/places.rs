@@ -77,12 +77,13 @@ impl<'a> Places<'a> {
                 .on_click(press(at))
                 .kid(face)
         };
-        let word = |t: &Tok| span().class("w").kid(zh::chars(&t.w, &vx.env.lex.syllables(t), vx.ruby_for(&t.w)));
+        let said = zh::in_line(vx.env, self.toks, |_| true);
+        let word = |t: &Tok, syl: &[Syl]| span().class("w").kid(zh::chars(&t.w, syl, vx.ruby_for(&t.w)));
         let groups = self.toks.iter().enumerate().map(|(i, t)| {
             span()
                 .class("g")
                 .kid(when(self.first && i == 0, || place(0)))
-                .kid(word(t))
+                .kid(word(t, &said[i]))
                 .kid(place(i + 1))
                 .kid(when(i + 1 == last && !self.close.is_empty(), || span().class("pu").text(self.close.to_string())))
         });
