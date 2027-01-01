@@ -110,12 +110,13 @@ pub struct Line<'a> {
     ruby: Option<Ruby>,
     tap: bool,
     gloss: bool,
+    closed: bool,
     id: &'a str,
     mark: Option<&'a dyn Fn(usize) -> &'static str>,
 }
 
 pub fn line(toks: &[Tok]) -> Line<'_> {
-    Line { toks, ruby: None, tap: true, gloss: true, id: "", mark: None }
+    Line { toks, ruby: None, tap: true, gloss: true, closed: false, id: "", mark: None }
 }
 
 impl<'a> Line<'a> {
@@ -135,6 +136,11 @@ impl<'a> Line<'a> {
         self
     }
 
+    pub fn closed(mut self) -> Self {
+        self.closed = true;
+        self
+    }
+
     pub fn ids(mut self, prefix: &'a str) -> Self {
         self.id = prefix;
         self
@@ -146,7 +152,16 @@ impl<'a> Line<'a> {
     }
 
     pub fn view<M>(&self, vx: &Vx) -> Node<M> {
-        let mut out = span().class("line").zh();
+        let ruby = self.ruby.unwrap_or(vx.ruby);
+        if !self.closed || ruby == Ruby::Zhuyin {
+            return self.words(vx, if self.closed { "line in-one" } else { "line" });
+        }
+        let sound = when(ruby == Ruby::Pinyin, || span().class("rd").hidden_from_readers().text(sentence(vx.env, self.toks)));
+        div().class("sen").kid(self.words(vx, "")).kid(sound)
+    }
+
+    fn words<M>(&self, vx: &Vx, class: &str) -> Node<M> {
+        let mut out = span().class(class).zh();
         if self.tap {
             out = out.attr("data-roving", "");
         }
@@ -175,7 +190,8 @@ impl<'a> Line<'a> {
     fn word<M>(&self, vx: &Vx, k: usize, first: bool) -> Node<M> {
         let t = &self.toks[k];
         let ruby = self.ruby.unwrap_or_else(|| vx.ruby_for(&t.w));
-        let body = chars(&t.w, &vx.env.lex.syllables(t), ruby);
+        let plain = self.closed && ruby != Ruby::Zhuyin;
+        let body = chars(&t.w, &vx.env.lex.syllables(t), if plain { Ruby::None } else { ruby });
         let mut n = span().class("w").kid(body);
         if let Some(f) = self.mark {
             n = n.class(f(k));
@@ -203,6 +219,33 @@ impl<'a> Line<'a> {
         }
         n
     }
+}
+
+pub fn sentence(env: &Env, toks: &[Tok]) -> String {
+    let mut out = String::new();
+    for t in toks {
+        if t.is_punct() {
+            out.extend(t.w.chars().filter_map(|c| match c {
+                '。' => Some('.'),
+                '，' | '、' => Some(','),
+                '？' => Some('?'),
+                '！' => Some('!'),
+                '：' => Some(':'),
+                '；' => Some(';'),
+                _ => None,
+            }));
+            continue;
+        }
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        match env.lex.syllables(t) {
+            syl if syl.is_empty() => out.push_str(&t.w),
+            syl => out.push_str(&join_pinyin(&syl)),
+        }
+    }
+    let mut c = out.chars();
+    c.next().map_or_else(String::new, |f| f.to_uppercase().chain(c).collect())
 }
 
 pub fn mixed<M>(text: &str) -> Node<M> {

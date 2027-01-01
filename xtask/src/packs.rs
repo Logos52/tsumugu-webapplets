@@ -992,11 +992,16 @@ impl Checker<'_> {
             self.at(&f.id);
             self.pattern("pattern", &f.pattern);
             self.count("items", f.items.len(), 5..=usize::MAX);
-            let steps = f.items.first().map_or(0, |i| i.steps.len());
+            if f.rule.trim().is_empty() {
+                self.error("the rule is missing");
+            }
+            self.count("column heads", f.heads.iter().filter(|h| !h.trim().is_empty()).count(), 4..=4);
+            let told = f.items.first().map_or(0, |i| i.steps.iter().filter(|s| !s.en.trim().is_empty()).count());
+            self.count("parts of the example with a meaning", told, 3..=4);
             for i in &f.items {
                 self.toks("t", &i.t);
-                if i.steps.len() != steps {
-                    self.error(format!("\"{}\" has another number of steps than the first", i.goal));
+                if i.steps.len() != 4 {
+                    self.error(format!("\"{}\" has {} steps, and the table has four columns", i.goal, i.steps.len()));
                 }
                 for s in &i.steps {
                     self.toks("add", &s.add);
@@ -1741,8 +1746,8 @@ mod tests {
                            "blank": 1, "options": ["喝", "買"], "answer": 0, "en": "x", "why": "x"});
         let mut skill = blank.clone();
         skill["hints"] = json!(["1", "2", "3"]);
-        let step = json!({"ask": "x", "add": ["我"], "wrong": ["你", "他"]});
-        let faded = json!({"goal": "x", "steps": [step], "t": ["我", "去"]});
+        let step = json!({"ask": "x", "add": ["我"], "en": "x", "wrong": ["你", "他"]});
+        let faded = json!({"goal": "x", "steps": [step, step, step, step], "t": ["我", "去"]});
         let pairs = [
             ("今天", "ㄐㄧㄣ ㄊㄧㄢ"),
             ("中國", "ㄓㄨㄥ ㄍㄨㄛˊ"),
@@ -1853,7 +1858,7 @@ mod tests {
                            "fix": ["我去"], "show": ["我", "去", "。"], "why": "x"}],
                 "fix": [{"id": "f1", "title_en": "x", "t": ["我", "喝", "書", "。"], "en": "x",
                          "errors": [{"at": 2, "accept": ["茶"], "kind": "x", "why": "x"}]}],
-                "faded": [{"id": "d1", "pattern": "ba", "title": "x",
+                "faded": [{"id": "d1", "pattern": "ba", "title": "x", "rule": "x", "heads": ["x", "x", "x", "x"],
                            "items": [faded, faded, faded, faded, faded]}],
                 "skills": [skill],
                 "complements": {
@@ -2062,6 +2067,9 @@ mod tests {
             ("grammar", "/fix/0/errors/0/accept", json!(["茶。"]), "\"茶。\" has punctuation"),
             ("grammar", "/fix/0/errors/0/accept", json!(["書"]), "accepted as its own replacement"),
             ("grammar", "/faded/0/items", long(&at("grammar", "/faded/0/items/0"), 4), "there are 4 items"),
+            ("grammar", "/faded/0/rule", json!(""), "the rule is missing"),
+            ("grammar", "/faded/0/heads", json!(["x", "x", ""]), "there are 2 column heads"),
+            ("grammar", "/faded/0/items/0/steps", json!([]), "has 0 steps"),
             ("grammar", "/faded/0/items/0/steps/0/wrong", json!(["你"]), "there are 1 wrong choices"),
             ("grammar", "/faded/0/items/0/steps/0/wrong", json!(["你", "我"]), "the choice \"我\" is used more than once"),
             ("grammar", "/skills/0/hints", json!(["1", "2"]), "there are 2 hints"),

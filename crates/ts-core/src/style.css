@@ -306,6 +306,12 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 .r > .dot { height: .42em; line-height: .42em; }
 .r > .tm { position: absolute; left: 84%; bottom: .62em; line-height: 1; }
 .pu { margin-inline: 0; line-height: 1.35; }
+/* A whole sentence: the characters closed up, and its pinyin in one line under them. */
+.sen { display: grid; gap: 2px; justify-items: start; text-align: start; }
+.sen > .zh { font-size: 22px; line-height: 1.4; }
+.sen > .rd { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.sen .g, .sen .cs { display: inline; white-space: normal; }
+.sen .w.tap { display: inline; min-width: 0; min-height: 0; margin: 0; padding: 0; }
 .pair { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
 .pair .en { font-family: var(--font-ui); font-size: 13.5px; color: var(--muted); line-height: 1.3; }
 .en { font-family: var(--font-ui); font-weight: 400; }
@@ -364,6 +370,18 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 .dock .say > p .cs { font-size: 20px; line-height: 1.35; vertical-align: bottom; }
 .dock > .say:has(> .head:only-child) { flex-basis: 96px; }
 .dock .say .line { font-size: 20px; line-height: 1.5; }
+.dock .say > :is(.sen, .in-one) { margin-top: 4px; }
+.dock .say > .in-one { display: block; margin-left: -2px; }
+.dock .sen > .zh { font-size: 24px; }
+@container applet (max-width: 560px) {
+  .dock:has(.say > :is(.sen, .in-one)) > .say { display: contents; }
+  .dock:has(.say > :is(.sen, .in-one)) .head { flex: 1; }
+  .dock .say > :is(.sen, .in-one) { order: 3; flex: 1 1 100%; margin-top: 0; }
+  .dock:has(.say > :is(.sen, .in-one)) .say > p:not(.head) { order: 2; flex: 1 1 100%; }
+  .sen > .zh { font-size: 20px; }
+  .dock .sen > .zh { font-size: 21px; }
+  .sen > .rd { font-size: 13px; }
+}
 @media (hover: hover) { .dock.ok .w.tap:hover { background-color: color-mix(in srgb, var(--ok) 12%, transparent); } }
 
 /* Options */

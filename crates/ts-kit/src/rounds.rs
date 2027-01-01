@@ -106,6 +106,9 @@ pub trait Task: Clone + 'static {
         if right { "Right" } else { "Not quite" }.into()
     }
     fn why(&self, item: &Self::Item, right: bool) -> String;
+    fn whole(&self, _vx: &Vx) -> Node<Of<Self>> {
+        empty()
+    }
     fn line(&self) -> Vec<Tok>;
     fn meaning(&self) -> String;
 }
@@ -299,6 +302,7 @@ impl<T: Task> Rounds<T> {
                     why if why.is_empty() => empty(),
                     why => el("p").kid(zh::mixed(&why)),
                 })
+                .kid(t.whole(vx))
                 .next(if self.run.is_last() { "See the result" } else { "Next" }, RoundMsg::Next)
                 .view(),
         };

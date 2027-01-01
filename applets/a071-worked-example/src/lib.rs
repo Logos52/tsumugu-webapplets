@@ -22,6 +22,9 @@ impl Practice {
     pub fn given(&self) -> usize {
         self.steps().len().saturating_sub(self.nth)
     }
+    fn solo(&self) -> bool {
+        self.given() == 0
+    }
     fn alone(&self) -> bool {
         self.nth > self.steps().len()
     }
@@ -39,13 +42,32 @@ impl Practice {
         let toks: Vec<Tok> = step.add.iter().filter(|t| !t.is_punct()).cloned().collect();
         span().class("bit").class(class).kid(zh::line(&toks).plain().view(vx))
     }
-    fn example(&self, vx: &Vx) -> Node<Of<Self>> {
-        let first = &self.of.items[0];
-        let steps = first.steps.iter().map(|s| el("li").kid(zh::mixed(&s.ask)).kid(self.part(vx, s, "")));
-        div().class("example").id("example").kid(h3("An example")).kid(p(first.goal.clone()).class("goal")).kid(match self.nth {
-            1 => el("ol").kids(steps),
-            _ => div().class("bits").kids(first.steps.iter().map(|s| self.part(vx, s, ""))),
-        })
+    fn row(&self, label: &'static str, class: &'static str, now: usize, cells: impl Iterator<Item = Node<Of<Self>>>) -> Node<Of<Self>> {
+        let label = when(!self.solo(), || span().class("label").role("rowheader").text(label));
+        let cells = cells.enumerate().map(|(k, c)| c.class("cell").class_if(k == now, "here"));
+        div().class("row").class(class).role("row").kid(label).kids(cells)
+    }
+    fn table(&self, item: &Item, vx: &Vx, told: bool) -> Node<Of<Self>> {
+        let (from, at) = (self.given(), self.at(item));
+        let now = if told { usize::MAX } else { at };
+        let cell = || div().role("cell");
+        let heads = self.of.heads.iter().map(|h| div().role("columnheader").kid(zh::mixed(h)));
+        let first = self.of.items[0].steps.iter();
+        let first = first.map(|s| cell().kid(self.part(vx, s, "")).kid(span().class("means").text(s.en.clone())));
+        let mine = self.steps().iter().enumerate().map(|(k, s)| {
+            cell().kid(match k.checked_sub(from) {
+                _ if k >= at => span().class("bit blank").kid(span().class("sr").text("Still missing")),
+                Some(n) if self.picked_right(item, n) => self.part(vx, s, "good"),
+                _ => self.part(vx, s, ""),
+            })
+        });
+        let grid = div().class("grid").id("table").role("table").aria("The pattern and your sentence");
+        let grid = grid
+            .kid(when(!self.alone(), || self.row("", "heads", now, heads)))
+            .kid(when(!self.solo(), || self.row("Example", "first", now, first).id("example")))
+            .kid(self.row("Yours", "mine", now, mine));
+        let rule = when(!self.solo(), || p("").class("rule").kid(zh::mixed(&self.of.rule)));
+        div().class("pattern").class(&format!("of-{}", self.of.pattern)).class_if(!self.solo(), "full").kid(rule).kid(grid)
     }
 }
 
@@ -82,7 +104,8 @@ impl Task for Practice {
     }
     fn letters(&self) -> String {
         let of = |s: &FadedStep| format!("{}{}{}", text(&s.add), s.wrong.concat(), s.ask);
-        self.steps().iter().chain(&self.of.items[0].steps).map(of).collect()
+        let steps: String = self.steps().iter().chain(&self.of.items[0].steps).map(of).collect();
+        steps + &self.of.rule + &self.of.heads.concat()
     }
     fn choose(all: &[Self], past: &BTreeMap<String, i32>, rng: &mut Rng) -> Vec<usize> {
         in_order(all, past, rng, 1)
@@ -130,47 +153,36 @@ impl Task for Practice {
 
     fn ask(&self, item: &Item, vx: &Vx, told: Option<bool>) -> Node<Of<Self>> {
         let (from, at) = (self.given(), self.at(item));
-        let steps = self.steps();
-        let done = steps.iter().enumerate().take(at).map(|(k, s)| {
-            let class = match k.checked_sub(from) {
-                None => "",
-                Some(k) if self.picked_right(item, k) => "good",
-                Some(_) => "told",
-            };
-            self.part(vx, s, class)
-        });
-        let rest = (at..steps.len()).map(|k| span().class("bit blank").class_if(k == at, "now"));
-        let sentence = div().class("bits mine").id("mine").kids(done).kids(rest);
-        let mut task = div().class("task").kid(when(told.is_none() && self.nth < 4, || self.example(vx)));
-        task = task.kid(p(self.of.items[self.nth].goal.clone()).class("meaning")).kid(sentence);
+        let goal = h2(self.of.items[self.nth].goal.clone()).class("goal");
+        let task = div().class("task steps").kid(goal).kid(self.table(item, vx, told.is_some()));
         if told.is_some() {
-            return task.kid(div().class("model").kid(zh::line(&self.of.items[self.nth].t).view(vx)));
+            return task;
         }
         let last = item.picked.len().checked_sub(1);
         let slip = last.filter(|k| !self.picked_right(item, *k)).map(|k| {
             let (yours, right) = (self.choice(from + k, item.order[k][item.picked[k]]), self.choice(from + k, 0));
-            el("p").class("slip").kid(zh::mixed(&format!("Not {yours}. It is {right}.")))
+            let head = if self.alone() { "It is ".to_string() } else { format!("{}: ", self.of.heads[from + k]) };
+            span().class("slip").kid(zh::mixed(&format!("{head}{right}, not {yours}. ")))
         });
-        let mut long = false;
         let mut list = options("The next part", RoundMsg::Do).cols(3);
         for i in &item.order[item.picked.len()] {
             let w = self.choice(at, *i);
             let toks: Vec<Tok> = vx.env.lex.segment(&w).into_iter().map(|s| Tok::new(&s.w)).collect();
-            long |= w.chars().count() > 4;
             list = list.add(w, zh::line(&toks).plain().view(vx));
         }
-        let ask = if self.alone() { "What comes next?".to_string() } else { steps[at].ask.clone() };
-        task.kid(slip.unwrap_or_else(empty))
-            .kid(h2("").class("ask").kid(zh::mixed(&ask)))
-            .kid(list.view().class_if(long, "long").key(at.to_string()))
+        let ask = if self.alone() { "What comes next?" } else { &self.steps()[at].ask };
+        task.kid(h2("").class("ask").kid(slip.unwrap_or_else(empty)).kid(zh::mixed(ask))).kid(list.view().key(at.to_string()))
     }
     fn why(&self, item: &Item, right: bool) -> String {
         let miss = (0..item.picked.len()).find(|k| !self.picked_right(item, *k)).filter(|_| !right);
         let tell = |k: usize| {
             let (at, yours) = (self.given() + k, item.order[k][item.picked[k]]);
-            format!("You put {}, and it is {}. {}", self.choice(at, yours), self.choice(at, 0), self.steps()[at].ask)
+            format!("You put {}, and it is {}.", self.choice(at, yours), self.choice(at, 0))
         };
         miss.map(tell).unwrap_or_default()
+    }
+    fn whole(&self, vx: &Vx) -> Node<Of<Self>> {
+        zh::line(&self.of.items[self.nth].t).closed().view(vx)
     }
     fn line(&self) -> Vec<Tok> {
         self.of.items[self.nth].t.clone()

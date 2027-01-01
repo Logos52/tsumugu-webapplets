@@ -51,6 +51,7 @@ fn the_help_fades() {
         assert_eq!(h.has_id("example"), t.nth < 4, "{}", t.id);
         answer(&mut h, None);
         assert_eq!(h.last().correct, Some(true));
+        assert!(h.has_id("table") && h.shows(&h.app().now().1.meaning()), "{}", h.text());
         h.click_id("next");
     }
     assert_eq!(steps, [1, 2, 3, 4, 4]);
@@ -63,7 +64,21 @@ fn a_wrong_step_is_put_right_and_the_sentence_goes_on() {
     answer(&mut h, None);
     h.click_id("next");
     pick(&mut h, false);
-    assert!(h.state() == "answering" && h.shows("Not "), "{}", h.text());
+    assert!(h.state() == "answering" && h.shows(", not "), "{}", h.text());
     pick(&mut h, true);
     assert_eq!((h.state(), h.last().correct), ("checked", Some(false)));
+}
+
+#[test]
+fn the_whole_sentence_stands_in_the_bar() {
+    let mut h = Host::new();
+    let env = h.env();
+    let said = |id: &str| zh::sentence(&env, &h.app().all.iter().find(|t| t.id == id).unwrap().line());
+    assert_eq!(said("fd-ba/1"), "Māma bǎ yīfú xǐ gānjìng le.");
+    assert_eq!(said("fd-order/3"), "Wǒmen xīngqítiān zài cāntīng gēn nǎinai yīqǐ chīfàn.");
+    h.click("Start");
+    let whole = ts_kit::packs::text(&h.app().now().1.line());
+    assert!(!h.shows(&whole));
+    answer(&mut h, None);
+    assert!(h.shows(&whole), "{}", h.text());
 }

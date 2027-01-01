@@ -620,6 +620,9 @@ pub struct FadedSet {
     pub pattern: String,
     pub title: String,
 
+    pub rule: String,
+    pub heads: Vec<String>,
+
     pub items: Vec<FadedItem>,
 }
 
@@ -635,6 +638,9 @@ pub struct FadedStep {
     pub ask: String,
 
     pub add: Vec<Tok>,
+
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub en: String,
 
     pub wrong: Vec<String>,
 }

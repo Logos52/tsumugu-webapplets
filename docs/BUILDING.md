@@ -96,6 +96,7 @@ Use these before writing your own. They are tested with mouse, finger and keyboa
 | `review::..` | dates of the next review, shared by all applets |
 | `order::why(..)`, `order::nearest(..)` | why an order of words is wrong, with time, place and manner before the verb first; the reason holds in every order that the sentence accepts, and there is none when nothing holds in all of them. The accepted order that is nearest to the one the learner laid |
 | `zh::line`, `zh::cells`, `zh::pair`, `zh::word` | Chinese with zhuyin, pinyin or neither; words of a line open the dictionary card |
+| `zh::line(..).closed()` | a whole sentence, its characters closed up and its pinyin in one line under it; with Zhuyin the sound stays beside each character |
 | `zh::mixed(text)` | English text with Chinese in it |
 | `ts_kit::title(slug)`, `ts_kit::time::day_label(..)` | the title of another applet, a day such as "17 Dec" |
 
