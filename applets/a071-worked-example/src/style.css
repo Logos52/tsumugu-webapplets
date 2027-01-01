@@ -75,9 +75,9 @@
 }
 @container applet (max-width: 345px) {
   .of-ba { --cols: 58px 86px 70px minmax(0, 1fr); }
-  .of-bi { --cols: 84px 88px 70px minmax(0, 1fr); }
-  .of-time-place { --cols: 88px 92px minmax(0, 1fr) 68px; }
-  .of-de-manner { --cols: 76px 66px 88px minmax(0, 1fr); }
+  .of-bi { --cols: 72px 70px 68px minmax(0, 1fr); }
+  .of-time-place { --cols: 72px 78px minmax(0, 1fr) 56px; }
+  .of-de-manner { --cols: 76px 62px 66px minmax(0, 1fr); }
   .bit .line { font-size: 18px; }
   .bit .line:has(.zy) .cs { display: inline-block; white-space: normal; }
 }
