@@ -93,11 +93,17 @@ pub trait Task: Clone + 'static {
     fn told(&self, _item: &mut Self::Item, _cx: &mut Cx<Of<Self>>) {}
     fn after(&self, _item: &mut Self::Item, _act: Self::Act, _cx: &mut Cx<Of<Self>>) {}
     fn ready(&self, item: &Self::Item) -> bool;
+    fn holds(&self, _item: &mut Self::Item, _cx: &mut Cx<Of<Self>>) -> bool {
+        false
+    }
     fn judge(&self, item: &mut Self::Item) -> Answer;
 
     fn ask(&self, item: &Self::Item, vx: &Vx, told: Option<bool>) -> Node<Of<Self>>;
     fn checks(&self, _item: &Self::Item) -> bool {
         true
+    }
+    fn check_name(&self, _item: &Self::Item) -> &'static str {
+        "Check"
     }
     fn more(&self, _item: &Self::Item) -> Vec<Node<Of<Self>>> {
         vec![]
@@ -273,6 +279,9 @@ impl<T: Task> Rounds<T> {
         }
         let at = self.run.at();
         let task = self.now().1.clone();
+        if task.holds(&mut self.items[at], cx) {
+            return;
+        }
         let a = task.judge(&mut self.items[at]);
         let mark = if a.right { Mark::Right } else { Mark::Wrong };
         let ms = if T::GRADED {
@@ -300,7 +309,7 @@ impl<T: Task> Rounds<T> {
             None => {
                 let mut buttons = t.more(item);
                 if t.checks(item) {
-                    let check = btn("Check").class("go").id("check").key("go").hotkey("Enter").disabled(!t.ready(item));
+                    let check = btn(t.check_name(item)).class("go").id("check").key("go").hotkey("Enter").disabled(!t.ready(item));
                     buttons.push(check.on_click(RoundMsg::Check));
                 }
                 let note = t.note(item);
@@ -404,7 +413,13 @@ impl<T: Task> Applet for Rounds<T> {
                 };
                 let rows: Vec<_> = self.run.missed().into_iter().filter_map(row).collect();
                 let page = end(&self.run, RoundMsg::Start);
-                let page = if rows.is_empty() { page } else { page.score(format!("{} to look at again", rows.len())) };
+                let page = if rows.is_empty() && !T::GRADED {
+                    page.score("All done")
+                } else if rows.is_empty() {
+                    page
+                } else {
+                    page.score(format!("{} to look at again", rows.len()))
+                };
                 page.review("Look at these again", rows).only_missed(RoundMsg::OnlyMissed).view()
             }
             stage => self.exercise(vx, stage == Stage::Told),

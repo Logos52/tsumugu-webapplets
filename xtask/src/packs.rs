@@ -61,6 +61,7 @@ struct Packs {
     writing: Option<WritingPack>,
     radicals: Option<RadicalPack>,
     pictures: Option<PicturePack>,
+    checker: Option<CheckerPack>,
     objects: Option<ObjectPack>,
     lessons: Option<LessonPack>,
     book1: Option<BookPack>,
@@ -261,6 +262,7 @@ fn load(files: &BTreeMap<String, String>, report: &mut Report) -> Packs {
         writing,
         radicals,
         pictures,
+        checker,
         objects,
         lessons,
         book1
@@ -397,6 +399,7 @@ fn check(p: &Packs, report: &mut Report) {
     c.writing();
     c.radicals();
     c.pictures();
+    c.grammar_check();
     c.objects();
     c.lessons();
 }
@@ -1547,6 +1550,15 @@ impl Checker<'_> {
         }
     }
 
+    fn grammar_check(&mut self) {
+        let Some(pack) = &self.p.checker else { return };
+        self.open("checker.json");
+        self.unique("id", pack.rules.iter().map(|r| r.id.as_str()));
+        if let Err(faults) = ts_grammar::Checker::new(pack) {
+            faults.lines().for_each(|f| self.error(f));
+        }
+    }
+
     fn pictures(&mut self) {
         let Some(pack) = &self.p.pictures else { return };
         self.open("pictures.json");
@@ -1916,6 +1928,11 @@ mod tests {
                 "eight": (0..8).map(stroke_type).collect::<Vec<_>>(),
                 "region": [], "carry": [{"part": "十", "en": "x", "inside": [["十", [0]]]}]},
             "radicals": {"version": 1, "radicals": radicals, "chars": {"清": [85, 8]}},
+            "checker": {"version": 1, "same": "臺台", "classes": [{"name": "num", "words": "一"}, {"name": "n", "words": "書 茶"},
+                    {"name": "this", "words": ""}, {"name": "mk", "words": ""}, {"name": "m", "words": ""}, {"name": "adj", "words": ""},
+                    {"name": "color", "words": ""}, {"name": "deg", "words": ""}, {"name": "loc", "words": ""}, {"name": "conj", "words": ""}],
+                "measures": [], "parts": [], "words": "a:30 一 書 茶",
+                "rules": [{"id": "measure-missing", "why": "A measure word belongs here.", "find": ["[ num n ]"]}]},
             "pictures": {"version": 1,
                 "pictures": {"cha": {"w": "茶", "alt": "x", "svg": "<svg viewBox=\"0 0 1 1\"></svg>"}},
                 "prompts": [{"id": "h1", "picture": "cha", "ask": "x", "targets": ["茶"], "model": [i_go]}]},
@@ -2112,6 +2129,8 @@ mod tests {
             ("radicals", "/chars/清", json!([215, 8]), "the radical number 215"),
             ("pictures", "/pictures/cha/svg", json!("<svg viewBox=\"0 0 1 1\"><script></script></svg>"), "svg contains <script"),
             ("pictures", "/prompts/0/picture", json!("cat"), "[h1] the picture \"cat\""),
+            ("checker", "/rules/0/find", json!(["[ num cat ]"]), "cat"),
+            ("checker", "/rules/0/why", json!("马"), "Simplified characters 马"),
             ("objects", "/objects/0/phrase_zy", json!("ㄧˋ ㄅㄣˇ ㄕㄨ"), "do not agree"),
             ("objects", "/objects/0/mw", json!("張"), "does not hold the word and 張"),
             ("lessons", "/citation", json!("Book {book}"), "the citation has no {lesson}"),

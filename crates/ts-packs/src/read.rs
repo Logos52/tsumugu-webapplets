@@ -23,6 +23,7 @@ packs![
     String,
     serde_json::Value,
     BookPack,
+    CheckerPack,
     SentencePack,
     StoryPack,
     PatternPack,

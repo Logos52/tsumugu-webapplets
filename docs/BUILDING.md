@@ -159,6 +159,42 @@ Attributes the runtime understands, for parts of your own:
 1. After the first load an applet works offline, sound included, also for a second round. Files come only from `packs/`.
 2. `cx.post` goes only to an address from the host page's settings. Without one, the feature shows that it is not available.
 
+## The grammar check
+
+`ts-grammar` looks for common mistakes in what a learner writes, with rules only. All it knows is in `packs/checker.json`; change that file by hand, not the code. An exercise with free writing uses `hints::checker(env)` and `Hints` from `ts-kit`, and names the pack `checker` in `META.packs`. “Describe the picture” shows how.
+
+It gives hints, never a grade. It finds fewer than half of the mistakes, so the page never calls a text right, and the learner can always answer “It’s fine”. A hint on a right sentence is worse than a missed mistake.
+
+In the pack:
+
+- `words`: every word with a cost; the cheapest way to cut a sentence wins. `n:` and so on give the kind.
+- `classes`: names for groups of words. `of` puts a class into others.
+- `measures`: the nouns and the measure words that go with them. A `!` at the end means no other one will do.
+- `parts`: patterns with a name, used as `@name`.
+- `rules`: `find` is what is wrong, `not` is where it's fine after all, `why` is the hint. The first rule that fits a place wins, so the order counts.
+
+In a pattern, words and classes stand with spaces between them:
+
+| Written | Fits |
+|---|---|
+| `在`, `n`, `n\|v-有`, `~n` | this word, this class, a noun or a verb but not 有, anything but a noun |
+| `_`, `.` | any word, any word or mark |
+| `?`, `*`, `+` at the end | none or one, any number, one or more |
+| `( a b / c )` | `a b` or `c` |
+| `[ … ]` | the piece that gets underlined |
+| `=1` at the end, `\1` | keep it, the same word again. In `why`, `{1}` is what was kept, `{1:first}` its first character, `{1:rest}` the others |
+| `^`, `^^`, `$` | the start of a clause, the same or after a word like 因為, the end of a clause |
+| `^s`, `$s` | the start and the end of a sentence |
+| `<a`, `<!a`, `>a`, `>!a`, `>( … )` | a stands before or after, or doesn't |
+
+A word the pack doesn't know, such as a name, silences the rules around it.
+
+Every rule needs a mistake in `crates/ts-grammar/tests/marked.txt`, with the rule and the piece after it. `unmarked.txt` holds right sentences, which must stay without a hint: add the right version of every new mistake. `cargo test -p ts-grammar` checks both, and this shows what the check says about your own sentences:
+
+```
+echo 我昨天見面他。 | cargo run -q -p ts-grammar --example marks -- packs/checker.json
+```
+
 ## How it should feel
 
 The learner should want to play another round. That comes from fast, physical answers to every touch, from seeing the goal, and from one thing that only this applet does.

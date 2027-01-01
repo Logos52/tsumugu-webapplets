@@ -1,0 +1,9 @@
+Chinese word list
+
+File in this repository that holds it: packs/checker.json, the field "words". It is a
+selection of the Traditional Chinese words in the dictionary of jieba,
+https://github.com/fxsjy/jieba, file extra_dict/dict.txt.big, with a cost worked out from
+the word counts there. Simplified words, names and wrongly cut words were left out, and
+words were added.
+
+Copyright (c) 2013 Sun Junyi. The MIT License, see LICENSE in this folder.

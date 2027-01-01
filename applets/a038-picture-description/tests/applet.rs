@@ -13,9 +13,19 @@ fn model(h: &Host, n: usize) -> String {
 fn play(h: &mut Host) {
     h.click("Start");
     for n in 0..h.app().run.ids.len() {
-        let all = if n == 1 { "你好".to_string() } else { model(h, 9) };
-        h.type_into(FIELD, &all);
-        h.click_id("check");
+        if n == 1 {
+            h.type_into(FIELD, WRONG);
+            h.click_id("check");
+            h.wait(300.0);
+            h.click_id("fine-1");
+            h.type_into(FIELD, "桌子上有一個書。你好。");
+            h.click("Check again");
+            h.click("Compare with the model");
+        } else {
+            let all = model(h, 9);
+            h.type_into(FIELD, &all);
+            h.click_id("check");
+        }
         h.wait(300.0);
         h.click_id("next");
     }
@@ -145,4 +155,120 @@ fn together(h: &Host) {
     let together: Vec<String> =
         all(&tree).iter().filter(|(_, e)| e.class == "nb").map(|(_, e)| e.kids.iter().map(word).collect()).collect();
     assert!(!want.is_empty() && want.iter().all(|w| together.contains(w)), "{want:?} in {together:?}");
+}
+
+const WRONG: &str = "桌子上有一個書。貓在椅子下面。我喜歡這隻貓，它是很可愛。";
+
+fn places(h: &Host) -> usize {
+    let (item, _) = h.app().now();
+    item.hints.open.len()
+}
+
+#[test]
+fn a_mistake_is_shown_before_the_model_and_can_be_changed() {
+    let mut h = Host::new();
+    h.click("Start");
+    let model = h.app().now().1.p.model[0].en.clone();
+    h.type_into(FIELD, WRONG);
+    h.click("Check");
+    assert_eq!((h.state(), places(&h)), ("answering", 2), "{:?}", h.app().now().0.hints);
+    let all = h.all_text();
+    assert!(all.contains("2 places to check") && all.contains("一個書") && all.contains("Compare with the model"), "{all}");
+    assert!(!all.contains(&model), "the model waits");
+    h.type_into(FIELD, "桌子上有一本書。貓在椅子下面。我喜歡這隻貓，它是很可愛。");
+    h.click("Check again");
+    assert_eq!((h.state(), places(&h)), ("answering", 1));
+    assert!(h.all_text().contains("1 place to check"));
+    h.type_into(FIELD, "桌子上有一本書。貓在椅子下面。我喜歡這隻貓，牠很可愛。");
+    h.click("Check again");
+    assert_eq!(h.state(), "checked");
+    let all = h.all_text();
+    assert!(all.contains(&model) && all.contains("The grammar check found no mistake, but it doesn’t catch everything."));
+}
+
+#[test]
+fn a_hint_can_be_waved_away_and_stays_away() {
+    let mut h = Host::new();
+    h.click("Start");
+    h.type_into(FIELD, WRONG);
+    h.click_id("check");
+    h.click_id("fine-0");
+    assert_eq!(places(&h), 1);
+    h.type_into(FIELD, &format!("{WRONG}今天天氣很好。"));
+    h.click_id("check");
+    assert_eq!((h.state(), places(&h)), ("answering", 1), "only the other one comes back");
+    h.click_id("fine-0");
+    assert_eq!(places(&h), 0);
+    h.click("Compare with the model");
+    assert_eq!(h.state(), "checked");
+    assert!(!h.all_text().contains("Check this"));
+}
+
+#[test]
+fn whoever_goes_on_sees_the_hint_beside_the_model() {
+    let mut h = Host::new();
+    h.click("Start");
+    h.type_into(FIELD, WRONG);
+    h.click_id("check");
+    h.click("Compare with the model");
+    assert_eq!(h.state(), "checked");
+    assert_eq!(h.all_text().matches("Check this").count(), 2);
+}
+
+#[test]
+fn the_grammar_check_says_when_it_cannot_read_the_text() {
+    let mut h = Host::new();
+    h.click("Start");
+    h.type_into(FIELD, "zhuōzi shàng yǒu yí ge shū");
+    h.click_id("check");
+    assert_eq!(h.state(), "checked");
+    assert!(h.all_text().contains("The grammar check reads characters only."));
+}
+
+#[test]
+fn no_model_sentence_gets_a_hint() {
+    let mut h = Host::new();
+    let scenes = h.app().all.clone();
+    h.click("Start");
+    for s in scenes {
+        let all: String = s.p.model.iter().map(|l| text(&l.t)).collect();
+        h.type_into(FIELD, &all);
+        h.click_id("check");
+        assert_eq!(h.state(), "checked", "{all}: {:?}", h.app().now().0.hints.open);
+        h.click_id("next");
+        if h.state() == "done" {
+            h.click_id("again");
+        }
+        if h.state() == "idle" {
+            h.click("Start");
+        }
+    }
+}
+
+#[test]
+fn a_text_saved_before_the_hints_came_opens_again() {
+    let item: Item = serde_json::from_str(r#"{"typed":{"text":"有貓","keys":false}}"#).unwrap();
+    assert_eq!((item.typed.text.as_str(), item.hints), ("有貓", Default::default()));
+}
+
+#[test]
+fn a_hint_stands_only_in_its_own_sentence() {
+    let mut h = Host::new();
+    h.click("Start");
+    h.type_into(FIELD, "你有沒有姐姐嗎？他是老師嗎？");
+    h.click_id("check");
+    h.click("Compare with the model");
+    assert_eq!(h.all_text().matches("Check this").count(), 1);
+}
+
+#[test]
+fn after_waving_a_hint_away_the_page_doesnt_say_that_it_found_nothing() {
+    let mut h = Host::new();
+    h.click("Start");
+    h.type_into(FIELD, "桌子上有一個書。");
+    h.click_id("check");
+    h.click_id("fine-0");
+    h.click_id("check");
+    assert_eq!(h.state(), "checked");
+    assert!(!h.all_text().contains("found no mistake"));
 }

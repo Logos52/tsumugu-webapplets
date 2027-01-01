@@ -21,6 +21,8 @@ All files were downloaded on 2026-12-17, the last one of the table on 2026-12-26
 
 ## What is used for what
 
+- **jieba** `dict.txt.big` (MIT License, see `jieba/NOTICE`), downloaded on 2027-01-01 by hand, SHA-256
+  `b16011275c42955ccd81fc1adecc93a59dbb7926af69d93fc95d4943d40f6aad`: the words of the grammar check, in `packs/checker.json`.
 - **AnimCJK** (Arphic Public License, see `arphic/NOTICE`): the stroke outlines and centre lines.
 - **AnimCJK and Make Me a Hanzi, the two dictionary files** (GNU Lesser General Public License, see `lgpl/NOTICE`):
   which strokes of a character belong to which component, in `packs/strokes/parts.json`. They were downloaded on

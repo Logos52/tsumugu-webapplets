@@ -13,6 +13,7 @@ fonts = ["dep:fontcull", "dep:fontcull-klippa", "dep:fontcull-read-fonts", "dep:
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
+ts-grammar.workspace = true
 ts-lang.workspace = true
 ts-packs.workspace = true
 fontcull = { version = "=2.0.1", optional = true }

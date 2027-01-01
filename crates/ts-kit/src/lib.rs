@@ -6,6 +6,7 @@ pub mod component;
 pub mod diff;
 pub mod feel;
 pub mod gaps;
+pub mod hints;
 #[macro_use]
 pub mod kept;
 pub mod marking;
@@ -37,7 +38,7 @@ pub use ts_core::app::TONES_NOT_CHECKED_BY_EAR as NOT_FOR_TONES;
 #[cfg(not(target_arch = "wasm32"))]
 pub use ts_core::host;
 pub use ts_core::{applet, serde_json, time, titles::title};
-pub use {ts_audio as audio, ts_ink as ink, ts_lang as lang, ts_packs as packs, ts_sched as sched};
+pub use {ts_audio as audio, ts_grammar as grammar, ts_ink as ink, ts_lang as lang, ts_packs as packs, ts_sched as sched};
 
 pub mod prelude {
 

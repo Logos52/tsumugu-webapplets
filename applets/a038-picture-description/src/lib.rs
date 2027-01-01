@@ -2,6 +2,8 @@ mod pairs;
 
 pub use pairs::sentences;
 use pairs::{closest, joined};
+use ts_kit::grammar::Checker;
+use ts_kit::hints::{self, Hints};
 use ts_kit::lang::syllable::join_pinyin;
 use ts_kit::marking::{self, Finder, Want};
 use ts_kit::packs::{PicturePack, PicturePrompt, text};
@@ -44,11 +46,20 @@ pub struct Scene {
     weighs: Rc<BTreeMap<String, u32>>,
     words: Rc<Vec<Vec<Want>>>,
     finder: Rc<Finder>,
+    checker: Rc<Checker>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Item {
     pub typed: Typed,
+    #[serde(default)]
+    pub hints: Hints,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Act {
+    Type(TypedMsg),
+    Fine(usize),
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -132,7 +143,7 @@ impl Scene {
             .kid(el("ul").kids(self.useful.iter().enumerate().map(word)))
     }
 
-    fn compared<M>(&self, vx: &Vx, typed: &str) -> Node<M> {
+    fn compared<M>(&self, vx: &Vx, typed: &str, hints: &Hints) -> Node<M> {
         let said = self.said(typed);
         let Beside { to, alone } = self.beside(typed);
         let row = |label: &'static str, line: Node<M>, en: Option<&str>| {
@@ -142,7 +153,7 @@ impl Scene {
                 .kid(line)
                 .kid(en.map_or_else(empty, |en| p(en.to_string())))
         };
-        let own = |own: &[String]| row("You", span().class("own").kid(zh::mixed(&joined(own))), None);
+        let own = |own: &[String]| row("You", hints.told(&joined(own)), None);
         let model = |l: usize, label: &'static str| {
             let line = &self.p.model[l];
             let mark = |k: usize| if said.contains(line.t[k].w.as_str()) { "got" } else { "" };
@@ -158,7 +169,7 @@ impl Scene {
         let note = p("")
             .class("note")
             .kid(when(!said.is_empty(), || span().text("Words that you used are green.")))
-            .text(" Other sentences can be right too: this page can’t check grammar.");
+            .text(format!(" {} Other sentences can be right too.", hints.note(typed)));
         div()
             .class("compare")
             .id("model")
@@ -174,13 +185,13 @@ impl Scene {
 
 impl Task for Scene {
     type Item = Item;
-    type Act = TypedMsg;
+    type Act = Act;
     const META: Meta = Meta {
         no: 38,
         slug: "picture-description",
         title: "Describe the picture",
-        how: "Look at the picture and write what you see, in characters, pinyin or Zhuyin. The words beside it are useful for that, and each one gets a tick when you have used it. Then compare your sentences with the model.",
-        packs: &["pictures"],
+        how: "Look at the picture and write what you see, in characters, pinyin or Zhuyin. The words beside it are useful for that, and each one gets a tick when you have used it. Check looks for common grammar mistakes, with rules and not with AI. It doesn’t catch everything, so compare your sentences with the model afterwards.",
+        packs: &["pictures", "checker"],
         states: &["idle", "answering", "checked", "done", "error"],
         keys: &[],
         note: "",
@@ -196,6 +207,7 @@ impl Task for Scene {
         let mut pack = env.pack::<PicturePack>("pictures")?;
         let prompts = std::mem::take(&mut pack.prompts);
         let finder = Rc::new(Finder::new(env, prompts.iter().flat_map(|p| &p.model).flat_map(|l| &l.t)));
+        let checker = hints::checker(env)?;
         let of = |p: PicturePrompt| {
             let scene = pack.pictures.get(&p.picture)?;
             let model = || p.model.iter().flat_map(|l| &l.t);
@@ -210,6 +222,7 @@ impl Task for Scene {
                 weighs: Rc::new(model().map(|t| (t.w.clone(), weight(env, &t.w))).collect()),
                 words: Rc::new(useful.iter().map(|t| marking::wants(env, std::slice::from_ref(t))).collect()),
                 finder: finder.clone(),
+                checker: checker.clone(),
                 useful,
                 p,
             })
@@ -228,12 +241,25 @@ impl Task for Scene {
     fn fits(&self, _item: &Item) -> bool {
         true
     }
-    fn act(&self, item: &mut Item, m: TypedMsg, _cx: &mut Cx<Of<Self>>) -> bool {
-        item.typed.update(m);
+    fn act(&self, item: &mut Item, m: Act, cx: &mut Cx<Of<Self>>) -> bool {
+        match m {
+            Act::Type(m) => item.typed.update(m),
+            Act::Fine(n) => item.hints.is_fine(n, cx),
+        }
         false
     }
     fn ready(&self, item: &Item) -> bool {
         !item.typed.is_empty()
+    }
+    fn holds(&self, item: &mut Item, cx: &mut Cx<Of<Self>>) -> bool {
+        let found = item.hints.finds(&self.checker, &item.typed.text);
+        if found {
+            item.hints.tell(cx);
+        }
+        found
+    }
+    fn check_name(&self, item: &Item) -> &'static str {
+        item.hints.button(&item.typed.text)
     }
     fn judge(&self, item: &mut Item) -> Answer {
         let enough = self.uses(&item.typed.text).len() * 2 >= self.useful.len();
@@ -251,10 +277,10 @@ impl Task for Scene {
             )),
         );
         if told {
-            return task.kid(self.compared(vx, typed));
+            return task.kid(self.compared(vx, typed, &item.hints));
         }
         let look = Look::new("Write two or three sentences").hint("Characters, pinyin or Zhuyin").zh().boxed().keys();
-        task.kid(item.typed.view(vx, look, RoundMsg::Do))
+        task.kid(item.typed.view(vx, look, |m| RoundMsg::Do(Act::Type(m)))).kid(item.hints.view(|n| RoundMsg::Do(Act::Fine(n))))
     }
     fn head(&self, item: &Item, _right: bool) -> String {
         format!("You used {} of the {} words", self.uses(&item.typed.text).len(), self.useful.len())

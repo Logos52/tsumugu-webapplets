@@ -103,7 +103,7 @@ C.look = () => {
       c.control = C.list.push(n) - 1;
       // A word inside a sentence is as wide as it is written, and at least 24 px (WCAG 2.5.8 frees targets in running text).
       // A key of a drawn keyboard is as wide as its row allows, as on every phone.
-      const word = n.matches('.keys-zy > div > .key') || n.matches('.w.tap, .w.word') && n.closest('.line').querySelectorAll('.w').length > 1;
+      const word = n.matches('.keys-zy > div > .key') || n.matches('.w.tap, .w.word') && n.closest('.line')?.querySelectorAll('.w').length > 1;
       out.controls.push({word, name: C.name(n), at: C.desc(n), kind: n.localName + '.' + (n.getAttribute('class') || n.type || ''), box: box(around), own: box(r), layer: c.layer, off: c.off, stop: n.tabIndex >= 0, seen: seen && !c.away, clear: c.fade < .1, link, hidden: !!n.closest('[aria-hidden=true]'), inside: here});
       if (n.dataset.word && !c.off && seen) out.words.push(c.control);
     }
@@ -119,8 +119,8 @@ C.look = () => {
     // is a place to take tiles from, such as a bank of words.
     const bare = n.matches('button,[data-zone]') && (n.localName == 'button' || parseFloat(s.borderBottomWidth) > 0) && !n.textContent.trim() && !n.querySelector('svg,canvas,img') && getComputedStyle(n, '::after').content == 'none';
     if (seen && (field || bare) && !c.off) {
-      const side = ['Left', 'Bottom'].find(k => parseFloat(s[`border${k}Width`]) > 0);
-      out.shapes.push({at: C.desc(n), box: box(r), edge: side ? s[`border${side}Color`] : null, fill: s.backgroundColor});
+      const frame = n.closest('.write') || n, f = getComputedStyle(frame), side = ['Left', 'Bottom'].find(k => parseFloat(f[`border${k}Width`]) > 0);
+      out.shapes.push({at: C.desc(n), box: box(frame.getBoundingClientRect()), edge: side ? f[`border${side}Color`] : null, fill: f.backgroundColor});
     }
     if (n.localName == 'svg' && c.control >= 0 && seen) {
       const all = new Set;
@@ -163,7 +163,7 @@ C.rings = () => {
   const names = ['outlineStyle', 'outlineWidth', 'outlineColor', 'boxShadow', 'borderTopColor', 'borderTopWidth', 'backgroundColor', 'color', 'textDecorationLine'];
   return C.list.map(e => {
     if (C.off(e) || !C.shown(e) || e.tabIndex < 0 && !e.dataset.word) return null;
-    const on = e.type == 'file' && e.closest('label') || e.localName == 'canvas' && e.closest('.pad') || e, read = () => { const s = getComputedStyle(on); return names.map(k => s[k]); };
+    const on = e.type == 'file' && e.closest('label') || e.localName == 'canvas' && e.closest('.pad') || e.localName == 'textarea' && e.closest('.write') || e, read = () => { const s = getComputedStyle(on); return names.map(k => s[k]); };
     C.root().activeElement?.blur();
     const before = read();
     e.focus({preventScroll: true, focusVisible: true});

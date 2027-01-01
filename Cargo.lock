@@ -1768,6 +1768,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "ts-grammar"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "ts-packs",
+]
+
+[[package]]
 name = "ts-ink"
 version = "0.1.0"
 dependencies = [
@@ -1786,6 +1794,7 @@ dependencies = [
  "serde_json",
  "ts-audio",
  "ts-core",
+ "ts-grammar",
  "ts-ink",
  "ts-lang",
  "ts-packs",
@@ -1991,6 +2000,7 @@ dependencies = [
  "fontcull-skrifa",
  "serde",
  "serde_json",
+ "ts-grammar",
  "ts-lang",
  "ts-packs",
  "tungstenite",

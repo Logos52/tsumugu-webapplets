@@ -19,6 +19,15 @@
 .tick { display: flex; }
 .tick > .icon { width: 16px; height: 16px; stroke-width: 2.4; color: var(--ok); }
 
+/* What the grammar check found: the piece, the reason, a way to keep it. */
+.places { scroll-margin: 16px; outline: none; }
+.places > p { margin-top: 2px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.places ul { margin: 10px 0 0; padding: 0; list-style: none; }
+.places li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; margin: 0; padding: 10px 0; border-top: 1px solid var(--line); }
+.place { font-size: 20px; line-height: 1.5; overflow-wrap: anywhere; }
+.piece { text-decoration: underline dotted 2px; text-underline-offset: 5px; text-decoration-skip-ink: none; }
+.why { margin-top: 4px; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
+
 /* Your sentence and the model sentence that is closest to it, one under the other. */
 .compare { width: 100%; margin-top: 8px; scroll-margin-top: 16px; }
 .bare .compare { scroll-margin-top: 76px; }

@@ -10,6 +10,7 @@ publish.workspace = true
 [dependencies]
 ts-audio.workspace = true
 ts-core.workspace = true
+ts-grammar.workspace = true
 ts-ink.workspace = true
 ts-lang.workspace = true
 ts-packs.workspace = true

@@ -200,7 +200,7 @@ Progress is kept in the local storage of your browser and is sent nowhere. There
 
 ## Licences
 
-The code and the texts are under the [Apache License 2.0](LICENSE). The stroke data comes from AnimCJK and Make Me a Hanzi and is under the Arphic Public License. The list of which strokes make which component comes from the dictionaries of the same two projects and is under the GNU Lesser General Public License. The fonts are under the SIL Open Font License. The folder [licenses/](licenses) lists every source.
+The code and the texts are under the [Apache License 2.0](LICENSE). The stroke data comes from AnimCJK and Make Me a Hanzi and is under the Arphic Public License. The list of which strokes make which component comes from the dictionaries of the same two projects and is under the GNU Lesser General Public License. The words of the grammar check come from jieba and are under the MIT License. The fonts are under the SIL Open Font License. The folder [licenses/](licenses) lists every source.
 
 ## All applets
 
