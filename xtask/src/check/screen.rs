@@ -96,15 +96,15 @@ C.look = () => {
     const field = n.matches('textarea,select,input:not([type=checkbox],[type=radio],[type=range],[type=file],[type=button])');
     if (n.matches(C.CONTROLS) || n.hasAttribute('tabindex') && n.tabIndex >= 0) {
       c.off ||= C.off(n);
+      const link = s.display == 'inline' && (n.localName == 'a' && [...n.parentNode.childNodes].some(k => k !== n && k.textContent.trim()) || n.matches('.sen .w.tap'));
       // A press on the label counts for a small box.
-      const label = /checkbox|radio|file/.test(n.type) && n.closest('label'), around = label ? label.getBoundingClientRect() : r;
-      const link = n.localName == 'a' && s.display == 'inline' && [...n.parentNode.childNodes].some(k => k !== n && k.textContent.trim());
+      const label = /checkbox|radio|file/.test(n.type) && n.closest('label'), own = link ? n.getClientRects()[0] ?? r : r, around = label ? label.getBoundingClientRect() : own;
       const here = c.control;
       c.control = C.list.push(n) - 1;
       // A word inside a sentence is as wide as it is written, and at least 24 px (WCAG 2.5.8 frees targets in running text).
       // A key of a drawn keyboard is as wide as its row allows, as on every phone.
       const word = n.matches('.keys-zy > div > .key') || n.matches('.w.tap, .w.word') && n.closest('.line')?.querySelectorAll('.w').length > 1;
-      out.controls.push({word, name: C.name(n), at: C.desc(n), kind: n.localName + '.' + (n.getAttribute('class') || n.type || ''), box: box(around), own: box(r), layer: c.layer, off: c.off, stop: n.tabIndex >= 0, seen: seen && !c.away, clear: c.fade < .1, link, hidden: !!n.closest('[aria-hidden=true]'), inside: here});
+      out.controls.push({word, name: C.name(n), at: C.desc(n), kind: n.localName + '.' + (n.getAttribute('class') || n.type || ''), box: box(around), own: box(own), layer: c.layer, off: c.off, stop: n.tabIndex >= 0, seen: seen && !c.away, clear: c.fade < .1, link, hidden: !!n.closest('[aria-hidden=true]'), inside: here});
       if (n.dataset.word && !c.off && seen) out.words.push(c.control);
     }
     if (field && seen) {
