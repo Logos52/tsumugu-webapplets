@@ -213,3 +213,50 @@ fn only_words_with_a_recording_are_asked() {
         h.key("Enter");
     }
 }
+
+#[test]
+fn each_lesson_keeps_its_own_place() {
+    let lesson = |n: u8| json!({ "options": { "lesson": n, "stay": true } });
+    let answer = |h: &mut Host, questions: usize| {
+        for _ in 0..questions {
+            h.settle(3000.0);
+            h.click_id("opt-0");
+            h.key("Enter");
+        }
+        (h.app().run.ids.clone(), h.app().run.marks.len(), h.app().item().clone())
+    };
+    let at = |h: &Host| (h.app().run.ids.clone(), h.app().run.marks.len(), h.app().item().clone());
+    let kept = |h: &Host| h.store().rounds().iter().map(|r| r["wordsFrom"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+
+    let mut h = Host::with(lesson(5));
+    h.click("Start");
+    let fifth = answer(&mut h, 2);
+    h.open(lesson(6));
+    assert_eq!((h.state(), kept(&h)), ("idle", vec!["lesson 5".to_string()]));
+    h.click("Start");
+    let sixth = answer(&mut h, 3);
+    h.open(json!({}));
+    assert_eq!((h.state(), kept(&h)), ("idle", vec!["lesson 5".into(), "lesson 6".into()]), "Quick practice has a place of its own");
+    h.open(lesson(5));
+    assert_eq!((at(&h), kept(&h)), (fifth, vec!["lesson 6".to_string()]));
+    assert_eq!(h.saved()["wordsFrom"], "lesson 5");
+    h.open(lesson(6));
+    assert_eq!((at(&h), kept(&h)), (sixth, vec!["lesson 5".to_string()]));
+    while h.state() != "done" {
+        answer(&mut h, 1);
+    }
+    h.open(lesson(5));
+    h.open(lesson(6));
+    assert_eq!((h.state(), kept(&h)), ("idle", vec!["lesson 5".to_string()]), "a finished round doesn't come back");
+}
+
+#[test]
+fn a_broken_list_of_rounds_does_no_harm() {
+    for broken in [json!(7), json!("x"), json!([1, null, {}]), json!([{ "wordsFrom": "lesson 6", "run": 3 }])] {
+        let mut h = Host::with(json!({ "options": { "lesson": 5, "stay": true } }));
+        h.store().set_rounds(broken.as_array().map_or(&[][..], |a| a.as_slice()));
+        h.open(json!({ "options": { "lesson": 6, "stay": true } }));
+        assert_eq!(h.state(), "idle");
+        h.click("Start");
+    }
+}

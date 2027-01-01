@@ -214,6 +214,23 @@ impl Store {
     }
     pub fn clear_own(&self) {
         self.0.kv.remove(&self.key(self.0.slug));
+        self.0.kv.remove(&self.rounds_key());
+    }
+
+    fn rounds_key(&self) -> String {
+        self.key(&format!("{}-rounds", self.0.slug))
+    }
+
+    pub fn rounds(&self) -> Vec<Value> {
+        self.0.kv.get(&self.rounds_key()).and_then(|r| serde_json::from_str(&r).ok()).unwrap_or_default()
+    }
+    pub fn set_rounds(&self, rounds: &[Value]) {
+        match serde_json::to_string(rounds) {
+            Ok(raw) if !rounds.is_empty() => {
+                self.0.kv.set(&self.rounds_key(), &raw);
+            }
+            _ => self.0.kv.remove(&self.rounds_key()),
+        }
     }
 
     pub fn words(&self) -> Rc<BTreeMap<String, WordNote>> {

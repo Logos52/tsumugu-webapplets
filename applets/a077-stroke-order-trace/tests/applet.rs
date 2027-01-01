@@ -792,3 +792,23 @@ fn the_first_screen_links_to_the_ministry_of_education() {
     assert_eq!(link.get("href"), Some("https://stroke-order.learningweb.moe.edu.tw/"));
     assert!(h.controls().iter().any(|c| c == "Ministry of Education"));
 }
+
+#[test]
+fn a_round_that_waited_in_another_lesson_has_the_newest_components_and_speed() {
+    let lesson = |n: u8| json!({ "options": { "lesson": n, "stay": true } });
+    let mut h = Host::with(lesson(5));
+    h.click("Start");
+    h.click("Trace it");
+    trace_one(&mut h);
+    let (waits, learnt) = (h.app().run.ids.clone(), h.app().known.len());
+    h.open(lesson(6));
+    h.click("Start");
+    h.click("Fast");
+    h.click("Trace it");
+    trace_rest(&mut h);
+    let known = h.app().known.clone();
+    assert!(known.len() > learnt);
+    h.open(lesson(5));
+    assert_eq!((h.state(), &h.app().run.ids, quiz(&h).next()), ("tracing", &waits, 1));
+    assert_eq!((h.app().speed, &h.app().known), (Speed::Fast, &known));
+}

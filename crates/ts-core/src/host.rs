@@ -215,6 +215,12 @@ impl<A: Applet> TestHost<A> {
         self.take(out);
     }
 
+    pub fn open(&mut self, mut config: Value) {
+        config["seed"] = self.config["seed"].clone();
+        self.config = config;
+        self.reload();
+    }
+
     pub fn reload(&mut self) {
         self.engine.save();
         let mut e = Engine::new(self.kv.clone(), 7);

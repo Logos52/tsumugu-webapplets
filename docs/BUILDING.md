@@ -149,7 +149,7 @@ Attributes the runtime understands, for parts of your own:
 5. An exercise that cannot do without sound says so on its first screen, with `start(..).needs_recordings(vx, there_are)`. Its tests use `host::recorded(n)`, `host::unrecorded()` and `shared_checks_with(..)`.
 
 **State**
-1. `save` keeps everything that is needed to go on after a reload: the round, the item on the screen with its options, what was typed. `init` restores it. Check saved data against the packs, because they may have changed.
+1. `save` keeps everything that is needed to go on after a reload: the round, the item on the screen with its options, what was typed. `init` restores it. Check saved data against the packs, because they may have changed. The engine keeps one round for each lesson: when a page opens the applet with other words, the open round moves to a list beside it (`<slug>-rounds`) and comes back with its lesson. `known` and `speed` belong to the learner, so the newest ones win over those of a round that waited.
 2. Do not keep timers or sounds. After a reload the learner presses play again.
 3. When something is missing, say what and what to do. Return `Err(Fault::pack(..))` from `init` when the applet cannot work without it.
 

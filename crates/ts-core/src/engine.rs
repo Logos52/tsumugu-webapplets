@@ -155,10 +155,13 @@ impl<A: Runs> Engine<A> {
             Err(f) => return self.fail(f),
         };
         let saved = self.store.as_ref().and_then(Store::own);
-        self.saved = saved.as_ref().map(Value::to_string).unwrap_or_default();
         let same_words = env.book.is_none() || saved.as_ref().is_some_and(|s| s[WORDS] == env.words_key());
+        let saved = match &self.store {
+            Some(store) if !same_words => saved.filter(Value::is_object).map(|s| round_of(&env.words_key(), s, store)),
+            _ => saved,
+        };
+        self.saved = saved.as_ref().map(Value::to_string).unwrap_or_default();
         self.env = Some(env);
-        let saved = if same_words { saved } else { saved.map(without_the_round) };
         let mut out = vec![Out::Ready];
         out.extend(self.begin(saved, now));
         out
@@ -389,6 +392,43 @@ impl<A: Runs> Engine<A> {
 }
 
 const WORDS: &str = "wordsFrom";
+
+const LASTING: [&str; 2] = ["known", "speed"];
+const ROUNDS_KEPT: usize = 20;
+
+fn in_the_middle(saved: &Value) -> bool {
+    matches!(saved["run"]["stage"].as_str(), Some("ask" | "told"))
+}
+
+fn round_of(words: &str, last: Value, store: &Store) -> Value {
+    let before = store.rounds();
+    let mut rounds: Vec<Value> =
+        before.iter().filter(|r| r[WORDS].is_string() && r[WORDS] != last[WORDS] && r[WORDS] != words).cloned().collect();
+    let found = before.iter().find(|r| r[WORDS] == words).cloned();
+    if last[WORDS].is_string() && in_the_middle(&last) {
+        rounds.push(last.clone());
+    }
+    let extra = rounds.len().saturating_sub(ROUNDS_KEPT);
+    rounds.drain(..extra);
+    let now = match found {
+        Some(mut round) => {
+            for name in LASTING {
+                if let Some(v) = last.get(name) {
+                    round[name] = v.clone();
+                }
+            }
+            round
+        }
+        None => {
+            let mut fresh = without_the_round(last);
+            fresh[WORDS] = words.into();
+            fresh
+        }
+    };
+    store.set_rounds(&rounds);
+    store.set_own(&now.to_string());
+    now
+}
 
 fn without_the_round(mut saved: Value) -> Value {
     if let Value::Object(m) = &mut saved {
