@@ -36,6 +36,8 @@ pub struct Look {
     pub keys: bool,
 
     pub long: bool,
+
+    pub boxed: bool,
     pub off: bool,
     pub mark: Option<bool>,
 }
@@ -58,6 +60,10 @@ impl Look {
     }
     pub fn long(mut self) -> Self {
         self.long = true;
+        self
+    }
+    pub fn boxed(mut self) -> Self {
+        (self.long, self.boxed) = (true, true);
         self
     }
     pub fn off(mut self, yes: bool) -> Self {
@@ -129,24 +135,28 @@ impl Typed {
             .id("answer")
             .class(mark)
             .attr_if(look.zh, "lang", "zh-Hant-TW")
-            .attr_if(!look.hint.is_empty(), "placeholder", look.hint)
+            .attr_if(!look.hint.is_empty() && !look.boxed, "placeholder", look.hint.clone())
             .attr_if(look.off, "readonly", "")
             .attr_if(open, "inputmode", "none")
             .on_input(move |t| w(TypedMsg::Text(t)));
-        div()
-            .class("col wide field")
-            .kid(el("label").attr("for", "answer").text(look.label))
-            .kid(input)
-            .kid(when(look.keys && !look.off, || {
-                div().class("row mid").kid(
-                    btn(if self.keys { "Hide Zhuyin keys" } else { "Show Zhuyin keys" })
-                        .class("quiet")
-                        .id("keys")
-                        .attr("aria-expanded", if self.keys { "true" } else { "false" })
-                        .on_click(wrap(TypedMsg::Keys)),
-                )
-            }))
-            .kid(when(open, || keyboard(vx, &Keys { finals: self.finals, ..Keys::default() }, wrap)))
+        let keys = when(look.keys && !look.off, || {
+            let name = match (self.keys, look.boxed) {
+                (true, _) => "Hide Zhuyin keys",
+                (false, true) => "Zhuyin keys",
+                (false, false) => "Show Zhuyin keys",
+            };
+            let b = if look.boxed { button().class("zk").kid(icon("keyboard")).text(name) } else { btn(name).class("quiet") };
+            b.id("keys").attr("aria-expanded", if self.keys { "true" } else { "false" }).on_click(wrap(TypedMsg::Keys))
+        });
+        let all = div().class("col wide field").kid(el("label").attr("for", "answer").text(look.label));
+        let all = if look.boxed {
+            let hint = when(!look.hint.is_empty(), || span().id("hint").text(look.hint));
+            let input = input.attr("rows", "2").attr("aria-describedby", "hint");
+            all.kid(div().class("write").attr("data-typing", "").kid(input).kid(div().class("foot").kid(keys).kid(hint)))
+        } else {
+            all.kid(input).kid(when(look.keys && !look.off, || div().class("row mid").kid(keys)))
+        };
+        all.kid(when(open, || keyboard(vx, &Keys { finals: self.finals, ..Keys::default() }, wrap)))
     }
 }
 

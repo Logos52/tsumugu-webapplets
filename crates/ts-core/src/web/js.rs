@@ -9,6 +9,10 @@ pub fn doc() -> w::Document {
     win().document().expect("applets run in a page")
 }
 
+pub fn height() -> f64 {
+    doc().document_element().map_or(0.0, |e| f64::from(e.client_height()))
+}
+
 #[wasm_bindgen]
 extern "C" {
     type ImportMeta;

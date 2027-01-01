@@ -209,6 +209,11 @@ impl<'a> Line<'a> {
         let said = in_line(vx.env, whole, |_| true);
         let mut first = true;
         let mut i = 0;
+        let kind = |k: usize| self.toks.get(k).and_then(|t| vx.env.lex.get(&t.w)).and_then(|e| e.pos.as_deref());
+        let counts = |k: usize| kind(k) == Some("measure") || (self.toks[k].w == "把" && k > 0 && kind(k - 1) == Some("number"));
+        let word = |k: usize| self.toks.get(k).is_some_and(|t| !t.is_punct());
+        let mut together = vec![];
+        let beside = self.closed && self.ruby.unwrap_or(vx.ruby) == Ruby::Zhuyin;
         while i < self.toks.len() {
             let start = i;
             i += 1;
@@ -224,7 +229,13 @@ impl<'a> Line<'a> {
                 first = false;
                 n
             }));
-            out = out.kid(group);
+            together.push(group);
+            let counted = |k: usize| k > 0 && word(k - 1) && word(k + 1) && counts(k);
+            if beside && i == start + 1 && (counted(i) || counted(start)) {
+                continue;
+            }
+            let of = std::mem::take(&mut together);
+            out = if of.len() > 1 { out.kid(span().class("nb").kids(of)) } else { out.kids(of) };
         }
         out
     }

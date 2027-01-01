@@ -1,25 +1,66 @@
-.task.two { max-width: 900px; margin-inline: auto; }
-.two > .left, .two > .right { display: grid; gap: 14px; width: 100%; max-width: 560px; align-content: start; justify-items: center; }
-.scene-pic, .scene-pic svg { display: block; width: min(100%, 420px); height: auto; border-radius: 10px; }
-.useful { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.use { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid var(--edge); border-radius: 10px; background: var(--paper); text-align: start; }
-.use > .en { max-width: 13ch; font-size: 13px; line-height: 1.25; color: var(--muted); }
-.use.on { border-color: var(--ok); background: var(--ok-tile); }
-.right > .field, .mine, .model { width: 100%; text-align: start; }
-.field textarea { min-height: 96px; }
-.right > .field > label { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%); }
-.mine { padding: 12px 16px; border-radius: 12px; background: var(--hush); }
-.mine h3, .model h3 { margin-bottom: 4px; font-size: 14px; font-weight: 550; color: var(--muted); }
-.mine p { font-size: 18px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
-.model { display: grid; gap: 8px; }
-.model .muted { font-size: 15px; line-height: 1.4; }
-.model .w.hit { background: none; color: var(--ok); }
-@container applet (min-width: 580px) {
-  .task.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.scene:has(.dp) { max-width: none; }
+.task.dp { justify-items: stretch; gap: 12px; max-width: 780px; margin-inline: auto; text-align: start; }
+.dp > .ask { max-width: none; font-size: 18px; line-height: 1.35; text-wrap: pretty; }
+.dp h3, .dp .field > label { font-size: 14.5px; font-weight: 550; line-height: 20px; }
+.dp .field { gap: 8px; }
+.dp .field > label { margin: 0; }
+.top2 { display: grid; grid-template-columns: minmax(0, 432fr) minmax(0, 318fr); gap: 28px; margin-bottom: 4px; }
+.scene-pic, .scene-pic svg { display: block; width: 100%; height: auto; }
+.scene-pic { align-self: start; border-radius: 12px; overflow: clip; }
+
+/* The words: the character, a tick when it is used, its sound, its meaning. */
+.words { display: flex; flex-direction: column; gap: 4px; }
+.words ul { display: grid; flex: 1; grid-template-columns: max-content 16px max-content minmax(0, 1fr); grid-auto-rows: minmax(34px, 1fr); column-gap: 10px; margin: 0; padding: 0; list-style: none; }
+.words li { position: relative; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; margin: 0; border-top: 1px solid var(--line); line-height: 1.3; }
+.words .h { font-size: 21px; }
+.words .used .h { color: var(--ok); }
+.words .rd { margin-inline-end: 8px; font-size: 14px; font-weight: 400; color: var(--muted); }
+.words .en { font-size: 14.5px; }
+.tick { display: flex; }
+.tick > .icon { width: 16px; height: 16px; stroke-width: 2.4; color: var(--ok); }
+
+/* Your sentence and the model sentence that is closest to it, one under the other. */
+.compare { width: 100%; margin-top: 8px; scroll-margin-top: 16px; }
+.bare .compare { scroll-margin-top: 76px; }
+.compare > h3 { margin-bottom: 2px; }
+.compare > .note { margin-bottom: 10px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.compare > .note > span { color: var(--ok); }
+.compare > .more { margin: 20px 0 8px; }
+.pair-of { padding: 8px 0 10px; border-top: 1px solid var(--line); }
+.row-of { display: grid; grid-template-columns: 52px minmax(0, 1fr) 262px; column-gap: 12px; align-items: first baseline; }
+.row-of + .row-of { margin-top: 10px; }
+.row-of > small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.row-of > :not(small, p) { grid-column: 2; }
+.row-of > .own { grid-column: 2 / -1; }
+.row-of > p { grid-column: 3; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+.own { font-size: 22px; line-height: 1.4; overflow-wrap: anywhere; }
+.own .zh { line-height: 1; }
+.compare .line.in-one { display: flex; flex-wrap: wrap; gap: 0 2px; margin-left: -2px; font-size: 22px; }
+.compare .line.in-one .w.tap { min-width: 0; min-height: 0; }
+.compare .w.got { color: var(--ok); }
+
+@container applet (max-width: 700px) {
+  .top2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .words ul { grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); grid-auto-rows: minmax(46px, 1fr); column-gap: 8px; }
+  .words li { grid-column: span 2; grid-template-rows: auto auto; align-content: center; line-height: 1.25; }
+  .words li:nth-child(odd) { margin-inline-end: 6px; }
+  .words .h { grid-area: 1 / 1 / 3 / 2; }
+  .words .rd { grid-area: 1 / 2; margin: 0; font-size: 12.5px; }
+  .words .tick { grid-area: 1 / 2; justify-self: end; margin-inline-end: -2px; }
+  .tick > .icon { width: 14px; height: 14px; }
+  .words .en { grid-area: 2 / 2; font-size: 13.5px; }
+  .row-of { grid-template-columns: 52px minmax(0, 1fr); }
+  .row-of > p { grid-column: 2; }
 }
-@container applet (max-width: 430px) {
-  .scene-pic, .scene-pic svg { width: min(100%, 232px); }
-  .use { padding: 3px 9px; gap: 6px; }
-  .field textarea { min-height: 72px; }
+@container applet (max-width: 560px) {
+  .dp > .ask { font-size: 17px; }
+  .top2 { grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; }
+  .row-of { grid-template-columns: minmax(0, 1fr); }
+  .row-of > small { font-size: 12.5px; font-weight: 550; line-height: 17px; color: var(--fg); }
+  .row-of > :is(:not(small, p), p, .own) { grid-column: 1; }
+  .own, .compare .line.in-one { font-size: 20px; }
 }
-@media (max-height: 800px) { .dock { position: static; } }
+.dock.info { position: sticky; }
+/* The keys need the room. */
+.play:has(.dp .keys-zy) > .dock { position: static; }
+@media (max-height: 500px) { .dock.info { position: static; } }

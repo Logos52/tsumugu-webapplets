@@ -111,6 +111,8 @@ Attributes the runtime understands, for parts of your own:
 | `data-cell="40"` with `data-pen="x,y"` | for a grid on which a slide marks several fields: the width of a field and the middle of the one that the arrow keys are on, both in units of the `viewBox`. The browser check goes there with the arrow keys and presses Enter on the first and the last field |
 | `.hotkey(key)` | this key presses the control from anywhere in the applet |
 | `.focus_here()` | takes the focus when the focused control disappears |
+| `data-told` on the part that explains a result | after the check the page scrolls to it when too little of it can be seen. Without it, the bar with the result is brought into view |
+| `data-typing` around a field (`Look::boxed()` has it) | when a phone's keyboard opens, the page scrolls so that the field stands right above it and as much as possible of what is over the field can be seen |
 | `data-roving` | one stop for the Tab key; the arrow keys move between the controls inside |
 | `data-layer` | while it is on the screen, only hotkeys inside it work |
 | class `noprint` | left out when the page is printed |

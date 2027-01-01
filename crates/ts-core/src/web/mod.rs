@@ -183,6 +183,9 @@ impl<M: 'static> Port<M> {
     }
 }
 
+const SITE_HEAD: f64 = 60.0;
+const ROOM_FOR_A_RESULT: f64 = 330.0;
+
 type Tree = Node<Root<AnyMsg>>;
 type Observer = (w::ResizeObserver, Closure<dyn FnMut()>);
 type OnFrame = Closure<dyn FnMut(f64)>;
@@ -905,9 +908,29 @@ impl Rt {
         let dock = self.root.query_selector(".dock:is(.ok, .bad, .info)").ok().flatten();
         let new = !self.told.replace(dock.is_some()) && self.pressed.get();
         let Some(dock) = dock.filter(|_| new) else { return };
+        if let Some(e) = self.root.query_selector("[data-told]").ok().flatten() {
+            let top = e.get_bounding_client_rect().top();
+            if !(SITE_HEAD..js::height() - ROOM_FOR_A_RESULT).contains(&top) {
+                js::call(&e, "scrollIntoView", &[js::object(&[("block", "start".into())])]);
+            }
+            return;
+        }
         let style = js::win().get_computed_style(&dock).ok().flatten();
         if style.and_then(|s| s.get_property_value("position").ok()).as_deref() == Some("static") {
             js::call(&dock, "scrollIntoView", &[js::object(&[("block", "nearest".into())])]);
+        }
+    }
+
+    fn above_the_keyboard(&self) {
+        let view = js::get(&js::win(), "visualViewport");
+        let of = |key: &str| js::get(&view, key).as_f64().unwrap_or_default();
+        if of("height") > js::height() * 0.8 || of("scale") > 1.05 {
+            return;
+        }
+        let typing = self.root.active_element().and_then(|e| e.closest("[data-typing]").ok().flatten());
+        if let Some(e) = typing {
+            let under = e.get_bounding_client_rect().bottom() + 12.0;
+            js::win().scroll_by_with_x_and_y(0.0, under - of("offsetTop") - of("height"));
         }
     }
 
@@ -980,6 +1003,9 @@ impl Rt {
                 me.load_ahead();
                 me.schedule();
             });
+        }
+        if let Ok(view) = js::get(&win, "visualViewport").dyn_into::<w::EventTarget>() {
+            on(&view, "resize", |me, _| me.above_the_keyboard());
         }
         on(&win, "pagehide", |me, _| {
             me.engine.borrow_mut().save();

@@ -1,8 +1,9 @@
+use crate::feel;
 use crate::pad::{Fetched, Glyphs};
 use crate::painted::{Arrived, Gallery};
 use crate::pick;
 use crate::run::{Mark, Run, Stage};
-use crate::screen::{self, dock, end, start, verdict};
+use crate::screen::{self, Told, dock, end, start, verdict};
 use serde::de::DeserializeOwned;
 use ts_core::prelude::*;
 
@@ -57,6 +58,8 @@ pub trait Task: Clone + 'static {
     const ROUND: usize = 8;
     const STATES: [&'static str; 2] = ["answering", "checked"];
     const HEARD: bool = false;
+
+    const GRADED: bool = true;
 
     fn load(env: &Env) -> Result<Vec<Self>, Fault>;
     fn id(&self) -> &str;
@@ -271,7 +274,13 @@ impl<T: Task> Rounds<T> {
         let at = self.run.at();
         let task = self.now().1.clone();
         let a = task.judge(&mut self.items[at]);
-        let ms = self.run.judge(cx, if a.right { Mark::Right } else { Mark::Wrong }, a.focus);
+        let mark = if a.right { Mark::Right } else { Mark::Wrong };
+        let ms = if T::GRADED {
+            self.run.judge(cx, mark, a.focus)
+        } else {
+            feel::half(cx, a.focus);
+            self.run.record(mark, cx.now)
+        };
         let r = Scored::new(self.run.id()).right(a.right).error(a.error).skill(T::SKILL).ms(ms);
         let r = if a.word.is_empty() { r } else { r.word(&a.word) };
         cx.result(r.with("chosen", a.chosen).with("expected", a.expected));
@@ -297,7 +306,7 @@ impl<T: Task> Rounds<T> {
                 let note = t.note(item);
                 when(!(note.is_empty() && buttons.is_empty()), || dock(note, buttons))
             }
-            Some(right) => verdict(right, t.head(item, right))
+            Some(right) => verdict(if T::GRADED { right.into() } else { Told::Info }, t.head(item, right))
                 .kid(match t.why(item, right) {
                     why if why.is_empty() => empty(),
                     why => el("p").kid(zh::mixed(&why)),

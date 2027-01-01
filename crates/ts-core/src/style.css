@@ -281,6 +281,16 @@ input[type="text"].right, textarea.right { border-color: color-mix(in srgb, var(
 input[type="text"].wrong, textarea.wrong { border-color: transparent; background: var(--hush); }
 input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 .field > span, .field > label { display: block; margin-bottom: 2px; font-weight: 550; }
+/* A large field in a box, with what belongs to it at its foot. It grows with the text. */
+.write { display: grid; width: 100%; border: 1px solid var(--field); border-radius: 12px; background: var(--paper); }
+.write:focus-within:has(textarea:focus-visible) { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; }
+.write > textarea { min-height: 66px; padding: 10px 14px 0; border: 0; outline: 0; background: none; resize: none; field-sizing: content; font-size: 17px; line-height: 1.5; }
+.write > .foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px 0 4px; font-size: 13.5px; color: var(--muted); }
+.write > .foot > span { margin-inline-start: auto; text-align: end; }
+.zk { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 13.5px; cursor: pointer; }
+.zk > .icon { width: 18px; height: 18px; }
+@media (hover: hover) { .zk:hover { color: var(--fg); } }
+.zk:active { background: var(--press); }
 .check { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .check input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 
@@ -309,6 +319,8 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 /* A whole sentence: the characters closed up, and its pinyin in one line under them. */
 .sen { display: grid; gap: 2px; justify-items: start; text-align: start; }
 .sen > .zh { font-size: 22px; line-height: 1.4; }
+/* A number, its measure word and the thing stay on one line. */
+.in-one .nb { display: inline-flex; gap: inherit; white-space: nowrap; }
 .sen > .rd { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
 .sen .g, .sen .cs { display: inline; white-space: normal; }
 .sen .w.tap { display: inline; min-width: 0; min-height: 0; margin: 0; padding: 0; }
