@@ -1,6 +1,6 @@
 # Stroke data
 
-This folder and `../strokes.json` hold stroke outlines and centre lines of 2320 characters in Taiwan stroke order. They come from AnimCJK and Make Me a Hanzi, which are derived from fonts by Arphic Technology Co., Ltd. They are under the Arphic Public License. The licence text is in `../../licenses/arphic/ARPHICPL.TXT`, and `../../licenses/arphic/NOTICE` says where the data comes from.
+This folder and `../strokes.json` hold stroke outlines and centre lines of 2321 characters in Taiwan stroke order. They come from AnimCJK and Make Me a Hanzi, which are derived from fonts by Arphic Technology Co., Ltd. They are under the Arphic Public License. The licence text is in `../../licenses/arphic/ARPHICPL.TXT`, and `../../licenses/arphic/NOTICE` says where the data comes from.
 
 `../strokes.json` holds the 261 characters of the practice set. Every other character has its own file, named after its code point. `index.json` is one string with every available character. The format is that of Hanzi Writer: 1024 units wide, y pointing up, baseline at 124.
 
@@ -67,7 +67,7 @@ Two swapped strokes of the same type cannot be found this way. The practice set 
 `xtask/src/more.txt` lists characters that the words of the exercises and the readings need. Their strokes are in the order that the Ministry of Education shows on its stroke order website. That order was read from the package `taiwan-strokes`. Its outlines are not used here.
 
 - From AnimCJK. The ministry counts one stroke less than CNS11643 in some of them, and its count is used: 初毒社祇祕祖祝神禍福禮衫被裙補裡複褲襪襯視
-- From Make Me a Hanzi: 僧冤剌副劑叭吐呃呵呼咧喇喉喘嗚嘲囉固圈型塑塞夾奉契婪嫁嫉宇宙寧射尚尾屯岸巷帆幻府忌怖恩悔悠悲惘愈慰扶拌拳拾捉捏掰援摧攪攻敦斑施既昏暗杖桃桐棉棋椒檸殭毀氛沈沉沫沿波泰洛淒淹渾漁漆潮炎燭爆爐牢牧狂狼狽猴獸玻珠甲番疤盆盔盛盞盟盾眠砍硬稻端笛筒箕簾粒粗粥糟紐素索絞絲綿緣繩罩聖薑蘇螺蠻袍詭謊謗譜賊趟跌跨酷醃醇采鈕鋸雄雕靶韓魯黎
+- From Make Me a Hanzi: 僧冤剌副劑叭吐呃呵呼咧喇喉喘嗚嘔嘲囉固圈型塑塞夾奉契婪嫁嫉宇宙寧射尚尾屯岸巷帆幻府忌怖恩悔悠悲惘愈慰扶拌拳拾捉捏掰援摧攪攻敦斑施既昏暗杖桃桐棉棋椒檸殭毀氛沈沉沫沿波泰洛淒淹渾漁漆潮炎燭爆爐牢牧狂狼狽猴獸玻珠甲番疤盆盔盛盞盟盾眠砍硬稻端笛筒箕簾粒粗粥糟紐素索絞絲綿緣繩罩聖薑蘇螺蠻袍詭謊謗譜賊趟跌跨酷醃醇采鈕鋸雄雕靶韓魯黎
 - With a part from another character, because Taiwan writes that part in another form: 侍吳咪喚喵嚨妒尼屍幕徹念悅慕憾扁扇探控插攙柴梁梳棠槌檬款泥瀟熬燦獵璃瓷甄癮碌碟禁紫肌股胞胡腰腺膩臂艘芬芳芽茄茼菇菲葬蒜蒸蒿蓮薄薇薯藏蠟謎貪躲迪述逃透逐邦邪鈴阮阻陳雷颳魔
 
 The strokes of these were put into the ministry's order. The numbers are the stroke numbers of the source:
