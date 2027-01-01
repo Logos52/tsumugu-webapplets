@@ -150,8 +150,8 @@ impl Typed {
         });
         let all = div().class("col wide field").kid(el("label").attr("for", "answer").text(look.label));
         let all = if look.boxed {
-            let hint = when(!look.hint.is_empty(), || span().id("hint").text(look.hint));
-            let input = input.attr("rows", "2").attr("aria-describedby", "hint");
+            let input = input.attr("rows", "2").attr_if(!look.hint.is_empty(), "aria-describedby", "answer-hint");
+            let hint = when(!look.hint.is_empty(), || span().id("answer-hint").text(look.hint));
             all.kid(div().class("write").attr("data-typing", "").kid(input).kid(div().class("foot").kid(keys).kid(hint)))
         } else {
             all.kid(input).kid(when(look.keys && !look.off, || div().class("row mid").kid(keys)))

@@ -184,7 +184,7 @@ impl<M: 'static> Port<M> {
 }
 
 const SITE_HEAD: f64 = 60.0;
-const ROOM_FOR_A_RESULT: f64 = 330.0;
+const ROOM_FOR_A_RESULT: f64 = 280.0;
 
 type Tree = Node<Root<AnyMsg>>;
 type Observer = (w::ResizeObserver, Closure<dyn FnMut()>);

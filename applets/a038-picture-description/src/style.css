@@ -60,7 +60,7 @@
   .row-of > :is(:not(small, p), p, .own) { grid-column: 1; }
   .own, .compare .line.in-one { font-size: 20px; }
 }
+/* Check stands right under the field. The result stays in sight while you compare. */
+.play:has(.dp) > .dock:not(.info) { position: static; }
 .dock.info { position: sticky; }
-/* The keys need the room. */
-.play:has(.dp .keys-zy) > .dock { position: static; }
 @media (max-height: 500px) { .dock.info { position: static; } }
