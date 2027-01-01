@@ -161,7 +161,7 @@ Attributes the runtime understands, for parts of your own:
 
 ## The grammar check
 
-`ts-grammar` looks for common mistakes in what a learner writes, with rules only. All it knows is in `packs/checker.json`; change that file by hand, not the code. An exercise with free writing uses `hints::checker(env)` and `Hints` from `ts-kit`, and names the pack `checker` in `META.packs`. “Describe the picture” shows how.
+`ts-grammar` looks for common mistakes in what a learner writes, with rules only. All it knows is in `packs/checker.json`; change that file by hand, not the code. An exercise with free writing uses `hints::checker(env)` and `Hints` from `ts-kit`, and names the pack `checker` in `META.packs`. “Describe the picture” shows how. `Hints::holds` goes into the exercise’s `holds`: it also ignores a second press in the half second after the hints have moved, because “It’s fine” can come up right under the finger that pressed Check.
 
 It gives hints, never a grade. It finds fewer than half of the mistakes, so the page never calls a text right, and the learner can always answer “It’s fine”. A hint on a right sentence is worse than a missed mistake.
 

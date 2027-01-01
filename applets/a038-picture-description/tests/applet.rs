@@ -16,10 +16,11 @@ fn play(h: &mut Host) {
         if n == 1 {
             h.type_into(FIELD, WRONG);
             h.click_id("check");
-            h.wait(300.0);
+            h.wait(600.0);
             h.click_id("fine-1");
             h.type_into(FIELD, "桌子上有一個書。你好。");
             h.click("Check again");
+            h.wait(600.0);
             h.click("Compare with the model");
         } else {
             let all = model(h, 9);
@@ -192,13 +193,16 @@ fn a_hint_can_be_waved_away_and_stays_away() {
     h.click("Start");
     h.type_into(FIELD, WRONG);
     h.click_id("check");
+    h.wait(600.0);
     h.click_id("fine-0");
     assert_eq!(places(&h), 1);
     h.type_into(FIELD, &format!("{WRONG}今天天氣很好。"));
     h.click_id("check");
     assert_eq!((h.state(), places(&h)), ("answering", 1), "only the other one comes back");
+    h.wait(600.0);
     h.click_id("fine-0");
     assert_eq!(places(&h), 0);
+    h.wait(600.0);
     h.click("Compare with the model");
     assert_eq!(h.state(), "checked");
     assert!(!h.all_text().contains("Check this"));
@@ -210,6 +214,7 @@ fn whoever_goes_on_sees_the_hint_beside_the_model() {
     h.click("Start");
     h.type_into(FIELD, WRONG);
     h.click_id("check");
+    h.wait(600.0);
     h.click("Compare with the model");
     assert_eq!(h.state(), "checked");
     assert_eq!(h.all_text().matches("Check this").count(), 2);
@@ -257,6 +262,7 @@ fn a_hint_stands_only_in_its_own_sentence() {
     h.click("Start");
     h.type_into(FIELD, "你有沒有姐姐嗎？他是老師嗎？");
     h.click_id("check");
+    h.wait(600.0);
     h.click("Compare with the model");
     assert_eq!(h.all_text().matches("Check this").count(), 1);
 }
@@ -267,8 +273,33 @@ fn after_waving_a_hint_away_the_page_doesnt_say_that_it_found_nothing() {
     h.click("Start");
     h.type_into(FIELD, "桌子上有一個書。");
     h.click_id("check");
+    h.wait(600.0);
     h.click_id("fine-0");
+    h.wait(600.0);
     h.click_id("check");
     assert_eq!(h.state(), "checked");
     assert!(!h.all_text().contains("found no mistake"));
+}
+
+#[test]
+fn a_second_press_takes_away_no_hint_that_nobody_has_read() {
+    let mut h = Host::new();
+    h.click("Start");
+    h.type_into(FIELD, WRONG);
+    h.click_id("check");
+    h.wait(130.0);
+    h.click_id("fine-0");
+    h.click_id("check");
+    assert_eq!((h.state(), places(&h)), ("answering", 2));
+    h.wait(600.0);
+    h.click_id("fine-0");
+    h.click_id("fine-0");
+    assert_eq!((h.state(), places(&h)), ("answering", 1), "the next hint has moved under the finger");
+    h.wait(600.0);
+    h.click_id("fine-0");
+    h.click_id("check");
+    assert_eq!((h.state(), places(&h)), ("answering", 0));
+    h.wait(600.0);
+    h.click_id("check");
+    assert_eq!(h.state(), "checked");
 }

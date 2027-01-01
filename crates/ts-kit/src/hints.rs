@@ -4,6 +4,7 @@ use ts_lang::script::is_han;
 use ts_packs::CheckerPack;
 
 const STOPS: &str = "。！？!?.．｡，,；;\n";
+const SECOND_PRESS_MS: f64 = 500.0;
 
 pub fn checker(env: &Env) -> Result<Rc<Checker>, Fault> {
     let pack = env.pack::<CheckerPack>("checker")?;
@@ -49,6 +50,8 @@ pub struct Hints {
     pub seen: Option<String>,
     pub open: Vec<Hint>,
     pub fine: Vec<Hint>,
+    #[serde(skip)]
+    pub moved_at: Option<f64>,
 }
 
 impl Hints {
@@ -63,14 +66,32 @@ impl Hints {
         !self.open.is_empty()
     }
 
+    pub fn holds<M: 'static>(&mut self, checker: &Checker, text: &str, cx: &mut Cx<M>) -> bool {
+        if self.has_seen(text) && self.just_moved(cx.now) {
+            return true;
+        }
+        let found = self.finds(checker, text);
+        if found {
+            self.moved_at = Some(cx.now);
+            cx.announce(self.title());
+            cx.focus("places");
+        }
+        found
+    }
+
+    fn just_moved(&self, now: f64) -> bool {
+        self.moved_at.is_some_and(|at| (0.0..SECOND_PRESS_MS).contains(&(now - at)))
+    }
+
     pub fn has_seen(&self, text: &str) -> bool {
         self.seen.as_deref() == Some(text)
     }
 
     pub fn is_fine<M: 'static>(&mut self, n: usize, cx: &mut Cx<M>) {
-        if n >= self.open.len() {
+        if n >= self.open.len() || self.just_moved(cx.now) {
             return;
         }
+        self.moved_at = Some(cx.now);
         self.fine.push(self.open.remove(n));
         if self.open.is_empty() {
             cx.announce("Nothing left to check");
@@ -78,11 +99,6 @@ impl Hints {
         } else {
             cx.focus(format!("fine-{}", n.min(self.open.len() - 1)));
         }
-    }
-
-    pub fn tell<M: 'static>(&self, cx: &mut Cx<M>) {
-        cx.announce(self.title());
-        cx.focus("places");
     }
 
     pub fn button(&self, text: &str) -> &'static str {

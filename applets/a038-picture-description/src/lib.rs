@@ -252,11 +252,7 @@ impl Task for Scene {
         !item.typed.is_empty()
     }
     fn holds(&self, item: &mut Item, cx: &mut Cx<Of<Self>>) -> bool {
-        let found = item.hints.finds(&self.checker, &item.typed.text);
-        if found {
-            item.hints.tell(cx);
-        }
-        found
+        item.hints.holds(&self.checker, &item.typed.text, cx)
     }
     fn check_name(&self, item: &Item) -> &'static str {
         item.hints.button(&item.typed.text)
