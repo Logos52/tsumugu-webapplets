@@ -159,7 +159,7 @@ fn gallery(all: &[Entry], missing: &[&str]) -> String {
     };
     let head = format!(
         r#"<header class="top">{}<div><h1>Tsumugu web applets</h1>
-<p>{} short exercises for learning Chinese as it is used in Taiwan. They run in your browser, they are free, and they need no account.</p>
+<p>{} short exercises for learning Traditional Chinese. They run in your browser, they are free, and they need no account.</p>
 {first}</div></header>
 <fieldset class="pick"><legend>Show</legend>{pick}</fieldset>"#,
         cell("練", "ㄌㄧㄢˋ"),
@@ -173,7 +173,7 @@ fn gallery(all: &[Entry], missing: &[&str]) -> String {
     );
     page(
         "Tsumugu web applets",
-        &format!("{} short exercises for learning Chinese as it is used in Taiwan, written in Rust.", all.len()),
+        &format!("{} short exercises for learning Traditional Chinese, written in Rust.", all.len()),
         &show,
         &format!("{head}\n<main>\n{body}</main>\n{foot}"),
     )

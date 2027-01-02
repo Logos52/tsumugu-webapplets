@@ -2,7 +2,7 @@
 
 [![Test and publish](https://github.com/Logos52/tsumugu-webapplets/actions/workflows/publish.yml/badge.svg)](https://github.com/Logos52/tsumugu-webapplets/actions/workflows/publish.yml)
 
-Short browser exercises for learning Traditional Chinese as it is used in Taiwan: vocabulary, reading, listening, grammar and handwriting. Each applet is a small Rust program compiled to WebAssembly, with 114 applets planned in the catalogue.
+Short browser exercises for learning Traditional Chinese: vocabulary, reading, listening, grammar and handwriting. Each applet is a small Rust program compiled to WebAssembly, with 114 applets planned in the catalogue.
 
 - **[Open the applets](https://logos52.github.io/tsumugu-webapplets/)**
 - [Why these exercises](https://logos52.github.io/tsumugu-webapplets/why.html): the reason for each one, with sources
@@ -27,7 +27,7 @@ As of December 2026, 2 of the 114 applets are live and ready to use on `main`, #
 
 ## How this fits in Tsumugu
 
-Tsumugu is a set of tools and sites for learning Traditional Chinese as used in Taiwan, with Simplified characters kept hidden when stored.
+Tsumugu is a set of tools and sites for learning Traditional Chinese, with Simplified characters kept hidden when stored.
 
 | Project | Visibility | Role |
 |---|---|---|
@@ -40,7 +40,6 @@ Tsumugu is a set of tools and sites for learning Traditional Chinese as used in 
 ## What the applets do
 
 - They use Traditional characters, with zhuyin, pinyin or neither.
-- They teach the stroke order of Taiwan.
 - They answer every action at once. A wrong answer gets a reason, for example a different tone or a stroke in the wrong place.
 - Words that went badly come back, in the same applet and in others.
 - They work with a mouse, with a finger and with the keyboard alone, in light and in dark.
@@ -295,7 +294,7 @@ The same list as data: [catalog/applets.json](catalog/applets.json).
 | 79 | Stroke-order rule cards | Learn the rules of stroke order and say which one decides. | not finished |
 | 80 | Next-stroke prediction | Show where the next stroke of a half-written character goes. | not finished |
 | 81 | Stroke-order error replay | Write a character. After a wrong stroke you see the right one and try again. | not finished |
-| 82 | Taiwan stroke-order note | See where the order taught in Taiwan differs from the one in mainland China. | not finished |
+| 82 | Traditional stroke-order note | See where the stroke order taught for Traditional characters differs from the one taught for Simplified. | not finished |
 | 83 | Stroke-type drill | Name and draw the basic strokes. | not finished |
 | 84 | Guided tracing | Trace over a faint character. A wrong stroke shows you the right one. | not finished |
 | 85 | Fading trace | The character under your pen fades until only the grid is left. | not finished |
