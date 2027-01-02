@@ -35,6 +35,8 @@ The mutation score is `caught / (caught + missed)`. Timeouts and unviable mutant
 
 A docs-only diff, or any diff that does not touch the core crate sources named above, prints `skipped: no core changes`.
 
+If the diff touches those sources but `cargo-mutants --in-diff` finds nothing to mutate, cargo-mutants 27.1.0 prints `No mutants to filter`, exits 0, and writes no `outcomes.json`. That used to fail the job. A pull-request diff with zero mutants now prints `skipped: no mutants in changed code` and passes. A missing `outcomes.json` for any other reason still fails. A full-crate run that tests zero mutants still fails the zero-work guard. `bash verify/gates/mutants.sh self-check` locks this rule, and the guards job runs that self-check.
+
 ## Bench gate
 
 There were no benches in the tree. `crates/ts-bench` adds a small divan bench set for FSRS `next` and `recall`, session relearn, and pack loading (`sentences.json` and `lexicon.json`). Divan: https://docs.rs/divan/
@@ -65,7 +67,7 @@ Each job writes `git rev-parse HEAD`, the base SHA, and the head SHA to the log,
 
 ## Zero-work guards
 
-`verify/gates/zero-work.sh` fails a gate when the parsed work count is 0. The test job sums `N passed` and `N failed` from `cargo test`. The formal job reads the Kani and TLC counts from `verify/formal.sh`. The bench job counts measured samples. The mutation job counts tested mutants when the diff touches core sources.
+`verify/gates/zero-work.sh` fails a gate when the parsed work count is 0. The test job sums `N passed` and `N failed` from `cargo test`. The formal job reads the Kani and TLC counts from `verify/formal.sh`. The bench job counts measured samples. The mutation job counts tested mutants when the diff touches core sources and cargo-mutants reports at least one mutant. A core-source diff with zero mutants is a skip, not a zero-work failure.
 
 `bash verify/gates/zero-work.sh self-check` shows each guard trips on a zero count. Gate jobs do not use `|| true` or `continue-on-error`.
 

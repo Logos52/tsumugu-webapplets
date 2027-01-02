@@ -39,6 +39,8 @@ jobs:
         run: bash verify/gates/zero-work.sh self-check
       - name: Review-field self-check
         run: python3 verify/gates/review-fields.py self-check
+      - name: Mutation-gate self-check
+        run: bash verify/gates/mutants.sh self-check
 
   lint:
     runs-on: ubuntu-latest
